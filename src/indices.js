@@ -515,6 +515,7 @@ const TUTS=[
 
 /* ---- voice guide: the caption of each step is read aloud (Web Speech) ---- */
 const SPK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+const ixh=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
 const spokenT=h=>String(h).replace(/<span class="xf"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g,' $1 over $2 ').replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,' $1 over $2 ').replace(/<sup[^>]*>(.*?)<\/sup>/g,' to the power $1 ').replace(/<sub>(.*?)<\/sub>/g,' base $1 ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/⇄/g,' is the same as ').replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\s+/g,' ').trim();
 const TUTMAP={L1:1,L2:2,L8:2,L3:3,L4:4,L5:1,L6:1,L7:1,Z1:4,Z2:4,Z3:4,N1:4,N2:4,N3:4,N4:4,N5:4,F1:5,F2:5,F3:5,F4:5,F5:5,F6:7,C1:6,C2:6,C3:6,C4:6,C5:6,C6:7,C8:7,G1:8,G2:8,G3:8,G4:8,G5:8,G6:8,G7:8,G8:8,S1:7,S2:7,S3:7,S4:7,R3:0,B3:1,B2:2,B7:2,B8:3,B9:5,B10:5,B4:4,B5:4};
 function openTut(ti,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remove());
@@ -523,14 +524,20 @@ function openTut(ti,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remov
   if(ctx&&ctx.cleanups)ctx.cleanups.push(()=>{try{h&&h.stop();}catch(e){}});
   h=tutMount(ov.querySelector('.tutbody'),ti,{win:close,q:null,log(){}});}
 function tutMount(root,ti,ctx){
-  const T=TUTS[ti];let tut=T.make(),fi=0,playing=true,sp=1,timer=null,fb=null,els={},voiceOn=SPK,tok=0,mode='b';
+  const T=TUTS[ti];let tut=T.make(),fi=0,playing=true,sp=1,timer=null,fb=null,els={},voiceOn=SPK||typeof IXA!=='undefined',tok=0,mode='b',AUD=null;
   const FR=()=>mode==='i'&&tut.ifr?tut.ifr:tut.frames;
   const stopT=()=>{clearTimeout(timer);clearTimeout(fb);timer=fb=null;};
-  const hush=()=>{tok++;if(SPK)try{speechSynthesis.cancel();}catch(e){}};
+  const hush=()=>{tok++;if(AUD){try{AUD.onended=AUD.onerror=null;AUD.pause();}catch(e){}}if(SPK)try{speechSynthesis.cancel();}catch(e){}};
   const stop=()=>{stopT();hush();clearInterval(wd);};const wd=setInterval(()=>{if(!root.isConnected)stop();},500);
-  const voice=()=>{if(!SPK)return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;};
+  const voice=()=>{if(!SPK)return null;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return null;
+    const sc=v=>(/en-GB/i.test(v.lang)?4:/en-US|en-AU|en-IE|en-IN/i.test(v.lang)?2:0)+(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?6:0)+(/google|samantha|serena|daniel|karen|libby|sonia|aria|jenny|ava|allison|moira|tessa|kate|stephanie/i.test(v.name)?3:0)-(/espeak|compact|novelty|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|pipe organ|trinoids|whisper|zarvox|albert|fred|junior|kathy|ralph/i.test(v.name)?8:0)+(v.localService===false?1:0);
+    return vs.slice().sort((a,b)=>sc(b)-sc(a))[0];};
+  /* the same recorded 'Heart' voice as every game intro; browser voice only if a clip is missing */
+  const clip=(text,my,done)=>{if(typeof IXA==='undefined'||typeof ROOT==='undefined')return false;const h=ixh(text);if(!IXA.has(h))return false;
+    try{if(!AUD)AUD=new Audio();AUD.onended=()=>done();AUD.onerror=()=>{if(my===tok)tts(text,my,done);};AUD.src=ROOT+'audio/indices/'+h+'.mp3';AUD.playbackRate=sp;AUD.preservesPitch=true;
+      const pr=AUD.play();if(pr&&pr.catch)pr.catch(()=>{if(my===tok)tts(text,my,done);});return true;}catch(e){return false;}};
   const draw=()=>{stop();els={};root.innerHTML=`<div class="ch tutc"><div class="tut-title">${tut.title}</div>${tut.ifr?`<div class="tut-tabs"><button id="tmb" class="${mode==='b'?'on':''}">🧱 Blocks</button><button id="tmi" class="${mode==='i'?'on':''}">🔢 Index operations</button></div>`:''}<div class="tstage" id="tst"><div class="tut-eq" id="teq"></div></div><div class="tut-cap" id="tcap"></div><div class="tut-dots" id="tdots"></div>
-    <div class="tut-ctl"><button id="tprev">◀</button><button id="tplay">⏸</button><button id="tnext">▶</button><button id="tspd" class="sm">1×</button>${SPK?'<button id="tvox" class="sm">🔊</button>':''}</div>
+    <div class="tut-ctl"><button id="tprev">◀</button><button id="tplay">⏸</button><button id="tnext">▶</button><button id="tspd" class="sm">1×</button>${(SPK||typeof IXA!=='undefined')?'<button id="tvox" class="sm">🔊</button>':''}</div>
     <div class="toolrow"><button class="btn" id="tdone" style="visibility:hidden">✅ I understand</button><button class="btn" id="tagain" style="background:#868e96">🔄 Another example</button></div></div>`;
     const sw=m=>()=>{mode=m;fi=0;playing=true;draw();};const tb1=root.querySelector('#tmb'),ti1=root.querySelector('#tmi');if(tb1){tb1.onclick=sw('b');ti1.onclick=sw('i');}
     root.querySelector('#tprev').onclick=()=>{playing=false;show(fi-1);};root.querySelector('#tnext').onclick=()=>{playing=false;show(fi+1);};
@@ -545,8 +552,9 @@ function tutMount(root,ti,ctx){
   /* move on after the voice finishes (or after a fixed time when the voice is off / unavailable) */
   const next=()=>{if(!root.isConnected||!playing)return;if(fi<FR().length-1)show(fi+1);else if(mode==='b'&&tut.ifr){mode='i';fi=0;draw();}};
   const sched=(speechMs)=>{stopT();if(!playing||(fi>=FR().length-1&&!(mode==='b'&&tut.ifr)))return;timer=setTimeout(next,(speechMs?speechMs*2+3000:3200)/sp);};
-  function speak(text,my){if(!SPK||!voiceOn)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.95*sp;
-      const done=()=>{if(my!==tok||!root.isConnected)return;clearTimeout(fb);if(playing){clearTimeout(timer);timer=setTimeout(next,900/sp);}};u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+  function tts(text,my,done){if(!SPK)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.95*sp;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+  function speak(text,my){if(!voiceOn)return false;const done=()=>{if(my!==tok||!root.isConnected)return;clearTimeout(fb);if(playing){clearTimeout(timer);timer=setTimeout(next,900/sp);}};
+    return clip(text,my,done)||tts(text,my,done);}
   function show(i){if(i<0||i>=FR().length){return;}fi=i;const f=FR()[i],st=root.querySelector('#tst');if(!st)return;const seen={};
     f.items.forEach(it=>{seen[it.id]=1;let el=els[it.id],fresh=false;if(!el){el=document.createElement('div');els[it.id]=el;st.appendChild(el);el.style.opacity='0';fresh=true;}
       el.className=`ti ti-${it.k}${it.c?' c'+it.c:''}${it.cx?' cx':''}${it.hi?' hi':''}`;if(it.k==='b'||it.k==='t')el.innerHTML=it.k==='b'?it.t:it.h;
