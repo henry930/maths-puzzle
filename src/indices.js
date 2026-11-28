@@ -408,6 +408,7 @@ const TOPY=40,GAP=31,tb=(id,t,c,x,y,o)=>Object.assign({id,k:'b',t,c,x,y},o||{}),
   tbar=(id,x,y,w,o)=>Object.assign({id,k:'bar',x,y,w},o||{}),tbox=(id,x,y,w,h,o)=>Object.assign({id,k:'box',x,y,w,h},o||{});
 const TF=(cap,eq,items)=>({cap,eq,items}),BLK=(pre,b,n,c,x0,y,o)=>Array.from({length:n},(_,i)=>tb(pre+i,bv(b),typeof c==='function'?c(i):c,x0+i*GAP,y,o));
 const pwc=(b,e,c)=>`<span class="pwr">${bv(b)}<sup class="ec${c}">${e}</sup></span>`;
+const ctr=it=>Object.assign(it,{ctr:1}),e1=t=>`<span class="ec1">${t}</span>`,e2=t=>`<span class="ec2">${t}</span>`;
 const rpt=(v,n)=>Array(n).fill(v).join(' × ');
 const TUTS=[
 {name:'make the same base',tags:['ix-find-base'],make(){const[b1,b2,c,u,v]=pick([[8,4,2,3,2],[9,27,3,2,3],[4,32,2,2,5],[25,125,5,2,3],[16,8,2,4,3],[27,9,3,3,2],[4,8,2,2,3]]);
@@ -417,13 +418,19 @@ const TUTS=[
    TF(`Break ${b1} into ${c}s: ${rpt(c,u)}. That is ${u} blocks.`,`${b1} = ${rpt(c,u)}`,[big('n1',`${b1} =`,14,28),...r1,big('n2',b2,210,98)]),
    TF(`Break ${b2} into ${c}s too: ${rpt(c,v)}. That is ${v} blocks.`,`${b2} = ${rpt(c,v)}`,[big('n1',`${b1} =`,14,28),...r1,big('n2',`${b2} =`,14,96),...r2]),
    TF(`Count the blocks: the count is the index.`,`${b1} = ${pwc(c,u,1)} &nbsp; ${b2} = ${pwc(c,v,2)}`,[big('n1',`${b1} =`,14,28),...r1,big('p1',pwc(c,u,1),92+u*GAP+8,26),big('n2',`${b2} =`,14,96),...r2,big('p2',pwc(c,v,2),92+v*GAP+8,94)]),
-   TF(`Now both are powers of ${c}. Same base!`,`${pw(b1,'x')} = ${b2} &nbsp;⇒&nbsp; (${pwc(c,u,1)})<sup>x</sup> = ${pwc(c,v,2)}`,[big('f1',`${pw(b1,'<var>x</var>')} = ${b2}`,80,40),big('f2','⬇',150,84),big('f3',`(${pwc(c,u,1)})<sup><var>x</var></sup> = ${pwc(c,v,2)}`,70,126)])]};}},
+   TF(`Now both are powers of ${c}. Same base!`,`${pw(b1,'x')} = ${b2} &nbsp;⇒&nbsp; (${pwc(c,u,1)})<sup>x</sup> = ${pwc(c,v,2)}`,[big('f1',`${pw(b1,'<var>x</var>')} = ${b2}`,80,40),big('f2','⬇',150,84),big('f3',`(${pwc(c,u,1)})<sup><var>x</var></sup> = ${pwc(c,v,2)}`,70,126)])],ifr:[
+   TF(`Find the base that both numbers share: ${c}.`,`${pw(b1,'<var>x</var>')} = ${b2}`,[ctr(tt('a',`${b1} = ${pwc(c,u,1)}`,0,24,{sz:30})),ctr(tt('b',`${b2} = ${pwc(c,v,2)}`,0,84,{sz:30}))]),
+   TF(`Swap them into the equation.`,`(${pwc(c,u,1)})<sup>x</sup> = ${pwc(c,v,2)}`,[ctr(tt('a',`(${pwc(c,u,1)})<sup><var>x</var></sup> = ${pwc(c,v,2)}`,0,54,{sz:32}))]),
+   TF(`Power of a power: multiply the indices. ${u} times x.`,`${pw(c,e1(u)+'<var>x</var>')} = ${pwc(c,v,2)}`,[ctr(tt('a',`${pw(c,e1(u)+'<var>x</var>')} = ${pwc(c,v,2)}`,0,54,{sz:34}))])]};}},
 {name:'multiply powers',tags:['ix-law-mul'],make(){const b=pick([2,3,5,'a','x']),m=R(2,4),n=R(2,4),s=m+n,A=y=>BLK('a',b,m,1,44,y),B=(x,y,o)=>BLK('b',b,n,2,x,y,o);
   return{title:`Multiply powers: ${pwc(b,m,1)} × ${pwc(b,n,2)}`,frames:[
    TF(`${pwc(b,m,1)} is ${m} blocks of ${bv(b)}. ${pwc(b,n,2)} is ${n} blocks of ${bv(b)}.`,`${pwc(b,m,1)} × ${pwc(b,n,2)}`,[...A(24),...B(44,96),tt('x','×',14,60,{sz:26})]),
    TF(`Multiplying means pushing all the blocks into one pile.`,`${pwc(b,m,1)} × ${pwc(b,n,2)}`,[...A(24),...B(44+m*GAP,24),tt('x','×',14,60,{sz:26,o:0})]),
    TF(`Count the blocks: ${m} + ${n} = ${s}.`,`${m} + ${n} = ${s}`,[...A(24),...B(44+m*GAP,24),tt('c',`${m} + ${n} = ${s}`,90,84,{sz:26})]),
-   TF(`${pwc(b,m,1)} × ${pwc(b,n,2)} = ${pw(b,s)}. Same base: add the indices.`,`${pwc(b,m,1)} × ${pwc(b,n,2)} = ${pw(b,s)}`,[...A(24),...B(44+m*GAP,24),tt('c',`${m} + ${n} = ${s}`,90,84,{sz:20,o:.35}),tt('r',`= ${pw(b,s)}`,110,118,{sz:30})])]};}},
+   TF(`${pwc(b,m,1)} × ${pwc(b,n,2)} = ${pw(b,s)}. Same base: add the indices.`,`${pwc(b,m,1)} × ${pwc(b,n,2)} = ${pw(b,s)}`,[...A(24),...B(44+m*GAP,24),tt('c',`${m} + ${n} = ${s}`,90,84,{sz:20,o:.35}),tt('r',`= ${pw(b,s)}`,110,118,{sz:30})])],ifr:[
+   TF(`Same base, so keep the base and add the indices.`,`${pwc(b,m,1)} × ${pwc(b,n,2)}`,[ctr(tt('a',`${pwc(b,m,1)} × ${pwc(b,n,2)}`,0,60,{sz:38}))]),
+   TF(`Add the two indices: ${m} + ${n}.`,`${pw(b,e1(m)+'+'+e2(n))}`,[ctr(tt('a',pw(b,e1(m)+'+'+e2(n)),0,60,{sz:38}))]),
+   TF(`${m} + ${n} = ${s}. The answer is ${pw(b,s)}.`,`${pwc(b,m,1)} × ${pwc(b,n,2)} = ${pw(b,s)}`,[ctr(tt('a',pw(b,s),0,60,{sz:40}))])]};}},
 {name:'divide powers',tags:['ix-law-div'],make(){const b=pick([2,3,5,'a','x']),n=R(1,3),m=n+R(1,4),x0=44,mid=165-(m-n)*GAP/2;
   const top=(mode)=>Array.from({length:m},(_,i)=>{const gone=i>=m-n;return tb('t'+i,bv(b),gone?2:1,mode==='left'&&!gone?mid+i*GAP:x0+i*GAP,mode==='res'?40:mode==='left'?60:22,mode==='cancel'&&gone?{o:.35,cx:1}:(mode==='left'||mode==='res')&&gone?{o:0,cx:1}:{});});
   const bot=(mode)=>Array.from({length:n},(_,j)=>tb('u'+j,bv(b),2,x0+(m-n+j)*GAP,74,mode==='cancel'?{o:.35,cx:1}:mode==='full'?{}:{o:0,cx:1}));
@@ -432,7 +439,10 @@ const TUTS=[
    TF(`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} is a fraction: ${m} blocks over ${n} blocks.`,`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} = <span class="fr"><i>${pwc(b,m,1)}</i><i>${pwc(b,n,2)}</i></span>`,[...top('full'),bar(1),...bot('full')]),
    TF(`Each block on the bottom cancels one block on top.`,`cancel ${n} pair${n>1?'s':''}`,[...top('cancel'),bar(1),...bot('cancel')]),
    TF(`The cancelled blocks are gone. ${m-n} block${m-n>1?'s are':' is'} left.`,`${m} − ${n} = ${m-n}`,[...top('left'),bar(0),...bot('gone')]),
-   TF(`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} = ${pw(b,m-n)}. Same base: subtract the indices.`,`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} = ${pw(b,m-n)}`,[...top('res'),bar(0),...bot('gone'),tt('r',`= ${pw(b,m-n)}`,125,92,{sz:30})])]};}},
+   TF(`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} = ${pw(b,m-n)}. Same base: subtract the indices.`,`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} = ${pw(b,m-n)}`,[...top('res'),bar(0),...bot('gone'),tt('r',`= ${pw(b,m-n)}`,125,92,{sz:30})])],ifr:[
+   TF(`Same base, so keep the base and subtract the indices.`,`${pwc(b,m,1)} ÷ ${pwc(b,n,2)}`,[ctr(tt('a',`${pwc(b,m,1)} ÷ ${pwc(b,n,2)}`,0,60,{sz:38}))]),
+   TF(`Subtract the indices: ${m} − ${n}.`,`${pw(b,e1(m)+'−'+e2(n))}`,[ctr(tt('a',pw(b,e1(m)+'−'+e2(n)),0,60,{sz:38}))]),
+   TF(`${m} − ${n} = ${m-n}. The answer is ${pw(b,m-n)}.`,`${pwc(b,m,1)} ÷ ${pwc(b,n,2)} = ${pw(b,m-n)}`,[ctr(tt('a',pw(b,m-n),0,60,{sz:40}))])]};}},
 {name:'power of a power',tags:['ix-law-pow'],make(){const b=pick([2,3,5,'a','x']);let m,n;do{m=R(2,4);n=R(2,3);}while(m*n>8);
   const blk=(f)=>Array.from({length:m*n},(_,i)=>{const g=Math.floor(i/m),k=i%m;return tb('k'+i,bv(b),g%2?2:1,...f(g,k,i));}),pos=(x,y)=>[x,y];
   const boxes=(o)=>Array.from({length:n},(_,g)=>tbox('g'+g,52,14+g*58-4,m*GAP+4,35,o));
@@ -440,7 +450,10 @@ const TUTS=[
    TF(`${pw(b,m)} is a group of ${m} blocks. The power ${n} means ${n} groups.`,`(${pw(b,m)})<sup>${n}</sup>`,[...boxes(),...blk((g,k)=>pos(56+k*GAP,14+g*58))]),
    TF(`Take the brackets away: it is just ${m*n} blocks multiplied.`,`(${pw(b,m)})<sup>${n}</sup>`,[...boxes({o:0}),...blk((g,k)=>pos(56+k*GAP,14+g*58))]),
    TF(`Line them all up in one row.`,`${n} × ${m} = ${m*n}`,[...boxes({o:0}),...blk((g,k,i)=>pos(34+i*GAP,40))]),
-   TF(`${n} groups of ${m} = ${m*n} blocks. (${pw(b,m)})<sup>${n}</sup> = ${pw(b,m*n)}. Multiply the indices.`,`(${pw(b,m)})<sup>${n}</sup> = ${pw(b,m*n)}`,[...blk((g,k,i)=>pos(34+i*GAP,40)),tt('r',`= ${pw(b,m*n)}`,110,100,{sz:30}),tt('c',`${n} × ${m} = ${m*n}`,100,140,{sz:16,o:.6})])]};}},
+   TF(`${n} groups of ${m} = ${m*n} blocks. (${pw(b,m)})<sup>${n}</sup> = ${pw(b,m*n)}. Multiply the indices.`,`(${pw(b,m)})<sup>${n}</sup> = ${pw(b,m*n)}`,[...blk((g,k,i)=>pos(34+i*GAP,40)),tt('r',`= ${pw(b,m*n)}`,110,100,{sz:30}),tt('c',`${n} × ${m} = ${m*n}`,100,140,{sz:16,o:.6})])],ifr:[
+   TF(`A power of a power: keep the base and multiply the indices.`,`(${pwc(b,m,1)})<sup>${e2(n)}</sup>`,[ctr(tt('a',`(${pwc(b,m,1)})<sup>${e2(n)}</sup>`,0,60,{sz:38}))]),
+   TF(`Multiply the two indices: ${m} × ${n}.`,`${pw(b,e1(m)+'×'+e2(n))}`,[ctr(tt('a',pw(b,e1(m)+'×'+e2(n)),0,60,{sz:38}))]),
+   TF(`${m} × ${n} = ${m*n}. The answer is ${pw(b,m*n)}.`,`(${pwc(b,m,1)})<sup>${e2(n)}</sup> = ${pw(b,m*n)}`,[ctr(tt('a',pw(b,m*n),0,60,{sz:40}))])]};}},
 {name:'zero and negative index',tags:['ix-neg','ix-zero'],make(){const b=pick([2,3,5,'a']),k=i=>tb('k'+i,bv(b),1,124+i*GAP,64),keep=(a,z)=>[0,1,2].map(i=>Object.assign(k(i),i<a?{}:{o:0}));
   return{title:`Zero and negative indices for ${bv(b)}`,frames:[
    TF(`${pw(b,3)} is 3 blocks.`,`${pw(b,3)}`,keep(3)),
@@ -448,7 +461,10 @@ const TUTS=[
    TF(`Divide again: ${bv(b)} is left.`,`${pw(b,2)} ÷ ${bv(b)} = ${bv(b)}`,keep(1)),
    TF(`Divide again: no blocks left, just 1. That is why ${pw(b,0)} = 1.`,`${bv(b)} ÷ ${bv(b)} = 1 = ${pw(b,0)}`,[...keep(0),tt('one','1',148,54,{sz:36})]),
    TF(`Divide by ${bv(b)} once more: the block goes UNDER the 1. ${pw(b,'−1')} = 1/${bv(b)}.`,`${pw(b,'−1')} = <span class="fr"><i>1</i><i>${bv(b)}</i></span>`,[...keep(0),tt('one','1',150,20,{sz:30}),tbar('bar',132,60,66),tb('n0',bv(b),1,150,68)]),
-   TF(`And again: ${pw(b,'−2')} = 1/(${bv(b)} × ${bv(b)}). A negative index flips the blocks under 1.`,`${pw(b,'−2')} = <span class="fr"><i>1</i><i>${pw(b,2)}</i></span>`,[...keep(0),tt('one','1',150,20,{sz:30}),tbar('bar',118,60,94),tb('n0',bv(b),1,134,68),tb('n1',bv(b),1,166,68)])]};}},
+   TF(`And again: ${pw(b,'−2')} = 1/(${bv(b)} × ${bv(b)}). A negative index flips the blocks under 1.`,`${pw(b,'−2')} = <span class="fr"><i>1</i><i>${pw(b,2)}</i></span>`,[...keep(0),tt('one','1',150,20,{sz:30}),tbar('bar',118,60,94),tb('n0',bv(b),1,134,68),tb('n1',bv(b),1,166,68)])],ifr:[
+   TF(`Dividing by ${bv(b)} takes 1 off the index: ${pw(b,3)} ÷ ${bv(b)} = ${pw(b,'3 − 1')} = ${pw(b,2)}.`,`${pw(b,3)} ÷ ${bv(b)} = ${pw(b,2)}`,[ctr(tt('a',`${pw(b,3)} ÷ ${bv(b)} = ${pw(b,'3 − 1')} = ${pw(b,2)}`,0,6,{sz:22}))]),
+   TF(`Keep going: ${pw(b,1)} ÷ ${bv(b)} = ${pw(b,'1 − 1')} = ${pw(b,0)}, which is 1.`,`${pw(b,0)} = 1`,[ctr(tt('a',`${pw(b,3)} ÷ ${bv(b)} = ${pw(b,'3 − 1')} = ${pw(b,2)}`,0,6,{sz:22,o:.5})),ctr(tt('b',`${pw(b,1)} ÷ ${bv(b)} = ${pw(b,'1 − 1')} = ${pw(b,0)} = 1`,0,52,{sz:22}))]),
+   TF(`And again: ${pw(b,0)} ÷ ${bv(b)} = ${pw(b,'0 − 1')} = ${pw(b,'−1')}, which is 1/${bv(b)}.`,`${pw(b,'−1')} = <span class="fr"><i>1</i><i>${bv(b)}</i></span>`,[ctr(tt('a',`${pw(b,3)} ÷ ${bv(b)} = ${pw(b,'3 − 1')} = ${pw(b,2)}`,0,6,{sz:22,o:.35})),ctr(tt('b',`${pw(b,1)} ÷ ${bv(b)} = ${pw(b,'1 − 1')} = ${pw(b,0)} = 1`,0,52,{sz:22,o:.5})),ctr(tt('c',`${pw(b,0)} ÷ ${bv(b)} = ${pw(b,'0 − 1')} = ${pw(b,'−1')} = <span class="fr"><i>1</i><i>${bv(b)}</i></span>`,0,98,{sz:22}))])]};}},
 {name:'fractional index and roots',tags:['ix-frac','ix-frac-pq'],make(){const[r,q,p]=pick([[2,3,1],[2,3,2],[3,2,1],[2,2,3],[3,3,2],[2,4,3],[5,2,1],[2,4,1],[3,2,3]]),N=exp(r,q),nb=['b'],
   fr=frH(p+'/'+q),row=(i)=>[Math.floor(i/q),i%q],col=(i)=>[Math.floor(i/p),i%p],tot=p*q;
   const blk=(f,n)=>Array.from({length:n},(_,i)=>{const[x,y,c,o]=f(i);return tb('k'+i,r,c,x,y,o);});
@@ -460,13 +476,20 @@ const TUTS=[
    TF(`${N} = ${rpt(r,q)}: ${q} blocks of ${r}.`,`${pw(N,fr)} = (${pw(r,q)})<sup>${fr}</sup>`,[tt('n',`${N} =`,20,40,{sz:26}),...F2]),
    TF(`The top number ${p}: take ${p} group${p>1?'s':''} of these ${q} blocks.`,`(${pw(r,q)})<sup>${p}</sup> &nbsp;(${p} × ${q} = ${tot} blocks)`,[tt('n',`${N} =`,20,40,{sz:26,o:0}),...boxR(),...F3]),
    TF(`The bottom number ${q}: share all ${tot} blocks into ${q} equal groups of ${p}.`,`${tot} blocks ÷ ${q} groups = ${p} in each`,[...boxC(false),...F4]),
-   TF(`The index 1/${q} says: keep just ONE group. ${r}${p>1?'<sup>'+p+'</sup>':''} = ${exp(r,p)}.`,`${pw(N,fr)} = ${pw(r,p)} = ${exp(r,p)}`,[...boxC(true),...F5,tt('r',`= ${exp(r,p)}`,60+q*66,60,{sz:30})])]};}},
+   TF(`The index 1/${q} says: keep just ONE group. ${r}${p>1?'<sup>'+p+'</sup>':''} = ${exp(r,p)}.`,`${pw(N,fr)} = ${pw(r,p)} = ${exp(r,p)}`,[...boxC(true),...F5,tt('r',`= ${exp(r,p)}`,60+q*66,60,{sz:30})])],ifr:[
+   TF(`Write ${N} as a power of ${r}: ${N} = ${pwc(r,q,1)}.`,`${pw(N,fr)}`,[ctr(tt('a',`${N} = ${pwc(r,q,1)}`,0,60,{sz:36}))]),
+   TF(`Put it into the power: the index ${fr} sits on top of the index ${q}.`,`(${pwc(r,q,1)})<sup>${fr}</sup>`,[ctr(tt('a',`${pw(N,fr)} = (${pwc(r,q,1)})<sup class="sf">${xfr(frH(p+'/'+q))}</sup>`,0,60,{sz:30}))]),
+   TF(`Multiply the indices: ${q} × ${p}/${q} = ${p}.`,`${pw(r,e1(q)+'×'+frH(p+'/'+q))} = ${pw(r,p)}`,[ctr(tt('a',`${pw(r,e1(q)+'×'+frH(p+'/'+q))}`,0,60,{sz:34}))]),
+   TF(`So ${pw(N,fr)} = ${pw(r,p)} = ${exp(r,p)}.`,`${pw(N,fr)} = ${pw(r,p)} = ${exp(r,p)}`,[ctr(tt('a',`${pw(N,fr)} = ${pw(r,p)} = ${exp(r,p)}`,0,60,{sz:32}))])]};}},
 {name:'logs count blocks',tags:['lg-value','lg-convert'],make(){const b=pick([2,3,5,10]),n=R(2,4),N=exp(b,n),fr=[];
   const frames=[TF(`log asks: how many ${b}s multiply to make ${N}?`,`log<sub>${b}</sub> ${N} = ?`,[tt('l',`log<sub>${b}</sub> ${N}`,100,70,{sz:34})])];
   for(let k=1;k<=n;k++)frames.push(TF(`${k} block${k>1?'s':''} of ${b}${k<n?'… keep going':''}.`,`${rpt(b,k)}`,[tt('lab',`${N} =`,14,70,{sz:26,o:k>=0?1:0}),...BLK('k',b,k,1,100,66),...Array.from({length:k},(_,i)=>tt('c'+i,`${i+1}`,108+i*GAP,36,{sz:16,o:i===k-1?1:.4}))]));
   frames.push(TF(`${n} blocks of ${b} make ${N}, so log<sub>${b}</sub> ${N} = ${n}.`,`log<sub>${b}</sub> ${N} = ${n}`,[tt('lab',`${N} =`,14,70,{sz:26}),...BLK('k',b,n,1,100,66),tt('res',`log<sub>${b}</sub> ${N} = ${n}`,70,118,{sz:28})]));
   frames.push(TF(`Power form and log form say the same thing.`,`${pw(b,n)} = ${N} &nbsp;⇄&nbsp; log<sub>${b}</sub> ${N} = ${n}`,[tt('p',`${pw(b,n)} = ${N}`,100,30,{sz:30}),tt('a','⇄',150,76,{sz:34}),tt('res',`log<sub>${b}</sub> ${N} = ${n}`,70,126,{sz:30})]));
-  return{title:`Logs count blocks: log<sub>${b}</sub> ${N}`,frames};}},
+  return{title:`Logs count blocks: log<sub>${b}</sub> ${N}`,frames,ifr:[
+   TF(`Write ${N} as a power of ${b}: ${N} = ${pwc(b,n,1)}.`,`log<sub>${b}</sub> ${N}`,[ctr(tt('a',`${N} = ${pwc(b,n,1)}`,0,60,{sz:36}))]),
+   TF(`The log of a power just reads off the index.`,`log<sub>${b}</sub> ${pwc(b,n,1)} = ${e1(n)}`,[ctr(tt('a',`log<sub>${b}</sub> ${pwc(b,n,1)} = ${e1(n)}`,0,60,{sz:32}))]),
+   TF(`Power form and log form say the same thing.`,`${pw(b,n)} = ${N} &nbsp;⇄&nbsp; log<sub>${b}</sub> ${N} = ${n}`,[ctr(tt('a',`${pw(b,n)} = ${N}`,0,24,{sz:30})),ctr(tt('b','⇄',0,66,{sz:30})),ctr(tt('c',`log<sub>${b}</sub> ${N} = ${n}`,0,106,{sz:30}))])]};}},
 {name:'solve an index equation',tags:['ix-find-index','lg-convert'],make(){const[c,u,v]=pick([[2,3,2],[3,2,1],[2,2,5],[3,3,2],[5,2,3],[2,3,4]]),b=exp(c,u),N=exp(c,v);
   const L=BLK('l',c,u,1,28,58),R_=BLK('r',c,v,2,172,58);
   return{title:`Solve ${pw(b,'<var>x</var>')} = ${N}`,frames:[
@@ -474,13 +497,20 @@ const TUTS=[
    TF(`${b} = ${pw(c,u)} is a group of ${u} blocks. ${N} = ${pw(c,v)} is ${v} blocks.`,`(${pw(c,u)})<sup>x</sup> = ${pw(c,v)}`,[tbox('g',22,52,u*GAP+6,38),...L,tt('x','<var>x</var>',26+u*GAP+10,34,{sz:20}),tt('eq','=',134,60,{sz:30}),...R_]),
    TF(`<var>x</var> groups of ${u} blocks must equal ${v} blocks.`,`${pw(c,u+'<var>x</var>')} = ${pw(c,v)}`,[tt('e',`${pw(c,u+'<var>x</var>')} = ${pw(c,v)}`,70,70,{sz:34})]),
    TF(`Same base, so the indices must be equal: ${u}<var>x</var> = ${v}.`,`${u}<var>x</var> = ${v}`,[tt('e',`${u}<var>x</var> = ${v}`,110,70,{sz:36})]),
-   TF(`Divide both sides by ${u}.`,`<var>x</var> = ${H(v/u)}`,[tt('e',`<var>x</var> = ${H(v/u)}`,110,64,{sz:36})])]};}},
+   TF(`Divide both sides by ${u}.`,`<var>x</var> = ${H(v/u)}`,[tt('e',`<var>x</var> = ${H(v/u)}`,110,64,{sz:36})])],ifr:[
+   TF(`Write both numbers with the same base ${c}: ${b} = ${pwc(c,u,1)} and ${N} = ${pwc(c,v,2)}.`,`${pw(b,'<var>x</var>')} = ${N}`,[ctr(tt('a',`${b} = ${pwc(c,u,1)}`,0,24,{sz:30})),ctr(tt('b',`${N} = ${pwc(c,v,2)}`,0,84,{sz:30}))]),
+   TF(`Swap them in and multiply the indices: ${u} × x.`,`${pw(c,e1(u)+'<var>x</var>')} = ${pwc(c,v,2)}`,[ctr(tt('a',`(${pwc(c,u,1)})<sup><var>x</var></sup> = ${pwc(c,v,2)}`,0,24,{sz:28})),ctr(tt('b',`${pw(c,e1(u)+'<var>x</var>')} = ${pwc(c,v,2)}`,0,84,{sz:34}))]),
+   TF(`Same base, so the indices must be equal: ${u}x = ${v}.`,`${e1(u)}<var>x</var> = ${e2(v)}`,[ctr(tt('a',`${e1(u)}<var>x</var> = ${e2(v)}`,0,60,{sz:40}))]),
+   TF(`Divide both sides by ${u}.`,`<var>x</var> = ${H(v/u)}`,[ctr(tt('a',`<var>x</var> = ${H(v/u)}`,0,56,{sz:40}))])]};}},
 {name:'log laws',tags:['lg-add','lg-sub'],make(){const b=pick([2,3,5]),s1=R(1,3),t=R(1,3),A=exp(b,s1),C=exp(b,t);
   return{title:`Log law: log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C}`,frames:[
    TF(`Each log counts blocks of ${b}.`,`log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C}`,[tt('e',`log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C}`,30,70,{sz:28})]),
    TF(`log<sub>${b}</sub> ${A} = ${s1} blocks. log<sub>${b}</sub> ${C} = ${t} blocks.`,`${s1} and ${t}`,[...BLK('a',b,s1,1,120,26),tt('la',`log<sub>${b}</sub> ${A} =`,8,26,{sz:16}),...BLK('b',b,t,2,120,92),tt('lb',`log<sub>${b}</sub> ${C} =`,8,92,{sz:16}),tt('p','+',70,60,{sz:30})]),
    TF(`Adding logs puts the blocks together.`,`${s1} + ${t} = ${s1+t}`,[...BLK('a',b,s1,1,120,26),tt('la',`log<sub>${b}</sub> ${A} =`,8,26,{sz:16}),...BLK('b',b,t,2,120+s1*GAP,26),tt('lb',`log<sub>${b}</sub> ${C} =`,8,92,{sz:16,o:0}),tt('p','+',70,60,{sz:30,o:0})]),
-   TF(`${s1+t} blocks of ${b} make ${A*C}. Adding logs multiplies the numbers: ${A} × ${C} = ${A*C}.`,`log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C} = log<sub>${b}</sub> ${A*C} = ${s1+t}`,[...BLK('a',b,s1,1,120,26),...BLK('b',b,t,2,120+s1*GAP,26),tt('r',`= log<sub>${b}</sub> ${A*C} = ${s1+t}`,50,92,{sz:26})])]};}}
+   TF(`${s1+t} blocks of ${b} make ${A*C}. Adding logs multiplies the numbers: ${A} × ${C} = ${A*C}.`,`log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C} = log<sub>${b}</sub> ${A*C} = ${s1+t}`,[...BLK('a',b,s1,1,120,26),...BLK('b',b,t,2,120+s1*GAP,26),tt('r',`= log<sub>${b}</sub> ${A*C} = ${s1+t}`,50,92,{sz:26})])],ifr:[
+   TF(`Write each number as a power of ${b}. A log reads off the index.`,`log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C}`,[ctr(tt('a',`log<sub>${b}</sub> ${A} = ${e1(s1)}`,0,24,{sz:28})),ctr(tt('b',`log<sub>${b}</sub> ${C} = ${e2(t)}`,0,84,{sz:28}))]),
+   TF(`Adding logs means adding the indices: ${s1} + ${t}.`,`${e1(s1)} + ${e2(t)} = ${s1+t}`,[ctr(tt('a',`${e1(s1)} + ${e2(t)} = ${s1+t}`,0,56,{sz:38}))]),
+   TF(`So log<sub>${b}</sub> ${A} + log<sub>${b}</sub> ${C} = log<sub>${b}</sub> ${A*C} = ${s1+t}.`,`log<sub>${b}</sub> ${A*C} = ${s1+t}`,[ctr(tt('a',`log<sub>${b}</sub> ${A*C} = ${s1+t}`,0,56,{sz:34}))])]};}}
 ];
 
 /* ---- voice guide: the caption of each step is read aloud (Web Speech) ---- */
@@ -493,37 +523,39 @@ function openTut(ti,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remov
   if(ctx&&ctx.cleanups)ctx.cleanups.push(()=>{try{h&&h.stop();}catch(e){}});
   h=tutMount(ov.querySelector('.tutbody'),ti,{win:close,q:null,log(){}});}
 function tutMount(root,ti,ctx){
-  const T=TUTS[ti];let tut=T.make(),fi=0,playing=true,sp=1,timer=null,fb=null,els={},voiceOn=SPK,tok=0;
+  const T=TUTS[ti];let tut=T.make(),fi=0,playing=true,sp=1,timer=null,fb=null,els={},voiceOn=SPK,tok=0,mode='b';
+  const FR=()=>mode==='i'&&tut.ifr?tut.ifr:tut.frames;
   const stopT=()=>{clearTimeout(timer);clearTimeout(fb);timer=fb=null;};
   const hush=()=>{tok++;if(SPK)try{speechSynthesis.cancel();}catch(e){}};
   const stop=()=>{stopT();hush();clearInterval(wd);};const wd=setInterval(()=>{if(!root.isConnected)stop();},500);
   const voice=()=>{if(!SPK)return null;const vs=speechSynthesis.getVoices();return vs.find(v=>/^en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null;};
-  const draw=()=>{stop();els={};root.innerHTML=`<div class="ch tutc"><div class="tut-title">${tut.title}</div><div class="tstage" id="tst"><div class="tut-eq" id="teq"></div></div><div class="tut-cap" id="tcap"></div><div class="tut-dots" id="tdots"></div>
+  const draw=()=>{stop();els={};root.innerHTML=`<div class="ch tutc"><div class="tut-title">${tut.title}</div>${tut.ifr?`<div class="tut-tabs"><button id="tmb" class="${mode==='b'?'on':''}">🧱 Blocks</button><button id="tmi" class="${mode==='i'?'on':''}">🔢 Index operations</button></div>`:''}<div class="tstage" id="tst"><div class="tut-eq" id="teq"></div></div><div class="tut-cap" id="tcap"></div><div class="tut-dots" id="tdots"></div>
     <div class="tut-ctl"><button id="tprev">◀</button><button id="tplay">⏸</button><button id="tnext">▶</button><button id="tspd" class="sm">1×</button>${SPK?'<button id="tvox" class="sm">🔊</button>':''}</div>
     <div class="toolrow"><button class="btn" id="tdone" style="visibility:hidden">✅ I understand</button><button class="btn" id="tagain" style="background:#868e96">🔄 Another example</button></div></div>`;
+    const sw=m=>()=>{mode=m;fi=0;playing=true;draw();};const tb1=root.querySelector('#tmb'),ti1=root.querySelector('#tmi');if(tb1){tb1.onclick=sw('b');ti1.onclick=sw('i');}
     root.querySelector('#tprev').onclick=()=>{playing=false;show(fi-1);};root.querySelector('#tnext').onclick=()=>{playing=false;show(fi+1);};
-    root.querySelector('#tplay').onclick=()=>{if(playing){playing=false;stop();upd();}else{playing=true;if(fi>=tut.frames.length-1)show(0);else show(fi);upd();}};
+    root.querySelector('#tplay').onclick=()=>{if(playing){playing=false;stop();upd();}else{playing=true;if(fi>=FR().length-1)show(0);else show(fi);upd();}};
     root.querySelector('#tspd').onclick=e=>{sp=sp===1?.75:sp===.75?1.4:1;e.target.textContent=({1:'1×',.75:'¾×',1.4:'1.4×'})[sp];};
     const vx=root.querySelector('#tvox');if(vx)vx.onclick=()=>{voiceOn=!voiceOn;vx.textContent=voiceOn?'🔊':'🔇';if(voiceOn)show(fi);else{hush();stopT();sched(0);}};
     root.querySelector('#tagain').onclick=()=>{tut=T.make();fi=0;playing=true;draw();};
     root.querySelector('#tdone').onclick=()=>{stop();ctx.win('Lesson complete!',T.name,()=>{},'');};
-    root.querySelector('#tdots').innerHTML=tut.frames.map((_,i)=>`<i data-i="${i}"></i>`).join('');root.querySelectorAll('#tdots i').forEach(d=>d.onclick=()=>{playing=false;show(+d.dataset.i);});
+    root.querySelector('#tdots').innerHTML=FR().map((_,i)=>`<i data-i="${i}"></i>`).join('');root.querySelectorAll('#tdots i').forEach(d=>d.onclick=()=>{playing=false;show(+d.dataset.i);});
     show(0);};
   const upd=()=>{const pb=root.querySelector('#tplay');if(pb)pb.textContent=playing?'⏸':'▶';};
   /* move on after the voice finishes (or after a fixed time when the voice is off / unavailable) */
-  const next=()=>{if(!root.isConnected||!playing)return;if(fi<tut.frames.length-1)show(fi+1);};
-  const sched=(speechMs)=>{stopT();if(!playing||fi>=tut.frames.length-1)return;timer=setTimeout(next,(speechMs?speechMs*2+3000:3200)/sp);};
+  const next=()=>{if(!root.isConnected||!playing)return;if(fi<FR().length-1)show(fi+1);else if(mode==='b'&&tut.ifr){mode='i';fi=0;draw();}};
+  const sched=(speechMs)=>{stopT();if(!playing||(fi>=FR().length-1&&!(mode==='b'&&tut.ifr)))return;timer=setTimeout(next,(speechMs?speechMs*2+3000:3200)/sp);};
   function speak(text,my){if(!SPK||!voiceOn)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.95*sp;
       const done=()=>{if(my!==tok||!root.isConnected)return;clearTimeout(fb);if(playing){clearTimeout(timer);timer=setTimeout(next,900/sp);}};u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
-  function show(i){if(i<0||i>=tut.frames.length){return;}fi=i;const f=tut.frames[i],st=root.querySelector('#tst');if(!st)return;const seen={};
+  function show(i){if(i<0||i>=FR().length){return;}fi=i;const f=FR()[i],st=root.querySelector('#tst');if(!st)return;const seen={};
     f.items.forEach(it=>{seen[it.id]=1;let el=els[it.id],fresh=false;if(!el){el=document.createElement('div');els[it.id]=el;st.appendChild(el);el.style.opacity='0';fresh=true;}
       el.className=`ti ti-${it.k}${it.c?' c'+it.c:''}${it.cx?' cx':''}${it.hi?' hi':''}`;if(it.k==='b'||it.k==='t')el.innerHTML=it.k==='b'?it.t:it.h;
-      el.style.left=it.x+'px';el.style.top=(it.y+TOPY)+'px';if(it.w!=null)el.style.width=it.w+'px';if(it.h!=null&&it.k==='box')el.style.height=it.h+'px';if(it.sz)el.style.fontSize=it.sz+'px';
+      if(it.ctr){el.style.left='0px';el.style.width='100%';el.style.textAlign='center';}else{el.style.left=it.x+'px';el.style.textAlign='';if(it.w==null)el.style.width='';}el.style.top=(it.y+TOPY)+'px';if(it.w!=null)el.style.width=it.w+'px';if(it.h!=null&&it.k==='box')el.style.height=it.h+'px';if(it.sz)el.style.fontSize=it.sz+'px';
       const o=it.o==null?1:it.o;el._want=o;if(fresh)setTimeout(()=>{el.style.opacity=el._want;},30);else el.style.opacity=o;});
     Object.keys(els).forEach(id=>{if(!seen[id]){els[id]._want=0;els[id].style.opacity='0';}});
     const eq=root.querySelector('#teq');if(eq.innerHTML!==f.eq){eq.innerHTML=f.eq;eq.classList.remove('flash');void eq.offsetWidth;eq.classList.add('flash');}root.querySelector('#tcap').innerHTML=f.cap;
     root.querySelectorAll('#tdots i').forEach((d,k)=>d.className=k===i?'on':k<i?'dn':'');
-    const last=i>=tut.frames.length-1,dn=root.querySelector('#tdone');if(dn)dn.style.visibility=last?'visible':'hidden';
+    const last=i>=FR().length-1&&!(mode==='b'&&tut.ifr),dn=root.querySelector('#tdone');if(dn)dn.style.visibility=last?'visible':'hidden';
     upd();stopT();hush();const my=tok;const text=spokenT(f.cap);
     if(speak(text,my)){fb=setTimeout(()=>{if(my===tok&&playing)next();},Math.max(4000,text.length*130)/sp+2500);}else sched(0);
     if(last){ctx.q={v:1,tags:T.tags,diff:1,score:1,qt:'T',eq:T.name};}}
@@ -539,7 +571,7 @@ const qq=(key,cur)=>{const m=D[cur.k||key];if(!m)return null;return{v:1,tags:[..
 const qmeta=lv=>{const pool=[...new Set(POOL[lv-1])],ms=pool.map(k=>D[k]),all=new Set(ms.flatMap(m=>m[1])),tags=[...all].filter(t=>ms.every(m=>m[1].includes(t))).sort(),
   sometimes=[...all].filter(t=>!tags.includes(t)).sort(),d=ms.reduce((a,m)=>a+m[0],0)/ms.length;
   return{tags,sometimes,types:pool,diff:Math.round(clamp(d)),score:Math.round(clamp(d)*10)/10};};
-window.__ix={QT,POOL,D,LV,solve:{sCan,sApply,sEq},spokenT};
+window.__ix={TUTS,QT,POOL,D,LV,solve:{sCan,sApply,sEq},spokenT};
 REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Algebra',qmeta,
  desc:'Powers, indices and logs on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how every index law turns into a log law. Tap the button to swap an equation between index form and log form.',
  skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
