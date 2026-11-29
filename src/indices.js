@@ -931,5 +931,5 @@ REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Al
  skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
  how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate levels use the equation menu. Solve levels: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build levels: drag ×a or ÷a blocks onto the right pan (some levels also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
  art:'<div class="minibal">🔋</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,compact:true,winTitle:'Power player!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:'Power player!'});}});
 })();
