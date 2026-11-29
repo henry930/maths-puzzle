@@ -240,6 +240,9 @@ const nq=(k,expr,qt,ans,ex)=>Q({k,q:qt,ans,forms:[{L:()=>expr,R:T=>T,tl:v=>Math.
 /* whole-answer question: the player types every part of the result (the number, then the power) */
 const wq=(k,expr,parts,v,ex)=>{const q=nq(k,expr,`Simplify ${expr}. Type the whole answer: the number first, then the power of <var>${v}</var>.`,parts[0].ans,ex);
   q.parts=parts;q.pshow=sl=>`${sl[0]}<var>${v}</var><sup>${sl[1]}</sup>`;q.visf=()=>'<button class="tutb" id="tutb">🎓 Show me how</button>';return q;};
+/* one-slot whole answer: the question asks 'What is …?' and the answer box shows the form to complete, e.g.  x^[ ] */
+const wq1=(k,expr,v,ans,ex,note)=>{const q=nq(k,expr,`What is ${expr}?${note||' Write it as one power and type the index.'}`,ans,ex);
+  q.parts=[{lab:'index',ans}];q.pshow=sl=>`<var>${v}</var><sup>${sl[0]}</sup>`;q.visf=()=>'<button class="tutb" id="tutb">🎓 Show me how</button>';return q;};
 const BASES=[2,3,4,5,10];
 const exp=(b,n)=>Math.pow(b,n);
 const ladder=(b,from,to,last)=>{const a=[];for(let e=from;e>=to;e--){const v=Math.pow(b,e);a.push(`<span class="lp">${pw(b,e<0?'−'+(-e):e)} = ${e===to&&last?'<b>?</b>':H(v)}</span>`);if(e>to)a.push(`<span class="lp d">÷${b}</span>`);}return a.join('');};
@@ -534,13 +537,13 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   return nq('N6',`(${F})<sup>−${n}</sup>`,`Work out (${F})<sup>−${n}</sup>. Give a number or a fraction.`,X,`Flip the fraction, then use the positive index: (${b}/${a})<sup>${n}</sup> = ${H(X)}.`);},
  N9(){const n=R(1,5),dec=n===1?'0.1':'0.'+'0'.repeat(n-1)+'1';return nq('N9',dec,`${dec} = ${pw(10,'?')}. Find the index.`,-n,`${dec} = 1/${exp(10,n)} = ${pw(10,'−'+n)}.`);},
  F7(){const c=pick([['√<var>x</var>',0.5,'The square root is the power 1/2.'],['<span class="rt"><sup>3</sup>√<var>x</var></span>',1/3,'The cube root is the power 1/3.'],['<span class="fr"><i>1</i><i>√<var>x</var></i></span>',-0.5,'1 over the square root: power −1/2.'],['<var>x</var>√<var>x</var>',1.5,'x × x^(1/2): add the indices, 1 + 1/2 = 3/2.'],['<span class="fr"><i>1</i><i><span class="rt"><sup>3</sup>√<var>x</var></span></i></span>',-1/3,'1 over the cube root: power −1/3.']]),[Lh,X,w]=c;
-  return nq('F7',Lh,`${Lh} = ${pw('x','?')}. Find the index (a fraction is fine).`,X,`${w} So the index is ${H(X)}.`);},
+  return wq1('F7',Lh,'x',X,`${w} So the index is ${H(X)}.`);},
  F9(){const c=pick([[4,9,2,1],[9,16,2,1],[25,36,2,1],[1,8,3,1],[27,8,3,1],[8,27,3,1],[16,81,4,1],[4,9,2,-1],[9,25,2,-1],[1,4,2,-1],[8,27,3,-1],[27,64,3,-1]]),[a,b,q,sg]=c,r=(x,y)=>Math.round(Math.pow(x,1/y)),X=sg>0?r(a,q)/r(b,q):r(b,q)/r(a,q),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
   return nq('F9',`(${F})<sup>${sg<0?'−':''}1/${q}</sup>`,`Work out (${F})<sup>${sg<0?'−':''}1/${q}</sup>. Give a fraction.`,X,`${q===2?'Square':'Cube'} root of the top and bottom${sg<0?', then flip':''}: ${H(X)}.`);},
- F10(){const q=pick([2,3]),pp=R(1,3),t=R(1,3),n=q*t,X=pp*t;return nq('F10',`(${pw('x',frH(pp+'/'+q))})<sup>${n}</sup>`,`(${pw('x',frH(pp+'/'+q))})<sup>${n}</sup> = ${pw('x','?')}. Find the index.`,X,`Multiply the indices: ${pp}/${q} × ${n} = ${X}.`);},
- F11(){const q=pick([2,3,4]),a=R(1,5),b=R(1,5),X=(a+b)/q;return nq('F11',`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))}`,`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))} = ${pw('x','?')}. Find the index.`,X,`Add the indices: ${a}/${q} + ${b}/${q} = ${H(X)}.`);},
+ F10(){const q=pick([2,3]),pp=R(1,3),t=R(1,3),n=q*t,X=pp*t;return wq1('F10',`(${pw('x',frH(pp+'/'+q))})<sup>${n}</sup>`,'x',X,`Multiply the indices: ${pp}/${q} × ${n} = ${X}.`);},
+ F11(){const q=pick([2,3,4]),a=R(1,5),b=R(1,5),X=(a+b)/q;return wq1('F11',`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))}`,'x',X,`Add the indices: ${a}/${q} + ${b}/${q} = ${H(X)}.`);},
  F12(){const q=pick([2,3]),k=R(2,6),m=q*k,Lh=q===2?`√(${pw('a',m)})`:`<span class="rt"><sup>3</sup>√</span>(${pw('a',m)})`;
-  return nq('F12',Lh,`${Lh} = ${pw('a','?')}. Find the index.`,k,`The ${q===2?'square':'cube'} root halves/thirds the index: ${m} ÷ ${q} = ${k}.`);},
+  return wq1('F12',Lh,'a',k,`The ${q===2?'square':'cube'} root halves/thirds the index: ${m} ÷ ${q} = ${k}.`);},
  A1(){const c1=R(2,6),c2=R(2,6),m=R(2,6),n=R(2,6),v=pick(['x','y','a','t']);
   return wq('A1',`${c1}${pw(v,m)} × ${c2}${pw(v,n)}`,[{lab:'number',ans:c1*c2},{lab:'power',ans:m+n}],v,`Multiply the numbers: ${c1} × ${c2} = ${c1*c2}. Add the powers: ${m} + ${n} = ${m+n}. So the answer is ${c1*c2}${pw(v,m+n)}.`);},
  A2(){return QT.A1();},
@@ -550,13 +553,13 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
  A5(){const c=R(2,4),m=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);
   return wq('A5',`(${c}${pw(v,m)})<sup>${n}</sup>`,[{lab:'number',ans:Math.pow(c,n)},{lab:'power',ans:m*n}],v,`The power ${n} applies to both parts. Number: ${c}<sup>${n}</sup> = ${Math.pow(c,n)}. Power: ${m} × ${n} = ${m*n}. So the answer is ${Math.pow(c,n)}${pw(v,m*n)}.`);},
  A6(){return QT.A5();},
- A7(){const a=R(2,4),b=R(2,4),c=R(1,6),v=pick(['x','y','a','t']);return nq('A7',`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)}`,`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)} = ${pw(v,'?')}. Find the index.`,a*b+c,`Brackets first: ${a} × ${b} = ${a*b}. Then add ${c}: ${a*b+c}.`);},
- A8(){const b=R(2,5),a=b+R(1,5),c=R(1,5),v=pick(['x','y','a','t']);return nq('A8',`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)}`,`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)} = ${pw(v,'?')}. Find the index.`,a-b+c,`${a} − ${b} + ${c} = ${a-b+c}.`);},
+ A7(){const a=R(2,4),b=R(2,4),c=R(1,6),v=pick(['x','y','a','t']);return wq1('A7',`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)}`,v,a*b+c,`Brackets first: ${a} × ${b} = ${a*b}. Then add ${c}: ${a*b+c}.`);},
+ A8(){const b=R(2,5),a=b+R(1,5),c=R(1,5),v=pick(['x','y','a','t']);return wq1('A8',`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)}`,v,a-b+c,`${a} − ${b} + ${c} = ${a-b+c}.`);},
  A9(){const t=R(0,2),v=pick(['x','y','a','t']);let L,X,w;
   if(t===0){const a=R(2,6),b=R(1,a-1);L=`${pw(v,a)} × ${pw(v,'−'+b)}`;X=a-b;w=`${a} + (−${b}) = ${X}`;}
   else if(t===1){const a=R(1,4),b=a+R(1,4);L=`${pw(v,a)} ÷ ${pw(v,b)}`;X=a-b;w=`${a} − ${b} = ${X}`;}
   else{const a=R(2,5),b=R(2,5);L=`${pw(v,'−'+a)} × ${pw(v,'−'+b)}`;X=-(a+b);w=`−${a} + (−${b}) = ${X}`;}
-  return nq('A9',L,`${L} = ${pw(v,'?')}. Find the index.`,X,`Use the index laws: ${w}.`);},
+  return wq1('A9',L,v,X,`Use the index laws: ${w}.`);},
  A12(){const c=R(2,3),p=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A12',`(${c}${pw(v,'?')})<sup>${n}</sup>`,`(${c}${pw(v,'?')})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,p*n)}. Find the missing index.`,p,`The index inside the bracket times ${n} is ${p*n}, so ${p*n} ÷ ${n} = ${p}.`);},
  E2(){const c=pick([2,3,5]),x=R(2,4),k=R(1,3),N=exp(c,x+k);return nq('E2',`${pw(c,`<var>x</var> + ${k}`)} = ${N}`,`${pw(c,`<var>x</var> + ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x+k)}, so x + ${k} = ${x+k} and x = ${x}.`);},
  E3(){const c=pick([2,3,5]),a=pick([2,3]),x=R(1,3),N=exp(c,a*x);return nq('E3',`${pw(c,a+'<var>x</var>')} = ${N}`,`${pw(c,a+'<var>x</var>')} = ${N}. Find x.`,x,`${N} = ${pw(c,a*x)}, so ${a}x = ${a*x} and x = ${x}.`);},
