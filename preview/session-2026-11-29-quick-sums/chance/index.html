@@ -571,7 +571,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 /* ---------- Quick Sums (column arithmetic) ---------- */
 .qs{max-width:380px;margin:0 auto;text-align:center}
 .qs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 4px 0}.qs-eq{font-size:22px;font-weight:900;color:var(--gc)}.qs-top .btn{padding:8px 12px;font-size:14px}
-.qs-ov{position:fixed;inset:0;background:rgba(33,37,41,.6);z-index:900;display:flex;align-items:center;justify-content:center;padding:10px}.qs-pn{background:#fff;border-radius:20px;padding:12px 8px;max-width:400px;width:100%;max-height:96vh;overflow:auto;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.qs-pt{font-weight:800;color:#5f3dc4;font-size:15px}.qs-pt b{color:#e8590c;margin-left:6px}.qs-cap{min-height:64px;font-size:16px;font-weight:700;color:#343a40;margin:4px 8px 6px}.qs-ov .qs-g{margin:4px auto}
+.qs-ov{position:fixed;inset:0;background:rgba(33,37,41,.6);z-index:900;display:flex;align-items:center;justify-content:center;padding:10px}.qs-pn{background:#fff;border-radius:20px;padding:12px 8px;max-width:400px;width:100%;max-height:96vh;overflow:auto;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.qs-spk{font-size:26px;height:34px;opacity:.25;transition:opacity .15s}.qs-spk.on{opacity:1;animation:qsbeat .7s infinite}@keyframes qsbeat{50%{transform:scale(1.2)}}.qs-ov .qs-g{margin:4px auto}
 .qs-g{display:grid;justify-content:center;margin:6px auto;font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
 .qs-c{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;color:#212529}
 .qs-c.rule{border-top:3px solid #212529;align-self:end;height:3px}
@@ -595,6 +595,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Levels ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
 <div class="glv" id="glvname"></div><div class="howto" id="howto"></div><div id="groot"></div></section>
 </div><script>window.__GAME_PAGE=1;const IXA=new Set(["0", "007ff132", "00ad47f7", "0111aa9d", "012233b2", "013a5d98", "01e7d692", "022ad9ff", "022dedb2", "02412b33", "027dc10a", "03023e94", "037b499e", "037c8426", "037ddfaf", "037fff4e", "03847c7c", "0462e5bd", "0476153f", "0494cc10", "04cf677a", "04d650d3", "04e39337", "058b1258", "05b677fe", "0641a1c1", "065a3537", "065a8f36", "06a55eaf", "06b62bdd", "06ddae2a", "06fbdf12", "0753f6d7", "07ab6b4a", "0835bd32", "08e908de", "0931846c", "094cdf7a", "09aabb69", "0a4d87a7", "0b06d3a0", "0b11afb5", "0be204d8", "0cd4e1e8", "0cf4d38d", "0d09155d", "0dbd8c3c", "0e0f395a", "0edcbaf3", "0f4136c1", "0f531bb6", "1", "10064d89", "10e94f3c", "1141a0a9", "117a0592", "122f4646", "12ae5fea", "12b2dd18", "12c8d71f", "13ba0cd1", "13bc5bff", "14327860", "14e35f0f", "14f2435a", "14f6c088", "152bb5c0", "1562bd87", "156beb79", "15d2e1bb", "15da7972", "15da9692", "15fa8700", "16774212", "16e82aa5", "176cc4bf", "179d5920", "17df3048", "17e97f21", "17ee1262", "1827bb5c", "183d18cd", "19610c6d", "1973c3ef", "198ddd54", "19fed9a7", "1a35c937", "1b9c183a", "1c1b8e52", "1c25d18e", "1c962200", "1d705b91", "1dc9b3e5", "1efaf6a3", "1f851183", "1f964a9e", "1fcac7d0", "1fd9351b", "1fd995fd", "2", "20771d2a", "20bcb7bc", "20fb4980", "212d2cd0", "21e4e62e", "2238a71c", "224abba0", "22a37a0a", "22e183da", "230b9934", "23fd084c", "2406ab63", "2452fba0", "247db105", "24aaf3e2", "2501a84a", "2541523f", "264b96e5", "277700a7", "27814bd8", "27b59c79", "27f715f9", "280343cd", "2846efa6", "2892a427", "28a6c3ed", "28b7969c", "299fb95c", "2a29e60b", "2a652db3", "2ab2e1d6", "2ab9bde3", "2ae3a204", "2ba732d2", "2c3cd5f9", "2c53c740", "2c9a6410", "2d948f5d", "2dc36499", "2de8bb73", "2e4b1088", "2e4cacd1", "2e4f6ff0", "2f82cff8", "3", "30119811", "302a6ae6", "303d50ca", "30a1e4e7", "30a28d92", "30a460bf", "316889c7", "31d124fa", "31e7a088", "320858fb", "32358824", "32486c7c", "32a2508d", "32f1d1cc", "3394e4a8", "33fa364c", "34557457", "36545588", "3674071a", "370a236e", "37106233", "37707766", "379e6132", "382a7d7f", "38d37912", "39a21d42", "39b3c4da", "39bafbb6", "3a50c6ca", "3a71243d", "3aa39ced", "3b14748e", "3b315b20", "3bdc2b01", "3c4e4df5", "3c501a54", "3c7c1c67", "3cd52702", "3d339cdd", "3d535f24", "3d88d46e", "3e16450e", "3e1e3d94", "3eac0e79", "3ef9c03e", "3fd06f43", "4", "4027fcc2", "409b45d6", "40c5d3bb", "40cf9308", "419b4683", "42f0033e", "43020ddb", "436f0b1b", "439e2449", "44279860", "4451cf24", "4467231a", "447fa0e2", "44951839", "452fec2a", "458685ac", "45a10a27", "45c8c8f7", "47d8e735", "4820bd6b", "482321d6", "48e2c94f", "4939d0d6", "49545c77", "49920b9f", "4a7c2097", "4ab9e00c", "4ad67dc8", "4ae1f677", "4b0302fe", "4b7fe9ec", "4ba40730", "4c0c4152", "4c2dd030", "4c45730a", "4ce37246", "4de3321e", "4e1c8633", "4ed11b1f", "4f3af26d", "4f6644b6", "5", "505af350", "509c26ad", "50f4d172", "5125d861", "515ac4b8", "51af3cf9", "52eda546", "5376e80e", "5399ab6a", "53d6a5d1", "549aa1e0", "55390e3b", "55789d99", "56072f6e", "560822a8", "566b0868", "5771c342", "57823a5d", "578e331a", "57c85cd0", "57cae58d", "57d25c0d", "581a496d", "58307692", "58601736", "58845ecc", "58949e29", "59b53aff", "59bb8f96", "5a7772ff", "5b04c4d8", "5b20c833", "5b360aae", "5b84d3d2", "5c230525", "5cb60e5e", "5cbe9a30", "5d4642e7", "5d48fb7d", "5d5b88b3", "5dab81b2", "5f3b9e65", "5f414916", "5f448645", "5f4dedd8", "5f5310c5", "5f72558d", "5f753c3e", "600a7bbd", "60364c36", "60ed2e3f", "614ec3f5", "61a9160d", "62779944", "62bd5300", "6309ae0f", "632e8b08", "6344694d", "636482b5", "63760912", "639bf88b", "63b7a571", "64dc0df4", "66544341", "66f63d8c", "67772dce", "67899490", "678c1fce", "67983dae", "682e36a2", "690adc4c", "69cc134a", "69e3f477", "6a189744", "6a3140fe", "6a88a99d", "6adbac19", "6b7d0ac3", "6b8708d8", "6bb545c0", "6c039440", "6ca8dd30", "6cadbcfc", "6ccf0bc2", "6d3762b7", "6d8922c2", "6dd6092a", "6ddfd7d0", "6e19a661", "6e1c30ba", "6e7d2ece", "6ea239cf", "6eb8bb09", "6ee05809", "6f8af3fa", "701d0127", "710c2cfe", "71132c73", "7154910d", "71604356", "71fea344", "72796196", "72fe2425", "738a1d60", "740b3780", "744ccb4f", "74831693", "74a16dc0", "74a7b12f", "74d1cc6a", "75438827", "761abb38", "76276df4", "77b715da", "78789d63", "7879e0d0", "797d2773", "79e6404c", "79e68653", "79f0eb3f", "7a0579ee", "7a13ac44", "7a7c228d", "7b62b1fe", "7b998909", "7c001b91", "7c20472f", "7cce47cc", "7d1353b0", "7d6b5ea8", "7d9ef117", "7dc4543c", "7dec7bcd", "7df35696", "7df94adc", "7e82c982", "7fa41215", "7ff1f9a3", "80196405", "80d16a6c", "80f354bf", "81c71891", "825b5d52", "825fda80", "82b107e6", "830daa95", "83462c4e", "83d8b176", "840b346d", "8449a89a", "844ed578", "84bea6e4", "85123924", "854f2743", "855f6a0a", "85719def", "85a7c2ef", "86ab6e6c", "8767ce6e", "8793df1a", "88034b50", "88393e92", "886217a1", "88fa5ecf", "89788585", "8a428e31", "8a933e4f", "8ad39ac3", "8b0465bb", "8b8af2df", "8bdb6d12", "8c36b05e", "8c3ccc52", "8c7facb0", "8d96578b", "8dc0f8d1", "8e02711a", "8e0ebc60", "8e45f2a2", "8ed7122f", "8eeccbf7", "8f04e98a", "8f4dd508", "8f5f87e1", "8fd8f478", "8fe28c00", "905aa0b5", "909214f2", "90eef992", "9137bba5", "914aa63a", "919e77d1", "920f7887", "92b823c6", "92caff94", "93a9d4bf", "93b4fae5", "93bb91da", "93f33585", "93ff8aa5", "94544b80", "9461a64f", "950c6faa", "953eb73d", "95df8205", "9725bd5a", "97700b16", "97e2322a", "97e476f6", "98356036", "98493803", "985727a9", "988ec2df", "99256900", "9ac831e2", "9af86ce4", "9b80f259", "9bead5b4", "9c44343b", "9c4e2a4e", "9c5f4964", "9d77c0f6", "9e398166", "9e79a174", "9e80c7e7", "9f768c96", "9fbc331b", "a0118494", "a0842bc8", "a0df705d", "a0eaa144", "a18b9bbb", "a1eb205b", "a1ebb0b9", "a240439e", "a25ee58a", "a344d46b", "a34a9c15", "a40d9f5b", "a458e706", "a47c8091", "a4afceba", "a4e09385", "a5050fbd", "a506e7b5", "a541a95c", "a5956472", "a5ea845a", "a5f325c7", "a60a32b0", "a6a22ec3", "a6eb3c1f", "a7381b95", "a74dba5a", "a774a20e", "a824a0bb", "a83c4ab3", "a8588502", "a86c9488", "a87fb0a0", "a895b759", "a8e72592", "a9038528", "a98a88a2", "a9b11710", "a9ed4073", "aaac5107", "ab5713a6", "ab66caa9", "abb8e0b5", "abc5d3e8", "ac7fc540", "ad04010f", "ad71c220", "ae0d352e", "ae22117d", "ae3bf160", "ae3ed8a6", "ae91a2ea", "ae9dac2f", "aeebe236", "aff49e70", "b0527b2d", "b056f85b", "b123b1a0", "b13cca3f", "b1544db0", "b19c346f", "b1de3331", "b244c2c8", "b31490d6", "b31efdea", "b3b36df4", "b3e4af09", "b4ac6b55", "b521b304", "b587ceb4", "b628ceb3", "b6437ba4", "b69c5522", "b7717d7e", "b803963a", "b81d0a40", "b8706d1c", "b8bab5e0", "b910fc6c", "b98edb5b", "b9e71830", "ba2ec934", "baf5464f", "bb176d6a", "bb708aee", "bbb767a4", "bbc0276f", "bc4f4dbf", "bcca8c7c", "bcd60948", "bd347da1", "bd4acabe", "bd5f6ba4", "bda9c9ec", "be673a74", "becc8f26", "bf1c0a8a", "bf2ec8ec", "bf3a93c8", "bfa8bcdc", "bfdd736f", "bfe52bcc", "c0289fb4", "c0876112", "c0f46ce8", "c14a1c97", "c1e6ad08", "c303f5e3", "c32941a4", "c37c8932", "c3966d9d", "c39a4473", "c3a884fa", "c490016b", "c5038df3", "c53926a4", "c587205f", "c5da9b60", "c635349c", "c7110cad", "c7140eb0", "c849ee31", "c9904238", "c9cb9658", "ca20ac22", "cabb046a", "cb23286a", "cb964946", "cc1be0b6", "cc3ad443", "ccb69af1", "cd265de1", "cddc2fea", "ce4528d4", "cf742b47", "cfed7c31", "d0347ca6", "d0925220", "d0c2176b", "d13d6078", "d20ccda8", "d2543022", "d278e6ab", "d28553f8", "d31604c7", "d38b2cbb", "d3974fa8", "d41ee34c", "d488cd0a", "d51b62c1", "d5e4dba2", "d6539df9", "d65b9a96", "d6bb18f3", "d771fb71", "d7bf1f10", "d80a9497", "d8b80a8c", "d8ecde37", "d9ad4864", "d9b00e11", "da7e2f90", "dac00b91", "daca01c1", "db1de8dd", "db38bdef", "db4b745c", "dbbc2e46", "dbc34066", "dbc7911a", "dc70a6d7", "dd0442ce", "dda0a5e6", "ddbbdce2", "ddff7b14", "de1aca28", "de688f4b", "decfa445", "df1e22c4", "e107c29d", "e1bff2db", "e272cf8c", "e3b23d55", "e3f91985", "e4125c78", "e44cbad6", "e47dc574", "e4a80189", "e51dce6a", "e6253301", "e62fe50a", "e643ab30", "e6675875", "e6c15f6e", "e6ecc658", "e727937c", "e7835ad9", "e7b750b5", "e85f859b", "e865af7f", "e88caad4", "e900e980", "e9e5de0f", "e9ed0b3d", "ea6afd60", "eae35ef6", "eb39c060", "ec214387", "ec58a8fe", "ece66045", "ed3bd652", "ed85d31b", "edde1dd0", "edf97735", "ee18ebb5", "ee2768cf", "ee607002", "ee622423", "ee87c7ad", "ee898604", "eed19e5f", "efd7de0b", "efdea407", "efffd2f5", "f00886a2", "f01a8278", "f037bb7f", "f09143df", "f0e46f2f", "f11f7f31", "f150ade5", "f15d73b0", "f1bae1b8", "f1d2c4a8", "f1f5c035", "f211fdf4", "f2387c4d", "f25bc212", "f264ab19", "f2bb57a8", "f35a7916", "f3699c44", "f390603c", "f3af153e", "f40eb12e", "f496dbe4", "f4eafd62", "f5f69338", "f6168be4", "f6579444", "f691556f", "f6e4811b", "f6f452b7", "f70c6203", "f71c0339", "f79d126e", "f7f721c3", "f7fcea8c", "f81d63fd", "f8bdfc34", "f8edbda8", "f9644435", "f9687ed2", "f968b92d", "f98944c0", "f9915d2d", "f9a56b09", "f9d6baff", "fa09b4fb", "fa87d884", "fafa5a46", "fb162fba", "fbaaf064", "fbb0014d", "fbfd0554", "fc5a6f3f", "fc9c6ed2", "fccb0abf", "fcd7fd4e", "fce75485", "fdcb670d", "fe32b9f6", "fe393213", "ff5fc62c", "ff9dd900", "ffe835c7"]);
+const QSA=new Set(["00500da8", "019a6e8c", "01a53a61", "07cbd892", "07cc2b2a", "07f7e184", "0a5052e1", "0ba64c7d", "0c6f154d", "0cfcf8f1", "0d06dd2c", "0d2872ae", "0defe2be", "0e127d7c", "0f29c2a6", "11b49c61", "16266f55", "167928ac", "176ecc61", "1a956a35", "1d0e497f", "1fd9e8d7", "23533c73", "243e2a2c", "24984c7b", "252427ec", "25cf3ebd", "260d0108", "274c981d", "28925b2e", "2a359e1c", "2c61393f", "2c948572", "2f69f5a5", "2f70b9e7", "2ff6e56d", "3583acfe", "38c77bcb", "4066483b", "42c1a561", "4568db80", "4a1ce2ef", "4e388f15", "4f5dda2b", "511361f9", "52ec417a", "565e19ea", "56887c7b", "57a7a0ac", "5881f45d", "5a71869f", "5d68eeb5", "5de91794", "5f520038", "60909aef", "6095b819", "6232229c", "63374a36", "6779abf7", "6d6aa138", "6dac01cf", "6e831c19", "6fd63958", "7201830a", "734df4a2", "766c95bf", "7b2522e5", "7bd95964", "7d71d005", "7ee93563", "7fd901ec", "81297b7f", "81783759", "81fa66b6", "82d038ba", "8583378f", "85d4aa1a", "86b10c8b", "888603c3", "8b6fe763", "8ef638b4", "8ff53680", "914f96c5", "9328e33e", "9698f4b9", "98555b51", "9a13d30d", "9e6696e7", "9f84e6c6", "a1b28d00", "a1f4cb10", "a3a5e30b", "a3ce10ce", "a4c6ff66", "a57e9c10", "aa60e5cc", "aae237b0", "aba301e0", "ac1f20ba", "ac5c30ed", "ad377895", "ad5585ca", "add982d2", "aeb44395", "b0f67276", "b133bb87", "b3931ea8", "b44eb4b1", "ba2719ef", "bd01f454", "bd93ede1", "be248829", "be269f5c", "bfad1fdd", "c03b849a", "c1faa93e", "c3d37187", "c4adc675", "c4e78851", "c5d13fab", "c8b7e5a9", "ca3007ab", "caa1aca9", "cfc335ea", "d0c7b537", "d18d3a0b", "d4fa8470", "d9b175c6", "dfe380f1", "e0b43629", "e21ee631", "e2b08028", "e4fb7ca2", "e51a1c98", "e590cf82", "e64e4398", "e768e54b", "eac8a67d", "eb231cf7", "eb42b6cd", "ec0c9a3b", "eefba5ae", "ef31124d", "f1cb59cb", "f2afcd27", "f3af1797", "f513c57d", "f5352bb4", "f61732bb", "f7fa3daf", "f976f91f", "f9a44b1b", "ff942445"]);
 /* Cloud database settings (Supabase project). Leave url/key empty to keep everything on each device only. */
 window.PZ_CFG=window.PZ_CFG||{url:'',key:''};
 
@@ -4338,17 +4339,27 @@ const TAG={
 Object.keys(TAG).forEach(k=>{TAXO[k]={g:'num',en:TAG[k][0],zh:TAG[k][1]};});
 
 /* ---------- sheet builder ---------- */
-function Sheet(eq,tip,cols,rh){this.eq=eq;this.tip=tip;this.cols=cols;this.rh=rh;this.cells=[];this.order=[];this.ans='';this.cw=null;}
+function Sheet(eq,tip,cols,rh){this.eq=eq;this.tip=tip;this.say=null;this.cols=cols;this.rh=rh;this.cells=[];this.order=[];this.ans='';this.cw=null;}
 Sheet.prototype.fx=function(r,c,txt,cls){this.cells.push({k:'fx',r,c,txt:String(txt),cls:cls||''});};
 Sheet.prototype.rule=function(r){for(let c=1;c<=this.cols;c++)this.fx(r,c,'','rule');};
 /* an input box. opt.opt = optional (not needed to finish), opt.ans = part of the final answer */
 Sheet.prototype.box=function(r,c,exp,h1,h2,lab,opt){opt=opt||{};const id='c'+this.cells.length;
- this.cells.push({k:'in',id,r,c,exp:String(exp),h1,h2,lab});this.order.push(id);if(opt.ans)this.ans=String(exp)+this.ans;return id;};
+ this.cells.push({k:'in',id,r,c,exp:String(exp),h1,h2,lab,v:opt.v});this.order.push(id);if(opt.ans)this.ans=String(exp)+this.ans;return id;};
 /* a small carry reminder: appears above the next digit once the digit `from` has been filled in correctly */
 Sheet.prototype.cy=function(r,c,exp,from,txt){if(+exp>0)this.cells.push({k:'cy',r,c,exp:String(exp),from,txt:txt||String(exp)});};
 /* a small reminder in the top-left corner of an input box (used inside long division) */
 Sheet.prototype.badge=function(tid,from,txt){const c=this.cells.find(x=>x.id===tid);if(c)c.bd={from,txt:String(txt)};};
-const num=(n,j)=>n==null?'':n;
+/* ---------- spoken scripts: arrays of tokens. A number is read as a number, a string is a recorded phrase, '|' is a short pause ---------- */
+const LST=a=>a.reduce((o,x,k)=>o.concat(k?['plus',x]:[x]),[]);
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
+const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TW=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const nw=n=>n<20?NW[n]:TW[Math.floor(n/10)]+(n%10?' '+NW[n%10]:'');
+const numClips=n=>{const o=[],th=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;if(th)o.push(nw(th),'thousand');if(h)o.push(nw(h),'hundred');if(r||!o.length){if(o.length)o.push('and');o.push(nw(r));}return o;};
+const speech=toks=>{const o=[];(toks||[]).forEach(t=>{if(t==='|')o.push({p:320});else if(typeof t==='number')numClips(t).forEach((w,k)=>o.push({t:w,g:k?30:90}));else o.push({t,g:110});});return o;};
+const textsOf=sh=>{const T=new Set();[sh.say,['well done'],...sh.cells.filter(c=>c.v).flatMap(c=>c.v)].forEach(tk=>speech(tk).forEach(x=>{if(x.t)T.add(x.t);}));return T;};
+const TIP={add:['let us add. we start at the ones column, and carry when we need to.'],sub:['let us subtract. we start at the ones column, and borrow when the top digit is too small.'],mul:['let us multiply. we start at the ones column, and carry when we need to.'],
+ mul2:['first we multiply by the ones digit. then by the tens digit. then we add the two rows.'],div:['long division. for each digit of the answer, we multiply, subtract, and bring down the next digit.'],
+ puz:['some digits are hidden. use the other digits in the same column to work them out.'],puzm:['some digits are hidden. think about the times tables, and the last digit of the answer.']};
 
 /* ---------- addition ---------- */
 function addSheet(a,b){
@@ -4361,11 +4372,13 @@ function addSheet(a,b){
  for(let j=0;j<n;j++)sh.fx(3,gc(j),j<lb?dR(b,j):'');
  sh.fx(3,1,'+','op');sh.rule(4);
  const ids=[];
- for(let j=0;j<n;j++){const m=inf[j],t=parts(m);let h1,h2;
-  if(!m.hx&&!m.hy){h1=`The carry ${m.cin} comes straight down.`;h2=`Write ${m.s}.`;}
-  else if(t.length===1){h1=`${NM[j]} column: nothing to add — just bring the ${t[0]} down.`;h2=`Write ${m.s}.`;}
-  else{h1=`${NM[j]} column: add ${[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null).join(' + ')}${m.cin?` and the carry ${m.cin}`:''}.`;h2=`${t.join(' + ')} = ${m.s}. Write ${m.s%10}${m.s>=10?` and carry 1 to the next column`:''}.`;}
-  ids.push(sh.box(5,gc(j),m.s%10,h1,h2,NM[j]+' digit',{ans:1}));}
+ sh.say=TIP.add;
+ for(let j=0;j<n;j++){const m=inf[j],t=parts(m),tx=[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null);let h1,h2,v1,v2;
+  if(!m.hx&&!m.hy){h1=`The carry ${m.cin} comes straight down.`;h2=`Write ${m.s}.`;v1=['the carry comes straight down'];v2=['write',m.s];}
+  else if(t.length===1){h1=`${NM[j]} column: nothing to add — just bring the ${t[0]} down.`;h2=`Write ${m.s}.`;v1=[NM[j]+' column','|','nothing to add, just bring down the',t[0]];v2=['write',m.s];}
+  else{h1=`${NM[j]} column: add ${[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null).join(' + ')}${m.cin?` and the carry ${m.cin}`:''}.`;h2=`${t.join(' + ')} = ${m.s}. Write ${m.s%10}${m.s>=10?` and carry 1 to the next column`:''}.`;
+   v1=[NM[j]+' column','|',...LST(tx),...(m.cin?['and the carry',m.cin]:[])];v2=[...LST(t),'is',m.s,'|','so write',m.s%10,...(m.s>=10?['and carry',1]:[])];}
+  ids.push(sh.box(5,gc(j),m.s%10,h1,h2,NM[j]+' digit',{ans:1,v:[v1,v2]}));}
  for(let j=1;j<n;j++)sh.cy(1,gc(j),inf[j].cin,ids[j-1]);
  return sh;
 }
@@ -4379,11 +4392,15 @@ function subSheet(a,b){
  sh.fx(3,1,'−','op');sh.rule(4);
  let br=0;const inf=[];
  for(let j=0;j<n;j++){const t=dR(a,j),u=dR(b,j);let top=t-br,nb=0;const lent=br;if(top<u){top+=10;nb=1;}inf.push({t,u,lent,top,nb,res:top-u});br=nb;}
- const ids=[];
+ const ids=[];sh.say=TIP.sub;
  for(let j=0;j<m;j++){const q=inf[j],cur=q.t-q.lent,need=q.nb;
   const h1=`${NM[j]} column: ${q.u?`${cur} − ${q.u}`:`bring down the ${cur}`}.${q.lent?` (The ${q.t} was lent 1 to the column on its right, so it is now ${cur}.)`:''}${need?` ${cur} is smaller than ${q.u}, so borrow 1 ten from the next column: ${cur} becomes ${cur+10}.`:''}`;
   const h2=`${need?cur+10:cur} − ${q.u} = ${q.res}.`;
-  ids.push(sh.box(5,gc(j),q.res,h1,h2,NM[j]+' digit',{ans:1}));}
+  let v1,v2;
+  if(!q.u){v1=[NM[j]+' column','|',...(q.lent?['this digit lent one, so it is now']:['bring down the']),cur];v2=['write',q.res];}
+  else{v1=[NM[j]+' column','|',...(q.lent?['the top digit lent one, so it is now',cur,'|']:[]),...(need?[cur,'is too small, so borrow ten from the next column','|','now it is',cur+10]:[cur,'minus',q.u])];
+   v2=[need?cur+10:cur,'minus',q.u,'is',q.res,'|','write',q.res];}
+  ids.push(sh.box(5,gc(j),q.res,h1,h2,NM[j]+' digit',{ans:1,v:[v1,v2]}));}
  for(let j=0;j<m&&j+1<n;j++)if(inf[j].nb)sh.cy(1,gc(j+1),1,ids[j],'−1');
  return sh;
 }
@@ -4392,6 +4409,8 @@ function subSheet(a,b){
 function mulInfo(a,d){const inf=[],la=str(a).length;let c=0;
  for(let j=0;j<la;j++){const x=dR(a,j),p=x*d+c;inf.push({x,d,cin:c,p,dg:p%10,cout:Math.floor(p/10)});c=Math.floor(p/10);}
  if(c>0)inf.push({lead:1,cin:c,p:c,dg:c,cout:0});return inf;}
+const mulV=(m,nm,pre)=>m.lead?[[...(pre||[]),'the carry comes straight down'],['write',m.cin]]:
+ [[...(pre||[]),nm+' column','|',m.x,'times',m.d,...(m.cin?['and add the carry',m.cin]:[])],[m.x,'times',m.d,...(m.cin?['plus',m.cin]:[]),'is',m.p,'|','so write',m.dg,...(m.cout?['and carry',m.cout]:[])]];
 const mulH=(m,nm)=>m.lead?[`The carry ${m.cin} comes straight down.`,`Write ${m.cin}.`]:
  [`${nm} column: ${m.x} × ${m.d}${m.cin?` and add the carry ${m.cin}`:''}.`,`${m.x} × ${m.d}${m.cin?` + ${m.cin}`:''} = ${m.p}. Write ${m.dg}${m.cout?` and carry ${m.cout}`:''}.`];
 
@@ -4402,7 +4421,8 @@ function mulSheet(a,b){                                           /* 2-digit × 
  for(let j=0;j<la;j++)sh.fx(2,gc(j),dR(a,j));
  sh.fx(3,gc(0),b);sh.fx(3,1,'×','op');sh.rule(4);
  const ids=[];
- for(let j=0;j<n;j++){const h=mulH(inf[j],NM[j]);ids.push(sh.box(5,gc(j),inf[j].dg,h[0],h[1],NM[j]+' digit',{ans:1}));}
+ sh.say=TIP.mul;
+ for(let j=0;j<n;j++){const h=mulH(inf[j],NM[j]);ids.push(sh.box(5,gc(j),inf[j].dg,h[0],h[1],NM[j]+' digit',{ans:1,v:mulV(inf[j],NM[j])}));}
  for(let j=1;j<n;j++)sh.cy(1,gc(j),inf[j-1].cout,ids[j-1]);
  return sh;
 }
@@ -4413,18 +4433,20 @@ function mul2Sheet(a,b){                                         /* 2-digit × 2
  for(let j=0;j<la;j++)sh.fx(1,gc(j),dR(a,j));
  sh.fx(2,gc(1),b1);sh.fx(2,gc(0),b0);sh.fx(2,1,'×','op');sh.rule(3);
  const m1=mulInfo(a,b0),m2=mulInfo(a,b1),i1=[],i2=[],i3=[];
- m1.forEach((m,j)=>{const h=mulH(m,NM[j]);i1.push(sh.box(5,gc(j),m.dg,'Row 1 (× '+b0+'). '+h[0],h[1],'row 1 digit'));});
+ sh.say=TIP.mul2;
+ m1.forEach((m,j)=>{const h=mulH(m,NM[j]);i1.push(sh.box(5,gc(j),m.dg,'Row 1 (× '+b0+'). '+h[0],h[1],'row 1 digit',{v:mulV(m,NM[j],j?null:['row one','|'])}));});
  for(let j=1;j<m1.length;j++)sh.cy(4,gc(j),m1[j-1].cout,i1[j-1]);
  sh.fx(7,gc(0),0,'dim');sh.fx(7,1,'+','op');
- m2.forEach((m,j)=>{const h=mulH(m,NM[j]);i2.push(sh.box(7,gc(j+1),m.dg,'Row 2 (× '+b1+' tens). '+h[0],h[1],'row 2 digit'));});
+ m2.forEach((m,j)=>{const h=mulH(m,NM[j]);i2.push(sh.box(7,gc(j+1),m.dg,'Row 2 (× '+b1+' tens). '+h[0],h[1],'row 2 digit',{v:mulV(m,NM[j],j?null:['row two','|'])}));});
  for(let j=1;j<m2.length;j++)sh.cy(6,gc(j+1),m2[j-1].cout,i2[j-1]);
  sh.rule(8);
  let c=0;const cs=[];
  for(let j=0;j<n;j++){const u=j<str(p1).length?dR(p1,j):null,v=j>=1&&j<=str(p2).length?dR(p2,j-1):null,t=[u,v].filter(x=>x!=null),s=t.reduce((x,y)=>x+y,0)+c,cin=c;c=s>=10?1:0;cs.push(c);
-  let h1,h2;
-  if(!t.length){h1=`The carry ${cin} comes straight down.`;h2=`Write ${s}.`;}
-  else{h1=`${NM[j]} column: add the digits of the two rows${cin?` and the carry ${cin}`:''}.`;h2=`${t.concat(cin?[cin]:[]).join(' + ')} = ${s}. Write ${s%10}${s>=10?' and carry 1 to the next column':''}.`;}
-  i3.push(sh.box(10,gc(j),s%10,h1,h2,NM[j]+' digit',{ans:1}));}
+  let h1,h2,v1,v2;
+  if(!t.length){h1=`The carry ${cin} comes straight down.`;h2=`Write ${s}.`;v1=[...(j===0?['now add the two rows','|']:[]),'the carry comes straight down'];v2=['write',s];}
+  else{h1=`${NM[j]} column: add the digits of the two rows${cin?` and the carry ${cin}`:''}.`;h2=`${t.concat(cin?[cin]:[]).join(' + ')} = ${s}. Write ${s%10}${s>=10?' and carry 1 to the next column':''}.`;
+   v1=[...(j===0?['now add the two rows','|']:[]),NM[j]+' column','|',...LST(t),...(cin?['and the carry',cin]:[])];v2=[...LST(t.concat(cin?[cin]:[])),'is',s,'|','so write',s%10,...(s>=10?['and carry',1]:[])];}
+  i3.push(sh.box(10,gc(j),s%10,h1,h2,NM[j]+' digit',{ans:1,v:[v1,v2]}));}
  for(let j=1;j<n;j++)sh.cy(9,gc(j),cs[j-1],i3[j-1]);
  return sh;
 }
@@ -4441,12 +4463,13 @@ function divSheet(a,d,kind){
  let p=+A.slice(0,k),Q='';
  for(let i=0;i<n;i++){
   const e=k-1+i,q=Math.floor(p/d),pr=q*d,rem=p-pr,ps=str(pr).length,rs=str(rem).length;Q+=q;
-  sh.box(1,gc(e),q,`How many times does ${d} go into ${p}? Use the ${d} times table — it must not go over ${p}.`,q?`${d} × ${q} = ${pr} fits into ${p}${q<9?`, but ${d} × ${q+1} = ${pr+d} is too big`:''}. Write ${q}.`:`${d} is bigger than ${p}, so it goes in 0 times. Write 0.`,'answer digit');
+  sh.say=TIP.div;
+  sh.box(1,gc(e),q,`How many times does ${d} go into ${p}? Use the ${d} times table — it must not go over ${p}.`,q?`${d} × ${q} = ${pr} fits into ${p}${q<9?`, but ${d} × ${q+1} = ${pr+d} is too big`:''}. Write ${q}.`:`${d} is bigger than ${p}, so it goes in 0 times. Write 0.`,'answer digit',{v:[['how many times does',d,'go into',p],q?[d,'times',q,'is',pr,'|','so write',q]:[d,'is bigger than',p,'so write',0]]});
   sh.fx(3+3*i,gc(e-ps),'−','sg');
   const pids=[],rids=[];
-  for(let m=0;m<ps;m++)pids.push(sh.box(3+3*i,gc(e-m),dR(pr,m),`Multiply: ${d} × ${q}.`,`${d} × ${q} = ${pr}.`,'product digit'));
+  for(let m=0;m<ps;m++)pids.push(sh.box(3+3*i,gc(e-m),dR(pr,m),`Multiply: ${d} × ${q}.`,`${d} × ${q} = ${pr}.`,'product digit',{v:m?[['and now the next one'],['then write',dR(pr,m)]]:[['multiply',d,'times',q],[d,'times',q,'is',pr,'|',ps===1?'so write':'so start with',dR(pr,0)]]}));
   for(let c=e-ps;c<=e;c++)sh.fx(4+3*i,gc(c),'','rule');                       /* the separator line under the product */
-  for(let m=0;m<rs;m++)rids.push(sh.box(5+3*i,gc(e-m),dR(rem,m),`Subtract: ${p} − ${pr}.`,`${p} − ${pr} = ${rem}.`,'remainder digit'));
+  for(let m=0;m<rs;m++)rids.push(sh.box(5+3*i,gc(e-m),dR(rem,m),`Subtract: ${p} − ${pr}.`,`${p} − ${pr} = ${rem}.`,'remainder digit',{v:m?[['and now the next one'],['then write',dR(rem,m),...(m===rs-1&&i<n-1?['|','now bring down the',+A[k+i]]:[])]]:[['subtract',p,'minus',pr],[p,'minus',pr,'is',rem,'|',rs===1?'so write':'so start with',dR(rem,0),...(rs===1&&i<n-1?['|','now bring down the',+A[k+i]]:[])]]}));
   if(q>0){const mi=mulInfo(d,q);for(let m=0;m+1<ps;m++){const cy=(mi[m]&&mi[m].cout)||0;if(cy)sh.badge(pids[m+1],pids[m],cy);}}   /* carry while multiplying */
   {let br=0;const L_=Math.max(str(p).length,ps);for(let m=0;m<L_;m++){let top=dR(p,m)-br;const u=dR(pr,m);let nb=0;if(top<u){nb=1;}br=nb;if(nb&&m+1<rs)sh.badge(rids[m+1],rids[m],'−1');}}   /* borrow while subtracting */
   if(i<n-1){sh.fx(5+3*i,gc(e+1),A[k+i],'bd');p=rem*10+(+A[k+i]);}
@@ -4490,7 +4513,8 @@ function puzSheet(op,a,b,kind){
  const isH=(w,i)=>h.some(x=>x.w===w&&x.i===i),cols=Math.max(...L)+1,gc=j=>cols-j;
  const msk=w=>S[w].split('').map((ch,k)=>isH(w,S[w].length-1-k)?'?':ch).join('');
  const sh=new Sheet(`${msk(0)} ${op} ${msk(1)} = ${msk(2)}`,op==='×'?'Some digits are hidden. Work out each one — think about the times tables and the last digit of each answer!':'Some digits are hidden. Use the other digits in the same column to work out each missing digit, starting at the ones.',cols,[46,46,10,46]);
- sh.real=`${a} ${op} ${b}`;sh.puz={op,a,b,P,h,A,B,Rr};
+ sh.real=`${a} ${op} ${b}`;sh.puz={op,a,b,P,h,A,B,Rr};sh.say=op==='×'?TIP.puzm:TIP.puz;
+ const tk=v=>v==='?'?'a missing digit':v;
  const row=[1,2,4],dg=(w,i)=>i<L[w]?dR(N[w],i):null,sh_=(w,i)=>isH(w,i)?'?':dg(w,i);
  for(let w=0;w<3;w++)for(let i=0;i<L[w];i++)if(!isH(w,i))sh.fx(row[w],gc(i),dg(w,i),w===2?'gv':'');
  sh.fx(2,1,op,'op');sh.rule(3);
@@ -4501,14 +4525,18 @@ function puzSheet(op,a,b,kind){
   else if(op==='−'){const t=dR(a,j),u=dR(b,j);let top=t-c,nb=0;const lent=c;if(top<u){top+=10;nb=1;}inf.push({t,u,lent,top,nb,res:top-u});c=nb;}}
  const hint=(w,i)=>{const exp=dg(w,i);
   if(op==='+'){const m=inf[i],hasX=i<L[0],hasY=i<L[1],X=hasX?sh_(0,i):null,Y=hasY?sh_(1,i):null,R_=i<L[2]?sh_(2,i):0;
-   if(!hasX&&!hasY)return[`The carry from the ${NM[i-1]} column goes here.`,`The carry is ${m.s}, so the missing digit is ${exp}.`];
+   if(!hasX&&!hasY)return[`The carry from the ${NM[i-1]} column goes here.`,`The carry is ${m.s}, so the missing digit is ${exp}.`,['the carry from the last column goes here'],['the carry is',m.s,'|','so the missing digit is',exp]];
    const terms=[X,Y].filter(v=>v!=null).concat(m.cin?[m.cin+' (carry)']:[]);
-   return[`${NM[i]} column: ${terms.join(' + ')} must give a total ending in ${R_}.${w===2?' Add the digits up.':''}`,`${[m.hasX!==false&&hasX?m.x:null,hasY?m.y:null].filter(v=>v!=null).concat(m.cin?[m.cin]:[]).join(' + ')} = ${m.s}. The missing digit is ${exp}.`];}
+   return[`${NM[i]} column: ${terms.join(' + ')} must give a total ending in ${R_}.${w===2?' Add the digits up.':''}`,`${[hasX?m.x:null,hasY?m.y:null].filter(v=>v!=null).concat(m.cin?[m.cin]:[]).join(' + ')} = ${m.s}. The missing digit is ${exp}.`,
+    [NM[i]+' column','|',...LST([X,Y].filter(v=>v!=null).map(tk)),...(m.cin?['and the carry',m.cin]:[]),'must end in',tk(R_)],[...LST([hasX?m.x:null,hasY?m.y:null].filter(v=>v!=null).concat(m.cin?[m.cin]:[])),'is',m.s,'|','so the missing digit is',exp]];}
   if(op==='−'){const m=inf[i],T=sh_(0,i),U=i<L[1]?sh_(1,i):0,R_=i<L[2]?sh_(2,i):0;
-   return[`${NM[i]} column: ${T} − ${U} should give ${R_}.${m.lent?' (The top digit lent 1 to the column on its right, so it is 1 less.)':''} If the top digit is too small, borrow 10 from the next column.`,`${m.top} − ${m.u} = ${m.res}. The missing digit is ${exp}.`];}
-  return[w===2?`Multiply ${msk(0)} × ${msk(1)} to find the missing digit of the answer.`:i===0?`Think about the ones digits: the last digit of ${msk(0).slice(-1)} × ${msk(1).slice(-1)} must be ${msk(2).slice(-1)}. Which times-table facts end that way?`:`Use the digits you know: which digit makes ${msk(0)} × ${msk(1)} = ${msk(2)}? Check the size of the answer too.`,`${a} × ${b} = ${P}. The missing digit is ${exp}.`];};
+   return[`${NM[i]} column: ${T} − ${U} should give ${R_}.${m.lent?' (The top digit lent 1 to the column on its right, so it is 1 less.)':''} If the top digit is too small, borrow 10 from the next column.`,`${m.top} − ${m.u} = ${m.res}. The missing digit is ${exp}.`,
+    [NM[i]+' column','|',tk(T),'minus',tk(U),'should give',tk(R_),...(m.lent?['|','the top digit lent one']:[])],[m.top,'minus',m.u,'is',m.res,'|','so the missing digit is',exp]];}
+  const la_=msk(0).slice(-1),lb_=msk(1).slice(-1),lp_=msk(2).slice(-1),nn=x=>x==='?'?'?':+x;
+  return[w===2?`Multiply ${msk(0)} × ${msk(1)} to find the missing digit of the answer.`:i===0?`Think about the ones digits: the last digit of ${la_} × ${lb_} must be ${lp_}. Which times-table facts end that way?`:`Use the digits you know: which digit makes ${msk(0)} × ${msk(1)} = ${msk(2)}? Check the size of the answer too.`,`${a} × ${b} = ${P}. The missing digit is ${exp}.`,
+   w===2?['use the other digits to multiply, and find the missing digit']:i===0?['look at the last digits','|',tk(nn(la_)),'times',tk(nn(lb_)),'must end in',tk(nn(lp_))]:['use the digits you know, and check the size of the answer'],[a,'times',b,'is',P,'|','so the missing digit is',exp]];};
  const wn=['number 1','number 2','answer'];
- h.slice().sort((x,y)=>x.i-y.i||x.w-y.w).forEach(x=>{const hh=hint(x.w,x.i);sh.box(row[x.w],gc(x.i),dg(x.w,x.i),hh[0],hh[1],wn[x.w]+' digit');});
+ h.slice().sort((x,y)=>x.i-y.i||x.w-y.w).forEach(x=>{const hh=hint(x.w,x.i);sh.box(row[x.w],gc(x.i),dg(x.w,x.i),hh[0],hh[1],wn[x.w]+' digit',{v:[hh[2],hh[3]]});});
  return sh;
 }
 
@@ -4555,7 +4583,14 @@ DIV.forEach(x=>DK.forEach(k=>{const d=cl(x[2]+k[2]);
  LV.push({n:`Fill the gaps · Divide: ${x[0]} — ${k[1]} · ${lab(d)}`,d,t:['qs-div','qs-long-division',k[3],...x[1]],mk:()=>{const[a,dd]=x[4]();return divSheet(a,dd,k[0]);}});}));
 const qq=(L,lv,sh)=>({v:1,tags:[...L.t].sort(),diff:L.d,score:L.d,qt:'Q'+lv,eq:sh.eq});
 const qmeta=lv=>{const L=LV[lv-1];return{tags:[...L.t].sort(),sometimes:[],types:['Q'+lv],diff:L.d,score:L.d};};
-window.__qs={LV,TAG,puzSheet,ADD,SUB,MUL,DIV};
+window.__qs={LV,TAG,puzSheet,ADD,SUB,MUL,DIV,fnv,numClips,speech,textsOf,nw};
+
+/* ---------- the teaching voice: recorded phrases (audio/quicksums/<hash>.mp3), played back to back with the Web Audio API ---------- */
+const AUC=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);let AUX=null;const ABUF={};
+function audioOn(){if(!AUC)return false;if(!AUX)AUX=new AUC();if(AUX.state==='suspended'&&AUX.resume)AUX.resume();return true;}
+async function loadClip(t){const id=fnv(t);if(ABUF[id])return ABUF[id];if(typeof QSA==='undefined'||!QSA.has(id))throw new Error('no clip: '+t);
+ const r=await fetch(ROOT+'audio/quicksums/'+id+'.mp3');if(!r.ok)throw new Error('fetch '+t);ABUF[id]=await AUX.decodeAudioData(await r.arrayBuffer());return ABUF[id];}
+const plainSpeech=toks=>toks.map(t=>t==='|'?'.':String(t)).join(' ');
 
 REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Arithmetic',qmeta,
  desc:'Column (直式) sums on paper-style grids. Add, subtract and multiply numbers up to 2 digits, then long division of a 3-digit number. Type every digit — a wrong digit gets a hint.',
@@ -4581,29 +4616,45 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
     if(live)g.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{if(done)return;const id=e.dataset.id;if(val[id]==null){cur=id;draw();}});
   }
   const draw=()=>render($q('#qsg'),val,cur,true,bad);
-  /* 🎬 How to do: the current question is solved step by step, with a caption for every box */
+  /* 🎬 How to do: the current question is solved step by step by a recorded voice — no text on screen */
   let how=null;
-  function closeHow(){if(how){how.tok=-1;how.o.remove();how=null;}}
+  function closeHow(){if(how){how.tok=-1;try{how.src&&how.src.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(AUX&&AUX.state==='suspended'&&AUX.resume)AUX.resume();how.o.remove();how=null;}}
   ctx.cleanups.push(closeHow);
   function showHow(){
     if(done)return;closeHow();slips++;
     const o=el('div','qs-ov');
-    o.innerHTML=`<div class="qs-pn"><div class="qs-pt">🎬 How to do <b>${sh.eq}</b></div><div class="qs-g" id="qsg2"></div><div class="qs-cap" id="qscap"></div><div class="toolrow"><button class="btn alt" id="qspp">⏸ Pause</button><button class="btn alt" id="qsrp">↻ Replay</button><button class="btn" id="qsx">Got it ✕</button></div></div>`;
+    o.innerHTML=`<div class="qs-pn"><div class="qs-g" id="qsg2"></div><div class="qs-spk" id="qsspk">🔊</div><div class="toolrow"><button class="btn alt" id="qspp">⏸ Pause</button><button class="btn alt" id="qsrp">↻ Replay</button><button class="btn" id="qsx">Got it ✕</button></div></div>`;
     document.body.appendChild(o);
-    const H={o,tok:0,paused:false};how=H;
-    const g=o.querySelector('#qsg2'),cap=h=>{o.querySelector('#qscap').innerHTML=h;};
-    const wait=(ms,my)=>new Promise(r=>{let t=0;const iv=setInterval(()=>{if(H.tok!==my){clearInterval(iv);r(false);return;}if(!H.paused){t+=100;if(t>=ms){clearInterval(iv);r(true);}}},100);});
-    async function play(){
-      const my=++H.tok;let V={},C=null;render(g,V,C,false);cap(sh.tip||'Let’s do it together, one box at a time.');
-      if(!await wait(2200,my))return;
-      for(const id of sh.order){const c=cell(id);C=id;render(g,V,C,false);cap('👉 '+c.h1);
-        if(!await wait(Math.max(2200,c.h1.length*60),my))return;
-        V[id]=c.exp;render(g,V,C,false);cap('✅ '+c.h2);
-        if(!await wait(Math.max(1700,c.h2.length*45),my))return;}
-      render(g,V,null,false);cap('🎉 '+(sh.puz?`${sh.real} = ${sh.puz.P}`:`${sh.eq} = ${sh.ans}`));
+    const H={o,tok:0,paused:false,src:null,tts:!audioOn()};how=H;
+    const g=o.querySelector('#qsg2'),spk=on=>{const e=o.querySelector('#qsspk');if(e)e.classList.toggle('on',on);};
+    const wait=(ms,my)=>new Promise(r=>{let t=0;const iv=setInterval(()=>{if(H.tok!==my){clearInterval(iv);r(false);return;}if(!H.paused){t+=40;if(t>=ms){clearInterval(iv);r(true);}}},40);});
+    async function say(toks,my){
+      if(!toks||!toks.length)return true;
+      if(H.tts){                                                              /* only if the recorded clips cannot be used */
+        return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plainSpeech(toks));u.lang='en-GB';u.rate=.9;u.onend=()=>res(H.tok===my);u.onerror=()=>res(H.tok===my);speechSynthesis.speak(u);}catch(e){res(H.tok===my);}});}
+      spk(true);
+      for(const x of speech(toks)){
+        if(H.tok!==my){spk(false);return false;}
+        if(x.p){if(!await wait(x.p,my)){spk(false);return false;}continue;}
+        await new Promise(res=>{const src=AUX.createBufferSource();src.buffer=ABUF[fnv(x.t)];src.connect(AUX.destination);H.src=src;src.onended=res;src.start();});
+        if(!await wait(x.g,my)){spk(false);return false;}
+      }
+      spk(false);return true;
     }
-    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';};
-    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';play();};
+    async function play(){
+      const my=++H.tok;try{H.src&&H.src.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}
+      let V={};render(g,V,null,false);
+      if(!H.tts){try{await Promise.all([...textsOf(sh)].map(loadClip));}catch(e){H.tts=true;}}
+      if(H.tok!==my)return;
+      if(!await wait(400,my)||!await say(sh.say,my)||!await wait(500,my))return;
+      for(const id of sh.order){const c=cell(id);render(g,V,id,false);
+        if(!await say(c.v&&c.v[0],my)||!await wait(350,my))return;
+        V[id]=c.exp;render(g,V,id,false);
+        if(!await say(c.v&&c.v[1],my)||!await wait(450,my))return;}
+      render(g,V,null,false);await say(['well done'],my);
+    }
+    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';if(AUX&&!H.tts){if(H.paused)AUX.suspend();else AUX.resume();}else if(H.tts){try{H.paused?speechSynthesis.pause():speechSynthesis.resume();}catch(er){}}};
+    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';if(AUX&&AUX.state==='suspended')AUX.resume();play();};
     o.querySelector('#qsx').onclick=closeHow;
     play();
   }
@@ -4768,7 +4819,7 @@ function factAnim(box,api){
       try{const a=AU;curA=a;
         const fallback=why=>{if(done)return;dbg('clip '+idx+' failed ('+why+') -> browser voice');stopAudio();speak(text,onDone,null);};
         a.onended=()=>{dbg('clip '+idx+' ended');fin();};a.onerror=()=>fallback('load error');
-        a.src=(window.PZ_AUDIO&&window.PZ_AUDIO[idx])||('/maths-puzzle/audio/factorise/'+idx+'.mp3');a.currentTime=0;a.volume=1;a.muted=false;
+        a.src=(window.PZ_AUDIO&&window.PZ_AUDIO[idx])||(ROOT+'audio/factorise/'+idx+'.mp3');a.currentTime=0;a.volume=1;a.muted=false;
         const pr=a.play();dbg('clip '+idx+' play()');
         if(pr&&pr.catch)pr.catch(err=>{dbg('play blocked: '+(err&&err.name));if(err&&err.name==='NotAllowedError'){blocked=true;fin();}else fallback(err&&err.name);});
         at(Math.max(9000,text.length*200),fin);return;
@@ -6041,7 +6092,7 @@ function tutMount(root,ti,ctx){
     return vs.slice().sort((a,b)=>sc(b)-sc(a))[0];};
   /* the same recorded 'Heart' voice as every game intro; browser voice only if a clip is missing */
   const clip=(text,my,done)=>{if(typeof IXA==='undefined'||typeof ROOT==='undefined')return false;const h=ixh(text);if(!IXA.has(h))return false;
-    try{if(!AUD)AUD=new Audio();AUD.onended=()=>done();AUD.onerror=()=>{if(my===tok)tts(text,my,done);};AUD.src='/maths-puzzle/audio/indices/'+h+'.mp3';AUD.playbackRate=sp;AUD.preservesPitch=true;
+    try{if(!AUD)AUD=new Audio();AUD.onended=()=>done();AUD.onerror=()=>{if(my===tok)tts(text,my,done);};AUD.src=ROOT+'audio/indices/'+h+'.mp3';AUD.playbackRate=sp;AUD.preservesPitch=true;
       const pr=AUD.play();if(pr&&pr.catch)pr.catch(()=>{if(my===tok)tts(text,my,done);});return true;}catch(e){return false;}};
   const draw=()=>{stop();els={};root.innerHTML=`<div class="ch tutc"><div class="tut-title">${tut.title}</div>${tut.ifr?`<div class="tut-tabs"><button id="tmb" class="${mode==='b'?'on':''}">🧱 Blocks</button><button id="tmi" class="${mode==='i'?'on':''}">🔢 Index operations</button></div>`:''}<div class="tstage" id="tst"><div class="tut-eq" id="teq"></div></div><div class="tut-cap" id="tcap"></div><div class="tut-dots" id="tdots"></div>
     <div class="tut-ctl"><button id="tprev">◀</button><button id="tplay">⏸</button><button id="tnext">▶</button><button id="tspd" class="sm">1×</button>${(SPK||typeof IXA!=='undefined')?'<button id="tvox" class="sm">🔊</button>':''}</div>
@@ -6538,7 +6589,7 @@ function mkDemo(id,STEPS){
     if(idx!=null&&AU){try{const a=AU;curA=a;
       const fb=()=>{if(done)return;stopAudio();speak(text,onDone,null);};
       a.onended=()=>fin();a.onerror=fb;
-      a.src='/maths-puzzle/audio/'+id+'/'+idx+'.mp3';a.currentTime=0;a.volume=1;a.muted=false;
+      a.src=ROOT+'audio/'+id+'/'+idx+'.mp3';a.currentTime=0;a.volume=1;a.muted=false;
       const pr=a.play();
       if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='NotAllowedError'){blocked=true;fin();}else fb();});
       at(Math.max(9000,text.length*200),fin);return;}catch(e){}}
