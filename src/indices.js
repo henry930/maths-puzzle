@@ -117,6 +117,7 @@ function openOps(q,api){
     ov.querySelectorAll('.ck').forEach(b=>b.onclick=()=>key(b.dataset.key));
     document.querySelectorAll('.cd-main').forEach(m=>{m.classList.toggle('on',!!op);});};
   const key=k=>{
+    if(k==='eq'){const sv=q.sv;if(!sCan.eq(sv)){op=null;msg=sWhy('eq',sv);draw();return;}done('eq');return;}   /* match indices needs no typing: the bases already match, so the indices are equal */
     if(NAME[k]){const sv=q.sv;op=k;i=0;vals=[];buf='';msg='';
       if(['log','eq'].includes(k)&&!sCan[k](sv)){msg=sWhy(k,sv);op=null;}draw();return;}
     if(k==='del'){buf=buf.slice(0,-1);msg='';draw();return;}
