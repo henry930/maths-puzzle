@@ -236,7 +236,10 @@ function idx(b,e,Nh,first,o){
   return Q(Object.assign({forms:first==='log'?[lF,iF]:[iF,lF],proc},o));
 }
 const valQ=(X,Lh,o,dis)=>Q(Object.assign({forms:[{dis,L:()=>Lh,R:T=>T,tl:v=>v>0?log2(X/v):8}]},o));
-const nq=(k,expr,qt,ans,ex)=>Q({k,q:qt,ans,forms:[{L:()=>expr,R:T=>T,tl:v=>Math.max(-8,Math.min(8,ans>0&&v>0?log2(ans/v):ans-v))}],ex});
+/* equation "b^(…x…) = N": the left pan is the power with the typed value put in for x ("?" until typed), the right pan is N, so the balance matches the question */
+const nq=(k,expr,qt,ans,ex,o)=>{const ps=String(expr).split(' = '),sp=ps.length===2&&ps[0].includes('<var>x</var>')?ps:null;
+  const sub=(h,T)=>h.replace(/(\d)?<var>x<\/var>/g,(m,d)=>d?(T==='?'?d+'?':`${d}(${xfr(T)})`):xfr(T));
+  return Q({k,q:qt,ans,forms:[{L:o&&o.L?o.L:sp?T=>sub(sp[0],T):()=>expr,R:o&&o.R?o.R:sp?()=>frH(sp[1]):T=>T,tl:v=>Math.max(-8,Math.min(8,ans>0&&v>0?log2(ans/v):ans-v))}],ex});};
 /* whole-answer question: the player types every part of the result (the number, then the power) */
 const wq=(k,expr,parts,v,ex)=>{const q=nq(k,expr,`Simplify ${expr}. Type the whole answer: the number first, then the power of <var>${v}</var>.`,parts[0].ans,ex);
   q.parts=parts;q.pshow=sl=>`${sl[0]}<var>${v}</var><sup>${sl[1]}</sup>`;q.visf=()=>'<button class="tutb" id="tutb">🎓 Show me how</button>';return q;};
@@ -525,7 +528,7 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   return nq('P7',L,`Work out ${L}.`,X,`${w}: ${X}.`);},
  P9(){const a=R(1,4),b=R(1,3),c=R(0,1),N=exp(2,a)*exp(3,b)*(c?5:1),which=R(0,1),ans=which?b:a;
   const L=`${N} = ${which?pw(2,a):pw(2,'?')} × ${which?pw(3,'?'):pw(3,b)}${c?' × 5':''}`;
-  return nq('P9',`${N}`,`${L}. Find the missing index.`,ans,`${N} = ${pw(2,a)} × ${pw(3,b)}${c?' × 5':''}, so the missing index is ${ans}.`);},
+  return nq('P9',`${N}`,`${L}. Find the missing index.`,ans,`${N} = ${pw(2,a)} × ${pw(3,b)}${c?' × 5':''}, so the missing index is ${ans}.`,{R:T=>`${which?pw(2,a):pw(2,T)} × ${which?pw(3,T):pw(3,b)}${c?' × 5':''}`});},
  Z4(){const t=R(0,4),a=R(2,9),b=R(2,9),c=R(2,6);let L,X,w;
   if(t===0){L=`${pw(a,0)} + ${pw(b,0)}`;X=2;w='anything to the power 0 is 1';}
   else if(t===1){L=`${c} × ${pw(a,0)}`;X=c;w=`${a}⁰ = 1`;}
@@ -535,7 +538,7 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   return nq('Z4',L,`Work out ${L}.`,X,`${w}: ${X}.`);},
  N6(){const c=pick([[1,2],[2,3],[3,4],[2,5],[1,3],[3,5],[1,4]]),[a,b]=c,n=pick([2,2,3]),X=Math.pow(b,n)/Math.pow(a,n),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
   return nq('N6',`(${F})<sup>−${n}</sup>`,`Work out (${F})<sup>−${n}</sup>. Give a number or a fraction.`,X,`Flip the fraction, then use the positive index: (${b}/${a})<sup>${n}</sup> = ${H(X)}.`);},
- N9(){const n=R(1,5),dec=n===1?'0.1':'0.'+'0'.repeat(n-1)+'1';return nq('N9',dec,`${dec} = ${pw(10,'?')}. Find the index.`,-n,`${dec} = 1/${exp(10,n)} = ${pw(10,'−'+n)}.`);},
+ N9(){const n=R(1,5),dec=n===1?'0.1':'0.'+'0'.repeat(n-1)+'1';return nq('N9',dec,`${dec} = ${pw(10,'?')}. Find the index.`,-n,`${dec} = 1/${exp(10,n)} = ${pw(10,'−'+n)}.`,{R:T=>pw(10,T)});},
  F7(){const c=pick([['√<var>x</var>',0.5,'The square root is the power 1/2.'],['<span class="rt"><sup>3</sup>√<var>x</var></span>',1/3,'The cube root is the power 1/3.'],['<span class="fr"><i>1</i><i>√<var>x</var></i></span>',-0.5,'1 over the square root: power −1/2.'],['<var>x</var>√<var>x</var>',1.5,'x × x^(1/2): add the indices, 1 + 1/2 = 3/2.'],['<span class="fr"><i>1</i><i><span class="rt"><sup>3</sup>√<var>x</var></span></i></span>',-1/3,'1 over the cube root: power −1/3.']]),[Lh,X,w]=c;
   return wq1('F7',Lh,'x',X,`${w} So the index is ${H(X)}.`);},
  F9(){const c=pick([[4,9,2,1],[9,16,2,1],[25,36,2,1],[1,8,3,1],[27,8,3,1],[8,27,3,1],[16,81,4,1],[4,9,2,-1],[9,25,2,-1],[1,4,2,-1],[8,27,3,-1],[27,64,3,-1]]),[a,b,q,sg]=c,r=(x,y)=>Math.round(Math.pow(x,1/y)),X=sg>0?r(a,q)/r(b,q):r(b,q)/r(a,q),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
@@ -560,7 +563,7 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   else if(t===1){const a=R(1,4),b=a+R(1,4);L=`${pw(v,a)} ÷ ${pw(v,b)}`;X=a-b;w=`${a} − ${b} = ${X}`;}
   else{const a=R(2,5),b=R(2,5);L=`${pw(v,'−'+a)} × ${pw(v,'−'+b)}`;X=-(a+b);w=`−${a} + (−${b}) = ${X}`;}
   return wq1('A9',L,v,X,`Use the index laws: ${w}.`);},
- A12(){const c=R(2,3),p=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A12',`(${c}${pw(v,'?')})<sup>${n}</sup>`,`(${c}${pw(v,'?')})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,p*n)}. Find the missing index.`,p,`The index inside the bracket times ${n} is ${p*n}, so ${p*n} ÷ ${n} = ${p}.`);},
+ A12(){const c=R(2,3),p=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A12',`(${c}${pw(v,'?')})<sup>${n}</sup>`,`(${c}${pw(v,'?')})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,p*n)}. Find the missing index.`,p,`The index inside the bracket times ${n} is ${p*n}, so ${p*n} ÷ ${n} = ${p}.`,{L:T=>`(${c}${pw(v,T)})<sup>${n}</sup>`,R:()=>`${Math.pow(c,n)}${pw(v,p*n)}`});},
  E2(){const c=pick([2,3,5]),x=R(2,4),k=R(1,3),N=exp(c,x+k);return nq('E2',`${pw(c,`<var>x</var> + ${k}`)} = ${N}`,`${pw(c,`<var>x</var> + ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x+k)}, so x + ${k} = ${x+k} and x = ${x}.`);},
  E3(){const c=pick([2,3,5]),a=pick([2,3]),x=R(1,3),N=exp(c,a*x);return nq('E3',`${pw(c,a+'<var>x</var>')} = ${N}`,`${pw(c,a+'<var>x</var>')} = ${N}. Find x.`,x,`${N} = ${pw(c,a*x)}, so ${a}x = ${a*x} and x = ${x}.`);},
  E4(){const c=pick([2,3,5]),x=R(3,6),k=R(1,3),N=exp(c,x-k);return nq('E4',`${pw(c,`<var>x</var> − ${k}`)} = ${N}`,`${pw(c,`<var>x</var> − ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x-k)}, so x − ${k} = ${x-k} and x = ${x}.`);},
@@ -595,9 +598,9 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
  M4(){const k=pick([5,10,15,20,25]),n=R(2,4),A=k*exp(2,n);return nq('M4',`${A} ÷ ${pw(2,n)}`,`${A} g of a substance halves every day. How many grams are left after ${n} days?`,k,`It is halved ${n} times: ${A} ÷ ${pw(2,n)} = ${A} ÷ ${exp(2,n)} = ${k}.`);},
  M5(){const neg=R(0,2)===0,a=pick([1.5,2,2.5,3,3.2,4,4.5,5,6.4,7]),m=neg?R(2,4):R(2,5),X=neg?a/exp(10,m):a*exp(10,m);
   return nq('M5',`${a} × ${pw(10,neg?'−'+m:m)}`,`Write ${a} × ${pw(10,neg?'−'+m:m)} as an ordinary number.`,Math.round(X*1e9)/1e9,`Move the decimal point ${m} places ${neg?'left':'right'}: ${Math.round(X*1e9)/1e9}.`);},
- M7(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,6),N=Math.round(a*exp(10,m));return nq('M7',`${N}`,`${N} = ${a} × ${pw(10,'?')}. Find the index.`,m,`Move the decimal point ${m} places to get ${a}, so the index is ${m}.`);},
- M8(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,5),X=Math.round(a/exp(10,m)*1e9)/1e9;return nq('M8',`${X}`,`${X} = ${a} × ${pw(10,'?')}. Find the index.`,-m,`Move the decimal point ${m} places to the right to get ${a}, so the index is −${m}.`);},
- M6(){const a=pick([1,2,3]),b=pick([2,3]),m=R(2,6),n=R(2,5);return nq('M6',`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)})`,`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)}) = ${a*b} × ${pw(10,'?')}. Find the index.`,m+n,`Multiply the numbers (${a} × ${b} = ${a*b}) and add the indices: ${m} + ${n} = ${m+n}.`);},
+ M7(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,6),N=Math.round(a*exp(10,m));return nq('M7',`${N}`,`${N} = ${a} × ${pw(10,'?')}. Find the index.`,m,`Move the decimal point ${m} places to get ${a}, so the index is ${m}.`,{R:T=>`${a} × ${pw(10,T)}`});},
+ M8(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,5),X=Math.round(a/exp(10,m)*1e9)/1e9;return nq('M8',`${X}`,`${X} = ${a} × ${pw(10,'?')}. Find the index.`,-m,`Move the decimal point ${m} places to the right to get ${a}, so the index is −${m}.`,{R:T=>`${a} × ${pw(10,T)}`});},
+ M6(){const a=pick([1,2,3]),b=pick([2,3]),m=R(2,6),n=R(2,5);return nq('M6',`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)})`,`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)}) = ${a*b} × ${pw(10,'?')}. Find the index.`,m+n,`Multiply the numbers (${a} × ${b} = ${a*b}) and add the indices: ${m} + ${n} = ${m+n}.`,{R:T=>`${a*b} × ${pw(10,T)}`});},
  S5(){return solveK('S5',false);},
  S6(){return solveK('S6',true);},
  G8(){const b=pick([2,3,5]),k=R(1,3),n=R(2,4),a=exp(b,k);return Q({k:'G8',proc:[['Same base',mstep(`${a} = ${pw(b,k)}`,`write ${a} as a power of ${b}`)],['Visualise',mstep(dsH({op:'pow',b,m:k,n}),'a power of a power → groups of groups: multiply')],['Convert',mstep(`${lg(b,a+'<sup>'+n+'</sup>')} <b>⇄</b> ${pw(b,k*n)}`,'log form ⇄ index form')]],q:`Work out ${lg(b,a+'<sup>'+n+'</sup>')}.`,ans:k*n,forms:[
