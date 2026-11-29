@@ -550,3 +550,12 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .ck:active{transform:translateY(2px);box-shadow:none}.ck.fn{background:#0b7285;color:#fff;font-size:14px;box-shadow:0 3px 0 #08525f}.ck.op{background:#7048e8;color:#fff;box-shadow:0 3px 0 #4c2fa8}.ck.op.on{background:#ffd43b;color:#212529;box-shadow:0 3px 0 #c9a100}
 .ck.go{background:#2f9e44;color:#fff;font-size:16px;box-shadow:0 3px 0 #1e6b2d}.ck.w2{grid-column:span 2}.ck.w4{grid-column:span 4}
 .calc{padding-top:34px!important}.calc .tutx{top:6px;right:8px}
+/* calculator pad: always fits a short phone screen, and scrolls if it still cannot */
+.overlay.solpop{align-items:flex-start;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:max(8px,env(safe-area-inset-top)) 8px 16px}
+.overlay.solpop .calc{margin:auto;max-height:none}
+.calc .ckg{gap:clamp(4px,1vh,7px)}
+.calc .ck{padding:clamp(6px,1.6vh,12px) 4px;font-size:clamp(17px,3vh,21px)}
+.calc .ck.fn{font-size:clamp(12px,1.9vh,14px)}
+.calc .cd{margin:2px 0 clamp(4px,1vh,10px);padding:6px 12px 4px}
+.calc .cd-main{font-size:clamp(20px,3.6vh,28px)}
+@media (max-height:640px){.calc{padding:30px 10px 10px!important}.calc .cd-prompt{font-size:11px}}
