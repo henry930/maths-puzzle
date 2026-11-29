@@ -559,3 +559,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .calc .cd{margin:2px 0 clamp(4px,1vh,10px);padding:6px 12px 4px}
 .calc .cd-main{font-size:clamp(20px,3.6vh,28px)}
 @media (max-height:640px){.calc{padding:30px 10px 10px!important}.calc .cd-prompt{font-size:11px}}
+/* multi-part answers: one underlined slot per part */
+.ps{display:inline-block;min-width:1.3em;padding:0 8px;margin:0 2px;border-bottom:3px solid #adb5bd;border-radius:6px 6px 0 0}.ps.on{border-color:#7048e8;background:#f3f0ff}
