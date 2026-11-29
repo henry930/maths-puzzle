@@ -488,7 +488,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .px .bf{color:#5f3dc4;margin:0 2px}.px .bf i{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;padding:0;border:0}.px .bf i:first-child{border-bottom:3px solid #5f3dc4;padding-bottom:3px}.px .bf .bi{border-top:0;padding-top:3px}
 
 /* build mode: a second row of operation buttons, and bracket / root groups on the pan */
-.px .sc-base{flex-wrap:wrap;align-content:center}.px .opr{display:flex;gap:6px;width:100%}.px.ops2 .sc-scene{height:262px}.px.ops2 .sc-base{height:98px}.px.ops2 .sc-post{height:186px}
+.px .sc-base{flex-wrap:wrap;align-content:center}.px .opr{display:flex;gap:6px;width:100%}.px.ops2 .sc-scene{height:304px}.px.ops2 .sc-base{height:140px}.px.ops2 .sc-post{height:228px}
 .px .lv.go.op{background:#7048e8;font-size:16px}
 .gp,.gr{display:inline-flex;align-items:center;gap:1px;margin:0 2px}.gp .br{font-size:30px;line-height:1;font-weight:300;color:#5f3dc4}.gp>sup{align-self:flex-start;font-size:.8em;top:0;margin-top:-2px;font-weight:900}
 .gr .rad{font-size:26px;color:#5f3dc4;line-height:1;font-weight:700}.gr .rin{display:inline-flex;align-items:center;gap:2px;border-top:2.5px solid #5f3dc4;padding:2px 3px 0}.gr .rk{align-self:flex-start;font-size:.7em;font-weight:900;color:#5f3dc4}
@@ -527,3 +527,6 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tutb{display:block;margin:8px auto 0;background:#fff;border:2px solid #7c5cff;color:#5f3dc4;border-radius:999px;font-weight:800;padding:7px 16px;cursor:pointer;font-size:14px}
 
 .tut-tabs{display:flex;gap:6px;justify-content:center;margin:2px 0 6px}.tut-tabs button{border:2px solid #0b7285;background:#fff;color:#0b7285;border-radius:14px;padding:4px 10px;font-weight:700;font-size:13px}.tut-tabs button.on{background:#0b7285;color:#fff}
+
+.px .opr.bas{align-items:center}.px .opr.bas .stp{flex:0 0 34px;padding:0}.px .opn{min-width:24px;text-align:center;font-weight:900;font-size:18px;color:#0b7285}.px .el.hint{color:#e8590c;font-size:13px;font-weight:700;margin-top:4px}
+.px .opr.bas .stp{background:#fff!important;color:#0b7285!important;font-size:22px;font-weight:900;line-height:1;box-shadow:none}.px .opn{color:#fff!important}
