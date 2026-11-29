@@ -78,6 +78,15 @@ D.quad={seed:13,steps:[
  {say:"Step two: write the brackets. x plus two, times, x plus three.",cap:'(x + 2)(x + 3)',async do(h){await h.type('2');await h.key('Next');await h.type('3');await h.key('Next');},min:4000},
  {say:"That's the answer! Watch the signs, and good luck!",cap:'Watch the signs!',async do(h){h.hide();await h.wait(1000);},last:1,min:2500}
 ]};
+// ---------- Power Balance  (seed 1 → 2^x = 32)
+D.indices={seed:1,steps:[
+ {say:"Hi there! Welcome to Power Balance. A power is a number multiplied by itself, and the small number up high counts how many times.",cap:"Power = repeated multiplication",async do(h){hl(h,'.ch-vis');await h.wait(2500);},min:3500},
+ {say:"Here, two to the power of a mystery number equals thirty-two. The two sides of the scale must balance.",cap:"2^? on one side, 32 on the other",async do(h){hl(h,'.ch-q');await h.wait(2000);},min:3500},
+ {say:"Let's count. Two times two is four. Times two is eight. Then sixteen. Then thirty-two. That is five twos!",cap:"2 × 2 × 2 × 2 × 2 = 32",async do(h){hl(h,'.ch-vis');await h.wait(2800);},min:4500},
+ {say:"Stuck? Tap Show me how, under any question, for a short animated lesson with a voice guide.",cap:"🎓 Show me how = animated lesson",async do(h){hl(h,'#tutb');await h.wait(1500);},min:3500},
+ {say:"So the missing index is five. Tap the answer box, type five, and press the tick.",cap:"Tap the box · type 5 · press ✓",async do(h){h.unhl();h.hide();await h.tap('#chin');await h.key('5');await h.key('✓');},min:4000},
+ {say:"As you climb the hundred levels, you will meet zero and negative indices, roots, index laws, and logs. Some levels give you a calculator pad, to solve equations step by step. Have fun!",cap:"100 levels: indices → logs",async do(h){h.unhl();h.hide();await h.wait(1000);},last:1,min:5000}
+]};
 window.__DEMOS=D;
 REG.forEach(g=>{if(D[g.id]){g.demo={seed:D[g.id].seed,lv:D[g.id].lv||1};g.anim=mkDemo(g.id,D[g.id].steps);}});
 })();
