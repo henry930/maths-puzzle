@@ -563,3 +563,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .ps{display:inline-block;min-width:1.3em;padding:0 8px;margin:0 2px;border-bottom:3px solid #adb5bd;border-radius:6px 6px 0 0}.ps.on{border-color:#7048e8;background:#f3f0ff}
 
 .sc-pan .qm{display:inline-block;background:#e5dbff;color:#7048e8;border:2px dashed #7048e8;border-radius:6px;padding:0 4px;line-height:1.1;font-style:normal}
+
+.gp.stk{flex-direction:column;align-items:center;gap:3px}.gp.stk .gcp{display:inline-flex;align-items:center;gap:1px}.gp>sup{color:#5f3dc4}

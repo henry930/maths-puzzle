@@ -329,7 +329,7 @@ const stH=(b,st,top)=>{
   const items=(its,side)=>its.map((it,i)=>it==='a'?blockH(b,top,side,i):grpH(b,it)).join('');
   const n=items(st.num,'n'),d=items(st.den,'d');
   return st.den.length?`<span class="fr bf"><i>${n||ONE}</i><i class="bi">${d}</i></span>`:(n||ONE);};
-const grpH=(b,it)=>it.g==='p'?`<span class="gp"><span class="br">(</span>${stH(b,it.inner,false)}<span class="br">)</span><sup>${it.k}</sup></span>`
+const grpH=(b,it)=>it.g==='p'?`<span class="gp stk">${Array.from({length:it.k},()=>`<span class="gcp"><span class="br">(</span>${stH(b,it.inner,false)}<span class="br">)</span></span>`).join('')}</span>`   /* a power of a group is drawn as that many copies of the group, stacked */
   :`<span class="gr">${it.k>2?`<sup class="rk">${it.k}</sup>`:''}<span class="rad">√</span><span class="rin">${stH(b,it.inner,false)}</span></span>`;
 const bq=(k,b,t,s,qt,ex,o)=>Q(Object.assign({k,q:qt,ans:t,start:s,build:b,ex,forms:[{L:()=>(o&&o.L)||pe(b,t),R:()=>'',tl:v=>t-v,blocks:true}]},o||{}));
 const BK=()=>pick(['a','x','y','m','n','2','3','5']);
