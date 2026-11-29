@@ -98,16 +98,37 @@ function openOps(q,api){
                         {h:`…${s.b} to the power of the left side equals what number?`,ph:'',chk:n=>Math.abs(n-s.N)<1e-9*Math.max(1,Math.abs(s.N))?'':'It equals the number inside the log.'}],
     eq:[{h:'The bases match, so the indices are equal. Type the number the right-hand index equals.',ph:'',chk:n=>s.nb&&Math.abs(n-s.ne)<1e-9?'':'Look at the index on the right-hand side.'}]});
   const done=(op,n)=>{close();q.hint='';pushH(q,op,n);if(q.goal&&q.goal(q.sv)){api.set('1');api.submit();return;}api.set(api.buf());};
-  const menu=()=>{ov.innerHTML=`<div class="tutcard solcard"><button class="tutx" id="sx">✕</button><div class="solh">Choose an operation</div><div class="solg">${G.map(([k,l])=>`<button class="lv go" data-k="${k}">${l}</button>`).join('')}</div><div class="solh">Do the same to both sides</div><div class="solg">${B.map(([k,l])=>`<button class="lv go" data-k="${k}">${l}</button>`).join('')}</div></div>`;
-    ov.querySelector('#sx').onclick=close;ov.onclick=e=>{if(e.target===ov)close();};
-    ov.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const k=b.dataset.k,w=sWhy(k,q.sv);if(w&&!STEPS(q.sv)[k]){q.hint=w;close();api.set(api.buf());}else if(!sCan[k](q.sv)&&['log','eq'].includes(k)){q.hint=w;close();api.set(api.buf());}else ask(k,0,[]);});};
-  const ask=(k,i,vals,msg)=>{const st=STEPS(q.sv)[k][i];ov.innerHTML=`<div class="tutcard solcard"><button class="tutx" id="sx">✕</button><div class="solh">${st.h}</div><input id="sin" class="solin" inputmode="decimal" autocomplete="off" placeholder="${st.ph}"><div class="solmsg">${msg||'&nbsp;'}</div><div class="solg"><button class="lv go" id="sback" style="background:#868e96">Back</button><button class="lv go" id="sgo">Do it</button></div></div>`;
-    ov.querySelector('#sx').onclick=close;ov.querySelector('#sback').onclick=menu;const inp=ov.querySelector('#sin');setTimeout(()=>inp.focus(),50);
-    const go=()=>{const p=num(inp.value);if(!p){ask(k,i,vals,'Type a number.');return;}const n=p.v,m=st.chk(n);if(m){ask(k,i,vals,m);return;}
-      const nv=vals.concat(n);if(i+1<STEPS(q.sv)[k].length){ask(k,i+1,nv);return;}
-      const arg=nv[0],why=sWhy(k,q.sv,arg);if(why){ask(k,0,[],why);return;}done(k,['log','eq'].includes(k)?undefined:arg);};
-    ov.querySelector('#sgo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go();};};
-  menu();}
+  /* a calculator: pick an operation key, type its number(s), press = to apply it to both sides */
+  const NAME={sb:'same base',pn:'( )ⁿ',rn:'root',log:'log ⇄ power',eq:'match indices',add:'+',sub:'−',mul:'×',div:'÷'};
+  let op=null,i=0,vals=[],buf='',msg='';
+  const draw=()=>{const sv=q.sv,e=sEq(sv),stp=op?STEPS(sv)[op][i]:null;
+    const shown=op?(['add','sub','mul','div'].includes(op)?`${NAME[op]} ${buf||'?'}`:`${NAME[op]}: ${buf||'?'}`):'choose an operation';
+    const K=(k,l,c)=>`<button class="ck ${c||''}" data-key="${k}">${l}</button>`;
+    ov.innerHTML=`<div class="tutcard solcard calc"><button class="tutx" id="sx">✕</button>
+      <div class="cd"><div class="cd-eq">${e.L} <b>=</b> ${e.R}</div><div class="cd-prompt">${stp?stp.h:'Tap an operation, type a number, then press ='}</div><div class="cd-main">${shown}</div><div class="cd-msg">${msg||'&nbsp;'}</div></div>
+      <div class="ckg">${K('sb','same base','fn')}${K('pn','( )ⁿ','fn')}${K('rn','root','fn')}${K('del','⌫','fn')}
+      ${K('log','log ⇄ power','fn w2')}${K('eq','match indices','fn w2')}
+      ${K('7','7')}${K('8','8')}${K('9','9')}${K('div','÷','op'+(op==='div'?' on':''))}
+      ${K('4','4')}${K('5','5')}${K('6','6')}${K('mul','×','op'+(op==='mul'?' on':''))}
+      ${K('1','1')}${K('2','2')}${K('3','3')}${K('sub','−','op'+(op==='sub'?' on':''))}
+      ${K('neg','±')}${K('0','0')}${K('/','/')}${K('add','+','op'+(op==='add'?' on':''))}
+      ${K('go','= apply to both sides','go w4')}</div></div>`;
+    ov.querySelector('#sx').onclick=close;
+    ov.querySelectorAll('.ck').forEach(b=>b.onclick=()=>key(b.dataset.key));
+    document.querySelectorAll('.cd-main').forEach(m=>{m.classList.toggle('on',!!op);});};
+  const key=k=>{
+    if(NAME[k]){const sv=q.sv;op=k;i=0;vals=[];buf='';msg='';
+      if(['log','eq'].includes(k)&&!sCan[k](sv)){msg=sWhy(k,sv);op=null;}draw();return;}
+    if(k==='del'){buf=buf.slice(0,-1);msg='';draw();return;}
+    if(k==='neg'){if(!op){msg='Choose an operation first.';draw();return;}buf=buf.startsWith('-')?buf.slice(1):'-'+buf;draw();return;}
+    if(/^[0-9/]$/.test(k)){if(!op){msg='Choose an operation first.';draw();return;}if(buf.length<7)buf+=k;msg='';draw();return;}
+    if(k==='go'){if(!op){msg='Choose an operation first.';draw();return;}
+      const p=num(buf);if(!p){msg='Type a number first.';draw();return;}const st=STEPS(q.sv)[op][i],m=st.chk(p.v);if(m){msg=m;draw();return;}
+      vals.push(p.v);buf='';
+      if(i+1<STEPS(q.sv)[op].length){i++;msg='';draw();return;}
+      const arg=vals[0],why=sWhy(op,q.sv,arg);if(why){msg=why;vals=[];i=0;draw();return;}
+      done(op,['log','eq'].includes(op)?undefined:arg);}};
+  ov.onclick=e=>{if(e.target===ov)close();};draw();}
 function Q(o){
   const q={k:o.k,q:o.q,ans:o.ans,ex:o.ex,forms:o.forms,form:0,start:o.start,build:o.build,hist:[],nopad:!!o.build||!!o.goal,goal:o.goal||null,qf:o.qf||null,hint:'',proc:o.proc||null,ms:0,solve:!!o.solve,shist:[]};
   if(o.solve){q.sv=Object.assign({form:'pow',a:1,k:0,nb:null,ne:null},o.solve);q.eq0=sEq(q.sv);}
