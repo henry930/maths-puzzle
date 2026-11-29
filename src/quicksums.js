@@ -265,10 +265,12 @@ const qmeta=lv=>{const L=LV[lv-1];return{tags:[...L.t].sort(),sometimes:[],types
 window.__qs={LV,TAG,puzSheet,ADD,SUB,MUL,DIV,fnv,numClips,speech,textsOf,nw};
 
 /* ---------- the teaching voice: recorded phrases (audio/quicksums/<hash>.mp3), played back to back with the Web Audio API ---------- */
-const AUC=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);let AUX=null;const ABUF={};
-function audioOn(){if(!AUC)return false;if(!AUX)AUX=new AUC();if(AUX.state==='suspended'&&AUX.resume)AUX.resume();return true;}
+const ABUF={};let AEL=null;
+const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
+function audioOn(){try{if(!AEL){AEL=new Audio();AEL.preload='auto';}AEL.src=SIL;const pr=AEL.play();if(pr&&pr.catch)pr.catch(()=>{});return true;}catch(e){return false;}}   /* unlock inside the click */
 async function loadClip(t){const id=fnv(t);if(ABUF[id])return ABUF[id];if(typeof QSA==='undefined'||!QSA.has(id))throw new Error('no clip: '+t);
- const r=await fetch(ROOT+'audio/quicksums/'+id+'.mp3');if(!r.ok)throw new Error('fetch '+t);ABUF[id]=await AUX.decodeAudioData(await r.arrayBuffer());return ABUF[id];}
+ const r=await fetch(ROOT+'audio/quicksums/'+id+'.mp3');if(!r.ok)throw new Error('fetch '+t);ABUF[id]=URL.createObjectURL(await r.blob());return ABUF[id];}
+function playClip(t,H){return new Promise(res=>{const e=AEL;e.onended=()=>res(true);e.onerror=()=>res(false);e.src=ABUF[fnv(t)];const pr=e.play();if(pr&&pr.catch)pr.catch(()=>res(false));});}
 const plainSpeech=toks=>toks.map(t=>t==='|'?'.':String(t)).join(' ');
 
 REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Arithmetic',qmeta,
@@ -297,7 +299,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
   const draw=()=>render($q('#qsg'),val,cur,true,bad);
   /* 🎬 How to do: the current question is solved step by step by a recorded voice — no text on screen */
   let how=null;
-  function closeHow(){if(how){how.tok=-1;try{how.src&&how.src.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(AUX&&AUX.state==='suspended'&&AUX.resume)AUX.resume();how.o.remove();how=null;}}
+  function closeHow(){if(how){how.tok=-1;try{AEL&&AEL.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}how.o.remove();how=null;}}
   ctx.cleanups.push(closeHow);
   function showHow(){
     if(done)return;closeHow();slips++;
@@ -315,13 +317,13 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
       for(const x of speech(toks)){
         if(H.tok!==my){spk(false);return false;}
         if(x.p){if(!await wait(x.p,my)){spk(false);return false;}continue;}
-        await new Promise(res=>{const src=AUX.createBufferSource();src.buffer=ABUF[fnv(x.t)];src.connect(AUX.destination);H.src=src;src.onended=res;src.start();});
+        if(!await playClip(x.t,H)&&H.tok===my){H.tts=true;return say(toks,my);}
         if(!await wait(x.g,my)){spk(false);return false;}
       }
       spk(false);return true;
     }
     async function play(){
-      const my=++H.tok;try{H.src&&H.src.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}
+      const my=++H.tok;try{AEL&&AEL.pause();}catch(e){}try{speechSynthesis.cancel();}catch(e){}
       let V={};render(g,V,null,false);
       if(!H.tts){try{await Promise.all([...textsOf(sh)].map(loadClip));}catch(e){H.tts=true;}}
       if(H.tok!==my)return;
@@ -332,8 +334,8 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
         if(!await say(c.v&&c.v[1],my)||!await wait(450,my))return;}
       render(g,V,null,false);await say(['well done'],my);
     }
-    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';if(AUX&&!H.tts){if(H.paused)AUX.suspend();else AUX.resume();}else if(H.tts){try{H.paused?speechSynthesis.pause():speechSynthesis.resume();}catch(er){}}};
-    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';if(AUX&&AUX.state==='suspended')AUX.resume();play();};
+    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';if(!H.tts&&AEL){if(H.paused)AEL.pause();else AEL.play();}else if(H.tts){try{H.paused?speechSynthesis.pause():speechSynthesis.resume();}catch(er){}}};
+    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';play();};
     o.querySelector('#qsx').onclick=closeHow;
     play();
   }
