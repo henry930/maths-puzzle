@@ -578,8 +578,9 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .qs-c.in.act{border-color:#7048e8;box-shadow:0 0 0 3px #d0bfff;background:#f3f0ff}
 .qs-c.in.ok{border-color:#2eaa5e;background:#ebfbee;color:#1f7d42;cursor:default}
 .qs-c.in.bad{border-color:#e5484d;background:#fff0f0;color:#e5484d;animation:qsshake .35s}
-.qs-c.cy{font-size:15px;border:1.5px dashed #adb5bd;border-radius:6px;margin:6px 8px 2px;color:#868e96;cursor:pointer}
-.qs-c.cy.act{border-color:#7048e8;background:#f3f0ff}.qs-c.cy.ok{border-style:solid;border-color:#2eaa5e;color:#1f7d42}.qs-c.cy.bad{border-color:#e5484d;color:#e5484d;background:#fff0f0}
+/* carry reminder: a small number above the next column */
+.qs-c.cy{font-size:17px;font-weight:900;color:#e8590c;align-items:flex-end;padding-bottom:1px;animation:qspop .4s}
+@keyframes qspop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.4)}100%{transform:scale(1);opacity:1}}
 @keyframes qsshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .qs .msg{min-height:44px;font-size:15px}
 .qs-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:6px auto}

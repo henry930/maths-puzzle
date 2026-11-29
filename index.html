@@ -580,8 +580,9 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .qs-c.in.act{border-color:#7048e8;box-shadow:0 0 0 3px #d0bfff;background:#f3f0ff}
 .qs-c.in.ok{border-color:#2eaa5e;background:#ebfbee;color:#1f7d42;cursor:default}
 .qs-c.in.bad{border-color:#e5484d;background:#fff0f0;color:#e5484d;animation:qsshake .35s}
-.qs-c.cy{font-size:15px;border:1.5px dashed #adb5bd;border-radius:6px;margin:6px 8px 2px;color:#868e96;cursor:pointer}
-.qs-c.cy.act{border-color:#7048e8;background:#f3f0ff}.qs-c.cy.ok{border-style:solid;border-color:#2eaa5e;color:#1f7d42}.qs-c.cy.bad{border-color:#e5484d;color:#e5484d;background:#fff0f0}
+/* carry reminder: a small number above the next column */
+.qs-c.cy{font-size:17px;font-weight:900;color:#e8590c;align-items:flex-end;padding-bottom:1px;animation:qspop .4s}
+@keyframes qspop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.4)}100%{transform:scale(1);opacity:1}}
 @keyframes qsshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
 .qs .msg{min-height:44px;font-size:15px}
 .qs-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:6px auto}
@@ -4337,25 +4338,28 @@ Sheet.prototype.fx=function(r,c,txt,cls){this.cells.push({k:'fx',r,c,txt:String(
 Sheet.prototype.rule=function(r){for(let c=1;c<=this.cols;c++)this.fx(r,c,'','rule');};
 /* an input box. opt.opt = optional (not needed to finish), opt.ans = part of the final answer */
 Sheet.prototype.box=function(r,c,exp,h1,h2,lab,opt){opt=opt||{};const id='c'+this.cells.length;
- this.cells.push({k:opt.opt?'cy':'in',id,r,c,exp:String(exp),h1,h2,lab});if(!opt.opt)this.order.push(id);if(opt.ans)this.ans=String(exp)+this.ans;return id;};
+ this.cells.push({k:'in',id,r,c,exp:String(exp),h1,h2,lab});this.order.push(id);if(opt.ans)this.ans=String(exp)+this.ans;return id;};
+/* a small carry reminder: appears above the next digit once the digit `from` has been filled in correctly */
+Sheet.prototype.cy=function(r,c,exp,from){if(+exp>0)this.cells.push({k:'cy',r,c,exp:String(exp),from});};
 const num=(n,j)=>n==null?'':n;
 
 /* ---------- addition ---------- */
 function addSheet(a,b){
  const S=a+b,n=str(S).length,cols=n+1,gc=j=>cols-j,la=str(a).length,lb=str(b).length;
- const sh=new Sheet(`${a} + ${b}`,'Add column by column, starting at the ones (right-hand side). The small dashed boxes are for carrying — you may use them.',cols,[34,46,46,10,46]);
+ const sh=new Sheet(`${a} + ${b}`,'Add column by column, starting at the ones (right-hand side). When you carry, a small number shows above the next column — remember to add it!',cols,[26,46,46,10,46]);
  const inf=[];let c=0;
  for(let j=0;j<n;j++){const x=dR(a,j),y=dR(b,j),s=x+y+c;inf.push({x,y,cin:c,s,hx:j<la,hy:j<lb});c=s>=10?1:0;}
  const parts=m=>[m.hx?m.x:null,m.hy?m.y:null,m.cin?m.cin:null].filter(v=>v!=null);
- for(let j=1;j<n;j++){const p=inf[j-1];sh.box(1,gc(j),inf[j].cin,`Add up the ${NM[j-1]} column first. If it makes 10 or more, carry 1 to this column.`,`${parts(p).join(' + ')} = ${p.s}${p.s>=10?', so carry 1 here.':', so there is nothing to carry.'}`,'carry',{opt:1});}
  for(let j=0;j<n;j++)sh.fx(2,gc(j),j<la?dR(a,j):'');
  for(let j=0;j<n;j++)sh.fx(3,gc(j),j<lb?dR(b,j):'');
  sh.fx(3,1,'+','op');sh.rule(4);
+ const ids=[];
  for(let j=0;j<n;j++){const m=inf[j],t=parts(m);let h1,h2;
   if(!m.hx&&!m.hy){h1=`The carry ${m.cin} comes straight down.`;h2=`Write ${m.s}.`;}
   else if(t.length===1){h1=`${NM[j]} column: nothing to add — just bring the ${t[0]} down.`;h2=`Write ${m.s}.`;}
   else{h1=`${NM[j]} column: add ${[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null).join(' + ')}${m.cin?` and the carry ${m.cin}`:''}.`;h2=`${t.join(' + ')} = ${m.s}. Write ${m.s%10}${m.s>=10?` and carry 1 to the next column`:''}.`;}
-  sh.box(5,gc(j),m.s%10,h1,h2,NM[j]+' digit',{ans:1});}
+  ids.push(sh.box(5,gc(j),m.s%10,h1,h2,NM[j]+' digit',{ans:1}));}
+ for(let j=1;j<n;j++)sh.cy(1,gc(j),inf[j].cin,ids[j-1]);
  return sh;
 }
 
@@ -4384,31 +4388,35 @@ const mulH=(m,nm)=>m.lead?[`The carry ${m.cin} comes straight down.`,`Write ${m.
 
 function mulSheet(a,b){                                           /* 2-digit × 1-digit */
  const P=a*b,n=str(P).length,cols=n+1,gc=j=>cols-j,la=str(a).length;
- const sh=new Sheet(`${a} × ${b}`,'Multiply each digit by '+b+', starting at the ones (right-hand side). The small dashed boxes are for carrying — you may use them.',cols,[34,46,46,10,46]);
+ const sh=new Sheet(`${a} × ${b}`,'Multiply each digit by '+b+', starting at the ones (right-hand side). When you carry, a small number shows above the next column — remember to add it!',cols,[26,46,46,10,46]);
  const inf=mulInfo(a,b);
- for(let j=1;j<n;j++){const p=inf[j-1];sh.box(1,gc(j),p.cout,`Work out the ${NM[j-1]} column first. If the answer is 10 or more, carry the tens digit here.`,`${p.x} × ${b}${p.cin?` + ${p.cin}`:''} = ${p.p}${p.cout?`, so carry ${p.cout}.`:', so there is nothing to carry.'}`,'carry',{opt:1});}
  for(let j=0;j<la;j++)sh.fx(2,gc(j),dR(a,j));
  sh.fx(3,gc(0),b);sh.fx(3,1,'×','op');sh.rule(4);
- for(let j=0;j<n;j++){const h=mulH(inf[j],NM[j]);sh.box(5,gc(j),inf[j].dg,h[0],h[1],NM[j]+' digit',{ans:1});}
+ const ids=[];
+ for(let j=0;j<n;j++){const h=mulH(inf[j],NM[j]);ids.push(sh.box(5,gc(j),inf[j].dg,h[0],h[1],NM[j]+' digit',{ans:1}));}
+ for(let j=1;j<n;j++)sh.cy(1,gc(j),inf[j-1].cout,ids[j-1]);
  return sh;
 }
 
 function mul2Sheet(a,b){                                         /* 2-digit × 2-digit, two partial rows */
  const b0=b%10,b1=Math.floor(b/10),p1=a*b0,p2=a*b1,T=a*b,n=str(T).length,cols=n+1,gc=j=>cols-j,la=str(a).length;
- const sh=new Sheet(`${a} × ${b}`,`Multiply ${a} by the ones digit (${b0}) first. Then multiply by the tens digit (${b1}) — the 0 is already written for you. Finally add the two rows.`,cols,[46,46,10,46,46,10,46]);
+ const sh=new Sheet(`${a} × ${b}`,`Multiply ${a} by the ones digit (${b0}) first. Then multiply by the tens digit (${b1}) — the 0 is already written for you. Finally add the two rows. A small number shows when you need to carry.`,cols,[46,46,10,24,46,24,46,10,24,46]);
  for(let j=0;j<la;j++)sh.fx(1,gc(j),dR(a,j));
  sh.fx(2,gc(1),b1);sh.fx(2,gc(0),b0);sh.fx(2,1,'×','op');sh.rule(3);
- const m1=mulInfo(a,b0),m2=mulInfo(a,b1);
- m1.forEach((m,j)=>{const h=mulH(m,NM[j]);sh.box(4,gc(j),m.dg,'Row 1 (× '+b0+'). '+h[0],h[1],'row 1 digit');});
- sh.fx(5,gc(0),0,'dim');sh.fx(5,1,'+','op');
- m2.forEach((m,j)=>{const h=mulH(m,NM[j]);sh.box(5,gc(j+1),m.dg,'Row 2 (× '+b1+' tens). '+h[0],h[1],'row 2 digit');});
- sh.rule(6);
- let c=0;
- for(let j=0;j<n;j++){const u=j<str(p1).length?dR(p1,j):null,v=j>=1&&j<=str(p2).length?dR(p2,j-1):null,t=[u,v].filter(x=>x!=null),s=t.reduce((x,y)=>x+y,0)+c,cin=c;c=s>=10?1:0;
+ const m1=mulInfo(a,b0),m2=mulInfo(a,b1),i1=[],i2=[],i3=[];
+ m1.forEach((m,j)=>{const h=mulH(m,NM[j]);i1.push(sh.box(5,gc(j),m.dg,'Row 1 (× '+b0+'). '+h[0],h[1],'row 1 digit'));});
+ for(let j=1;j<m1.length;j++)sh.cy(4,gc(j),m1[j-1].cout,i1[j-1]);
+ sh.fx(7,gc(0),0,'dim');sh.fx(7,1,'+','op');
+ m2.forEach((m,j)=>{const h=mulH(m,NM[j]);i2.push(sh.box(7,gc(j+1),m.dg,'Row 2 (× '+b1+' tens). '+h[0],h[1],'row 2 digit'));});
+ for(let j=1;j<m2.length;j++)sh.cy(6,gc(j+1),m2[j-1].cout,i2[j-1]);
+ sh.rule(8);
+ let c=0;const cs=[];
+ for(let j=0;j<n;j++){const u=j<str(p1).length?dR(p1,j):null,v=j>=1&&j<=str(p2).length?dR(p2,j-1):null,t=[u,v].filter(x=>x!=null),s=t.reduce((x,y)=>x+y,0)+c,cin=c;c=s>=10?1:0;cs.push(c);
   let h1,h2;
   if(!t.length){h1=`The carry ${cin} comes straight down.`;h2=`Write ${s}.`;}
   else{h1=`${NM[j]} column: add the digits of the two rows${cin?` and the carry ${cin}`:''}.`;h2=`${t.concat(cin?[cin]:[]).join(' + ')} = ${s}. Write ${s%10}${s>=10?' and carry 1 to the next column':''}.`;}
-  sh.box(7,gc(j),s%10,h1,h2,NM[j]+' digit',{ans:1});}
+  i3.push(sh.box(10,gc(j),s%10,h1,h2,NM[j]+' digit',{ans:1}));}
+ for(let j=1;j<n;j++)sh.cy(9,gc(j),cs[j-1],i3[j-1]);
  return sh;
 }
 
@@ -4467,7 +4475,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
  desc:'Column (直式) sums on paper-style grids. Add, subtract and multiply numbers up to 2 digits, then long division of a 3-digit number. Type every digit — a wrong digit gets a hint.',
  skills:['column addition','column subtraction','column multiplication','long division','mental arithmetic'],
  levels:LV.map(l=>l.n),
- how:'Fill every box using the number pad — the glowing box is the one you are on. A wrong digit shows a hint (try again and you get the full working). Dashed boxes are optional carries. 💡 gives a hint any time.',
+ how:'Fill every box using the number pad — the glowing box is the one you are on. A wrong digit shows a hint (try again and you get the full working). When you need to carry, a small orange number pops up above the next column — don’t forget to add it! 💡 gives a hint any time.',
  art:'<div class="minibal sm">🧮<br>＋−×÷</div>',
  mount(root,lv,ctx){
   const L=LV[lv-1];let sh,val,cur,wr,hl,slips,done,bad;
@@ -4480,6 +4488,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
     g.innerHTML=sh.cells.map(c=>{
       const pos=`style="grid-row:${c.r};grid-column:${c.c}"`;
       if(c.k==='fx')return `<div class="qs-c qf ${c.cls}" ${pos}>${c.txt}</div>`;
+      if(c.k==='cy')return val[c.from]!=null?`<div class="qs-c cy" ${pos}>${c.exp}</div>`:'';
       const ok=val[c.id]!=null,b=bad&&bad.id===c.id;
       return `<div class="qs-c ${c.k} ${ok?'ok':''} ${b?'bad':''} ${c.id===cur&&!ok?'act':''}" data-id="${c.id}" ${pos}>${ok?val[c.id]:b?bad.k:''}</div>`;}).join('');
     g.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{if(done)return;const id=e.dataset.id;if(val[id]==null){cur=id;draw();}});
@@ -4498,7 +4507,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
   function press(k){
     if(done||!cur||val[cur]!=null||bad)return;
     const c=cell(cur);
-    if(k===c.exp){val[cur]=k;msg('✅');if(c.k==='cy'){cur=firstOpen()||cur;draw();if(!firstOpen())finish();}else advance();return;}
+    if(k===c.exp){val[cur]=k;msg('✅');advance();return;}
     wr[cur]=(wr[cur]||0)+1;slips++;
     ctx.log('wrong',{typed:k,expect:c.exp,cell:c.lab,err:'wrong_digit'});
     bad={id:cur,k};draw();
