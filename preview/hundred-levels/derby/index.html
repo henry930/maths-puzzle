@@ -3304,7 +3304,7 @@ function factAnim(box,api){
       try{const a=AU;curA=a;
         const fallback=why=>{if(done)return;dbg('clip '+idx+' failed ('+why+') -> browser voice');stopAudio();speak(text,onDone,null);};
         a.onended=()=>{dbg('clip '+idx+' ended');fin();};a.onerror=()=>fallback('load error');
-        a.src=(window.PZ_AUDIO&&window.PZ_AUDIO[idx])||('/maths-puzzle/audio/factorise/'+idx+'.mp3');a.currentTime=0;a.volume=1;a.muted=false;
+        a.src=(window.PZ_AUDIO&&window.PZ_AUDIO[idx])||(ROOT+'audio/factorise/'+idx+'.mp3');a.currentTime=0;a.volume=1;a.muted=false;
         const pr=a.play();dbg('clip '+idx+' play()');
         if(pr&&pr.catch)pr.catch(err=>{dbg('play blocked: '+(err&&err.name));if(err&&err.name==='NotAllowedError'){blocked=true;fin();}else fallback(err&&err.name);});
         at(Math.max(9000,text.length*200),fin);return;
@@ -3936,7 +3936,7 @@ function mkDemo(id,STEPS){
     if(idx!=null&&AU){try{const a=AU;curA=a;
       const fb=()=>{if(done)return;stopAudio();speak(text,onDone,null);};
       a.onended=()=>fin();a.onerror=fb;
-      a.src='/maths-puzzle/audio/'+id+'/'+idx+'.mp3';a.currentTime=0;a.volume=1;a.muted=false;
+      a.src=ROOT+'audio/'+id+'/'+idx+'.mp3';a.currentTime=0;a.volume=1;a.muted=false;
       const pr=a.play();
       if(pr&&pr.catch)pr.catch(err=>{if(err&&err.name==='NotAllowedError'){blocked=true;fin();}else fb();});
       at(Math.max(9000,text.length*200),fin);return;}catch(e){}}
