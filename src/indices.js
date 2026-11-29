@@ -236,6 +236,7 @@ function idx(b,e,Nh,first,o){
   return Q(Object.assign({forms:first==='log'?[lF,iF]:[iF,lF],proc},o));
 }
 const valQ=(X,Lh,o,dis)=>Q(Object.assign({forms:[{dis,L:()=>Lh,R:T=>T,tl:v=>v>0?log2(X/v):8}]},o));
+const nq=(k,expr,qt,ans,ex)=>Q({k,q:qt,ans,forms:[{L:()=>expr,R:T=>T,tl:v=>Math.max(-8,Math.min(8,ans>0&&v>0?log2(ans/v):ans-v))}],ex});
 const BASES=[2,3,4,5,10];
 const exp=(b,n)=>Math.pow(b,n);
 const ladder=(b,from,to,last)=>{const a=[];for(let e=from;e>=to;e--){const v=Math.pow(b,e);a.push(`<span class="lp">${pw(b,e<0?'−'+(-e):e)} = ${e===to&&last?'<b>?</b>':H(v)}</span>`);if(e>to)a.push(`<span class="lp d">÷${b}</span>`);}return a.join('');};
@@ -494,6 +495,100 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
    {q:`In ${bv(c)}<sup>${pn}/${q}</sup>, the denominator ${q} means which root?`,opts:chs(q===2?'square root':'cube root',['square root','cube root','fourth root','no root'].filter(x=>x!==(q===2?'square root':'cube root'))),line:`denominator ${q}: take the ${q===2?'square':'cube'} root`,hint:'The denominator is the root number.'},
    {q:`…and the numerator ${pn} means what?`,opts:chs(`raise to the power ${pn}`,[`add ${pn}`,`multiply by ${pn}`,`take the ${pn}th root`]),line:`numerator ${pn}: raise to the power ${pn}`,hint:'The numerator is the power.'}],
    `${bv(c)}<sup>${pn}/${q}</sup> means: take the ${q===2?'square':'cube'} root, then raise to the power ${pn}.`);},
+
+ /* ===== GCSE bank: powers, algebraic indices, index equations, logs, real-life powers ===== */
+ P1(){const cube=R(0,3)===0,n=cube?R(2,6):R(2,15),X=cube?n*n*n:n*n;return nq('P1',pw(n,cube?3:2),`Work out ${pw(n,cube?3:2)}.`,X,`${n} ${cube?'× '+n+' × '+n:'× '+n} = ${X}.`);},
+ P2(){const n=R(2,6),X=exp(10,n);return nq('P2',pw(10,n),`Work out ${pw(10,n)}.`,X,`${pw(10,n)} is 1 followed by ${n} zeros: ${X}.`);},
+ P3(){const t=R(0,5),a=R(2,9),b=R(2,5),c=R(2,4);let L,X,w;
+  if(t===0){L=`${a} + ${pw(b,2)}`;X=a+b*b;w=`${b}² = ${b*b} first, then add ${a}`;}
+  else if(t===1){L=`${a} × ${pw(b,2)}`;X=a*b*b;w=`powers first: ${b}² = ${b*b}, then × ${a}`;}
+  else if(t===2){L=`${pw(a+b,2)}`.replace(/^/,'(')+'';L=`(${a} + ${b})<sup>2</sup>`;X=(a+b)*(a+b);w=`brackets first: ${a} + ${b} = ${a+b}, then square it`;}
+  else if(t===3){const A=R(4,9),B=R(2,3);L=`${pw(A,2)} − ${pw(B,3)}`;X=A*A-B*B*B;w=`${A*A} − ${B*B*B}`;}
+  else if(t===4){L=`${pw(a,2)} + ${pw(b,2)}`;X=a*a+b*b;w=`${a*a} + ${b*b}`;}
+  else{L=`${pw(c,3)} × ${b}`;X=c*c*c*b;w=`${c*c*c} × ${b}`;}
+  return nq('P3',L,`Work out ${L}.`,X,`Do the power before the rest (BIDMAS): ${w} = ${X}.`);},
+ P4(){const cube=R(0,2)===0,n=cube?R(2,10):R(4,15),X=n,Lh=cube?`<span class="rt"><sup>3</sup>√${n*n*n}</span>`:`√${n*n}`;
+  return nq('P4',Lh,`Work out ${Lh}.`,X,`${n}${cube?'× '+n+' × '+n+' = '+n*n*n:' × '+n+' = '+n*n}, so the ${cube?'cube':'square'} root is ${n}.`);},
+ P5(){const c=pick([[2,3],[2,5],[3,4],[2,6],[3,5],[4,3],[5,2],[2,7],[3,2],[4,2]]),[a,b]=c,X=Math.pow(a,b)-Math.pow(b,a);
+  return nq('P5',`${pw(a,b)} − ${pw(b,a)}`,`Work out ${pw(a,b)} − ${pw(b,a)}.`,X,`${pw(a,b)} = ${Math.pow(a,b)} and ${pw(b,a)} = ${Math.pow(b,a)}. The difference is ${X}.`);},
+ P7(){const t=R(0,3),n=R(2,5);let L,X,w;
+  if(t===0){const m=pick([3,5]);L=`(−${n})<sup>${m}</sup>`;X=-Math.pow(n,m);w=`an odd number of negatives gives a negative`;}
+  else if(t===1){const m=pick([2,4]);L=`(−${n})<sup>${m}</sup>`;X=Math.pow(n,m);w=`an even number of negatives gives a positive`;}
+  else if(t===2){L=`−${n}<sup>2</sup>`;X=-n*n;w=`the power only acts on ${n}, then the minus: −(${n*n})`;}
+  else{L=`(−${n})<sup>2</sup>`;X=n*n;w=`the bracket squares the minus too`;}
+  return nq('P7',L,`Work out ${L}.`,X,`${w}: ${X}.`);},
+ P9(){const a=R(1,4),b=R(1,3),c=R(0,1),N=exp(2,a)*exp(3,b)*(c?5:1),which=R(0,1),ans=which?b:a;
+  const L=`${N} = ${which?pw(2,a):pw(2,'?')} × ${which?pw(3,'?'):pw(3,b)}${c?' × 5':''}`;
+  return nq('P9',`${N}`,`${L}. Find the missing index.`,ans,`${N} = ${pw(2,a)} × ${pw(3,b)}${c?' × 5':''}, so the missing index is ${ans}.`);},
+ Z4(){const t=R(0,4),a=R(2,9),b=R(2,9),c=R(2,6);let L,X,w;
+  if(t===0){L=`${pw(a,0)} + ${pw(b,0)}`;X=2;w='anything to the power 0 is 1';}
+  else if(t===1){L=`${c} × ${pw(a,0)}`;X=c;w=`${a}⁰ = 1`;}
+  else if(t===2){L=`${pw(a,0)} + ${pw(c,2)}`;X=1+c*c;w=`1 + ${c*c}`;}
+  else if(t===3){L=`${c}<var>x</var><sup>0</sup>`;X=c;w='x⁰ = 1, so only the coefficient is left';}
+  else{L=`(${c}<var>a</var>)<sup>0</sup> + ${pw(b,0)}`;X=2;w='each bracket or power with index 0 is 1';}
+  return nq('Z4',L,`Work out ${L}.`,X,`${w}: ${X}.`);},
+ N6(){const c=pick([[1,2],[2,3],[3,4],[2,5],[1,3],[3,5],[1,4]]),[a,b]=c,n=pick([2,2,3]),X=Math.pow(b,n)/Math.pow(a,n),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+  return nq('N6',`(${F})<sup>−${n}</sup>`,`Work out (${F})<sup>−${n}</sup>. Give a number or a fraction.`,X,`Flip the fraction, then use the positive index: (${b}/${a})<sup>${n}</sup> = ${H(X)}.`);},
+ N9(){const n=R(1,5),dec=n===1?'0.1':'0.'+'0'.repeat(n-1)+'1';return nq('N9',dec,`${dec} = ${pw(10,'?')}. Find the index.`,-n,`${dec} = 1/${exp(10,n)} = ${pw(10,'−'+n)}.`);},
+ F7(){const c=pick([['√<var>x</var>',0.5,'The square root is the power 1/2.'],['<span class="rt"><sup>3</sup>√<var>x</var></span>',1/3,'The cube root is the power 1/3.'],['<span class="fr"><i>1</i><i>√<var>x</var></i></span>',-0.5,'1 over the square root: power −1/2.'],['<var>x</var>√<var>x</var>',1.5,'x × x^(1/2): add the indices, 1 + 1/2 = 3/2.'],['<span class="fr"><i>1</i><i><span class="rt"><sup>3</sup>√<var>x</var></span></i></span>',-1/3,'1 over the cube root: power −1/3.']]),[Lh,X,w]=c;
+  return nq('F7',Lh,`${Lh} = ${pw('x','?')}. Find the index (a fraction is fine).`,X,`${w} So the index is ${H(X)}.`);},
+ F9(){const c=pick([[4,9,2,1],[9,16,2,1],[25,36,2,1],[1,8,3,1],[27,8,3,1],[8,27,3,1],[16,81,4,1],[4,9,2,-1],[9,25,2,-1],[1,4,2,-1],[8,27,3,-1],[27,64,3,-1]]),[a,b,q,sg]=c,r=(x,y)=>Math.round(Math.pow(x,1/y)),X=sg>0?r(a,q)/r(b,q):r(b,q)/r(a,q),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
+  return nq('F9',`(${F})<sup>${sg<0?'−':''}1/${q}</sup>`,`Work out (${F})<sup>${sg<0?'−':''}1/${q}</sup>. Give a fraction.`,X,`${q===2?'Square':'Cube'} root of the top and bottom${sg<0?', then flip':''}: ${H(X)}.`);},
+ F10(){const q=pick([2,3]),pp=R(1,3),t=R(1,3),n=q*t,X=pp*t;return nq('F10',`(${pw('x',frH(pp+'/'+q))})<sup>${n}</sup>`,`(${pw('x',frH(pp+'/'+q))})<sup>${n}</sup> = ${pw('x','?')}. Find the index.`,X,`Multiply the indices: ${pp}/${q} × ${n} = ${X}.`);},
+ F11(){const q=pick([2,3,4]),a=R(1,5),b=R(1,5),X=(a+b)/q;return nq('F11',`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))}`,`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))} = ${pw('x','?')}. Find the index.`,X,`Add the indices: ${a}/${q} + ${b}/${q} = ${H(X)}.`);},
+ F12(){const q=pick([2,3]),k=R(2,6),m=q*k,Lh=q===2?`√(${pw('a',m)})`:`<span class="rt"><sup>3</sup>√</span>(${pw('a',m)})`;
+  return nq('F12',Lh,`${Lh} = ${pw('a','?')}. Find the index.`,k,`The ${q===2?'square':'cube'} root halves/thirds the index: ${m} ÷ ${q} = ${k}.`);},
+ A1(){const c1=R(2,6),c2=R(2,6),m=R(2,6),n=R(2,6),v=pick(['x','y','a','t']);return nq('A1',`${c1}${pw(v,m)} × ${c2}${pw(v,n)}`,`${c1}${pw(v,m)} × ${c2}${pw(v,n)} = ?${pw(v,m+n)}. Find the coefficient.`,c1*c2,`Multiply the numbers: ${c1} × ${c2} = ${c1*c2}. (Add the indices: ${m} + ${n} = ${m+n}.)`);},
+ A2(){const c1=R(2,6),c2=R(2,6),m=R(2,6),n=R(2,6),v=pick(['x','y','a','t']);return nq('A2',`${c1}${pw(v,m)} × ${c2}${pw(v,n)}`,`${c1}${pw(v,m)} × ${c2}${pw(v,n)} = ${c1*c2}${pw(v,'?')}. Find the index.`,m+n,`Add the indices: ${m} + ${n} = ${m+n}.`);},
+ A3(){const c2=R(2,5),r=R(2,5),n=R(2,5),m=n+R(1,5),v=pick(['x','y','a','t']);return nq('A3',`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)}`,`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)} = ?${pw(v,m-n)}. Find the coefficient.`,r,`Divide the numbers: ${c2*r} ÷ ${c2} = ${r}. (Subtract the indices: ${m} − ${n} = ${m-n}.)`);},
+ A4(){const c2=R(2,5),r=R(2,5),n=R(2,5),m=n+R(1,5),v=pick(['x','y','a','t']);return nq('A4',`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)}`,`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)} = ${r}${pw(v,'?')}. Find the index.`,m-n,`Subtract the indices: ${m} − ${n} = ${m-n}.`);},
+ A5(){const c=R(2,4),m=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A5',`(${c}${pw(v,m)})<sup>${n}</sup>`,`(${c}${pw(v,m)})<sup>${n}</sup> = ?${pw(v,m*n)}. Find the coefficient.`,Math.pow(c,n),`The power applies to the ${c} too: ${c}<sup>${n}</sup> = ${Math.pow(c,n)}.`);},
+ A6(){const c=R(2,4),m=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A6',`(${c}${pw(v,m)})<sup>${n}</sup>`,`(${c}${pw(v,m)})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,'?')}. Find the index.`,m*n,`Multiply the indices: ${m} × ${n} = ${m*n}.`);},
+ A7(){const a=R(2,4),b=R(2,4),c=R(1,6),v=pick(['x','y','a','t']);return nq('A7',`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)}`,`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)} = ${pw(v,'?')}. Find the index.`,a*b+c,`Brackets first: ${a} × ${b} = ${a*b}. Then add ${c}: ${a*b+c}.`);},
+ A8(){const b=R(2,5),a=b+R(1,5),c=R(1,5),v=pick(['x','y','a','t']);return nq('A8',`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)}`,`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)} = ${pw(v,'?')}. Find the index.`,a-b+c,`${a} − ${b} + ${c} = ${a-b+c}.`);},
+ A9(){const t=R(0,2),v=pick(['x','y','a','t']);let L,X,w;
+  if(t===0){const a=R(2,6),b=R(1,a-1);L=`${pw(v,a)} × ${pw(v,'−'+b)}`;X=a-b;w=`${a} + (−${b}) = ${X}`;}
+  else if(t===1){const a=R(1,4),b=a+R(1,4);L=`${pw(v,a)} ÷ ${pw(v,b)}`;X=a-b;w=`${a} − ${b} = ${X}`;}
+  else{const a=R(2,5),b=R(2,5);L=`${pw(v,'−'+a)} × ${pw(v,'−'+b)}`;X=-(a+b);w=`−${a} + (−${b}) = ${X}`;}
+  return nq('A9',L,`${L} = ${pw(v,'?')}. Find the index.`,X,`Use the index laws: ${w}.`);},
+ A12(){const c=R(2,3),p=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A12',`(${c}${pw(v,'?')})<sup>${n}</sup>`,`(${c}${pw(v,'?')})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,p*n)}. Find the missing index.`,p,`The index inside the bracket times ${n} is ${p*n}, so ${p*n} ÷ ${n} = ${p}.`);},
+ E2(){const c=pick([2,3,5]),x=R(2,4),k=R(1,3),N=exp(c,x+k);return nq('E2',`${pw(c,`<var>x</var> + ${k}`)} = ${N}`,`${pw(c,`<var>x</var> + ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x+k)}, so x + ${k} = ${x+k} and x = ${x}.`);},
+ E3(){const c=pick([2,3,5]),a=pick([2,3]),x=R(1,3),N=exp(c,a*x);return nq('E3',`${pw(c,a+'<var>x</var>')} = ${N}`,`${pw(c,a+'<var>x</var>')} = ${N}. Find x.`,x,`${N} = ${pw(c,a*x)}, so ${a}x = ${a*x} and x = ${x}.`);},
+ E4(){const c=pick([2,3,5]),x=R(3,6),k=R(1,3),N=exp(c,x-k);return nq('E4',`${pw(c,`<var>x</var> − ${k}`)} = ${N}`,`${pw(c,`<var>x</var> − ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x-k)}, so x − ${k} = ${x-k} and x = ${x}.`);},
+ E5(){const c=pick([[2,3,2],[2,3,3],[2,3,4],[2,3,5],[3,2,3],[3,2,2],[3,3,2],[3,3,4]]),[bb,u,v]=[c[0],c[1],c[2]];if(u===v)return QT.E5();const b=exp(bb,u),N=exp(bb,v),X=v/u;
+  return nq('E5',`${pw(b,'<var>x</var>')} = ${N}`,`${pw(b,'<var>x</var>')} = ${N}. Find x (a fraction is fine).`,X,`${b} = ${pw(bb,u)} and ${N} = ${pw(bb,v)}, so ${u}x = ${v} and x = ${H(X)}.`);},
+ E6(){const bb=pick([2,3]),c=pick([[2,3],[3,2],[3,4],[2,5],[2,1],[3,1]]),[u,v]=c,b=exp(bb,u),N=exp(bb,v),X=-v/u;
+  return nq('E6',`${pw(b,'<var>x</var>')} = 1/${N}`,`${pw(b,'<var>x</var>')} = <span class="fr"><i>1</i><i>${N}</i></span>. Find x.`,X,`${b} = ${pw(bb,u)} and 1/${N} = ${pw(bb,'−'+v)}, so ${u}x = −${v} and x = ${H(X)}.`);},
+ E7(){const c=pick([2,3,5]),a=pick([2,3]),k=pick([-1,1,2,-2]),x=R(1,3),n=a*x+k;if(n<1)return QT.E7();const N=exp(c,n),ix=`${a}<var>x</var> ${k<0?'−':'+'} ${Math.abs(k)}`;
+  return nq('E7',`${pw(c,ix)} = ${N}`,`${pw(c,ix)} = ${N}. Find x.`,x,`${N} = ${pw(c,n)}, so ${a}x ${k<0?'−':'+'} ${Math.abs(k)} = ${n}. ${a}x = ${a*x}, x = ${x}.`);},
+ E10(){const c=pick([2,3,5,10]),n=R(1,4),N=exp(c,n);return nq('E10',`${pw(c,'<var>x</var>')} = 1/${N}`,`${pw(c,'<var>x</var>')} = <span class="fr"><i>1</i><i>${N}</i></span>. Find x.`,-n,`1/${N} = ${pw(c,'−'+n)}, so x = −${n}.`);},
+ LG4(){const t=R(0,3);let b,n,X;if(t===0){b=pick([2,3,5,10]);n=R(2,4);X=exp(b,n);}else if(t===1){b=pick([2,3,5]);n=-R(1,3);X=exp(b,n);}else if(t===2){b=pick([4,9,16,25]);n=0.5;X=Math.sqrt(b);}else{b=pick([8,27]);n=1/3;X=Math.round(Math.cbrt(b));}
+  return nq('LG4',`${lg(b,'<var>x</var>')} = ${H(n)}`,`${lg(b,'<var>x</var>')} = ${H(n)}. Find x.`,X,`Turn it into a power: x = ${pw(b,H(n))} = ${H(X)}.`);},
+ LG6(){const c=pick([[8,2,1/3],[9,3,1/2],[25,5,1/2],[27,3,1/3],[16,2,1/4],[4,2,1/2],[64,2,1/6],[8,4,2/3],[4,8,3/2],[9,27,3/2],[16,8,3/4],[32,2,1/5]]),[b,N,X]=c;
+  return nq('LG6',lg(b,N),`Work out ${lg(b,N)}. Give a fraction.`,X,`${b} to the power ${H(X)} is ${N}, so ${lg(b,N)} = ${H(X)}.`);},
+ LG7(){const b=pick([2,3,5]),A=pick([2,3,4,5,6,7].filter(a=>a!==b)),n=R(1,3),T=exp(b,n),F=`<span class="fr"><i>${T}</i><i>${A}</i></span>`;
+  return nq('LG7',`${lg(b,A)} + ${lg(b,F)}`,`Work out ${lg(b,A)} + ${lg(b,F)}.`,n,`Adding logs multiplies: ${A} × ${T}/${A} = ${T}. ${lg(b,T)} = ${n}.`);},
+ LG8(){const n=R(1,3),T=exp(10,n),d=[];for(let k=2;k<T;k++)if(T%k===0)d.push(k);const A=pick(d),C=T/A;
+  return nq('LG8',`${lg(10,A)} + ${lg(10,C)}`,`Work out ${lg(10,A)} + ${lg(10,C)}.`,n,`${A} × ${C} = ${T}, and ${lg(10,T)} = ${n}.`);},
+ LG9(){const n=R(1,3),C=pick([2,4,5,25,8]),A=C*exp(10,n);return nq('LG9',`${lg(10,A)} − ${lg(10,C)}`,`Work out ${lg(10,A)} − ${lg(10,C)}.`,n,`Subtracting logs divides: ${A} ÷ ${C} = ${exp(10,n)}. ${lg(10,exp(10,n))} = ${n}.`);},
+ LG10(){const c=pick([[2,6,2,9,2],[3,6,2,4,2],[2,10,2,25,2],[5,10,2,4,2],[2,12,2,9,4],[3,12,2,16,2],[10,20,2,4,2],[10,50,2,25,2]]),[b,a,n,d,m]=c;
+  return nq('LG10',`${n} ${lg(b,a)} − ${lg(b,d)}`,`Work out ${n} ${lg(b,a)} − ${lg(b,d)}.`,m,`${n} ${lg(b,a)} = ${lg(b,exp(a,n))}. Then subtract: ${exp(a,n)} ÷ ${d} = ${exp(b,m)}. ${lg(b,exp(b,m))} = ${m}.`);},
+ LG14(){const b=pick([2,3,5,10]),c=pick([2,3,4,5]),x=R(2,6),d=x*c;return nq('LG14',`${lg(b,'<var>x</var>')} + ${lg(b,c)} = ${lg(b,d)}`,`${lg(b,'<var>x</var>')} + ${lg(b,c)} = ${lg(b,d)}. Find x.`,x,`Adding logs multiplies: x × ${c} = ${d}, so x = ${x}.`);},
+ LG15(){const b=pick([2,3,5]),n=R(1,3),m=R(1,6),X=exp(b,n)+m;return nq('LG15',`${lg(b,`(<var>x</var> − ${m})`)} = ${n}`,`${lg(b,`(<var>x</var> − ${m})`)} = ${n}. Find x.`,X,`x − ${m} = ${pw(b,n)} = ${exp(b,n)}, so x = ${X}.`);},
+ LG16(){const c=pick([[2,2,1,1],[3,3,2,1],[2,4,2,3],[2,8,4,5],[3,9,6,3],[5,5,4,1]]),[b,x,d,n]=c;
+  return nq('LG16',`${lg(b,'<var>x</var>')} + ${lg(b,`(<var>x</var> − ${d})`)} = ${n}`,`${lg(b,'<var>x</var>')} + ${lg(b,`(<var>x</var> − ${d})`)} = ${n}. Find x (x must be bigger than ${d}).`,x,`Add logs: x(x − ${d}) = ${pw(b,n)} = ${exp(b,n)}. That gives x = ${x} (the other solution is not allowed, as it makes a log of a negative number).`);},
+ LG17(){const c=pick([[2,2,3],[2,3,2],[3,2,3],[3,3,2],[2,4,3],[2,4,1],[5,2,3],[2,3,4]]),[bb,u,v]=c;if(u===v||v%u===0&&u===1)return QT.LG17();const b=exp(bb,u),N=exp(bb,v),X=v/u;
+  return nq('LG17',lg(b,N),`Work out ${lg(b,N)}. Give a fraction. (Hint: write both numbers as powers of ${bb}.)`,X,`${b} = ${pw(bb,u)} and ${N} = ${pw(bb,v)}, so ${lg(b,N)} = ${v}/${u} = ${H(X)}.`);},
+ M1(){const c=pick([[2000,10,2],[500,10,3],[1000,5,2],[400,5,2],[800,10,2],[100,20,3],[250,20,2]]),[P,r,n]=c,X=Math.round(P*Math.pow(1+r/100,n)*100)/100;
+  return nq('M1',`${P} × ${(1+r/100).toFixed(2).replace(/0$/,'')}<sup>${n}</sup>`,`£${P} is invested at ${r}% compound interest for ${n} years. How much is it worth? (£${P} × ${(1+r/100).toFixed(2).replace(/0$/,'')}<sup>${n}</sup>)`,X,`${(1+r/100).toFixed(2).replace(/0$/,'')}<sup>${n}</sup> = ${Math.pow(1+r/100,n).toFixed(4).replace(/0+$/,'')}, so £${P} × that = £${X}.`);},
+ M2(){const s=R(2,9),n=R(3,6);return nq('M2',`${s} × ${pw(2,n)}`,`A colony starts with ${s} cells and doubles every hour. How many cells after ${n} hours?`,s*exp(2,n),`${s} × ${pw(2,n)} = ${s} × ${exp(2,n)} = ${s*exp(2,n)}.`);},
+ M3(){const s=R(2,5),n=R(2,4);return nq('M3',`${s} × ${pw(3,n)}`,`A rumour starts with ${s} people and the number triples every day. How many know it after ${n} days?`,s*exp(3,n),`${s} × ${pw(3,n)} = ${s} × ${exp(3,n)} = ${s*exp(3,n)}.`);},
+ M4(){const k=pick([5,10,15,20,25]),n=R(2,4),A=k*exp(2,n);return nq('M4',`${A} ÷ ${pw(2,n)}`,`${A} g of a substance halves every day. How many grams are left after ${n} days?`,k,`It is halved ${n} times: ${A} ÷ ${pw(2,n)} = ${A} ÷ ${exp(2,n)} = ${k}.`);},
+ M5(){const neg=R(0,2)===0,a=pick([1.5,2,2.5,3,3.2,4,4.5,5,6.4,7]),m=neg?R(2,4):R(2,5),X=neg?a/exp(10,m):a*exp(10,m);
+  return nq('M5',`${a} × ${pw(10,neg?'−'+m:m)}`,`Write ${a} × ${pw(10,neg?'−'+m:m)} as an ordinary number.`,Math.round(X*1e9)/1e9,`Move the decimal point ${m} places ${neg?'left':'right'}: ${Math.round(X*1e9)/1e9}.`);},
+ M7(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,6),N=Math.round(a*exp(10,m));return nq('M7',`${N}`,`${N} = ${a} × ${pw(10,'?')}. Find the index.`,m,`Move the decimal point ${m} places to get ${a}, so the index is ${m}.`);},
+ M8(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,5),X=Math.round(a/exp(10,m)*1e9)/1e9;return nq('M8',`${X}`,`${X} = ${a} × ${pw(10,'?')}. Find the index.`,-m,`Move the decimal point ${m} places to the right to get ${a}, so the index is −${m}.`);},
+ M6(){const a=pick([1,2,3]),b=pick([2,3]),m=R(2,6),n=R(2,5);return nq('M6',`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)})`,`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)}) = ${a*b} × ${pw(10,'?')}. Find the index.`,m+n,`Multiply the numbers (${a} × ${b} = ${a*b}) and add the indices: ${m} + ${n} = ${m+n}.`);},
  S5(){return solveK('S5',false);},
  S6(){return solveK('S6',true);},
  G8(){const b=pick([2,3,5]),k=R(1,3),n=R(2,4),a=exp(b,k);return Q({k:'G8',proc:[['Same base',mstep(`${a} = ${pw(b,k)}`,`write ${a} as a power of ${b}`)],['Visualise',mstep(dsH({op:'pow',b,m:k,n}),'a power of a power → groups of groups: multiply')],['Convert',mstep(`${lg(b,a+'<sup>'+n+'</sup>')} <b>⇄</b> ${pw(b,k*n)}`,'log form ⇄ index form')]],q:`Work out ${lg(b,a+'<sup>'+n+'</sup>')}.`,ans:k*n,forms:[
@@ -545,7 +640,7 @@ function logLaw(k,b,Lh,X,indexH,ex,dis){
 }
 
 /* ---- levels: name, question types, and difficulty / tags per question type ---- */
-const D={B8:[3,['ix-law-pow']],B9:[5,['ix-frac']],B10:[6,['ix-frac','ix-frac-pq']],B1:[1,['ix-repeat']],B2:[2,['ix-law-div']],B3:[2,['ix-law-mul']],B4:[3,['ix-zero']],B5:[3,['ix-neg']],B6:[4,['ix-law-mul','ix-law-div','ix-neg']],B7:[4,['ix-law-div','ix-neg']],R1:[1,['ix-repeat']],R2:[1,['ix-eval']],R3:[2,['ix-find-index','lg-convert']],R4:[3,['ix-find-base']],
+const D={P1:[1,['ix-square']],P2:[1,['ix-ten']],P3:[2,['ix-bidmas']],P4:[2,['ix-root']],P5:[3,['ix-eval']],P7:[3,['ix-negbase']],P9:[4,['ix-prime']],Z4:[2,['ix-zero']],N6:[4,['ix-neg-frac-base']],N9:[3,['ix-neg']],F7:[4,['ix-frac']],F9:[5,['ix-frac-pq']],F10:[5,['ix-frac-pq']],F11:[5,['ix-frac-pq']],F12:[4,['ix-frac']],A1:[2,['ix-coef']],A2:[2,['ix-coef']],A3:[3,['ix-coef']],A4:[3,['ix-coef']],A5:[4,['ix-coef']],A6:[4,['ix-coef']],A7:[4,['ix-law-pow']],A8:[4,['ix-law-div']],A9:[5,['ix-neg']],A12:[5,['ix-missing']],E2:[4,['ix-eqn']],E3:[4,['ix-eqn']],E4:[4,['ix-eqn']],E5:[6,['ix-eqn']],E6:[7,['ix-eqn']],E7:[6,['ix-eqn']],E10:[4,['ix-eqn']],LG4:[4,['lg-value']],LG6:[6,['lg-frac']],LG7:[5,['lg-add']],LG8:[4,['lg-add']],LG9:[5,['lg-sub']],LG10:[7,['lg-mix']],LG14:[6,['lg-add']],LG15:[6,['lg-value']],LG16:[8,['lg-mix']],LG17:[7,['lg-base']],M1:[5,['ix-apply']],M2:[3,['ix-apply']],M3:[3,['ix-apply']],M4:[4,['ix-apply']],M5:[3,['ix-std']],M6:[5,['ix-std']],M7:[4,['ix-std']],M8:[5,['ix-std']],B8:[3,['ix-law-pow']],B9:[5,['ix-frac']],B10:[6,['ix-frac','ix-frac-pq']],B1:[1,['ix-repeat']],B2:[2,['ix-law-div']],B3:[2,['ix-law-mul']],B4:[3,['ix-zero']],B5:[3,['ix-neg']],B6:[4,['ix-law-mul','ix-law-div','ix-neg']],B7:[4,['ix-law-div','ix-neg']],R1:[1,['ix-repeat']],R2:[1,['ix-eval']],R3:[2,['ix-find-index','lg-convert']],R4:[3,['ix-find-base']],
  Z1:[2,['ix-zero']],Z2:[2,['ix-zero']],Z3:[3,['ix-zero','ix-eval']],
  N1:[3,['ix-neg']],N2:[3,['ix-neg']],N3:[3,['ix-neg']],N4:[4,['ix-neg','ix-find-index']],N5:[5,['ix-neg','ix-neg-frac-base']],
  F1:[4,['ix-frac']],F2:[4,['ix-frac']],F3:[5,['ix-frac']],F4:[6,['ix-frac','ix-frac-pq']],F5:[7,['ix-frac','ix-frac-pq','ix-frac-neg']],F6:[7,['ix-frac','ix-find-index']],
@@ -555,15 +650,92 @@ const D={B8:[3,['ix-law-pow']],B9:[5,['ix-frac']],B10:[6,['ix-frac','ix-frac-pq'
 const clamp=d=>Math.max(1,Math.min(10,d));
 /* one level = one question.  A level is named  “skill · easy|medium|hard”; the difficulty word is worked out from the question tags, the same way the player profile does it. */
 const LVS=[
- ['Repeated multiplication',['R1','R3']],['Evaluate powers',['R2']],['Find the missing base',['R4','R3']],['Build a power',['B1','B2']],
- ['Zero index',['Z1','Z2','Z3']],['Build zero index',['B4']],
- ['Negative index',['N1','N2','N3']],['Negative index',['N4','N5','N2']],['Build negative index',['B5']],
- ['Fractional index',['F1','F2','F3']],['Fractional index',['F5','F4','F6']],
- ['Index law: multiply',['L1']],['Index law: divide',['L2','L8']],['Index law: power of a power',['L3']],['Index laws with negative indices',['L4']],['Index laws with letters',['L5']],['Index laws with a missing index',['L6','L7']],
- ['Build multiplying powers',['B3']],['Build dividing powers',['B7','B2']],['Build change the power',['B6']],['Build power of a power',['B8']],['Build roots',['B9']],['Build fractional index',['B10']],
- ['Index form and log form',['C1']],['Log values',['C2','C3']],['Special logs',['C4']],['Negative and fractional logs',['C5']],['Find the base',['C6','C2']],['Solve index equations with logs',['C8','C1']],
- ['Log law: add',['G1']],['Log law: subtract',['G2','G5']],['Log law: powers',['G3','G8']],['Log laws combined',['G4','G6','G7']],
- ['Mixed indices',['R2','Z3','N2','F4','L1','L4','L7']],['Mixed logs and laws',['C2','C5','G1','G2','G3','G4','G7']]];
+ ['Repeated multiplication',['R1','R3']],
+ ['Evaluate powers',['R2']],
+ ['Find the missing base',['R4','R3']],
+ ['Build a power',['B1','B2']],
+ ['Squares and cubes',['P1']],
+ ['Powers of 10',['P2']],
+ ['Square and cube roots',['P4']],
+ ['Powers in calculations',['P3']],
+ ['Negative bases',['P7']],
+ ['Compare powers',['P5']],
+ ['Prime factors as powers',['P9']],
+ ['Review powers and roots',['P1','P4','P3','P7']],
+ ['Zero index',['Z1','Z2','Z3']],
+ ['Build zero index',['B4']],
+ ['Zero index in expressions',['Z4']],
+ ['Negative index',['N1','N2','N3']],
+ ['Negative index',['N4','N5','N2']],
+ ['Build negative index',['B5']],
+ ['Negative index of a fraction',['N6']],
+ ['Powers of ten as decimals',['N9']],
+ ['Review zero and negative indices',['Z4','N6','N9','N2']],
+ ['Fractional index',['F1','F2','F3']],
+ ['Fractional index',['F5','F4','F6']],
+ ['Roots written as indices',['F7','F12']],
+ ['Fractional index of a fraction',['F9']],
+ ['Fractional index and powers',['F10','F11']],
+ ['Review fractional indices',['F7','F9','F10','F11','F4']],
+ ['Index law: multiply',['L1']],
+ ['Index law: divide',['L2','L8']],
+ ['Index law: power of a power',['L3']],
+ ['Index laws with negative indices',['L4']],
+ ['Index laws with letters',['L5']],
+ ['Index laws with a missing index',['L6','L7']],
+ ['Build multiplying powers',['B3']],
+ ['Build dividing powers',['B7','B2']],
+ ['Build change the power',['B6']],
+ ['Build power of a power',['B8']],
+ ['Build roots',['B9']],
+ ['Build fractional index',['B10']],
+ ['Coefficients: multiply',['A1','A2']],
+ ['Coefficients: divide',['A3','A4']],
+ ['Power of a product',['A5','A6']],
+ ['Three-term index laws',['A7','A8']],
+ ['Negative indices with letters',['A9']],
+ ['Missing index in brackets',['A12']],
+ ['Review algebraic indices',['A1','A4','A6','A7','A9']],
+ ['Index equations: find x',['E10','R3']],
+ ['Index equations: x + k',['E2','E4']],
+ ['Index equations: 2x and 3x',['E3','E7']],
+ ['Index equations: different bases',['E5']],
+ ['Index equations: negative answers',['E6','E10']],
+ ['Review index equations',['E2','E3','E5','E6','E7']],
+ ['Index form and log form',['C1']],
+ ['Log values',['C2','C3']],
+ ['Special logs',['C4']],
+ ['Negative and fractional logs',['C5']],
+ ['Find the base',['C6','C2']],
+ ['Solve index equations with logs',['C8','C1']],
+ ['Solve log equations',['LG4']],
+ ['Fractional log values',['LG6']],
+ ['Log law: add',['G1']],
+ ['Log law: subtract',['G2','G5']],
+ ['Log law: powers',['G3','G8']],
+ ['Log laws combined',['G4','G6','G7']],
+ ['Log laws with numbers',['LG7','LG8']],
+ ['Log laws: subtract numbers',['LG9']],
+ ['Log laws with a coefficient',['LG10']],
+ ['Log equations with laws',['LG14']],
+ ['Log equations: x − k',['LG15']],
+ ['Hard log equations',['LG16']],
+ ['Change of base',['LG17']],
+ ['Review logs',['LG4','LG6','LG7','LG10','LG14']],
+ ['Powers of 10 and ordinary numbers',['M5']],
+ ['Into standard form',['M7','M8']],
+ ['Multiplying in standard form',['M6']],
+ ['Doubling and tripling',['M2','M3']],
+ ['Halving',['M4']],
+ ['Compound interest',['M1']],
+ ['Review real-life powers',['M1','M2','M4','M5']],
+ ['Mixed indices',['R2','Z3','N2','F4','L1','L4','L7']],
+ ['Mixed logs and laws',['C2','C5','G1','G2','G3','G4','G7']],
+ ['Mixed algebraic indices',['A1','A3','A5','A7','A9','L1']],
+ ['Mixed index equations',['E2','E3','E5','E6','E7','C8']],
+ ['Mixed log equations',['LG4','LG14','LG15','LG16']],
+ ['Challenge: indices',['F9','F10','A12','E5','P3','N6']],
+ ['Final challenge',['LG10','LG16','LG17','E6','F10','M1']]];
 
 /* ---- animated tutorials: blocks slide, group, cancel and regroup on a small stage ---- */
 const TOPY=40,GAP=31,tb=(id,t,c,x,y,o)=>Object.assign({id,k:'b',t,c,x,y},o||{}),tt=(id,h,x,y,o)=>Object.assign({id,k:'t',h,x,y},o||{}),
@@ -679,7 +851,7 @@ const TUTS=[
 const SPK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
 const ixh=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
 const spokenT=h=>String(h).replace(/<span class="xf"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g,' $1 over $2 ').replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,' $1 over $2 ').replace(/<sup[^>]*>(.*?)<\/sup>/g,' to the power $1 ').replace(/<sub>(.*?)<\/sub>/g,' base $1 ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/⇄/g,' is the same as ').replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\s+/g,' ').trim();
-const TUTMAP={L1:1,L2:2,L8:2,L3:3,L4:4,L5:1,L6:1,L7:1,Z1:4,Z2:4,Z3:4,N1:4,N2:4,N3:4,N4:4,N5:4,F1:5,F2:5,F3:5,F4:5,F5:5,F6:7,C1:6,C2:6,C3:6,C4:6,C5:6,C6:7,C8:7,G1:8,G2:8,G3:8,G4:8,G5:8,G6:8,G7:8,G8:8,S1:7,S2:7,S3:7,S4:7,S5:7,S6:7,SB1:0,SB2:0,LC1:6,LC2:6,IL1:1,IL2:1,IL3:3,IL4:5,R3:0,B3:1,B2:2,B7:2,B8:3,B9:5,B10:5,B4:4,B5:4};
+const TUTMAP={P1:0,P2:0,P3:0,P4:5,P5:0,P7:4,P9:0,Z4:4,N6:4,N9:4,F7:5,F9:5,F10:3,F11:1,F12:5,A1:1,A2:1,A3:2,A4:2,A5:3,A6:3,A7:3,A8:2,A9:4,A12:3,E2:7,E3:7,E4:7,E5:0,E6:7,E7:7,E10:7,LG4:7,LG6:6,LG7:8,LG8:8,LG9:8,LG10:8,LG14:8,LG15:7,LG16:8,LG17:6,L1:1,L2:2,L8:2,L3:3,L4:4,L5:1,L6:1,L7:1,Z1:4,Z2:4,Z3:4,N1:4,N2:4,N3:4,N4:4,N5:4,F1:5,F2:5,F3:5,F4:5,F5:5,F6:7,C1:6,C2:6,C3:6,C4:6,C5:6,C6:7,C8:7,G1:8,G2:8,G3:8,G4:8,G5:8,G6:8,G7:8,G8:8,S1:7,S2:7,S3:7,S4:7,S5:7,S6:7,SB1:0,SB2:0,LC1:6,LC2:6,IL1:1,IL2:1,IL3:3,IL4:5,R3:0,B3:1,B2:2,B7:2,B8:3,B9:5,B10:5,B4:4,B5:4};
 function openTut(ti,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remove());
   const ov=document.createElement('div');ov.className='overlay tutpop';ov.innerHTML='<div class="tutcard"><button class="tutx" aria-label="Close">✕</button><div class="tutbody"></div></div>';document.body.appendChild(ov);
   let h=null;const close=()=>{try{h&&h.stop();}catch(e){}ov.remove();};ov.querySelector('.tutx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close();});
