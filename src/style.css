@@ -565,3 +565,22 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .sc-pan .qm{display:inline-block;background:#e5dbff;color:#7048e8;border:2px dashed #7048e8;border-radius:6px;padding:0 4px;line-height:1.1;font-style:normal}
 
 .gp.stk{flex-direction:column;align-items:center;gap:3px}.gp.stk .gcp{display:inline-flex;align-items:center;gap:1px}.gp>sup{color:#5f3dc4}
+
+/* ---------- Quick Sums (column arithmetic) ---------- */
+.qs{max-width:380px;margin:0 auto;text-align:center}
+.qs-eq{font-size:22px;font-weight:900;color:var(--gc)}.qs-tip{font-size:13px;color:#5f3dc4;margin:2px 6px 0;min-height:34px}
+.qs-g{display:grid;justify-content:center;margin:6px auto;font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
+.qs-c{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;color:#212529}
+.qs-c.rule{border-top:3px solid #212529;align-self:end;height:3px}
+.qs-c.op,.qs-c.sg{color:#7048e8}.qs-c.dim{color:#adb5bd}.qs-c.bd{color:#2f9e44;background:#ebfbee;border-radius:8px;position:relative}.qs-c.bd::before{content:'↓';position:absolute;top:-2px;font-size:11px}
+.qs-c.dv{border-right:0}.qs-c.top{border-top:3px solid #212529}.qs-c.lft{border-left:3px solid #212529;border-top-left-radius:10px}
+.qs-c.in{border:2px solid #b197fc;border-radius:8px;background:#fff;margin:2px;color:#c2255c;cursor:pointer}
+.qs-c.in.act{border-color:#7048e8;box-shadow:0 0 0 3px #d0bfff;background:#f3f0ff}
+.qs-c.in.ok{border-color:#2eaa5e;background:#ebfbee;color:#1f7d42;cursor:default}
+.qs-c.in.bad{border-color:#e5484d;background:#fff0f0;color:#e5484d;animation:qsshake .35s}
+.qs-c.cy{font-size:15px;border:1.5px dashed #adb5bd;border-radius:6px;margin:6px 8px 2px;color:#868e96;cursor:pointer}
+.qs-c.cy.act{border-color:#7048e8;background:#f3f0ff}.qs-c.cy.ok{border-style:solid;border-color:#2eaa5e;color:#1f7d42}.qs-c.cy.bad{border-color:#e5484d;color:#e5484d;background:#fff0f0}
+@keyframes qsshake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.qs .msg{min-height:44px;font-size:15px}
+.qs-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:6px auto}
+.qs-pad .key{border:0;border-radius:12px;background:#fff;font-size:24px;font-weight:800;padding:12px 0;cursor:pointer;box-shadow:0 3px 0 #d8d3f5}.qs-pad .key:active{transform:translateY(2px)}
