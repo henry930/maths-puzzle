@@ -241,28 +241,55 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
  desc:'Column (直式) sums on paper-style grids. Add, subtract and multiply numbers up to 2 digits, then long division of a 3-digit number. Type every digit — a wrong digit gets a hint.',
  skills:['column addition','column subtraction','column multiplication','long division','mental arithmetic'],
  levels:LV.map(l=>l.n),
- how:'Fill every box using the number pad — the glowing box is the one you are on. A wrong digit shows a hint (try again and you get the full working). A small orange reminder pops up when you carry (1) or borrow (−1). In the “Missing digits” and “Fill the gaps” levels some digits are already hidden or given — work out the rest! 💡 gives a hint any time.',
+ how:'',
  art:'<div class="minibal sm">🧮<br>＋−×÷</div>',
  mount(root,lv,ctx){
   const L=LV[lv-1];let sh,val,cur,wr,hl,slips,done,bad;
-  root.innerHTML=`<div class="qs"><div class="qs-eq" id="qseq"></div><div class="qs-tip" id="qstip"></div><div class="qs-g" id="qsg"></div><div class="msg" id="qsm">&nbsp;</div><div class="qs-pad" id="qsp"></div><div class="toolrow"><button class="btn alt" id="qsh">💡 Hint</button></div></div>`;
+  root.innerHTML=`<div class="qs"><div class="qs-top"><span class="qs-eq" id="qseq"></span><button class="btn alt" id="qsw">🎬 How to do</button></div><div class="qs-g" id="qsg"></div><div class="msg" id="qsm">&nbsp;</div><div class="qs-pad" id="qsp"></div><div class="toolrow"><button class="btn alt" id="qsh">💡 Hint</button></div></div>`;
   const $q=s=>root.querySelector(s),msg=h=>{$q('#qsm').innerHTML=h||'&nbsp;';};
   const cell=id=>sh.cells.find(c=>c.id===id);
   const firstOpen=()=>sh.order.find(id=>val[id]==null);
-  function draw(){
-    const g=$q('#qsg');g.style.gridTemplateColumns=(sh.cw||Array(sh.cols).fill(44)).map(w=>w+'px').join(' ');g.style.gridTemplateRows=sh.rh.map(h=>h+'px').join(' ');
+  function render(g,V,C,live,bd){
+    g.style.gridTemplateColumns=(sh.cw||Array(sh.cols).fill(44)).map(w=>w+'px').join(' ');g.style.gridTemplateRows=sh.rh.map(h=>h+'px').join(' ');
     g.innerHTML=sh.cells.map(c=>{
       const pos=`style="grid-row:${c.r};grid-column:${c.c}"`;
       if(c.k==='fx')return `<div class="qs-c qf ${c.cls}" ${pos}>${c.txt}</div>`;
-      if(c.k==='cy')return val[c.from]!=null?`<div class="qs-c cy" ${pos}>${c.txt}</div>`:'';
-      const ok=val[c.id]!=null,b=bad&&bad.id===c.id;
-      const sc=c.bd&&cell(c.bd.from),hb=c.bd&&!ok&&sc&&(sc.k==='fx'||val[c.bd.from]!=null);
-      return `<div class="qs-c ${c.k} ${ok?'ok':''} ${b?'bad':''} ${c.id===cur&&!ok?'act':''} ${hb?'hb':''}" ${hb?`data-b="${c.bd.txt}"`:''} data-id="${c.id}" ${pos}>${ok?val[c.id]:b?bad.k:''}</div>`;}).join('');
-    g.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{if(done)return;const id=e.dataset.id;if(val[id]==null){cur=id;draw();}});
+      if(c.k==='cy')return V[c.from]!=null?`<div class="qs-c cy" ${pos}>${c.txt}</div>`:'';
+      const ok=V[c.id]!=null,b=bd&&bd.id===c.id;
+      const sc=c.bd&&cell(c.bd.from),hb=c.bd&&!ok&&sc&&(sc.k==='fx'||V[c.bd.from]!=null);
+      return `<div class="qs-c ${c.k} ${ok?'ok':''} ${b?'bad':''} ${c.id===C&&!ok?'act':''} ${hb?'hb':''}" ${hb?`data-b="${c.bd.txt}"`:''} data-id="${c.id}" ${pos}>${ok?V[c.id]:b?bd.k:''}</div>`;}).join('');
+    if(live)g.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{if(done)return;const id=e.dataset.id;if(val[id]==null){cur=id;draw();}});
+  }
+  const draw=()=>render($q('#qsg'),val,cur,true,bad);
+  /* 🎬 How to do: the current question is solved step by step, with a caption for every box */
+  let how=null;
+  function closeHow(){if(how){how.tok=-1;how.o.remove();how=null;}}
+  ctx.cleanups.push(closeHow);
+  function showHow(){
+    if(done)return;closeHow();slips++;
+    const o=el('div','qs-ov');
+    o.innerHTML=`<div class="qs-pn"><div class="qs-pt">🎬 How to do <b>${sh.eq}</b></div><div class="qs-g" id="qsg2"></div><div class="qs-cap" id="qscap"></div><div class="toolrow"><button class="btn alt" id="qspp">⏸ Pause</button><button class="btn alt" id="qsrp">↻ Replay</button><button class="btn" id="qsx">Got it ✕</button></div></div>`;
+    document.body.appendChild(o);
+    const H={o,tok:0,paused:false};how=H;
+    const g=o.querySelector('#qsg2'),cap=h=>{o.querySelector('#qscap').innerHTML=h;};
+    const wait=(ms,my)=>new Promise(r=>{let t=0;const iv=setInterval(()=>{if(H.tok!==my){clearInterval(iv);r(false);return;}if(!H.paused){t+=100;if(t>=ms){clearInterval(iv);r(true);}}},100);});
+    async function play(){
+      const my=++H.tok;let V={},C=null;render(g,V,C,false);cap(sh.tip||'Let’s do it together, one box at a time.');
+      if(!await wait(2200,my))return;
+      for(const id of sh.order){const c=cell(id);C=id;render(g,V,C,false);cap('👉 '+c.h1);
+        if(!await wait(Math.max(2200,c.h1.length*60),my))return;
+        V[id]=c.exp;render(g,V,C,false);cap('✅ '+c.h2);
+        if(!await wait(Math.max(1700,c.h2.length*45),my))return;}
+      render(g,V,null,false);cap('🎉 '+(sh.puz?`${sh.real} = ${sh.puz.P}`:`${sh.eq} = ${sh.ans}`));
+    }
+    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';};
+    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';play();};
+    o.querySelector('#qsx').onclick=closeHow;
+    play();
   }
   function start(){
     sh=L.mk();window.__qsSheet=sh;   /* test hook */val={};wr={};hl={};slips=0;done=false;bad=null;cur=sh.order[0];ctx.q=qq(L,lv,sh);
-    $q('#qseq').textContent=sh.eq;$q('#qstip').textContent=sh.tip;msg('&nbsp;');draw();
+    $q('#qseq').textContent=sh.eq;msg('&nbsp;');draw();
   }
   function advance(){
     const i=sh.order.indexOf(cur);let nx=null;
@@ -287,8 +314,9 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
     ctx.timeout(()=>ctx.win('Quick sums!',slips?`All digits right — ${slips} hint${slips>1?'s':''} used.`:'Every digit right first time!',start,'Next question'),600);
   }
   const pad=$q('#qsp');for(let d=1;d<=10;d++){const k=String(d%10),b=el('button','key',k);b.onclick=()=>press(k);pad.appendChild(b);}
+  $q('#qsw').onclick=showHow;
   $q('#qsh').onclick=()=>{if(done)return;const id=cur&&val[cur]==null?cur:firstOpen();if(!id)return;cur=id;const c=cell(id);hl[id]=(hl[id]||0)+1;slips++;msg('💡 '+(hl[id]>=2?c.h2:c.h1));draw();};
-  ctx.keys=e=>{if(/^[0-9]$/.test(e.key))press(e.key);};
+  ctx.keys=e=>{if(how)return;if(/^[0-9]$/.test(e.key))press(e.key);};
   start();
  }});
 })();

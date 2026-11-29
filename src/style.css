@@ -568,7 +568,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 
 /* ---------- Quick Sums (column arithmetic) ---------- */
 .qs{max-width:380px;margin:0 auto;text-align:center}
-.qs-eq{font-size:22px;font-weight:900;color:var(--gc)}.qs-tip{font-size:13px;color:#5f3dc4;margin:2px 6px 0;min-height:34px}
+.qs-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 4px 0}.qs-eq{font-size:22px;font-weight:900;color:var(--gc)}.qs-top .btn{padding:8px 12px;font-size:14px}
+.qs-ov{position:fixed;inset:0;background:rgba(33,37,41,.6);z-index:900;display:flex;align-items:center;justify-content:center;padding:10px}.qs-pn{background:#fff;border-radius:20px;padding:12px 8px;max-width:400px;width:100%;max-height:96vh;overflow:auto;text-align:center;box-shadow:0 10px 40px rgba(0,0,0,.35)}.qs-pt{font-weight:800;color:#5f3dc4;font-size:15px}.qs-pt b{color:#e8590c;margin-left:6px}.qs-cap{min-height:64px;font-size:16px;font-weight:700;color:#343a40;margin:4px 8px 6px}.qs-ov .qs-g{margin:4px auto}
 .qs-g{display:grid;justify-content:center;margin:6px auto;font-weight:900;font-size:28px;font-variant-numeric:tabular-nums}
 .qs-c{display:flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:0;color:#212529}
 .qs-c.rule{border-top:3px solid #212529;align-self:end;height:3px}
