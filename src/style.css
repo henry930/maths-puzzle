@@ -488,7 +488,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .px .bf{color:#5f3dc4;margin:0 2px}.px .bf i{display:flex;flex-wrap:wrap;gap:2px;justify-content:center;padding:0;border:0}.px .bf i:first-child{border-bottom:3px solid #5f3dc4;padding-bottom:3px}.px .bf .bi{border-top:0;padding-top:3px}
 
 /* build mode: a second row of operation buttons, and bracket / root groups on the pan */
-.px .sc-base{flex-wrap:wrap;align-content:center}.px .opr{display:flex;gap:6px;width:100%}.px.ops2 .sc-scene{height:304px}.px.ops2 .sc-base{height:140px}.px.ops2 .sc-post{height:228px}
+.px .sc-base{flex-wrap:wrap;align-content:center}.px .opr{display:flex;gap:6px;width:100%}.px.ops2 .sc-scene{height:262px}.px.ops2 .sc-base{height:98px}.px.ops2 .sc-post{height:186px}
 .px .lv.go.op{background:#7048e8;font-size:16px}
 .gp,.gr{display:inline-flex;align-items:center;gap:1px;margin:0 2px}.gp .br{font-size:30px;line-height:1;font-weight:300;color:#5f3dc4}.gp>sup{align-self:flex-start;font-size:.8em;top:0;margin-top:-2px;font-weight:900}
 .gr .rad{font-size:26px;color:#5f3dc4;line-height:1;font-weight:700}.gr .rin{display:inline-flex;align-items:center;gap:2px;border-top:2.5px solid #5f3dc4;padding:2px 3px 0}.gr .rk{align-self:flex-start;font-size:.7em;font-weight:900;color:#5f3dc4}
@@ -530,3 +530,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 
 .px .opr.bas{align-items:center}.px .opr.bas .stp{flex:0 0 34px;padding:0}.px .opn{min-width:24px;text-align:center;font-weight:900;font-size:18px;color:#0b7285}.px .el.hint{color:#e8590c;font-size:13px;font-weight:700;margin-top:4px}
 .px .opr.bas .stp{background:#fff!important;color:#0b7285!important;font-size:22px;font-weight:900;line-height:1;box-shadow:none}.px .opn{color:#fff!important}
+
+.solcard{max-width:340px;width:92%;padding:16px}.solh{font-weight:800;color:#0b7285;margin:6px 0 8px;font-size:15px}.solg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.solg .lv{flex:1 1 40%;min-width:110px}.solin{width:100%;box-sizing:border-box;font-size:24px;padding:8px 10px;border:3px solid #0b7285;border-radius:12px;text-align:center}.solmsg{color:#e8590c;font-weight:700;font-size:13px;min-height:34px;margin:6px 0}
+.solpop .lv.go{background:#0b7285!important;color:#fff!important;border:0;border-radius:12px;padding:12px 8px;font-weight:800;font-size:16px;box-shadow:0 3px 0 #08525f}.solpop .lv.go:active{transform:translateY(2px);box-shadow:none}
+.px #opsb{background:#fff!important;color:#0b7285!important;font-weight:800}
