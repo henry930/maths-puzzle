@@ -4908,7 +4908,7 @@ function openOps(q,api){
                       :[{h:'Change to power form. What is the base of the power?',ph:'',chk:n=>Math.abs(n-s.b)<1e-9?'':'The base of the power is the base of the log, here '+s.b+'.'},
                         {h:`…${s.b} to the power of the left side equals what number?`,ph:'',chk:n=>Math.abs(n-s.N)<1e-9*Math.max(1,Math.abs(s.N))?'':'It equals the number inside the log.'}],
     eq:[{h:'The bases match, so the indices are equal. Type the number the right-hand index equals.',ph:'',chk:n=>s.nb&&Math.abs(n-s.ne)<1e-9?'':'Look at the index on the right-hand side.'}]});
-  const done=(op,n)=>{close();q.hint='';pushH(q,op,n);if(q.goal&&q.goal(q.sv)){api.set('1');api.submit();return;}api.set(api.buf());};
+  const done=(op,n)=>{close();q.hint='';pushH(q,op,n);if(q.goal&&q.goal(q.sv)){api.set('1');api.submit();return;}if(q.solve&&!q.goal&&q.sv.form==='lin'&&Math.abs(q.sv.a-1)<1e-9&&Math.abs(q.sv.k||0)<1e-9){api.set(String(q.sv.r));api.submit();return;}   /* x = … is on the screen: that is the answer, no need to type it */api.set(api.buf());};
   /* a calculator: pick an operation key, type its number(s), press = to apply it to both sides */
   const NAME={sb:'same base',pn:'( )ⁿ',rn:'root',log:'log ⇄ power',eq:'match indices',add:'+',sub:'−',mul:'×',div:'÷'};
   let op=null,i=0,vals=[],buf='',msg='';
@@ -4942,7 +4942,7 @@ function openOps(q,api){
       done(op,['log','eq'].includes(op)?undefined:arg);}};
   ov.onclick=e=>{if(e.target===ov)close();};draw();}
 function Q(o){
-  const q={k:o.k,q:o.q,ans:o.ans,ex:o.ex,forms:o.forms,form:0,start:o.start,build:o.build,hist:[],nopad:!!o.build||!!o.goal,goal:o.goal||null,qf:o.qf||null,hint:'',proc:o.proc||null,ms:0,solve:!!o.solve,shist:[]};
+  const q={k:o.k,q:o.q,ans:o.ans,ex:o.ex,forms:o.forms,form:0,start:o.start,build:o.build,hist:[],nopad:!!o.build||!!o.goal||!!o.solve,goal:o.goal||null,qf:o.qf||null,hint:'',proc:o.proc||null,ms:0,solve:!!o.solve,shist:[]};
   if(o.solve){q.sv=Object.assign({form:'pow',a:1,k:0,nb:null,ne:null},o.solve);q.eq0=sEq(q.sv);}
   const bs=o.build;if(o.build){q.st=mkSt(o.start);}
   const eh=e=>Math.abs(e)<1e-9?'1':Math.abs(e-1)<1e-9?bv(bs):pw(bs,eT(e));
@@ -5445,10 +5445,10 @@ function solveK(key,asLog){let c,u,a,x,kk,idx,v,g=0;
   do{c=pick([2,3,5]);u=pick([1,2,3]);a=pick([1,2,3,0.5]);x=a===0.5?2*R(-1,3):R(-2,5);kk=pick([1,2,3,4,-1,-2,-3,-4]);idx=a*x+kk;v=u*idx;g++;}
   while((!x||!v||Math.abs(v)>(c===2?6:c===3?4:3)||(u===1&&c===5&&Math.abs(v)>2))&&g<2000);
   const b=exp(c,u),N=exp(c,v),st={form:asLog?'log':'pow',a,k:kk,b,N},e=sEq(st);
-  return Q({k:key,solve:st,ans:x,q:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate, then type x.`,
+  return Q({k:key,solve:st,ans:x,q:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate until you reach x = …`,
    ex:`${b} = ${pw(c,u)} and ${N} = ${pw(c,v)}, so ${cX(a)}${kT(kk)} = ${H(idx)}. Take away ${kk}, then divide: x = ${H(x)}.`});}
 function solveQ(k,c,u,v,a,form,ex){const b=exp(c,u),N=exp(c,v),e=sEq({form,a,b,N,nb:null});
-  return Q({k,solve:{form,a,b,N},ans:v/(u*a),q:form==='pow'?`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate, then type x.`:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate, then type x.`,ex});
+  return Q({k,solve:{form,a,b,N},ans:v/(u*a),q:form==='pow'?`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate until you reach x = …`:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate until you reach x = …`,ex});
 }
 function lawQ(k,b,L,s,logL,logW,ex,dis){
   const forms=[{dis,L:()=>L,R:T=>pw(b,T),tl:v=>s-v,btn:logL?'Show the log version of this law':''}];
