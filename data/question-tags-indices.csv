@@ -34,13 +34,17 @@ level,name,difficulty,score,steps,ops,tags,sometimes
 33,"Log laws combined · hard",8,7.7,,,,lg-add lg-mix lg-pow lg-simplify
 34,"Mixed indices · medium",4,3.9,,,,ix-combine ix-eval ix-frac ix-frac-pq ix-law-mul ix-law-neg ix-neg ix-zero
 35,"Mixed logs and laws · hard",7,6.7,,,,lg-add lg-convert lg-frac lg-mix lg-neg lg-pow lg-sub lg-value
-36,"Operate: same base · easy",2,2,,,ix-find-base,
-37,"Operate: log ⇄ power · easy",3,3,,,lg-convert,
-38,"Operate: match indices · medium",4,4,,,ix-find-base ix-find-index,
-39,"Operate: + − × ÷ · easy",2,2,,,ix-find-index,
-40,"Operate: two-step + − × ÷ · medium",4,4,,,ix-find-index,
-41,"Operate: ( )ⁿ and √ · medium",4,4,,,ix-find-index ix-frac,
-42,"Solve with operations · easy",3,3,,,ix-find-index lg-convert,
-43,"Solve with operations · medium",5,5,,,ix-find-index ix-frac lg-frac,
-44,"Solve with operations · hard",8,7.5,,,ix-find-index lg-convert,ix-law-pow lg-value
-45,"Solve with operations · hard",7,7,,,ix-find-base ix-find-index,lg-convert
+36,"Operate: same base, spot it · easy",2,2,,,ix-find-base,
+37,"Operate: same base, rewrite a power · easy",3,3,,,ix-find-base ix-law-pow,
+38,"Operate: log ⇄ power, translate · easy",3,3,,,lg-convert,
+39,"Operate: log ⇄ power, find the value · medium",4,4,,,lg-value,
+40,"Operate: index laws, choose the law · easy",3,3,,,ix-law-div ix-law-mul ix-law-pow,
+41,"Operate: index laws, in a chain · medium",5,5,,,ix-law-div ix-law-mul ix-law-pow,
+42,"Operate: different bases, then laws · medium",5,5,,,ix-find-base ix-law-mul ix-law-pow,
+43,"Operate: roots and fractional indices · medium",5,5,,,ix-frac,
+44,"Operate: + − × ÷ on both sides · easy",2,2,,,ix-find-index,
+45,"Operate: two-step + − × ÷ · medium",4,4,,,ix-find-index,
+46,"Solve with operations · easy",3,3,,,ix-find-index lg-convert,
+47,"Solve with operations · medium",5,5,,,ix-find-index ix-frac lg-frac,
+48,"Solve with operations · hard",8,7.5,,,ix-find-index lg-convert,ix-law-pow lg-value
+49,"Solve with operations · hard",7,7,,,ix-find-base ix-find-index,lg-convert

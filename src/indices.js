@@ -410,25 +410,69 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
  S2(){const c=pick([2,3,5]),u=pick(c===5?[2]:[2,3]);let v;do{v=R(-3,5);}while(!v||v%u===0||Math.abs(v)>(c===2?5:3));return solveQ('S2',c,u,v,1,'pow',`${exp(c,u)} = ${pw(c,u)}, so x groups of ${u} blocks must equal ${Math.abs(v)} blocks${v<0?' under 1':''}: x = ${fmtV(v/u)}.`);},
  S3(){const c=pick([2,3]);let u,a,v,g=0;do{u=pick([1,2,3]);a=pick([2,3,0.5,2/3]);v=R(1,c===2?6:4);g++;}while(!(nice(v/(u*a)*6)!=null&&Math.abs(v/(u*a)*6-Math.round(v/(u*a)*6))<1e-9)&&g<500);return solveQ('S3',c,u,v,a,'pow',`Write both sides in base ${c}: ${pw(c,cX(a*u))} = ${pw(c,v)}, so ${cX(a*u)} = ${v} and x = ${fmtV(v/(u*a))}.`);},
  S4(){const c=pick([2,3,5]),u=pick([2,3]),a=pick([1,2,3,0.5]);let v;do{v=R(-3,5);}while(!v||Math.abs(v)>(c===2?5:3));return solveQ('S4',c,u,v,a,'log',`Turn it into a power: ${pw(exp(c,u),cX(a))} = ${fmtV(exp(c,v))}. Same base ${c}: ${pw(c,cX(a*u))} = ${pw(c,v)}, so x = ${fmtV(v/(u*a))}.`);},
- O1(){const c=pick([2,3,5]),u=pick([2,3]),t=pick(c===5?[2,-1]:[2,3,-1,-2]),a=pick([1,1,2,3]),k=pick([0,0,1,-1,2]),b=exp(c,u),N=exp(c,u*t),st={form:'pow',a,k,b,N};
-  return guideQ('O1',st,s=>!!s.nb,'Write both sides as powers of the same base',[{t:`${b} and ${H(N)} are both powers of one whole number. Tap the equation, choose “same base…” and type that number.`,ok:s=>!!s.nb}],`${b} = ${pw(c,u)} and ${H(N)} = ${pw(c,u*t)}: both sides are now powers of ${c}.`);},
- O2(){const c=pick([2,3,5]),u=pick([2,3]),t=R(1,c===5?2:3),a=pick([1,2,3,0.5]),k=pick([0,0,1,-1]),b=exp(c,u),N=exp(c,u*t),toLog=R(0,1)===1,st={form:toLog?'pow':'log',a,k,b,N},tf=toLog?'log':'pow';
-  return guideQ('O2',st,s=>s.form===tf,toLog?'Change this power equation into a log equation':'Change this log equation into a power equation',[
-   {t:'Tap the equation and choose “log ⇄ power…”.',ok:s=>s.form===tf},{t:toLog?'Type the base of the log, then the number inside it.':'Type the base of the power, then the number on the right.',ok:s=>s.form===tf}],
-   toLog?`A power equation ${pw(b,'<i>y</i>')} = ${H(N)} says <i>y</i> = log<sub>${b}</sub> ${H(N)}.`:`<i>y</i> = log<sub>${b}</sub> ${H(N)} says ${pw(b,'<i>y</i>')} = ${H(N)}.`);},
- O3(){const c=pick([2,3,5]),u=pick([2,3]),t=R(-2,3)||1,a=pick([1,2,3,0.5,2]),k=pick([0,0,1,-1,2]),v=u*t,pre=R(0,1)===1,b=exp(c,u),N=exp(c,u*t),
-  st=pre?{form:'pow',a:a*u,k:k*u,b:c,N:exp(c,v),nb:c,ne:v}:{form:'pow',a:a*u/u,k,b,N:exp(c,v)};
-  const steps=(pre?[]:[{t:`First make both sides the same base: tap the equation, “same base…”.`,ok:s=>!!s.nb}]).concat([{t:`Then match the indices: “match indices…” and type the number the right-hand index equals.`,ok:s=>s.form==='lin'}]);
-  return guideQ('O3',st,s=>s.form==='lin','Turn it into an equation of the indices (no bases)',steps,`Same base, so the indices must be equal.`);},
  O4(){const ty=R(0,2);let a=1,k=0,x=R(2,12);
   if(ty===0)k=pick([1,-1,2,-2,3,-3,5,-5,7,-7]);else if(ty===1)a=pick([2,3,4,5,6,8,9]);else{const d=pick([2,3,4,5]);a=1/d;x=d*R(1,6);}
   return linG('O4',a,k,x);},
  O5(){const a=pick([2,3,4,5,0.5,1/3]);let x=R(-4,8);if(a<1)x=Math.round(1/a)*R(-3,6)||Math.round(1/a);return linG('O5',a,pick([1,-1,2,-2,3,-3,4,-4,5,-5]),x);},
- O6(){const c=pick([2,3,5]),w=R(0,3);let a,m,v;
-  if(w===0){a=0.5;m=2;v=R(1,c===2?9:c===3?6:4);}else if(w===1){a=1/3;m=3;v=R(1,c===2?6:c===3?4:2);}else if(w===2){a=2;m=2;v=2*R(1,c===2?4:c===3?3:2);}else{a=3;m=3;v=3*R(1,c===5?1:2);}
-  const N=exp(c,v),raise=a<1,N2=raise?Math.pow(N,m):Math.pow(N,1/m);
-  return guideQ('O6',{form:'pow',a,k:0,b:c,N},s=>Math.abs(s.a-1)<1e-9,'Leave just x in the index',[{t:raise?`The index is x/${m}. Tap the equation and raise both sides to a power (“( )ⁿ…”) to leave just x.`:`The index is ${m}x. Tap the equation and take a root of both sides (“root…”) to leave just x.`,ok:s=>Math.abs(s.a-1)<1e-9}],
-   raise?`Raising both sides to the power ${m} turns ${pw(c,cX(a))} into ${pw(c,'<var>x</var>')}, and ${H(N)} into ${H(N2)}.`:`The ${m===2?'square':'cube'} root of both sides leaves ${pw(c,'<var>x</var>')} = ${H(N2)}.`);},
+ SB1(){const c=pick([2,3,5]),P=c===2?[2,3,4,5,6]:c===3?[2,3,4]:[2,3],p=pick(P),q=pick(P.filter(x=>x!==p)),A=exp(c,p),B=exp(c,q);
+  const both=d=>pwrOf(A,d)!=null&&pwrOf(B,d)!=null&&pwrOf(A,d)>0&&pwrOf(B,d)>0;
+  const bad=[c+1,c+2,A,B,c*c+1,6,7].filter(d=>d!==c&&!both(d)).slice(0,3);
+  return drillQ('SB1',`${A} and ${B}`,[
+   {q:`Write ${A} and ${B} as powers of the <b>same</b> base. Which whole-number base works for both? (the smallest one)`,opts:chs(`${c}`,bad.map(String)),line:`base ${c}`,hint:`Look for a small number that you can multiply by itself to make ${A}, and again to make ${B}.`},
+   {q:`${A} = ${c}<sup>?</sup>. What is the index?`,opts:nOpts(p),line:`${A} = ${pw(c,p)}`,hint:`How many ${c}s multiplied together make ${A}?`},
+   {q:`${B} = ${c}<sup>?</sup>. What is the index?`,opts:nOpts(q),line:`${B} = ${pw(c,q)}`,hint:`How many ${c}s multiplied together make ${B}?`}],
+   `${A} = ${pw(c,p)} and ${B} = ${pw(c,q)}: both are powers of ${c}, so now they can be compared.`);},
+ SB2(){const c=pick([2,3,5]),u=pick(c===5?[2]:[2,3]),b=exp(c,u),a=pick([1,2,3]),k=pick([0,1,-1,2,-2,3]),idx=cX(a)+kT(k),nidx=cX(u*a)+kT(u*k);
+  const wrong=[cX(u*a)+kT(k),cX(a+u)+kT(k+u),cX(u*a)+kT(u+k),cX(a)+kT(u*k),cX(a+u)+kT(k)].filter(t=>t!==nidx);
+  return drillQ('SB2',`Rewrite ${pw(b,idx)} with base ${c}`,[
+   {q:`${b} = ${c}<sup>?</sup>. What is the index?`,opts:nOpts(u),line:`${b} = ${pw(c,u)}`,hint:`How many ${c}s multiplied together make ${b}?`},
+   {q:`Now it is (${pw(c,u)})<sup>${idx}</sup>. A power of a power: what do we do to the two indices?`,opts:chs('multiply them',['add them','subtract them','divide them']),line:`power of a power: multiply the indices`,hint:`(a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup>.`},
+   {q:`${u} × (${idx}) = ? That is the new index.`,opts:chs(nidx,[...new Set(wrong)]),line:`${pw(b,idx)} = ${pw(c,nidx)}`,hint:`Multiply the whole index by ${u}: every part of it, including the number on its own.`}],
+   `${b} = ${pw(c,u)}, so ${pw(b,idx)} = (${pw(c,u)})<sup>${idx}</sup> = ${pw(c,nidx)}.`);},
+ LC1(){const c=pick([2,3,5,10]),y=pick([2,3,4].filter(t=>t!==c)),N=exp(c,y),toLog=R(0,1)===1,L=(b,n,r)=>`log<sub>${b}</sub> ${n} = ${r}`,Pw=(b,e,r)=>`${pw(b,e)} = ${r}`;
+  const opts=toLog?chs(L(c,N,y),[L(y,N,c),L(N,c,y),L(c,y,N)]):chs(Pw(c,y,N),[Pw(y,c,N),Pw(N,y,c),Pw(c,N,y)]);
+  return drillQ('LC1',toLog?Pw(c,y,N):L(c,N,y),[
+   {q:toLog?'Which log statement says the same thing?':'Which power statement says the same thing?',opts,line:toLog?L(c,N,y):Pw(c,y,N),hint:'The base of the log is the base of the power. The answer to the log is the index.'},
+   {q:`In ${pw(c,y)} = ${N}, which number is the <b>base</b>?`,opts:nOpts(c,[y,N]),line:`the base is ${c}`,hint:'The base is the number that gets multiplied by itself.'}],
+   `${pw(c,y)} = ${N} and log<sub>${c}</sub> ${N} = ${y} are the same fact: base ${c}, index ${y}, result ${N}.`);},
+ LC2(){const t=R(0,2);let b,N,Ntxt,k,st,ex;
+  if(t===0){b=pick([2,3,4,5,10]);k=R(2,4);N=Math.pow(b,k);k=Math.round(Math.log(N)/Math.log(b));Ntxt=String(N);
+   return drillQ('LC2',`log<sub>${b}</sub> ${N}`,[{q:`${N} = ${b}<sup>?</sup>. What is the index?`,opts:nOpts(k),line:`${N} = ${pw(b,k)}`,hint:`How many ${b}s multiplied together make ${N}?`},{q:`So log<sub>${b}</sub> ${N} = ?`,opts:nOpts(k,[b,N]),line:`log<sub>${b}</sub> ${N} = ${k}`,hint:'The log is the index you just found.'}],`log<sub>${b}</sub> ${N} asks: ${b} to what power makes ${N}? ${pw(b,k)} = ${N}, so it is ${k}.`);}
+  if(t===1){b=pick([2,3,5,10]);k=R(1,3);N=Math.pow(b,k);const fr=`<span class="fr"><i>1</i><i>${N}</i></span>`;
+   return drillQ('LC2',`log<sub>${b}</sub> ${fr}`,[{q:`${fr} = ${b}<sup>?</sup>. A negative index flips to 1 over… What is the index?`,opts:nOpts(-k,[k]),line:`${fr} = ${pw(b,-k)}`,hint:`${pw(b,-k)} = 1 over ${pw(b,k)}.`},{q:`So log<sub>${b}</sub> ${fr} = ?`,opts:nOpts(-k,[k,N]),line:`log<sub>${b}</sub> ${fr} = ${-k}`,hint:'The log is the index.'}],`${fr} = ${pw(b,-k)}, so log<sub>${b}</sub> ${fr} = ${-k}.`);}
+  const c=pick([2,3]),u=pick([2,3]);b=Math.pow(c,u);
+   return drillQ('LC2',`log<sub>${b}</sub> ${c}`,[{q:`${b} = ${c}<sup>?</sup>. What is the index?`,opts:nOpts(u),line:`${b} = ${pw(c,u)}`,hint:`How many ${c}s multiplied together make ${b}?`},{q:`So ${c} is a ${u===2?'square':'cube'} root of ${b}: ${c} = ${b}<sup>?</sup>. What is the index?`,opts:chs(H(1/u),[H(u),H(-u),H(1/(u+1))]),line:`log<sub>${b}</sub> ${c} = ${H(1/u)}`,hint:'A root is a fractional index: 1 over the root number.'}],`${b} = ${pw(c,u)}, so ${c} = ${b}<sup>1/${u}</sup> and log<sub>${b}</sub> ${c} = ${H(1/u)}.`);},
+ IL1(){const c=pick([2,3,5,10,'a','x']),t=pick(['mul','div','pow']);let m=R(2,6),n=R(2,5);
+  if(t==='div'&&n>=m)[m,n]=[n+1,m];
+  const E=t==='mul'?`${pw(c,m)} × ${pw(c,n)}`:t==='div'?`${pw(c,m)} ÷ ${pw(c,n)}`:`(${pw(c,m)})<sup>${n}</sup>`,op=t==='mul'?'add':t==='div'?'subtract':'multiply',r=t==='mul'?m+n:t==='div'?m-n:m*n;
+  const alts=t==='mul'?[m*n,m-n]:t==='div'?[m+n,m*n]:[m+n,Math.pow(m,n)>200?m+n+1:Math.pow(m,n)];
+  return drillQ('IL1',E,[
+   {q:'The base stays the same. What do we do to the indices?',opts:chs(`${op} them`,['add them','subtract them','multiply them','divide them'].filter(x=>x!==op+' them')),line:`${op} the indices`,hint:t==='mul'?'Multiplying powers: a<sup>m</sup> × a<sup>n</sup> = a<sup>m+n</sup>.':t==='div'?'Dividing powers: a<sup>m</sup> ÷ a<sup>n</sup> = a<sup>m−n</sup>.':'A power of a power: (a<sup>m</sup>)<sup>n</sup> = a<sup>m×n</sup>.'},
+   {q:`${E} = ${bv(c)}<sup>?</sup>. What is the new index?`,opts:nOpts(r,alts),line:`${E} = ${pw(c,r)}`,hint:`${m} ${t==='mul'?'+':t==='div'?'−':'×'} ${n}`}],
+   `${E} = ${pw(c,r)}: ${op} the indices, ${m} ${t==='mul'?'+':t==='div'?'−':'×'} ${n} = ${r}.`);},
+ IL2(){const c=pick([2,3,5,'a','x']),m=R(2,3),n=R(2,3),p=R(1,4),q=R(1,m*n+p+2),r1=m*n,r2=r1+p,r3=r2-q,E=`(${pw(c,m)})<sup>${n}</sup> × ${pw(c,p)} ÷ ${pw(c,q)}`;
+  return drillQ('IL2',E,[
+   {q:`Brackets first. (${pw(c,m)})<sup>${n}</sup> = ${bv(c)}<sup>?</sup>`,opts:nOpts(r1,[m+n,Math.pow(m,n)]),line:`(${pw(c,m)})<sup>${n}</sup> = ${pw(c,r1)}`,hint:`A power of a power: multiply ${m} × ${n}.`},
+   {q:`Now ${pw(c,r1)} × ${pw(c,p)} = ${bv(c)}<sup>?</sup>`,opts:nOpts(r2,[r1*p,r1-p]),line:`${pw(c,r1)} × ${pw(c,p)} = ${pw(c,r2)}`,hint:'Multiplying powers of the same base: add the indices.'},
+   {q:`Last: ${pw(c,r2)} ÷ ${pw(c,q)} = ${bv(c)}<sup>?</sup>`,opts:nOpts(r3,[r2+q,r2*q]),line:`${pw(c,r2)} ÷ ${pw(c,q)} = ${pw(c,r3)}`,hint:'Dividing powers of the same base: subtract the indices.'}],
+   `(${m}×${n}) + ${p} − ${q} = ${r3}, so the whole expression is ${pw(c,r3)}.`);},
+ IL3(){const c=pick([2,3,5]),u=pick(c===5?[2]:[2,3]),b=exp(c,u),m=R(2,3),n=R(1,4),mul=R(0,1)===1,E=`${pw(b,m)} ${mul?'×':'÷'} ${pw(c,n)}`,r1=u*m,r=mul?r1+n:r1-n;
+  return drillQ('IL3',E,[
+   {q:`The bases are different. Write ${b} as a power of ${c}: ${b} = ${c}<sup>?</sup>`,opts:nOpts(u),line:`${b} = ${pw(c,u)}`,hint:`How many ${c}s multiplied together make ${b}?`},
+   {q:`(${pw(c,u)})<sup>${m}</sup> = ${c}<sup>?</sup>`,opts:nOpts(r1,[u+m,Math.pow(u,m)]),line:`${pw(b,m)} = ${pw(c,r1)}`,hint:`A power of a power: multiply ${u} × ${m}.`},
+   {q:`${pw(c,r1)} ${mul?'×':'÷'} ${pw(c,n)} = ${c}<sup>?</sup>`,opts:nOpts(r,[mul?r1-n:r1+n,r1*n]),line:`${E} = ${pw(c,r)}`,hint:mul?'Same base now: add the indices.':'Same base now: subtract the indices.'}],
+   `${b} = ${pw(c,u)}, so ${pw(b,m)} = ${pw(c,r1)}, and ${E} = ${pw(c,r)}.`);},
+ IL4(){const c=pick([2,3,5,'a','x']),t=R(0,1);
+  if(t===0){const nn=pick([2,3]),m=R(1,4),e=nn*m,rt=nn===2?'√':'∛',E=`${rt}(${pw(c,e)})`;
+   return drillQ('IL4',E,[
+    {q:`A ${nn===2?'square':'cube'} root is the same as an index of…`,opts:chs(H(1/nn),[H(nn),H(-nn),H(1/(nn+1))]),line:`${rt} = index ${H(1/nn)}`,hint:'The root number goes underneath, as 1 over n.'},
+    {q:`${E} = (${pw(c,e)})<sup>${H(1/nn)}</sup> = ${bv(c)}<sup>?</sup>. Multiply the indices.`,opts:nOpts(m,[e+nn,e-nn]),line:`${E} = ${pw(c,m)}`,hint:`${e} × ${H(1/nn)} = ${m}`}],
+    `${E} = ${pw(c,e)} to the power ${H(1/nn)}, and ${e} × ${H(1/nn)} = ${m}, so it is ${pw(c,m)}.`);}
+  const q=pick([2,3]),pn=pick([1,2,3,4].filter(x=>x!==q)),E=pw(c,H(pn/q).replace(/<[^>]*>/g,'')===String(pn/q)?String(pn/q):`<span class="fr"><i>${pn}</i><i>${q}</i></span>`);
+  return drillQ('IL4',`${bv(c)}<sup>${pn}/${q}</sup>`,[
+   {q:`In ${bv(c)}<sup>${pn}/${q}</sup>, the denominator ${q} means which root?`,opts:chs(q===2?'square root':'cube root',['square root','cube root','fourth root','no root'].filter(x=>x!==(q===2?'square root':'cube root'))),line:`denominator ${q}: take the ${q===2?'square':'cube'} root`,hint:'The denominator is the root number.'},
+   {q:`…and the numerator ${pn} means what?`,opts:chs(`raise to the power ${pn}`,[`add ${pn}`,`multiply by ${pn}`,`take the ${pn}th root`]),line:`numerator ${pn}: raise to the power ${pn}`,hint:'The numerator is the power.'}],
+   `${bv(c)}<sup>${pn}/${q}</sup> means: take the ${q===2?'square':'cube'} root, then raise to the power ${pn}.`);},
  S5(){return solveK('S5',false);},
  S6(){return solveK('S6',true);},
  G8(){const b=pick([2,3,5]),k=R(1,3),n=R(2,4),a=exp(b,k);return Q({k:'G8',proc:[['Same base',mstep(`${a} = ${pw(b,k)}`,`write ${a} as a power of ${b}`)],['Visualise',mstep(dsH({op:'pow',b,m:k,n}),'a power of a power → groups of groups: multiply')],['Convert',mstep(`${lg(b,a+'<sup>'+n+'</sup>')} <b>⇄</b> ${pw(b,k*n)}`,'log form ⇄ index form')]],q:`Work out ${lg(b,a+'<sup>'+n+'</sup>')}.`,ans:k*n,forms:[
@@ -436,6 +480,17 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
    {dis:{side:'R',op:'pow',b,m:k,n},L:T=>pw(b,T),R:()=>`${a}<sup>${n}</sup>`,tl:v=>(v-k*n)*log2(b),btn:'Show in log form'}],ex:`${n} × log<sub>${b}</sub> ${a} = ${n} × ${k} = ${k*n}.`});}
 };
 /* an index-law question: balance of the numbers form, log version one tap away */
+/* skill drills: no equation, no keypad. The player makes each small decision by tapping a choice; the working builds up line by line */
+const nOpts=(v,alts=[])=>{const c=[v];[...alts,v+1,v-1,v+2,v-2,2*v].forEach(x=>{if(Number.isFinite(x)&&!c.some(y=>Math.abs(y-x)<1e-9))c.push(x);});return shuffle(c.slice(0,4)).map(x=>({t:H(x),ok:Math.abs(x-v)<1e-9}));};
+const chs=(ok,wrongs)=>{const w=[];wrongs.forEach(t=>{if(t!==ok&&!w.includes(t))w.push(t);});return shuffle([{t:ok,ok:true},...w.slice(0,3).map(t=>({t,ok:false}))]);};
+function drillQ(k,title,stages,ex){
+  const q={k,q:plain(title),ex,ans:1,start:1,nopad:true,hist:[],form:0,shist:[],ms:0,solve:false,i:0,slips:0,lines:[],hint:''};
+  q.visf=(buf,answered)=>{const ls=q.lines.map(l=>`<div class="wk-l">✓ ${l}</div>`).join(''),s=stages[q.i];
+    return `<div class="px wk"><div class="wk-top">${title}</div><div class="wk-ls">${ls}</div>${answered||!s?'':`<div class="wk-q">${s.q}</div><div class="wk-opts">${s.opts.map((o,j)=>`<button class="wk-o" data-j="${j}">${o.t}</button>`).join('')}</div>${q.hint?`<div class="wk-h">💡 ${q.hint}</div>`:''}`}</div>`;};
+  q.after=(root,api)=>{root.querySelectorAll('.wk-o').forEach(b=>b.onclick=()=>{const s=stages[q.i],o=s.opts[+b.dataset.j];
+    if(o.ok){q.lines.push(s.line);q.hint='';q.i++;if(q.i>=stages.length){api.set(q.slips?'0':'1');api.submit();}else api.set(api.buf());}
+    else{q.slips++;q.hint=s.hint||'Not that one. Think again.';api.set(api.buf());}});};
+  q.qf=()=>'';q.stages=stages;return q;}
 /* guided practice: the player operates on the equation (tap it, choose an operation, type what it asks) until the goal is reached; the checklist shows what is left */
 function guideQ(k,st,goal,goalTxt,steps,ex){let q;
   const qf=()=>{const cur=steps.findIndex(x=>!x.ok(q.sv));return `<div class="gd"><div class="gdh">🎯 ${goalTxt}</div>${steps.map((x,i)=>{const d=x.ok(q.sv);return `<div class="gds ${d?'ok':i===cur?'now':''}">${d?'✓':'👆'} ${x.t}</div>`;}).join('')}</div>`;};
@@ -475,7 +530,7 @@ const D={B8:[3,['ix-law-pow']],B9:[5,['ix-frac']],B10:[6,['ix-frac','ix-frac-pq'
  F1:[4,['ix-frac']],F2:[4,['ix-frac']],F3:[5,['ix-frac']],F4:[6,['ix-frac','ix-frac-pq']],F5:[7,['ix-frac','ix-frac-pq','ix-frac-neg']],F6:[7,['ix-frac','ix-find-index']],
  L1:[3,['ix-law-mul']],L2:[3,['ix-law-div']],L3:[4,['ix-law-pow']],L4:[5,['ix-law-neg']],L5:[4,['ix-letters']],L6:[5,['ix-missing']],L7:[6,['ix-combine']],L8:[3,['ix-law-div','ix-eval']],
  C1:[4,['lg-convert','ix-find-index']],C2:[5,['lg-convert','lg-value']],C3:[5,['lg-value','lg-neg']],C4:[5,['lg-special']],C5:[7,['lg-value','lg-neg','lg-frac']],C6:[7,['lg-base']],C8:[8,['lg-convert','lg-neg','lg-frac']],
- G1:[6,['lg-add']],G2:[6,['lg-sub']],G3:[7,['lg-pow']],G4:[8,['lg-mix']],G5:[7,['lg-simplify','lg-sub']],G6:[7,['lg-simplify','lg-add']],G7:[8,['lg-mix','lg-pow']],G8:[7,['lg-pow','lg-simplify']],S1:[3,['lg-convert','ix-find-index']],S2:[5,['ix-find-index','ix-frac','lg-frac']],S3:[7,['ix-find-index','lg-convert','ix-law-pow']],S4:[8,['lg-convert','lg-value','ix-find-index']],O1:[2,['ix-find-base']],O2:[3,['lg-convert']],O3:[4,['ix-find-base','ix-find-index']],O4:[2,['ix-find-index']],O5:[4,['ix-find-index']],O6:[4,['ix-frac','ix-find-index']],S5:[6,['ix-find-index','ix-find-base']],S6:[8,['lg-convert','ix-find-index','ix-find-base']]};
+ G1:[6,['lg-add']],G2:[6,['lg-sub']],G3:[7,['lg-pow']],G4:[8,['lg-mix']],G5:[7,['lg-simplify','lg-sub']],G6:[7,['lg-simplify','lg-add']],G7:[8,['lg-mix','lg-pow']],G8:[7,['lg-pow','lg-simplify']],S1:[3,['lg-convert','ix-find-index']],S2:[5,['ix-find-index','ix-frac','lg-frac']],S3:[7,['ix-find-index','lg-convert','ix-law-pow']],S4:[8,['lg-convert','lg-value','ix-find-index']],SB1:[2,['ix-find-base']],SB2:[3,['ix-find-base','ix-law-pow']],LC1:[3,['lg-convert']],LC2:[4,['lg-value']],IL1:[3,['ix-law-mul','ix-law-div','ix-law-pow']],IL2:[5,['ix-law-mul','ix-law-div','ix-law-pow']],IL3:[5,['ix-find-base','ix-law-pow','ix-law-mul']],IL4:[5,['ix-frac']],O4:[2,['ix-find-index']],O5:[4,['ix-find-index']],S5:[6,['ix-find-index','ix-find-base']],S6:[8,['lg-convert','ix-find-index','ix-find-base']]};
 const clamp=d=>Math.max(1,Math.min(10,d));
 /* one level = one question.  A level is named  “skill · easy|medium|hard”; the difficulty word is worked out from the question tags, the same way the player profile does it. */
 const LVS=[
@@ -603,7 +658,7 @@ const TUTS=[
 const SPK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
 const ixh=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
 const spokenT=h=>String(h).replace(/<span class="xf"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g,' $1 over $2 ').replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,' $1 over $2 ').replace(/<sup[^>]*>(.*?)<\/sup>/g,' to the power $1 ').replace(/<sub>(.*?)<\/sub>/g,' base $1 ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/⇄/g,' is the same as ').replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\s+/g,' ').trim();
-const TUTMAP={L1:1,L2:2,L8:2,L3:3,L4:4,L5:1,L6:1,L7:1,Z1:4,Z2:4,Z3:4,N1:4,N2:4,N3:4,N4:4,N5:4,F1:5,F2:5,F3:5,F4:5,F5:5,F6:7,C1:6,C2:6,C3:6,C4:6,C5:6,C6:7,C8:7,G1:8,G2:8,G3:8,G4:8,G5:8,G6:8,G7:8,G8:8,S1:7,S2:7,S3:7,S4:7,S5:7,S6:7,O1:7,O2:7,O3:7,O6:3,R3:0,B3:1,B2:2,B7:2,B8:3,B9:5,B10:5,B4:4,B5:4};
+const TUTMAP={L1:1,L2:2,L8:2,L3:3,L4:4,L5:1,L6:1,L7:1,Z1:4,Z2:4,Z3:4,N1:4,N2:4,N3:4,N4:4,N5:4,F1:5,F2:5,F3:5,F4:5,F5:5,F6:7,C1:6,C2:6,C3:6,C4:6,C5:6,C6:7,C8:7,G1:8,G2:8,G3:8,G4:8,G5:8,G6:8,G7:8,G8:8,S1:7,S2:7,S3:7,S4:7,S5:7,S6:7,SB1:0,SB2:0,LC1:6,LC2:6,IL1:1,IL2:1,IL3:3,IL4:5,R3:0,B3:1,B2:2,B7:2,B8:3,B9:5,B10:5,B4:4,B5:4};
 function openTut(ti,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remove());
   const ov=document.createElement('div');ov.className='overlay tutpop';ov.innerHTML='<div class="tutcard"><button class="tutx" aria-label="Close">✕</button><div class="tutbody"></div></div>';document.body.appendChild(ov);
   let h=null;const close=()=>{try{h&&h.stop();}catch(e){}ov.remove();};ov.querySelector('.tutx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close();});
@@ -656,7 +711,7 @@ function tutMount(root,ti,ctx){
   draw();
   return{stop};
 }
-const LVS2=[['Operate: same base',['O1']],['Operate: log ⇄ power',['O2']],['Operate: match indices',['O3']],['Operate: + − × ÷',['O4']],['Operate: two-step + − × ÷',['O5']],['Operate: ( )ⁿ and √',['O6']],['Solve with operations',['S1']],['Solve with operations',['S2']],['Solve with operations',['S3','S4']],['Solve with operations',['S5','S6']]];
+const LVS2=[['Operate: same base, spot it',['SB1']],['Operate: same base, rewrite a power',['SB2']],['Operate: log ⇄ power, translate',['LC1']],['Operate: log ⇄ power, find the value',['LC2']],['Operate: index laws, choose the law',['IL1']],['Operate: index laws, in a chain',['IL2']],['Operate: different bases, then laws',['IL3']],['Operate: roots and fractional indices',['IL4']],['Operate: + − × ÷ on both sides',['O4']],['Operate: two-step + − × ÷',['O5']],['Solve with operations',['S1']],['Solve with operations',['S2']],['Solve with operations',['S3','S4']],['Solve with operations',['S5','S6']]];
 const stg2=([sk,pool])=>{const d=Math.round(clamp(pool.reduce((t,k)=>t+D[k][0],0)/pool.length));return[sk+' · '+(d<=3?'easy':d<=6?'medium':'hard'),pool];};
 const LV=LVS.map(stg2).concat(LVS2.map(stg2));
 const POOL=LV.map(l=>l[1]);
@@ -669,7 +724,7 @@ window.__ix={TUTS,QT,POOL,D,LV,solve:{sCan,sApply,sEq,sWhy},spokenT};
 REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Algebra',qmeta,
  desc:'Powers, indices and logs on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how every index law turns into a log law. Tap the button to swap an equation between index form and log form.',
  skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
- how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: tap the equation and follow the checklist to operate on it yourself. Solve levels: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build levels: drag ×a or ÷a blocks onto the right pan (some levels also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
+ how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate levels use the equation menu. Solve levels: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build levels: drag ×a or ÷a blocks onto the right pan (some levels also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
  art:'<div class="minibal">🔋</div>',
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,compact:true,winTitle:'Power player!'});}});
 })();
