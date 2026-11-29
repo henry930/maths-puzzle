@@ -1,14 +1,14 @@
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
-  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0;
+  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0;
   const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();buf='';answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=o.QT[qs[qi]]();buf='';pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   function draw(msg,ok){
     const pop=!!o.popup&&!answered&&!cur.nopad;   /* popup: the number pad only appears when the player taps to answer */
     root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
      <div class="ch-vis">${cur.visf?cur.visf(buf,answered,ok):(cur.vis||'')}</div><div class="ch-q">${cur.qf?cur.qf():cur.q}</div>
-     <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''}" id="chin" ${cur.nopad?'hidden':''}>${buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;')}</div>
-     <div class="msg">${msg||'&nbsp;'}</div><div id="chp"></div>
+     <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''}" id="chin" ${cur.nopad?'hidden':''}>${cur.parts?pslots(ok):(buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;'))}</div>
+     <div class="msg">${msg||(cur.parts&&!answered?'Type the '+cur.parts[pi].lab+', then press ✓':'&nbsp;')}</div><div id="chp"></div>
      <div class="toolrow">${answered?`<button class="btn" id="nx">${o.single?(ok?'Next ▶':'Try another ▶'):qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
     if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>Type your answer</span><button class="padx" id="padx">✕ Close</button></div>';}pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact}));if(pop)$('#padx').onclick=()=>{padOpen=false;draw(msg,ok);};}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
@@ -16,19 +16,22 @@ function mountQuiz(root,ctx,o){
     if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
     if($('#nx'))$('#nx').onclick=advance;
   }
+  /* multi-part answers (e.g. 6x⁵): one slot per part, ✓ moves to the next slot and submits after the last */
+  function pslots(ok){return cur.pshow(cur.parts.map((p,i)=>{const t=answered?(pv[i]!=null?pv[i]:'?'):i<pi?pv[i]:i===pi?(buf||'?'):'?';return `<span class="ps${i===pi&&!answered?' on':''}">${t}</span>`;}));}
+  function nextPart(){const p=o.parse(buf);if(!p){draw('Type the '+cur.parts[pi].lab+' first');return;}pv[pi]=p.v;if(pi<cur.parts.length-1){pi++;buf='';draw();return;}submit();}
   function press(k){
     if(answered||(cur.nopad&&k!=='ok'))return;
-    if(k==='del')buf=buf.slice(0,-1);else if(k==='ok')return submit();else if(buf.length<12)buf+=k;
+    if(k==='del'){if(cur.parts&&buf===''&&pi>0){pi--;buf=String(pv[pi]);pv.length=pi;}else buf=buf.slice(0,-1);}else if(k==='ok')return cur.parts?nextPart():submit();else if(buf.length<12)buf+=k;
     draw();
   }
   function submit(){
     if(cur.nopad&&buf==='')buf=String(cur.start);
     const p=o.parse(buf);if(!p){draw(o.slash?'Type an answer first, e.g. 3/10':'Type an answer first');return;}
     answered=true;
-    const val=Math.abs(p.v-cur.ans)<1e-6;let ok=val;
+    if(cur.parts)pv[pi]=p.v;const val=cur.parts?cur.parts.every((q,i)=>Math.abs(pv[i]-q.ans)<1e-6):Math.abs(p.v-cur.ans)<1e-6;let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
     if(ok)right++;else slips++;
-    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:buf,expect:cur.ans,err:val?'not_simplified':'wrong_value'});
+    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
     draw((ok?'✅ Correct! ':'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){

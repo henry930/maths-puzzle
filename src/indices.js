@@ -237,6 +237,9 @@ function idx(b,e,Nh,first,o){
 }
 const valQ=(X,Lh,o,dis)=>Q(Object.assign({forms:[{dis,L:()=>Lh,R:T=>T,tl:v=>v>0?log2(X/v):8}]},o));
 const nq=(k,expr,qt,ans,ex)=>Q({k,q:qt,ans,forms:[{L:()=>expr,R:T=>T,tl:v=>Math.max(-8,Math.min(8,ans>0&&v>0?log2(ans/v):ans-v))}],ex});
+/* whole-answer question: the player types every part of the result (the number, then the power) */
+const wq=(k,expr,parts,v,ex)=>{const q=nq(k,expr,`Simplify ${expr}. Type the whole answer: the number first, then the power of <var>${v}</var>.`,parts[0].ans,ex);
+  q.parts=parts;q.pshow=sl=>`${sl[0]}<var>${v}</var><sup>${sl[1]}</sup>`;q.visf=()=>'<button class="tutb" id="tutb">🎓 Show me how</button>';return q;};
 const BASES=[2,3,4,5,10];
 const exp=(b,n)=>Math.pow(b,n);
 const ladder=(b,from,to,last)=>{const a=[];for(let e=from;e>=to;e--){const v=Math.pow(b,e);a.push(`<span class="lp">${pw(b,e<0?'−'+(-e):e)} = ${e===to&&last?'<b>?</b>':H(v)}</span>`);if(e>to)a.push(`<span class="lp d">÷${b}</span>`);}return a.join('');};
@@ -538,12 +541,15 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
  F11(){const q=pick([2,3,4]),a=R(1,5),b=R(1,5),X=(a+b)/q;return nq('F11',`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))}`,`${pw('x',frH(a+'/'+q))} × ${pw('x',frH(b+'/'+q))} = ${pw('x','?')}. Find the index.`,X,`Add the indices: ${a}/${q} + ${b}/${q} = ${H(X)}.`);},
  F12(){const q=pick([2,3]),k=R(2,6),m=q*k,Lh=q===2?`√(${pw('a',m)})`:`<span class="rt"><sup>3</sup>√</span>(${pw('a',m)})`;
   return nq('F12',Lh,`${Lh} = ${pw('a','?')}. Find the index.`,k,`The ${q===2?'square':'cube'} root halves/thirds the index: ${m} ÷ ${q} = ${k}.`);},
- A1(){const c1=R(2,6),c2=R(2,6),m=R(2,6),n=R(2,6),v=pick(['x','y','a','t']);return nq('A1',`${c1}${pw(v,m)} × ${c2}${pw(v,n)}`,`${c1}${pw(v,m)} × ${c2}${pw(v,n)} = ?${pw(v,m+n)}. Find the coefficient.`,c1*c2,`Multiply the numbers: ${c1} × ${c2} = ${c1*c2}. (Add the indices: ${m} + ${n} = ${m+n}.)`);},
- A2(){const c1=R(2,6),c2=R(2,6),m=R(2,6),n=R(2,6),v=pick(['x','y','a','t']);return nq('A2',`${c1}${pw(v,m)} × ${c2}${pw(v,n)}`,`${c1}${pw(v,m)} × ${c2}${pw(v,n)} = ${c1*c2}${pw(v,'?')}. Find the index.`,m+n,`Add the indices: ${m} + ${n} = ${m+n}.`);},
- A3(){const c2=R(2,5),r=R(2,5),n=R(2,5),m=n+R(1,5),v=pick(['x','y','a','t']);return nq('A3',`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)}`,`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)} = ?${pw(v,m-n)}. Find the coefficient.`,r,`Divide the numbers: ${c2*r} ÷ ${c2} = ${r}. (Subtract the indices: ${m} − ${n} = ${m-n}.)`);},
- A4(){const c2=R(2,5),r=R(2,5),n=R(2,5),m=n+R(1,5),v=pick(['x','y','a','t']);return nq('A4',`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)}`,`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)} = ${r}${pw(v,'?')}. Find the index.`,m-n,`Subtract the indices: ${m} − ${n} = ${m-n}.`);},
- A5(){const c=R(2,4),m=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A5',`(${c}${pw(v,m)})<sup>${n}</sup>`,`(${c}${pw(v,m)})<sup>${n}</sup> = ?${pw(v,m*n)}. Find the coefficient.`,Math.pow(c,n),`The power applies to the ${c} too: ${c}<sup>${n}</sup> = ${Math.pow(c,n)}.`);},
- A6(){const c=R(2,4),m=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A6',`(${c}${pw(v,m)})<sup>${n}</sup>`,`(${c}${pw(v,m)})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,'?')}. Find the index.`,m*n,`Multiply the indices: ${m} × ${n} = ${m*n}.`);},
+ A1(){const c1=R(2,6),c2=R(2,6),m=R(2,6),n=R(2,6),v=pick(['x','y','a','t']);
+  return wq('A1',`${c1}${pw(v,m)} × ${c2}${pw(v,n)}`,[{lab:'number',ans:c1*c2},{lab:'power',ans:m+n}],v,`Multiply the numbers: ${c1} × ${c2} = ${c1*c2}. Add the powers: ${m} + ${n} = ${m+n}. So the answer is ${c1*c2}${pw(v,m+n)}.`);},
+ A2(){return QT.A1();},
+ A3(){const c2=R(2,5),r=R(2,5),n=R(2,5),m=n+R(1,5),v=pick(['x','y','a','t']);
+  return wq('A3',`${c2*r}${pw(v,m)} ÷ ${c2}${pw(v,n)}`,[{lab:'number',ans:r},{lab:'power',ans:m-n}],v,`Divide the numbers: ${c2*r} ÷ ${c2} = ${r}. Subtract the powers: ${m} − ${n} = ${m-n}. So the answer is ${r}${pw(v,m-n)}.`);},
+ A4(){return QT.A3();},
+ A5(){const c=R(2,4),m=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);
+  return wq('A5',`(${c}${pw(v,m)})<sup>${n}</sup>`,[{lab:'number',ans:Math.pow(c,n)},{lab:'power',ans:m*n}],v,`The power ${n} applies to both parts. Number: ${c}<sup>${n}</sup> = ${Math.pow(c,n)}. Power: ${m} × ${n} = ${m*n}. So the answer is ${Math.pow(c,n)}${pw(v,m*n)}.`);},
+ A6(){return QT.A5();},
  A7(){const a=R(2,4),b=R(2,4),c=R(1,6),v=pick(['x','y','a','t']);return nq('A7',`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)}`,`(${pw(v,a)})<sup>${b}</sup> × ${pe(v,c)} = ${pw(v,'?')}. Find the index.`,a*b+c,`Brackets first: ${a} × ${b} = ${a*b}. Then add ${c}: ${a*b+c}.`);},
  A8(){const b=R(2,5),a=b+R(1,5),c=R(1,5),v=pick(['x','y','a','t']);return nq('A8',`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)}`,`${pw(v,a)} ÷ ${pw(v,b)} × ${pw(v,c)} = ${pw(v,'?')}. Find the index.`,a-b+c,`${a} − ${b} + ${c} = ${a-b+c}.`);},
  A9(){const t=R(0,2),v=pick(['x','y','a','t']);let L,X,w;
