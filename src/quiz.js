@@ -10,7 +10,7 @@ function mountQuiz(root,ctx,o){
      <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''}" id="chin" ${cur.nopad?'hidden':''}>${cur.parts?pslots(ok):(buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;'))}</div>
      <div class="msg">${msg||(cur.parts&&!answered?'Type the '+cur.parts[pi].lab+', then press ✓':'&nbsp;')}</div><div id="chp"></div>
      <div class="toolrow">${answered?`<button class="btn" id="nx">${o.single?(ok?'Next ▶':'Try another ▶'):qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
-    if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>Type your answer</span><button class="padx" id="padx">✕ Close</button></div>';}pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact}));if(pop)$('#padx').onclick=()=>{padOpen=false;draw(msg,ok);};}
+    if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>Type your answer</span><button class="padx" id="padx">✕ Close</button></div>';}pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot}));if(pop)$('#padx').onclick=()=>{padOpen=false;draw(msg,ok);};}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
     if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
@@ -24,11 +24,12 @@ function mountQuiz(root,ctx,o){
     if(k==='del'){if(cur.parts&&buf===''&&pi>0){pi--;buf=String(pv[pi]);pv.length=pi;}else buf=buf.slice(0,-1);}else if(k==='ok')return cur.parts?nextPart():submit();else if(buf.length<12)buf+=k;
     draw();
   }
+  const near=(a,b)=>Math.abs(a-b)<=Math.min(1e-6,Math.abs(b)*1e-6||1e-6);   /* tight enough for tiny answers like 0.0002 */
   function submit(){
     if(cur.nopad&&buf==='')buf=String(cur.start);
     const p=o.parse(buf);if(!p){draw(o.slash?'Type an answer first, e.g. 3/10':'Type an answer first');return;}
     answered=true;
-    if(cur.parts)pv[pi]=p.v;const val=cur.parts?cur.parts.every((q,i)=>Math.abs(pv[i]-q.ans)<1e-6):Math.abs(p.v-cur.ans)<1e-6;let ok=val;
+    if(cur.parts)pv[pi]=p.v;const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):near(p.v,cur.ans);let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
     if(ok)right++;else slips++;
     res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});

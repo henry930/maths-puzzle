@@ -97,7 +97,7 @@ function openOps(q,api){
                       :[{h:'Change to power form. What is the base of the power?',ph:'',chk:n=>Math.abs(n-s.b)<1e-9?'':'The base of the power is the base of the log, here '+s.b+'.'},
                         {h:`…${s.b} to the power of the left side equals what number?`,ph:'',chk:n=>Math.abs(n-s.N)<1e-9*Math.max(1,Math.abs(s.N))?'':'It equals the number inside the log.'}],
     eq:[{h:'The bases match, so the indices are equal. Type the number the right-hand index equals.',ph:'',chk:n=>s.nb&&Math.abs(n-s.ne)<1e-9?'':'Look at the index on the right-hand side.'}]});
-  const done=(op,n)=>{close();q.hint='';pushH(q,op,n);if(q.goal&&q.goal(q.sv)){api.set('1');api.submit();return;}api.set(api.buf());};
+  const done=(op,n)=>{close();q.hint='';pushH(q,op,n);if(q.goal&&q.goal(q.sv)){api.set('1');api.submit();return;}if(q.solve&&!q.goal&&q.sv.form==='lin'&&Math.abs(q.sv.a-1)<1e-9&&Math.abs(q.sv.k||0)<1e-9){api.set(String(q.sv.r));api.submit();return;}   /* x = … is on the screen: that is the answer, no need to type it */api.set(api.buf());};
   /* a calculator: pick an operation key, type its number(s), press = to apply it to both sides */
   const NAME={sb:'same base',pn:'( )ⁿ',rn:'root',log:'log ⇄ power',eq:'match indices',add:'+',sub:'−',mul:'×',div:'÷'};
   let op=null,i=0,vals=[],buf='',msg='';
@@ -117,6 +117,7 @@ function openOps(q,api){
     ov.querySelectorAll('.ck').forEach(b=>b.onclick=()=>key(b.dataset.key));
     document.querySelectorAll('.cd-main').forEach(m=>{m.classList.toggle('on',!!op);});};
   const key=k=>{
+    if(k==='eq'){const sv=q.sv;if(!sCan.eq(sv)){op=null;msg=sWhy('eq',sv);draw();return;}done('eq');return;}   /* match indices needs no typing: the bases already match, so the indices are equal */
     if(NAME[k]){const sv=q.sv;op=k;i=0;vals=[];buf='';msg='';
       if(['log','eq'].includes(k)&&!sCan[k](sv)){msg=sWhy(k,sv);op=null;}draw();return;}
     if(k==='del'){buf=buf.slice(0,-1);msg='';draw();return;}
@@ -130,7 +131,7 @@ function openOps(q,api){
       done(op,['log','eq'].includes(op)?undefined:arg);}};
   ov.onclick=e=>{if(e.target===ov)close();};draw();}
 function Q(o){
-  const q={k:o.k,q:o.q,ans:o.ans,ex:o.ex,forms:o.forms,form:0,start:o.start,build:o.build,hist:[],nopad:!!o.build||!!o.goal,goal:o.goal||null,qf:o.qf||null,hint:'',proc:o.proc||null,ms:0,solve:!!o.solve,shist:[]};
+  const q={k:o.k,q:o.q,ans:o.ans,ex:o.ex,forms:o.forms,form:0,start:o.start,build:o.build,hist:[],nopad:!!o.build||!!o.goal||!!o.solve,goal:o.goal||null,qf:o.qf||null,hint:'',proc:o.proc||null,ms:0,solve:!!o.solve,shist:[]};
   if(o.solve){q.sv=Object.assign({form:'pow',a:1,k:0,nb:null,ne:null},o.solve);q.eq0=sEq(q.sv);}
   const bs=o.build;if(o.build){q.st=mkSt(o.start);}
   const eh=e=>Math.abs(e)<1e-9?'1':Math.abs(e-1)<1e-9?bv(bs):pw(bs,eT(e));
@@ -160,10 +161,11 @@ function Q(o){
     const ang=v==null?0:Math.max(-16,Math.min(16,tl*7));   /* same sign as Balance Scale: positive = left pan lower */
     const prev=q._a==null?0:q._a;q._a=ang;
     const dl=o.build?[]:[].concat(f.dis||[]),dz=dl.length&&q.dis&&!answered;const Lt=String(f.L(T,v)),Rt=o.build?stH(bs,q.st,true):String(f.R(T,v)),sp=sd=>dl.find(x=>(x.side||'L')===sd),nst=Math.max(0,...dl.map(x=>dsS(x).length)),stg=x=>{const a=dsS(x);return a[Math.min(q.dis|0,a.length)-1];},Lh=dz&&sp('L')?stg(sp('L')):Lt,Rh=dz&&sp('R')?stg(sp('R')):Rt;q._nst=nst;
-    const gl=v==null&&Lh.includes('?'),gr=v==null&&Rh.includes('?');   /* dashed outline on the pan that still holds the “?” */
+    const onlyQ=h=>h.replace(/<[^>]*>/g,'').trim()==='?',markQ=h=>h.replace(/\?/,'<span class="qm">?</span>');
+    const gl=v==null&&Lh.includes('?')&&onlyQ(Lh),gr=v==null&&Rh.includes('?')&&onlyQ(Rh);   /* dashed outline only when the “?” is the whole pan; a “?” inside an index gets its own little box */   /* dashed outline on the pan that still holds the “?” */
     const chip=(x,g,c)=>`<div class="t chip ${g?'q':c||'tn'} big">${`<span>${x}</span>`}</div>`;
     const dmk=sd=>{if(o.build)return '';const base=sd==='L'?Lt:Rt;if(f.conv===sd&&q.forms.length>1&&!answered)return ' cvb';return sp(sd)&&!base.includes('?')&&!answered?(dz?' dsv':' dsb'):'';};   /* cvb: tap converts log ↔ index form; dsb/dsv: tap dissolves into blocks / folds back */
-    const tg=h=>h.replace('<div class="t chip',`<div data-st="${q.dis|0}/${nst}" class="t chip`);const left=tg(chip(Lh,gl,o.build?bcls(bs):'tn')).replace('t chip',`t chip${dmk('L')}`),right=o.build?Rh:tg(chip(Rh,gr,'tn')).replace('t chip',`t chip${dmk('R')}`);
+    const tg=h=>h.replace('<div class="t chip',`<div data-st="${q.dis|0}/${nst}" class="t chip`);const left=tg(chip(v==null&&!gl&&Lh.includes('?')?markQ(Lh):Lh,gl,o.build?bcls(bs):'tn')).replace('t chip',`t chip${dmk('L')}`),right=o.build?Rh:tg(chip(v==null&&!gr&&Rh.includes('?')?markQ(Rh):Rh,gr,'tn')).replace('t chip',`t chip${dmk('R')}`);
     const ev=o.build?evalSt(q.st):null;
     let top;
     if(o.build){
@@ -236,7 +238,10 @@ function idx(b,e,Nh,first,o){
   return Q(Object.assign({forms:first==='log'?[lF,iF]:[iF,lF],proc},o));
 }
 const valQ=(X,Lh,o,dis)=>Q(Object.assign({forms:[{dis,L:()=>Lh,R:T=>T,tl:v=>v>0?log2(X/v):8}]},o));
-const nq=(k,expr,qt,ans,ex)=>Q({k,q:qt,ans,forms:[{L:()=>expr,R:T=>T,tl:v=>Math.max(-8,Math.min(8,ans>0&&v>0?log2(ans/v):ans-v))}],ex});
+/* equation "b^(…x…) = N": the left pan is the power with the typed value put in for x ("?" until typed), the right pan is N, so the balance matches the question */
+const nq=(k,expr,qt,ans,ex,o)=>{const ps=String(expr).split(' = '),sp=ps.length===2&&ps[0].includes('<var>x</var>')?ps:null;
+  const sub=(h,T)=>h.replace(/(\d)?<var>x<\/var>/g,(m,d)=>d?(T==='?'?d+'?':`${d}(${xfr(T)})`):xfr(T));
+  return Q({k,q:qt,ans,forms:[{L:o&&o.L?o.L:sp?T=>sub(sp[0],T):()=>expr,R:o&&o.R?o.R:sp?()=>frH(sp[1]):T=>T,tl:v=>Math.max(-8,Math.min(8,ans>0&&v>0?log2(ans/v):ans-v))}],ex});};
 /* whole-answer question: the player types every part of the result (the number, then the power) */
 const wq=(k,expr,parts,v,ex)=>{const q=nq(k,expr,`Simplify ${expr}. Type the whole answer: the number first, then the power of <var>${v}</var>.`,parts[0].ans,ex);
   q.parts=parts;q.pshow=sl=>`${sl[0]}<var>${v}</var><sup>${sl[1]}</sup>`;q.visf=()=>'<button class="tutb" id="tutb">🎓 Show me how</button>';return q;};
@@ -324,7 +329,7 @@ const stH=(b,st,top)=>{
   const items=(its,side)=>its.map((it,i)=>it==='a'?blockH(b,top,side,i):grpH(b,it)).join('');
   const n=items(st.num,'n'),d=items(st.den,'d');
   return st.den.length?`<span class="fr bf"><i>${n||ONE}</i><i class="bi">${d}</i></span>`:(n||ONE);};
-const grpH=(b,it)=>it.g==='p'?`<span class="gp"><span class="br">(</span>${stH(b,it.inner,false)}<span class="br">)</span><sup>${it.k}</sup></span>`
+const grpH=(b,it)=>it.g==='p'?`<span class="gp stk">${Array.from({length:it.k},()=>`<span class="gcp"><span class="br">(</span>${stH(b,it.inner,false)}<span class="br">)</span></span>`).join('')}</span>`   /* a power of a group is drawn as that many copies of the group, stacked */
   :`<span class="gr">${it.k>2?`<sup class="rk">${it.k}</sup>`:''}<span class="rad">√</span><span class="rin">${stH(b,it.inner,false)}</span></span>`;
 const bq=(k,b,t,s,qt,ex,o)=>Q(Object.assign({k,q:qt,ans:t,start:s,build:b,ex,forms:[{L:()=>(o&&o.L)||pe(b,t),R:()=>'',tl:v=>t-v,blocks:true}]},o||{}));
 const BK=()=>pick(['a','x','y','m','n','2','3','5']);
@@ -525,7 +530,7 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   return nq('P7',L,`Work out ${L}.`,X,`${w}: ${X}.`);},
  P9(){const a=R(1,4),b=R(1,3),c=R(0,1),N=exp(2,a)*exp(3,b)*(c?5:1),which=R(0,1),ans=which?b:a;
   const L=`${N} = ${which?pw(2,a):pw(2,'?')} × ${which?pw(3,'?'):pw(3,b)}${c?' × 5':''}`;
-  return nq('P9',`${N}`,`${L}. Find the missing index.`,ans,`${N} = ${pw(2,a)} × ${pw(3,b)}${c?' × 5':''}, so the missing index is ${ans}.`);},
+  return nq('P9',`${N}`,`${L}. Find the missing index.`,ans,`${N} = ${pw(2,a)} × ${pw(3,b)}${c?' × 5':''}, so the missing index is ${ans}.`,{R:T=>`${which?pw(2,a):pw(2,T)} × ${which?pw(3,T):pw(3,b)}${c?' × 5':''}`});},
  Z4(){const t=R(0,4),a=R(2,9),b=R(2,9),c=R(2,6);let L,X,w;
   if(t===0){L=`${pw(a,0)} + ${pw(b,0)}`;X=2;w='anything to the power 0 is 1';}
   else if(t===1){L=`${c} × ${pw(a,0)}`;X=c;w=`${a}⁰ = 1`;}
@@ -535,7 +540,7 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   return nq('Z4',L,`Work out ${L}.`,X,`${w}: ${X}.`);},
  N6(){const c=pick([[1,2],[2,3],[3,4],[2,5],[1,3],[3,5],[1,4]]),[a,b]=c,n=pick([2,2,3]),X=Math.pow(b,n)/Math.pow(a,n),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
   return nq('N6',`(${F})<sup>−${n}</sup>`,`Work out (${F})<sup>−${n}</sup>. Give a number or a fraction.`,X,`Flip the fraction, then use the positive index: (${b}/${a})<sup>${n}</sup> = ${H(X)}.`);},
- N9(){const n=R(1,5),dec=n===1?'0.1':'0.'+'0'.repeat(n-1)+'1';return nq('N9',dec,`${dec} = ${pw(10,'?')}. Find the index.`,-n,`${dec} = 1/${exp(10,n)} = ${pw(10,'−'+n)}.`);},
+ N9(){const n=R(1,5),dec=n===1?'0.1':'0.'+'0'.repeat(n-1)+'1';return nq('N9',dec,`${dec} = ${pw(10,'?')}. Find the index.`,-n,`${dec} = 1/${exp(10,n)} = ${pw(10,'−'+n)}.`,{R:T=>pw(10,T)});},
  F7(){const c=pick([['√<var>x</var>',0.5,'The square root is the power 1/2.'],['<span class="rt"><sup>3</sup>√<var>x</var></span>',1/3,'The cube root is the power 1/3.'],['<span class="fr"><i>1</i><i>√<var>x</var></i></span>',-0.5,'1 over the square root: power −1/2.'],['<var>x</var>√<var>x</var>',1.5,'x × x^(1/2): add the indices, 1 + 1/2 = 3/2.'],['<span class="fr"><i>1</i><i><span class="rt"><sup>3</sup>√<var>x</var></span></i></span>',-1/3,'1 over the cube root: power −1/3.']]),[Lh,X,w]=c;
   return wq1('F7',Lh,'x',X,`${w} So the index is ${H(X)}.`);},
  F9(){const c=pick([[4,9,2,1],[9,16,2,1],[25,36,2,1],[1,8,3,1],[27,8,3,1],[8,27,3,1],[16,81,4,1],[4,9,2,-1],[9,25,2,-1],[1,4,2,-1],[8,27,3,-1],[27,64,3,-1]]),[a,b,q,sg]=c,r=(x,y)=>Math.round(Math.pow(x,1/y)),X=sg>0?r(a,q)/r(b,q):r(b,q)/r(a,q),F=`<span class="fr"><i>${a}</i><i>${b}</i></span>`;
@@ -560,7 +565,7 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
   else if(t===1){const a=R(1,4),b=a+R(1,4);L=`${pw(v,a)} ÷ ${pw(v,b)}`;X=a-b;w=`${a} − ${b} = ${X}`;}
   else{const a=R(2,5),b=R(2,5);L=`${pw(v,'−'+a)} × ${pw(v,'−'+b)}`;X=-(a+b);w=`−${a} + (−${b}) = ${X}`;}
   return wq1('A9',L,v,X,`Use the index laws: ${w}.`);},
- A12(){const c=R(2,3),p=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A12',`(${c}${pw(v,'?')})<sup>${n}</sup>`,`(${c}${pw(v,'?')})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,p*n)}. Find the missing index.`,p,`The index inside the bracket times ${n} is ${p*n}, so ${p*n} ÷ ${n} = ${p}.`);},
+ A12(){const c=R(2,3),p=R(2,5),n=R(2,3),v=pick(['x','y','a','t']);return nq('A12',`(${c}${pw(v,'?')})<sup>${n}</sup>`,`(${c}${pw(v,'?')})<sup>${n}</sup> = ${Math.pow(c,n)}${pw(v,p*n)}. Find the missing index.`,p,`The index inside the bracket times ${n} is ${p*n}, so ${p*n} ÷ ${n} = ${p}.`,{L:T=>`(${c}${pw(v,T)})<sup>${n}</sup>`,R:()=>`${Math.pow(c,n)}${pw(v,p*n)}`});},
  E2(){const c=pick([2,3,5]),x=R(2,4),k=R(1,3),N=exp(c,x+k);return nq('E2',`${pw(c,`<var>x</var> + ${k}`)} = ${N}`,`${pw(c,`<var>x</var> + ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x+k)}, so x + ${k} = ${x+k} and x = ${x}.`);},
  E3(){const c=pick([2,3,5]),a=pick([2,3]),x=R(1,3),N=exp(c,a*x);return nq('E3',`${pw(c,a+'<var>x</var>')} = ${N}`,`${pw(c,a+'<var>x</var>')} = ${N}. Find x.`,x,`${N} = ${pw(c,a*x)}, so ${a}x = ${a*x} and x = ${x}.`);},
  E4(){const c=pick([2,3,5]),x=R(3,6),k=R(1,3),N=exp(c,x-k);return nq('E4',`${pw(c,`<var>x</var> − ${k}`)} = ${N}`,`${pw(c,`<var>x</var> − ${k}`)} = ${N}. Find x.`,x,`${N} = ${pw(c,x-k)}, so x − ${k} = ${x-k} and x = ${x}.`);},
@@ -595,9 +600,9 @@ B10(){const b=BK(),k=pick([2,3]),p=pick([1,2,3].filter(x=>x!==k));return bq('B10
  M4(){const k=pick([5,10,15,20,25]),n=R(2,4),A=k*exp(2,n);return nq('M4',`${A} ÷ ${pw(2,n)}`,`${A} g of a substance halves every day. How many grams are left after ${n} days?`,k,`It is halved ${n} times: ${A} ÷ ${pw(2,n)} = ${A} ÷ ${exp(2,n)} = ${k}.`);},
  M5(){const neg=R(0,2)===0,a=pick([1.5,2,2.5,3,3.2,4,4.5,5,6.4,7]),m=neg?R(2,4):R(2,5),X=neg?a/exp(10,m):a*exp(10,m);
   return nq('M5',`${a} × ${pw(10,neg?'−'+m:m)}`,`Write ${a} × ${pw(10,neg?'−'+m:m)} as an ordinary number.`,Math.round(X*1e9)/1e9,`Move the decimal point ${m} places ${neg?'left':'right'}: ${Math.round(X*1e9)/1e9}.`);},
- M7(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,6),N=Math.round(a*exp(10,m));return nq('M7',`${N}`,`${N} = ${a} × ${pw(10,'?')}. Find the index.`,m,`Move the decimal point ${m} places to get ${a}, so the index is ${m}.`);},
- M8(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,5),X=Math.round(a/exp(10,m)*1e9)/1e9;return nq('M8',`${X}`,`${X} = ${a} × ${pw(10,'?')}. Find the index.`,-m,`Move the decimal point ${m} places to the right to get ${a}, so the index is −${m}.`);},
- M6(){const a=pick([1,2,3]),b=pick([2,3]),m=R(2,6),n=R(2,5);return nq('M6',`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)})`,`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)}) = ${a*b} × ${pw(10,'?')}. Find the index.`,m+n,`Multiply the numbers (${a} × ${b} = ${a*b}) and add the indices: ${m} + ${n} = ${m+n}.`);},
+ M7(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,6),N=Math.round(a*exp(10,m));return nq('M7',`${N}`,`${N} = ${a} × ${pw(10,'?')}. Find the index.`,m,`Move the decimal point ${m} places to get ${a}, so the index is ${m}.`,{R:T=>`${a} × ${pw(10,T)}`});},
+ M8(){const a=pick([1.2,2,3.5,4.5,5,6.4,7.8,9]),m=R(2,5),X=Math.round(a/exp(10,m)*1e9)/1e9;return nq('M8',`${X}`,`${X} = ${a} × ${pw(10,'?')}. Find the index.`,-m,`Move the decimal point ${m} places to the right to get ${a}, so the index is −${m}.`,{R:T=>`${a} × ${pw(10,T)}`});},
+ M6(){const a=pick([1,2,3]),b=pick([2,3]),m=R(2,6),n=R(2,5);return nq('M6',`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)})`,`(${a} × ${pw(10,m)}) × (${b} × ${pw(10,n)}) = ${a*b} × ${pw(10,'?')}. Find the index.`,m+n,`Multiply the numbers (${a} × ${b} = ${a*b}) and add the indices: ${m} + ${n} = ${m+n}.`,{R:T=>`${a*b} × ${pw(10,T)}`});},
  S5(){return solveK('S5',false);},
  S6(){return solveK('S6',true);},
  G8(){const b=pick([2,3,5]),k=R(1,3),n=R(2,4),a=exp(b,k);return Q({k:'G8',proc:[['Same base',mstep(`${a} = ${pw(b,k)}`,`write ${a} as a power of ${b}`)],['Visualise',mstep(dsH({op:'pow',b,m:k,n}),'a power of a power → groups of groups: multiply')],['Convert',mstep(`${lg(b,a+'<sup>'+n+'</sup>')} <b>⇄</b> ${pw(b,k*n)}`,'log form ⇄ index form')]],q:`Work out ${lg(b,a+'<sup>'+n+'</sup>')}.`,ans:k*n,forms:[
@@ -629,10 +634,10 @@ function solveK(key,asLog){let c,u,a,x,kk,idx,v,g=0;
   do{c=pick([2,3,5]);u=pick([1,2,3]);a=pick([1,2,3,0.5]);x=a===0.5?2*R(-1,3):R(-2,5);kk=pick([1,2,3,4,-1,-2,-3,-4]);idx=a*x+kk;v=u*idx;g++;}
   while((!x||!v||Math.abs(v)>(c===2?6:c===3?4:3)||(u===1&&c===5&&Math.abs(v)>2))&&g<2000);
   const b=exp(c,u),N=exp(c,v),st={form:asLog?'log':'pow',a,k:kk,b,N},e=sEq(st);
-  return Q({k:key,solve:st,ans:x,q:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate, then type x.`,
+  return Q({k:key,solve:st,ans:x,q:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate until you reach x = …`,
    ex:`${b} = ${pw(c,u)} and ${N} = ${pw(c,v)}, so ${cX(a)}${kT(kk)} = ${H(idx)}. Take away ${kk}, then divide: x = ${H(x)}.`});}
 function solveQ(k,c,u,v,a,form,ex){const b=exp(c,u),N=exp(c,v),e=sEq({form,a,b,N,nb:null});
-  return Q({k,solve:{form,a,b,N},ans:v/(u*a),q:form==='pow'?`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate, then type x.`:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate, then type x.`,ex});
+  return Q({k,solve:{form,a,b,N},ans:v/(u*a),q:form==='pow'?`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate until you reach x = …`:`Solve for x: ${e.L} = ${e.R}. Tap the equation to operate until you reach x = …`,ex});
 }
 function lawQ(k,b,L,s,logL,logW,ex,dis){
   const forms=[{dis,L:()=>L,R:T=>pw(b,T),tl:v=>s-v,btn:logL?'Show the log version of this law':''}];
@@ -928,5 +933,5 @@ REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Al
  skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
  how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate levels use the equation menu. Solve levels: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build levels: drag ×a or ÷a blocks onto the right pan (some levels also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
  art:'<div class="minibal">🔋</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,compact:true,winTitle:'Power player!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:'Power player!'});}});
 })();
