@@ -18,17 +18,27 @@ const TAG={
 Object.keys(TAG).forEach(k=>{TAXO[k]={g:'num',en:TAG[k][0],zh:TAG[k][1]};});
 
 /* ---------- sheet builder ---------- */
-function Sheet(eq,tip,cols,rh){this.eq=eq;this.tip=tip;this.cols=cols;this.rh=rh;this.cells=[];this.order=[];this.ans='';this.cw=null;}
+function Sheet(eq,tip,cols,rh){this.eq=eq;this.tip=tip;this.say=null;this.cols=cols;this.rh=rh;this.cells=[];this.order=[];this.ans='';this.cw=null;}
 Sheet.prototype.fx=function(r,c,txt,cls){this.cells.push({k:'fx',r,c,txt:String(txt),cls:cls||''});};
 Sheet.prototype.rule=function(r){for(let c=1;c<=this.cols;c++)this.fx(r,c,'','rule');};
 /* an input box. opt.opt = optional (not needed to finish), opt.ans = part of the final answer */
 Sheet.prototype.box=function(r,c,exp,h1,h2,lab,opt){opt=opt||{};const id='c'+this.cells.length;
- this.cells.push({k:'in',id,r,c,exp:String(exp),h1,h2,lab});this.order.push(id);if(opt.ans)this.ans=String(exp)+this.ans;return id;};
+ this.cells.push({k:'in',id,r,c,exp:String(exp),h1,h2,lab,v:opt.v});this.order.push(id);if(opt.ans)this.ans=String(exp)+this.ans;return id;};
 /* a small carry reminder: appears above the next digit once the digit `from` has been filled in correctly */
 Sheet.prototype.cy=function(r,c,exp,from,txt){if(+exp>0)this.cells.push({k:'cy',r,c,exp:String(exp),from,txt:txt||String(exp)});};
 /* a small reminder in the top-left corner of an input box (used inside long division) */
 Sheet.prototype.badge=function(tid,from,txt){const c=this.cells.find(x=>x.id===tid);if(c)c.bd={from,txt:String(txt)};};
-const num=(n,j)=>n==null?'':n;
+/* ---------- spoken scripts: arrays of tokens. A number is read as a number, a string is a recorded phrase, '|' is a short pause ---------- */
+const LST=a=>a.reduce((o,x,k)=>o.concat(k?['plus',x]:[x]),[]);
+const fnv=t=>{let h=0x811c9dc5;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
+const NW=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'],TW=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+const nw=n=>n<20?NW[n]:TW[Math.floor(n/10)]+(n%10?' '+NW[n%10]:'');
+const numClips=n=>{const o=[],th=Math.floor(n/1000),h=Math.floor(n%1000/100),r=n%100;if(th)o.push(nw(th),'thousand');if(h)o.push(nw(h),'hundred');if(r||!o.length){if(o.length)o.push('and');o.push(nw(r));}return o;};
+const speech=toks=>{const o=[];(toks||[]).forEach(t=>{if(t==='|')o.push({p:320});else if(typeof t==='number')numClips(t).forEach((w,k)=>o.push({t:w,g:k?30:90}));else o.push({t,g:110});});return o;};
+const textsOf=sh=>{const T=new Set();[sh.say,['well done'],...sh.cells.filter(c=>c.v).flatMap(c=>c.v)].forEach(tk=>speech(tk).forEach(x=>{if(x.t)T.add(x.t);}));return T;};
+const TIP={add:['let us add. we start at the ones column, and carry when we need to.'],sub:['let us subtract. we start at the ones column, and borrow when the top digit is too small.'],mul:['let us multiply. we start at the ones column, and carry when we need to.'],
+ mul2:['first we multiply by the ones digit. then by the tens digit. then we add the two rows.'],div:['long division. for each digit of the answer, we multiply, subtract, and bring down the next digit.'],
+ puz:['some digits are hidden. use the other digits in the same column to work them out.'],puzm:['some digits are hidden. think about the times tables, and the last digit of the answer.']};
 
 /* ---------- addition ---------- */
 function addSheet(a,b){
@@ -41,11 +51,13 @@ function addSheet(a,b){
  for(let j=0;j<n;j++)sh.fx(3,gc(j),j<lb?dR(b,j):'');
  sh.fx(3,1,'+','op');sh.rule(4);
  const ids=[];
- for(let j=0;j<n;j++){const m=inf[j],t=parts(m);let h1,h2;
-  if(!m.hx&&!m.hy){h1=`The carry ${m.cin} comes straight down.`;h2=`Write ${m.s}.`;}
-  else if(t.length===1){h1=`${NM[j]} column: nothing to add — just bring the ${t[0]} down.`;h2=`Write ${m.s}.`;}
-  else{h1=`${NM[j]} column: add ${[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null).join(' + ')}${m.cin?` and the carry ${m.cin}`:''}.`;h2=`${t.join(' + ')} = ${m.s}. Write ${m.s%10}${m.s>=10?` and carry 1 to the next column`:''}.`;}
-  ids.push(sh.box(5,gc(j),m.s%10,h1,h2,NM[j]+' digit',{ans:1}));}
+ sh.say=TIP.add;
+ for(let j=0;j<n;j++){const m=inf[j],t=parts(m),tx=[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null);let h1,h2,v1,v2;
+  if(!m.hx&&!m.hy){h1=`The carry ${m.cin} comes straight down.`;h2=`Write ${m.s}.`;v1=['the carry comes straight down'];v2=['write',m.s];}
+  else if(t.length===1){h1=`${NM[j]} column: nothing to add — just bring the ${t[0]} down.`;h2=`Write ${m.s}.`;v1=[NM[j]+' column','|','nothing to add, just bring down the',t[0]];v2=['write',m.s];}
+  else{h1=`${NM[j]} column: add ${[m.hx?m.x:null,m.hy?m.y:null].filter(v=>v!=null).join(' + ')}${m.cin?` and the carry ${m.cin}`:''}.`;h2=`${t.join(' + ')} = ${m.s}. Write ${m.s%10}${m.s>=10?` and carry 1 to the next column`:''}.`;
+   v1=[NM[j]+' column','|',...LST(tx),...(m.cin?['and the carry',m.cin]:[])];v2=[...LST(t),'is',m.s,'|','so write',m.s%10,...(m.s>=10?['and carry',1]:[])];}
+  ids.push(sh.box(5,gc(j),m.s%10,h1,h2,NM[j]+' digit',{ans:1,v:[v1,v2]}));}
  for(let j=1;j<n;j++)sh.cy(1,gc(j),inf[j].cin,ids[j-1]);
  return sh;
 }
@@ -59,11 +71,15 @@ function subSheet(a,b){
  sh.fx(3,1,'−','op');sh.rule(4);
  let br=0;const inf=[];
  for(let j=0;j<n;j++){const t=dR(a,j),u=dR(b,j);let top=t-br,nb=0;const lent=br;if(top<u){top+=10;nb=1;}inf.push({t,u,lent,top,nb,res:top-u});br=nb;}
- const ids=[];
+ const ids=[];sh.say=TIP.sub;
  for(let j=0;j<m;j++){const q=inf[j],cur=q.t-q.lent,need=q.nb;
   const h1=`${NM[j]} column: ${q.u?`${cur} − ${q.u}`:`bring down the ${cur}`}.${q.lent?` (The ${q.t} was lent 1 to the column on its right, so it is now ${cur}.)`:''}${need?` ${cur} is smaller than ${q.u}, so borrow 1 ten from the next column: ${cur} becomes ${cur+10}.`:''}`;
   const h2=`${need?cur+10:cur} − ${q.u} = ${q.res}.`;
-  ids.push(sh.box(5,gc(j),q.res,h1,h2,NM[j]+' digit',{ans:1}));}
+  let v1,v2;
+  if(!q.u){v1=[NM[j]+' column','|',...(q.lent?['this digit lent one, so it is now']:['bring down the']),cur];v2=['write',q.res];}
+  else{v1=[NM[j]+' column','|',...(q.lent?['the top digit lent one, so it is now',cur,'|']:[]),...(need?[cur,'is too small, so borrow ten from the next column','|','now it is',cur+10]:[cur,'minus',q.u])];
+   v2=[need?cur+10:cur,'minus',q.u,'is',q.res,'|','write',q.res];}
+  ids.push(sh.box(5,gc(j),q.res,h1,h2,NM[j]+' digit',{ans:1,v:[v1,v2]}));}
  for(let j=0;j<m&&j+1<n;j++)if(inf[j].nb)sh.cy(1,gc(j+1),1,ids[j],'−1');
  return sh;
 }
@@ -72,6 +88,8 @@ function subSheet(a,b){
 function mulInfo(a,d){const inf=[],la=str(a).length;let c=0;
  for(let j=0;j<la;j++){const x=dR(a,j),p=x*d+c;inf.push({x,d,cin:c,p,dg:p%10,cout:Math.floor(p/10)});c=Math.floor(p/10);}
  if(c>0)inf.push({lead:1,cin:c,p:c,dg:c,cout:0});return inf;}
+const mulV=(m,nm,pre)=>m.lead?[[...(pre||[]),'the carry comes straight down'],['write',m.cin]]:
+ [[...(pre||[]),nm+' column','|',m.x,'times',m.d,...(m.cin?['and add the carry',m.cin]:[])],[m.x,'times',m.d,...(m.cin?['plus',m.cin]:[]),'is',m.p,'|','so write',m.dg,...(m.cout?['and carry',m.cout]:[])]];
 const mulH=(m,nm)=>m.lead?[`The carry ${m.cin} comes straight down.`,`Write ${m.cin}.`]:
  [`${nm} column: ${m.x} × ${m.d}${m.cin?` and add the carry ${m.cin}`:''}.`,`${m.x} × ${m.d}${m.cin?` + ${m.cin}`:''} = ${m.p}. Write ${m.dg}${m.cout?` and carry ${m.cout}`:''}.`];
 
@@ -82,7 +100,8 @@ function mulSheet(a,b){                                           /* 2-digit × 
  for(let j=0;j<la;j++)sh.fx(2,gc(j),dR(a,j));
  sh.fx(3,gc(0),b);sh.fx(3,1,'×','op');sh.rule(4);
  const ids=[];
- for(let j=0;j<n;j++){const h=mulH(inf[j],NM[j]);ids.push(sh.box(5,gc(j),inf[j].dg,h[0],h[1],NM[j]+' digit',{ans:1}));}
+ sh.say=TIP.mul;
+ for(let j=0;j<n;j++){const h=mulH(inf[j],NM[j]);ids.push(sh.box(5,gc(j),inf[j].dg,h[0],h[1],NM[j]+' digit',{ans:1,v:mulV(inf[j],NM[j])}));}
  for(let j=1;j<n;j++)sh.cy(1,gc(j),inf[j-1].cout,ids[j-1]);
  return sh;
 }
@@ -93,18 +112,20 @@ function mul2Sheet(a,b){                                         /* 2-digit × 2
  for(let j=0;j<la;j++)sh.fx(1,gc(j),dR(a,j));
  sh.fx(2,gc(1),b1);sh.fx(2,gc(0),b0);sh.fx(2,1,'×','op');sh.rule(3);
  const m1=mulInfo(a,b0),m2=mulInfo(a,b1),i1=[],i2=[],i3=[];
- m1.forEach((m,j)=>{const h=mulH(m,NM[j]);i1.push(sh.box(5,gc(j),m.dg,'Row 1 (× '+b0+'). '+h[0],h[1],'row 1 digit'));});
+ sh.say=TIP.mul2;
+ m1.forEach((m,j)=>{const h=mulH(m,NM[j]);i1.push(sh.box(5,gc(j),m.dg,'Row 1 (× '+b0+'). '+h[0],h[1],'row 1 digit',{v:mulV(m,NM[j],j?null:['row one','|'])}));});
  for(let j=1;j<m1.length;j++)sh.cy(4,gc(j),m1[j-1].cout,i1[j-1]);
  sh.fx(7,gc(0),0,'dim');sh.fx(7,1,'+','op');
- m2.forEach((m,j)=>{const h=mulH(m,NM[j]);i2.push(sh.box(7,gc(j+1),m.dg,'Row 2 (× '+b1+' tens). '+h[0],h[1],'row 2 digit'));});
+ m2.forEach((m,j)=>{const h=mulH(m,NM[j]);i2.push(sh.box(7,gc(j+1),m.dg,'Row 2 (× '+b1+' tens). '+h[0],h[1],'row 2 digit',{v:mulV(m,NM[j],j?null:['row two','|'])}));});
  for(let j=1;j<m2.length;j++)sh.cy(6,gc(j+1),m2[j-1].cout,i2[j-1]);
  sh.rule(8);
  let c=0;const cs=[];
  for(let j=0;j<n;j++){const u=j<str(p1).length?dR(p1,j):null,v=j>=1&&j<=str(p2).length?dR(p2,j-1):null,t=[u,v].filter(x=>x!=null),s=t.reduce((x,y)=>x+y,0)+c,cin=c;c=s>=10?1:0;cs.push(c);
-  let h1,h2;
-  if(!t.length){h1=`The carry ${cin} comes straight down.`;h2=`Write ${s}.`;}
-  else{h1=`${NM[j]} column: add the digits of the two rows${cin?` and the carry ${cin}`:''}.`;h2=`${t.concat(cin?[cin]:[]).join(' + ')} = ${s}. Write ${s%10}${s>=10?' and carry 1 to the next column':''}.`;}
-  i3.push(sh.box(10,gc(j),s%10,h1,h2,NM[j]+' digit',{ans:1}));}
+  let h1,h2,v1,v2;
+  if(!t.length){h1=`The carry ${cin} comes straight down.`;h2=`Write ${s}.`;v1=[...(j===0?['now add the two rows','|']:[]),'the carry comes straight down'];v2=['write',s];}
+  else{h1=`${NM[j]} column: add the digits of the two rows${cin?` and the carry ${cin}`:''}.`;h2=`${t.concat(cin?[cin]:[]).join(' + ')} = ${s}. Write ${s%10}${s>=10?' and carry 1 to the next column':''}.`;
+   v1=[...(j===0?['now add the two rows','|']:[]),NM[j]+' column','|',...LST(t),...(cin?['and the carry',cin]:[])];v2=[...LST(t.concat(cin?[cin]:[])),'is',s,'|','so write',s%10,...(s>=10?['and carry',1]:[])];}
+  i3.push(sh.box(10,gc(j),s%10,h1,h2,NM[j]+' digit',{ans:1,v:[v1,v2]}));}
  for(let j=1;j<n;j++)sh.cy(9,gc(j),cs[j-1],i3[j-1]);
  return sh;
 }
@@ -121,12 +142,13 @@ function divSheet(a,d,kind){
  let p=+A.slice(0,k),Q='';
  for(let i=0;i<n;i++){
   const e=k-1+i,q=Math.floor(p/d),pr=q*d,rem=p-pr,ps=str(pr).length,rs=str(rem).length;Q+=q;
-  sh.box(1,gc(e),q,`How many times does ${d} go into ${p}? Use the ${d} times table — it must not go over ${p}.`,q?`${d} × ${q} = ${pr} fits into ${p}${q<9?`, but ${d} × ${q+1} = ${pr+d} is too big`:''}. Write ${q}.`:`${d} is bigger than ${p}, so it goes in 0 times. Write 0.`,'answer digit');
+  sh.say=TIP.div;
+  sh.box(1,gc(e),q,`How many times does ${d} go into ${p}? Use the ${d} times table — it must not go over ${p}.`,q?`${d} × ${q} = ${pr} fits into ${p}${q<9?`, but ${d} × ${q+1} = ${pr+d} is too big`:''}. Write ${q}.`:`${d} is bigger than ${p}, so it goes in 0 times. Write 0.`,'answer digit',{v:[['how many times does',d,'go into',p],q?[d,'times',q,'is',pr,'|','so write',q]:[d,'is bigger than',p,'so write',0]]});
   sh.fx(3+3*i,gc(e-ps),'−','sg');
   const pids=[],rids=[];
-  for(let m=0;m<ps;m++)pids.push(sh.box(3+3*i,gc(e-m),dR(pr,m),`Multiply: ${d} × ${q}.`,`${d} × ${q} = ${pr}.`,'product digit'));
+  for(let m=0;m<ps;m++)pids.push(sh.box(3+3*i,gc(e-m),dR(pr,m),`Multiply: ${d} × ${q}.`,`${d} × ${q} = ${pr}.`,'product digit',{v:m?[['and now the next one'],['then write',dR(pr,m)]]:[['multiply',d,'times',q],[d,'times',q,'is',pr,'|',ps===1?'so write':'so start with',dR(pr,0)]]}));
   for(let c=e-ps;c<=e;c++)sh.fx(4+3*i,gc(c),'','rule');                       /* the separator line under the product */
-  for(let m=0;m<rs;m++)rids.push(sh.box(5+3*i,gc(e-m),dR(rem,m),`Subtract: ${p} − ${pr}.`,`${p} − ${pr} = ${rem}.`,'remainder digit'));
+  for(let m=0;m<rs;m++)rids.push(sh.box(5+3*i,gc(e-m),dR(rem,m),`Subtract: ${p} − ${pr}.`,`${p} − ${pr} = ${rem}.`,'remainder digit',{v:m?[['and now the next one'],['then write',dR(rem,m),...(m===rs-1&&i<n-1?['|','now bring down the',+A[k+i]]:[])]]:[['subtract',p,'minus',pr],[p,'minus',pr,'is',rem,'|',rs===1?'so write':'so start with',dR(rem,0),...(rs===1&&i<n-1?['|','now bring down the',+A[k+i]]:[])]]}));
   if(q>0){const mi=mulInfo(d,q);for(let m=0;m+1<ps;m++){const cy=(mi[m]&&mi[m].cout)||0;if(cy)sh.badge(pids[m+1],pids[m],cy);}}   /* carry while multiplying */
   {let br=0;const L_=Math.max(str(p).length,ps);for(let m=0;m<L_;m++){let top=dR(p,m)-br;const u=dR(pr,m);let nb=0;if(top<u){nb=1;}br=nb;if(nb&&m+1<rs)sh.badge(rids[m+1],rids[m],'−1');}}   /* borrow while subtracting */
   if(i<n-1){sh.fx(5+3*i,gc(e+1),A[k+i],'bd');p=rem*10+(+A[k+i]);}
@@ -170,7 +192,8 @@ function puzSheet(op,a,b,kind){
  const isH=(w,i)=>h.some(x=>x.w===w&&x.i===i),cols=Math.max(...L)+1,gc=j=>cols-j;
  const msk=w=>S[w].split('').map((ch,k)=>isH(w,S[w].length-1-k)?'?':ch).join('');
  const sh=new Sheet(`${msk(0)} ${op} ${msk(1)} = ${msk(2)}`,op==='×'?'Some digits are hidden. Work out each one — think about the times tables and the last digit of each answer!':'Some digits are hidden. Use the other digits in the same column to work out each missing digit, starting at the ones.',cols,[46,46,10,46]);
- sh.real=`${a} ${op} ${b}`;sh.puz={op,a,b,P,h,A,B,Rr};
+ sh.real=`${a} ${op} ${b}`;sh.puz={op,a,b,P,h,A,B,Rr};sh.say=op==='×'?TIP.puzm:TIP.puz;
+ const tk=v=>v==='?'?'a missing digit':v;
  const row=[1,2,4],dg=(w,i)=>i<L[w]?dR(N[w],i):null,sh_=(w,i)=>isH(w,i)?'?':dg(w,i);
  for(let w=0;w<3;w++)for(let i=0;i<L[w];i++)if(!isH(w,i))sh.fx(row[w],gc(i),dg(w,i),w===2?'gv':'');
  sh.fx(2,1,op,'op');sh.rule(3);
@@ -181,14 +204,18 @@ function puzSheet(op,a,b,kind){
   else if(op==='−'){const t=dR(a,j),u=dR(b,j);let top=t-c,nb=0;const lent=c;if(top<u){top+=10;nb=1;}inf.push({t,u,lent,top,nb,res:top-u});c=nb;}}
  const hint=(w,i)=>{const exp=dg(w,i);
   if(op==='+'){const m=inf[i],hasX=i<L[0],hasY=i<L[1],X=hasX?sh_(0,i):null,Y=hasY?sh_(1,i):null,R_=i<L[2]?sh_(2,i):0;
-   if(!hasX&&!hasY)return[`The carry from the ${NM[i-1]} column goes here.`,`The carry is ${m.s}, so the missing digit is ${exp}.`];
+   if(!hasX&&!hasY)return[`The carry from the ${NM[i-1]} column goes here.`,`The carry is ${m.s}, so the missing digit is ${exp}.`,['the carry from the last column goes here'],['the carry is',m.s,'|','so the missing digit is',exp]];
    const terms=[X,Y].filter(v=>v!=null).concat(m.cin?[m.cin+' (carry)']:[]);
-   return[`${NM[i]} column: ${terms.join(' + ')} must give a total ending in ${R_}.${w===2?' Add the digits up.':''}`,`${[m.hasX!==false&&hasX?m.x:null,hasY?m.y:null].filter(v=>v!=null).concat(m.cin?[m.cin]:[]).join(' + ')} = ${m.s}. The missing digit is ${exp}.`];}
+   return[`${NM[i]} column: ${terms.join(' + ')} must give a total ending in ${R_}.${w===2?' Add the digits up.':''}`,`${[hasX?m.x:null,hasY?m.y:null].filter(v=>v!=null).concat(m.cin?[m.cin]:[]).join(' + ')} = ${m.s}. The missing digit is ${exp}.`,
+    [NM[i]+' column','|',...LST([X,Y].filter(v=>v!=null).map(tk)),...(m.cin?['and the carry',m.cin]:[]),'must end in',tk(R_)],[...LST([hasX?m.x:null,hasY?m.y:null].filter(v=>v!=null).concat(m.cin?[m.cin]:[])),'is',m.s,'|','so the missing digit is',exp]];}
   if(op==='−'){const m=inf[i],T=sh_(0,i),U=i<L[1]?sh_(1,i):0,R_=i<L[2]?sh_(2,i):0;
-   return[`${NM[i]} column: ${T} − ${U} should give ${R_}.${m.lent?' (The top digit lent 1 to the column on its right, so it is 1 less.)':''} If the top digit is too small, borrow 10 from the next column.`,`${m.top} − ${m.u} = ${m.res}. The missing digit is ${exp}.`];}
-  return[w===2?`Multiply ${msk(0)} × ${msk(1)} to find the missing digit of the answer.`:i===0?`Think about the ones digits: the last digit of ${msk(0).slice(-1)} × ${msk(1).slice(-1)} must be ${msk(2).slice(-1)}. Which times-table facts end that way?`:`Use the digits you know: which digit makes ${msk(0)} × ${msk(1)} = ${msk(2)}? Check the size of the answer too.`,`${a} × ${b} = ${P}. The missing digit is ${exp}.`];};
+   return[`${NM[i]} column: ${T} − ${U} should give ${R_}.${m.lent?' (The top digit lent 1 to the column on its right, so it is 1 less.)':''} If the top digit is too small, borrow 10 from the next column.`,`${m.top} − ${m.u} = ${m.res}. The missing digit is ${exp}.`,
+    [NM[i]+' column','|',tk(T),'minus',tk(U),'should give',tk(R_),...(m.lent?['|','the top digit lent one']:[])],[m.top,'minus',m.u,'is',m.res,'|','so the missing digit is',exp]];}
+  const la_=msk(0).slice(-1),lb_=msk(1).slice(-1),lp_=msk(2).slice(-1),nn=x=>x==='?'?'?':+x;
+  return[w===2?`Multiply ${msk(0)} × ${msk(1)} to find the missing digit of the answer.`:i===0?`Think about the ones digits: the last digit of ${la_} × ${lb_} must be ${lp_}. Which times-table facts end that way?`:`Use the digits you know: which digit makes ${msk(0)} × ${msk(1)} = ${msk(2)}? Check the size of the answer too.`,`${a} × ${b} = ${P}. The missing digit is ${exp}.`,
+   w===2?['use the other digits to multiply, and find the missing digit']:i===0?['look at the last digits','|',tk(nn(la_)),'times',tk(nn(lb_)),'must end in',tk(nn(lp_))]:['use the digits you know, and check the size of the answer'],[a,'times',b,'is',P,'|','so the missing digit is',exp]];};
  const wn=['number 1','number 2','answer'];
- h.slice().sort((x,y)=>x.i-y.i||x.w-y.w).forEach(x=>{const hh=hint(x.w,x.i);sh.box(row[x.w],gc(x.i),dg(x.w,x.i),hh[0],hh[1],wn[x.w]+' digit');});
+ h.slice().sort((x,y)=>x.i-y.i||x.w-y.w).forEach(x=>{const hh=hint(x.w,x.i);sh.box(row[x.w],gc(x.i),dg(x.w,x.i),hh[0],hh[1],wn[x.w]+' digit',{v:[hh[2],hh[3]]});});
  return sh;
 }
 
@@ -235,7 +262,14 @@ DIV.forEach(x=>DK.forEach(k=>{const d=cl(x[2]+k[2]);
  LV.push({n:`Fill the gaps · Divide: ${x[0]} — ${k[1]} · ${lab(d)}`,d,t:['qs-div','qs-long-division',k[3],...x[1]],mk:()=>{const[a,dd]=x[4]();return divSheet(a,dd,k[0]);}});}));
 const qq=(L,lv,sh)=>({v:1,tags:[...L.t].sort(),diff:L.d,score:L.d,qt:'Q'+lv,eq:sh.eq});
 const qmeta=lv=>{const L=LV[lv-1];return{tags:[...L.t].sort(),sometimes:[],types:['Q'+lv],diff:L.d,score:L.d};};
-window.__qs={LV,TAG,puzSheet,ADD,SUB,MUL,DIV};
+window.__qs={LV,TAG,puzSheet,ADD,SUB,MUL,DIV,fnv,numClips,speech,textsOf,nw};
+
+/* ---------- the teaching voice: recorded phrases (audio/quicksums/<hash>.mp3), played back to back with the Web Audio API ---------- */
+const AUC=typeof window!=='undefined'&&(window.AudioContext||window.webkitAudioContext);let AUX=null;const ABUF={};
+function audioOn(){if(!AUC)return false;if(!AUX)AUX=new AUC();if(AUX.state==='suspended'&&AUX.resume)AUX.resume();return true;}
+async function loadClip(t){const id=fnv(t);if(ABUF[id])return ABUF[id];if(typeof QSA==='undefined'||!QSA.has(id))throw new Error('no clip: '+t);
+ const r=await fetch(ROOT+'audio/quicksums/'+id+'.mp3');if(!r.ok)throw new Error('fetch '+t);ABUF[id]=await AUX.decodeAudioData(await r.arrayBuffer());return ABUF[id];}
+const plainSpeech=toks=>toks.map(t=>t==='|'?'.':String(t)).join(' ');
 
 REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Arithmetic',qmeta,
  desc:'Column (直式) sums on paper-style grids. Add, subtract and multiply numbers up to 2 digits, then long division of a 3-digit number. Type every digit — a wrong digit gets a hint.',
@@ -261,29 +295,45 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
     if(live)g.querySelectorAll('[data-id]').forEach(e=>e.onclick=()=>{if(done)return;const id=e.dataset.id;if(val[id]==null){cur=id;draw();}});
   }
   const draw=()=>render($q('#qsg'),val,cur,true,bad);
-  /* 🎬 How to do: the current question is solved step by step, with a caption for every box */
+  /* 🎬 How to do: the current question is solved step by step by a recorded voice — no text on screen */
   let how=null;
-  function closeHow(){if(how){how.tok=-1;how.o.remove();how=null;}}
+  function closeHow(){if(how){how.tok=-1;try{how.src&&how.src.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}if(AUX&&AUX.state==='suspended'&&AUX.resume)AUX.resume();how.o.remove();how=null;}}
   ctx.cleanups.push(closeHow);
   function showHow(){
     if(done)return;closeHow();slips++;
     const o=el('div','qs-ov');
-    o.innerHTML=`<div class="qs-pn"><div class="qs-pt">🎬 How to do <b>${sh.eq}</b></div><div class="qs-g" id="qsg2"></div><div class="qs-cap" id="qscap"></div><div class="toolrow"><button class="btn alt" id="qspp">⏸ Pause</button><button class="btn alt" id="qsrp">↻ Replay</button><button class="btn" id="qsx">Got it ✕</button></div></div>`;
+    o.innerHTML=`<div class="qs-pn"><div class="qs-g" id="qsg2"></div><div class="qs-spk" id="qsspk">🔊</div><div class="toolrow"><button class="btn alt" id="qspp">⏸ Pause</button><button class="btn alt" id="qsrp">↻ Replay</button><button class="btn" id="qsx">Got it ✕</button></div></div>`;
     document.body.appendChild(o);
-    const H={o,tok:0,paused:false};how=H;
-    const g=o.querySelector('#qsg2'),cap=h=>{o.querySelector('#qscap').innerHTML=h;};
-    const wait=(ms,my)=>new Promise(r=>{let t=0;const iv=setInterval(()=>{if(H.tok!==my){clearInterval(iv);r(false);return;}if(!H.paused){t+=100;if(t>=ms){clearInterval(iv);r(true);}}},100);});
-    async function play(){
-      const my=++H.tok;let V={},C=null;render(g,V,C,false);cap(sh.tip||'Let’s do it together, one box at a time.');
-      if(!await wait(2200,my))return;
-      for(const id of sh.order){const c=cell(id);C=id;render(g,V,C,false);cap('👉 '+c.h1);
-        if(!await wait(Math.max(2200,c.h1.length*60),my))return;
-        V[id]=c.exp;render(g,V,C,false);cap('✅ '+c.h2);
-        if(!await wait(Math.max(1700,c.h2.length*45),my))return;}
-      render(g,V,null,false);cap('🎉 '+(sh.puz?`${sh.real} = ${sh.puz.P}`:`${sh.eq} = ${sh.ans}`));
+    const H={o,tok:0,paused:false,src:null,tts:!audioOn()};how=H;
+    const g=o.querySelector('#qsg2'),spk=on=>{const e=o.querySelector('#qsspk');if(e)e.classList.toggle('on',on);};
+    const wait=(ms,my)=>new Promise(r=>{let t=0;const iv=setInterval(()=>{if(H.tok!==my){clearInterval(iv);r(false);return;}if(!H.paused){t+=40;if(t>=ms){clearInterval(iv);r(true);}}},40);});
+    async function say(toks,my){
+      if(!toks||!toks.length)return true;
+      if(H.tts){                                                              /* only if the recorded clips cannot be used */
+        return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(plainSpeech(toks));u.lang='en-GB';u.rate=.9;u.onend=()=>res(H.tok===my);u.onerror=()=>res(H.tok===my);speechSynthesis.speak(u);}catch(e){res(H.tok===my);}});}
+      spk(true);
+      for(const x of speech(toks)){
+        if(H.tok!==my){spk(false);return false;}
+        if(x.p){if(!await wait(x.p,my)){spk(false);return false;}continue;}
+        await new Promise(res=>{const src=AUX.createBufferSource();src.buffer=ABUF[fnv(x.t)];src.connect(AUX.destination);H.src=src;src.onended=res;src.start();});
+        if(!await wait(x.g,my)){spk(false);return false;}
+      }
+      spk(false);return true;
     }
-    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';};
-    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';play();};
+    async function play(){
+      const my=++H.tok;try{H.src&&H.src.stop();}catch(e){}try{speechSynthesis.cancel();}catch(e){}
+      let V={};render(g,V,null,false);
+      if(!H.tts){try{await Promise.all([...textsOf(sh)].map(loadClip));}catch(e){H.tts=true;}}
+      if(H.tok!==my)return;
+      if(!await wait(400,my)||!await say(sh.say,my)||!await wait(500,my))return;
+      for(const id of sh.order){const c=cell(id);render(g,V,id,false);
+        if(!await say(c.v&&c.v[0],my)||!await wait(350,my))return;
+        V[id]=c.exp;render(g,V,id,false);
+        if(!await say(c.v&&c.v[1],my)||!await wait(450,my))return;}
+      render(g,V,null,false);await say(['well done'],my);
+    }
+    o.querySelector('#qspp').onclick=e=>{H.paused=!H.paused;e.target.textContent=H.paused?'▶ Play':'⏸ Pause';if(AUX&&!H.tts){if(H.paused)AUX.suspend();else AUX.resume();}else if(H.tts){try{H.paused?speechSynthesis.pause():speechSynthesis.resume();}catch(er){}}};
+    o.querySelector('#qsrp').onclick=()=>{H.paused=false;o.querySelector('#qspp').textContent='⏸ Pause';if(AUX&&AUX.state==='suspended')AUX.resume();play();};
     o.querySelector('#qsx').onclick=closeHow;
     play();
   }
