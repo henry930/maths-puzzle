@@ -119,7 +119,7 @@ const GX={'+':'＋','-':'−'};
 REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{genL,plan,analyse,F,add,sub,mul,dv},name:'Balance Scale',emoji:'⚖️',color:'#6741d9',cat:'Algebra',
  desc:'A real balance! Drag x and 1 weights on and off the pans (both sides always change together), and swing the pointer on the base right to multiply or left to divide. Keep it level to find x.',skills:['solving equations','inverse operations','balancing method','fractions in equations'],
  levels:['x + a = b','Multiples: 2x = b','Two-step: 2x + a = b','Two-step: ax + b = c','Negatives: x − a = b','Negatives: ax − b = c','x on both sides (easy)','x on both sides','x on both sides + negatives','x on both sides · bigger numbers','Negative answers','Boss equations','x/a = b','x/a = b · bigger','x/a + b = c','x/a − b = c','Fractions: (p/q)x = c','Fractions: (p/q)x + b = c','x/a + b = x + c','Fractions on both sides','Flipped: b = x + a','Flipped: b = ax','Flipped: b = ax + a','Flipped: c = ax + b','Flipped negatives','Flipped: x on both sides','Flipped: x/a','Flipped: (p/q)x','Fraction answers: ax = b','Fraction answers: ax + b = c','Fraction answers: x on both sides','Boss 2: all equation types'].flatMap(n=>['warm-up','easy','medium','hard','tough'].map(d=>n+' · '+d)),
- how:'Drop an x or 1 weight on a pan to add it to BOTH sides. Drag a tile off a pan to take ALL of it away from both sides (tap a tile to take away just one). The tiles show the totals. On the base, swing the pointer right (×) or left (÷), flip +/− for negatives, then press Apply. Get x alone.',
+ how:'Drop an x or 1 weight on a pan to add it to BOTH sides. Drag a tile off a pan to take ALL of it away from both sides (tap a tile to take away just one). The tiles show the totals. On the base, swing the pointer right (×) or left (÷), flip +/− for negatives, then press Apply. Get x alone. Or just tap the balance to open a calculator pad: choose + − × ÷, type a number (tap x for x-weights) and press = to do it to both sides.',
  art:'<div class="minibal">⚖️</div>',
  mount(root,lv,ctx){
   let nUndo=0,nHint=0,nRestart=0,E,E0,snap=[],over=false,busy=false,ang=0,vel=0,tgt=0,raf=0,drag=null,kick=0,steps=[],solvedTxt=null;
@@ -242,6 +242,39 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     busy=true;root.querySelectorAll('.t').forEach(t=>t.classList.add('squash'));
     setTimeout(()=>{busy=false;commit(()=>{E=nE;},'pop',null,info);},380);
   }
+  /* ---------- calculator pad: tap the balance, pick + − × ÷, type a number (add x for an x-weight), press = ---------- */
+  function openCalc(){
+    if(over||busy)return;
+    const ov=document.createElement('div');ov.className='overlay solpop';document.body.appendChild(ov);const close=()=>ov.remove();
+    let op=null,buf='',hasX=false,msg='';
+    const sym={add:'+',sub:'−',mul:'×',div:'÷'};
+    const parse=t=>{const m=/^(-?\d+)(?:\/(\d+))?$/.exec(t);if(!m)return null;const d=m[2]?+m[2]:1;if(!d)return null;return F(+m[1],d);};
+    const draw=()=>{const e=E,K=(k,l,c)=>`<button class="ck ${c||''}" data-key="${k}">${l}</button>`,xs=hasX?'x':'';
+      const shown=op?`${sym[op]} ${buf||(hasX?'1':'?')}${xs}`:'choose + − × ÷';
+      const prompt=!op?'Tap an operation, type a number, then press =':(op==='add'||op==='sub')?`${op==='add'?'Add':'Subtract'} this to both sides (tap x to use x-weights)`:`${op==='mul'?'Multiply':'Divide'} both sides by…`;
+      ov.innerHTML=`<div class="tutcard solcard calc"><button class="tutx" id="sx">✕</button>
+        <div class="cd"><div class="cd-eq">${eqHTML(e)}</div><div class="cd-prompt">${prompt}</div><div class="cd-main on">${shown}</div><div class="cd-msg">${msg||'&nbsp;'}</div></div>
+        <div class="ckg">${K('7','7')}${K('8','8')}${K('9','9')}${K('div','÷','op'+(op==='div'?' on':''))}
+        ${K('4','4')}${K('5','5')}${K('6','6')}${K('mul','×','op'+(op==='mul'?' on':''))}
+        ${K('1','1')}${K('2','2')}${K('3','3')}${K('sub','−','op'+(op==='sub'?' on':''))}
+        ${K('neg','±')}${K('0','0')}${K('/','/')}${K('add','+','op'+(op==='add'?' on':''))}
+        ${K('x','x','fn'+(hasX?' on':''))}${K('del','⌫','fn')}${K('go','= apply to both sides','go w2')}</div></div>`;
+      ov.querySelector('#sx').onclick=close;ov.querySelectorAll('.ck').forEach(b=>b.onclick=()=>key(b.dataset.key));};
+    const key=k=>{
+      if(sym[k]){op=k;msg='';if((k==='mul'||k==='div')&&hasX)hasX=false;draw();return;}
+      if(k==='del'){buf=buf.slice(0,-1);msg='';draw();return;}
+      if(k==='neg'){buf=buf.startsWith('-')?buf.slice(1):'-'+buf;draw();return;}
+      if(k==='x'){if(!op||op==='mul'||op==='div'){msg=op?'× and ÷ work on the whole equation, no x here.':'Choose + or − first.';draw();return;}hasX=!hasX;msg='';draw();return;}
+      if(/^[0-9/]$/.test(k)){if(!op){msg='Choose an operation first.';draw();return;}if(buf.length<6)buf+=k;msg='';draw();return;}
+      if(k==='go'){if(!op){msg='Choose an operation first.';draw();return;}
+        const f=buf===''&&hasX?F(1):parse(buf);if(!f){msg='Type a number first.';draw();return;}
+        if(f[0]===0){msg=op==='mul'||op==='div'?'Not zero: that would wipe out the equation.':'Adding 0 changes nothing.';draw();return;}
+        close();
+        if(op==='add'||op==='sub'){const v=op==='add'?f:F(-f[0],f[1]),kind=hasX?'x':'n';kick=v[0]>0?3:-3;commit(()=>addBoth(kind,v),null,null,{t:'w',kind,amt:v});return;}
+        if(op==='mul')scale(true,f);else scale(false,dv(F(1),f));}};
+    ov.onclick=e=>{if(e.target===ov)close();};draw();}
+  scene.style.cursor='pointer';
+  scene.addEventListener('click',ev=>{if(ev.target.closest('.t,.sc-base,.ghost'))return;openCalc();});
   /* ---------- buttons ---------- */
   function build(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
   $('#un').onclick=()=>{if(busy||over||!snap.length)return;nUndo++;over=false;const sn=snap.pop();E=sn.E;steps=JSON.parse(sn.st);update();};
