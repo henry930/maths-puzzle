@@ -42,3 +42,8 @@ Every generated question can carry tags, so later we can match questions to what
 - Only knowledge points listed in `RELEASED` in `tools/make-trig-src.js` are in the game; run `node tools/make-trig-src.js` to regenerate `src/trigdata.js` (do not edit by hand). Released so far: `g-trig-ratio` (52 levels).
 - `node tools/test-trig.js` re-derives answers for every level and 11,200 replay variants.
 - Intro clips: `audio/trig/<n>.mp3` (Kokoro af_heart).
+
+## Shared calculator pad (`src/calc.js`)
+- One library for every game that needs a calculator-style number pad: `Calc.evaluate` (safe expression evaluator: + − × ÷ ^ x² √ ( ) π Ans sin cos tan sin⁻¹ cos⁻¹ tan⁻¹, degrees), `Calc.key` (the key logic, a small state machine), `Calc.pad` (the keypad).
+- Turn it on with `calc:true` in `mountQuiz(...)` (the answer box becomes the calculator line; ✓ submits a plain number, = works out a sum) or `numpad(onKey,{calc:true})`. Games without the option are unchanged.
+- `node tools/test-calc.js` checks the evaluator against an independent reference on ~3,900 random expressions plus the key logic.

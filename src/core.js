@@ -203,6 +203,7 @@ window.addEventListener('popstate',routeNow);
 
 /* reusable number pad: returns element; onKey gets '0'-'9','-','.','del','ok' */
 function numpad(onKey,opts={}){
+  if(opts.calc)return Calc.pad(onKey);                                  /* calculator keypad: shared library in calc.js */
   const p=el('div','npad');
   if(opts.compact){p.className='npad cp';['1','2','3','4','5','6','7','8','9','0',opts.dot?'.':null,opts.minus?'-':null,opts.slash?'/':null,'del','ok'].filter(Boolean).forEach(k=>{const b=el('button','key'+(k==='del'?' del':k==='ok'?' ok':''),k==='del'?'⌫':k==='-'?'−':k==='ok'?'✓':k);b.onclick=()=>onKey(k);p.appendChild(b);});return p;}
   if(opts.dot&&!opts.compact)opts.dot=false;

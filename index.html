@@ -599,6 +599,24 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tg-opt:active{transform:translateY(2px)}.tg-opt:disabled{cursor:default}
 .tg-opt.good{background:#ebfbee;border-color:#2eaa5e;color:#1b6e3a}.tg-opt.bad{background:#fff5f5;border-color:#e5484d;color:#a61e2d}.tg-opt.dim{opacity:.5}
 .tg-opt .fr{font-size:.9em}
+
+/* shared calculator pad (calc.js) */
+.npad.cc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:380px;margin:2px auto}
+.npad.cc .key{border:0;border-radius:10px;background:#fff;font-size:20px;font-weight:800;padding:9px 0;cursor:pointer;color:#2b2160;box-shadow:0 2px 0 #d8d3f5;touch-action:manipulation}
+.npad.cc .key:active{transform:translateY(2px);box-shadow:none}
+.npad.cc .key.fn{background:#edf2ff;color:#364fc7;font-size:16px;box-shadow:0 2px 0 #bac8ff}
+.npad.cc .key.op{background:#fff4e6;color:#d9480f;box-shadow:0 2px 0 #ffd8a8}
+.npad.cc .key.del{background:#ffe3e3;color:#c92a2a;box-shadow:0 2px 0 #f2bcbc;font-size:17px}
+.npad.cc .key.eq{background:#fff9db;color:#e67700;box-shadow:0 2px 0 #ffe066;grid-column:span 2}
+.npad.cc .key.ok{background:#2eaa5e;color:#fff;box-shadow:0 2px 0 #1f7d42;grid-column:span 3;font-size:19px}
+.ch-in.cx{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;padding:4px 10px;margin-left:16px;margin-right:16px;min-height:62px;overflow:hidden}
+.ch-in.cx .cx-h{font-size:14px;font-weight:700;color:#868e96;white-space:nowrap}
+.ch-in.cx .cx-b{font-size:34px;font-weight:900;color:#c2255c;white-space:nowrap}.ch-in.cx .cx-b.sm{font-size:22px}
+.ch-in.cx .cx-e{font-size:14px;font-weight:800;color:#e5484d}
+.ch-in.cx .ph{align-self:center}
+.ch.padopen.cc{padding-bottom:300px}
+.padsheet .ch-in.cxs{margin:0 4px 5px;min-height:48px;background:#fff;border:2px solid #d8d3f5;border-radius:10px}.padsheet .ch-in.cxs .cx-b{font-size:28px}
+.padsheet .npad.cc .key{padding:6px 0;font-size:19px}.padsheet .npad.cc .key.fn{font-size:15px}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Levels ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
@@ -818,6 +836,7 @@ window.addEventListener('popstate',routeNow);
 
 /* reusable number pad: returns element; onKey gets '0'-'9','-','.','del','ok' */
 function numpad(onKey,opts={}){
+  if(opts.calc)return Calc.pad(onKey);                                  /* calculator keypad: shared library in calc.js */
   const p=el('div','npad');
   if(opts.compact){p.className='npad cp';['1','2','3','4','5','6','7','8','9','0',opts.dot?'.':null,opts.minus?'-':null,opts.slash?'/':null,'del','ok'].filter(Boolean).forEach(k=>{const b=el('button','key'+(k==='del'?' del':k==='ok'?' ok':''),k==='del'?'⌫':k==='-'?'−':k==='ok'?'✓':k);b.onclick=()=>onKey(k);p.appendChild(b);});return p;}
   if(opts.dot&&!opts.compact)opts.dot=false;
@@ -890,6 +909,138 @@ function showClassLocal(){
   $('#ccs',o).onclick=()=>{const head=['Name','Points','Levels',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
   $('#cclr',o).onclick=()=>{CLASS={};persist();o.remove();showClassLocal();};
 }
+
+/* Shared calculator library (used by every game that wants a calculator-style number pad).
+   - Calc.evaluate(text,{deg,ans})  safe expression evaluator (no eval): + − × ÷ ^ x² √ ( ) π Ans sin cos tan sin⁻¹ cos⁻¹ tan⁻¹
+   - Calc.key(state,k)              the pad's key logic: state={buf,hist,fresh,ans,err}; returns 'submit' when ✓ is pressed on a plain number
+   - Calc.pad(onKey)                the keypad element (5 columns)
+   - Calc.plain / Calc.canon / Calc.fmt   helpers
+   Turn it on in a quiz with  mountQuiz(root,ctx,{…,calc:true})  or  numpad(onKey,{calc:true}). */
+const Calc=(()=>{
+  const FUNCS=[['sin⁻¹(','asin'],['cos⁻¹(','acos'],['tan⁻¹(','atan'],['sin(','sin'],['cos(','cos'],['tan(','tan'],['√(','sqrt']];
+  const KEYFN={sin:'sin(',cos:'cos(',tan:'tan(',asin:'sin⁻¹(',acos:'cos⁻¹(',atan:'tan⁻¹(',sqrt:'√('};
+  const OPS={'+':'+','-':'−','−':'−','*':'×','×':'×','/':'÷','÷':'÷','^':'^'};
+  const RE_PLAIN=/^[−-]?(\d+\.?\d*|\.\d+)$/;
+  const clean=v=>Math.abs(v)<1e-12?0:+v.toPrecision(12);
+  const fail=m=>{const e=new Error(m);e.calc=true;throw e;};
+
+  /* ---------- tokenizer + recursive-descent parser ---------- */
+  function evaluate(src,o={}){
+    const deg=o.deg!==false,ans=o.ans||0,s=String(src).replace(/\s+/g,'');
+    const T=[];let i=0;
+    while(i<s.length){
+      const rest=s.slice(i);let m;
+      if((m=/^(\d+\.?\d*|\.\d+)/.exec(rest))){T.push({t:'n',v:parseFloat(m[1])});i+=m[1].length;continue;}
+      const f=FUNCS.find(x=>rest.startsWith(x[0]));
+      if(f){T.push({t:'f',v:f[1]});T.push({t:'('});i+=f[0].length;continue;}
+      if(rest.startsWith('Ans')){T.push({t:'n',v:ans});i+=3;continue;}
+      const c=rest[0];
+      if(c==='π'){T.push({t:'n',v:Math.PI});i++;continue;}
+      if(c==='(' || c===')'){T.push({t:c});i++;continue;}
+      if(c==='²'){T.push({t:'sq'});i++;continue;}
+      if(OPS[c]){T.push({t:'o',v:OPS[c]});i++;continue;}
+      fail('Syntax error');
+    }
+    let p=0;const peek=()=>T[p],eat=()=>T[p++];
+    const startsValue=t=>t&&(t.t==='n'||t.t==='('||t.t==='f');
+    function expr(){let v=term();for(;;){const t=peek();if(t&&t.t==='o'&&(t.v==='+'||t.v==='−')){eat();const r=term();v=t.v==='+'?v+r:v-r;}else return v;}}
+    function term(){let v=unary();for(;;){const t=peek();
+      if(t&&t.t==='o'&&(t.v==='×'||t.v==='÷')){eat();const r=unary();if(t.v==='÷'){if(r===0)fail('Cannot divide by 0');v/=r;}else v*=r;}
+      else if(startsValue(t)){v*=unary();}                 /* implicit multiplication: 2(3+4), 3sin(30), 2π */
+      else return v;}}
+    function unary(){const t=peek();if(t&&t.t==='o'&&t.v==='−'){eat();return -unary();}if(t&&t.t==='o'&&t.v==='+'){eat();return unary();}return power();}
+    function power(){let b=postfix();const t=peek();if(t&&t.t==='o'&&t.v==='^'){eat();const e=unary();const r=Math.pow(b,e);if(!isFinite(r))fail('Math error');return r;}return b;}
+    function postfix(){let v=primary();while(peek()&&peek().t==='sq'){eat();v=v*v;}return v;}
+    function primary(){
+      const t=eat();if(!t)fail('Syntax error');
+      if(t.t==='n')return t.v;
+      if(t.t==='('){const v=expr();if(peek()&&peek().t===')')eat();return v;}            /* a missing ) at the end is closed for you, like a real calculator */
+      if(t.t==='f'){eat();const a=expr();if(peek()&&peek().t===')')eat();return fn(t.v,a);}  /* eat the '(' token that follows every function name */
+      fail('Syntax error');
+    }
+    const R=Math.PI/180;
+    function fn(name,a){
+      let r;
+      switch(name){
+        case 'sin':r=Math.sin(deg?a*R:a);break;
+        case 'cos':r=Math.cos(deg?a*R:a);break;
+        case 'tan':{const x=deg?a*R:a;if(Math.abs(Math.cos(x))<1e-12)fail('Math error');r=Math.tan(x);break;}
+        case 'asin':if(a<-1||a>1)fail('Math error');r=Math.asin(a);if(deg)r/=R;break;
+        case 'acos':if(a<-1||a>1)fail('Math error');r=Math.acos(a);if(deg)r/=R;break;
+        case 'atan':r=Math.atan(a);if(deg)r/=R;break;
+        case 'sqrt':if(a<0)fail('Math error');r=Math.sqrt(a);break;
+      }
+      return clean(r);
+    }
+    const v=expr();
+    if(p<T.length)fail('Syntax error');
+    if(!isFinite(v))fail('Math error');
+    return clean(v);
+  }
+
+  /* ---------- formatting ---------- */
+  const fmt=v=>Math.abs(v)<1e-6?'0':String(+v.toPrecision(9));
+  const plain=s=>RE_PLAIN.test(String(s).trim());
+  const canon=s=>String(s).replace(/−/g,'-').trim();            /* '−' → '-' so parseFloat works */
+
+  /* ---------- the pad's key logic ---------- */
+  const lastNum=b=>{const m=/(\d*\.?\d*)$/.exec(b);return m?m[1]:'';};
+  const open=b=>(b.match(/\(/g)||[]).length-(b.match(/\)/g)||[]).length;
+  const endsOp=b=>/[+−×÷^]$/.test(b);
+  const DEL=/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|Ans|[\s\S])$/;
+  function key(st,k,o={}){
+    st.err='';
+    const fresh=st.fresh;
+    const startNew=()=>{if(st.fresh){st.buf='';st.hist='';st.fresh=false;}};
+    if(/^[0-9]$/.test(k)){startNew();st.buf+=k;return;}
+    if(k==='.'){startNew();if(!lastNum(st.buf).includes('.')){st.buf+=(lastNum(st.buf)===''&&!/[)²πs]$/.test(st.buf)?'0.':'.');}return;}
+    if(OPS[k]){                                                     /* operators carry on from the last answer */
+      const op=OPS[k];
+      if(fresh){st.fresh=false;st.hist='';}
+      else if(st.buf===''&&op!=='−'){st.buf='Ans';}
+      if(endsOp(st.buf)&&op!=='−')st.buf=st.buf.slice(0,-1);
+      st.buf+=op;return;}
+    if(KEYFN[k]){startNew();st.buf+=KEYFN[k];return;}
+    if(k==='('){startNew();st.buf+='(';return;}
+    if(k===')'){if(open(st.buf)>0&&!/[(+−×÷^]$/.test(st.buf))st.buf+=')';return;}
+    if(k==='sq'){if(st.fresh){st.fresh=false;st.hist='';}if(/[\d)π²s]$/.test(st.buf))st.buf+='²';return;}
+    if(k==='pi'){startNew();st.buf+='π';return;}
+    if(k==='ans'){startNew();st.buf+='Ans';return;}
+    if(k==='del'){if(st.fresh){st.buf='';st.hist='';st.fresh=false;return;}st.buf=st.buf.replace(DEL,'');return;}
+    if(k==='clr'){st.buf='';st.hist='';st.fresh=false;return;}
+    if(k==='=' || k==='ok'){
+      if(k==='ok'&&plain(st.buf))return 'submit';                  /* ✓ on a plain number submits it */
+      if(st.buf==='')return;
+      try{const v=evaluate(st.buf,{deg:o.deg,ans:st.ans});st.hist=st.buf;st.buf=fmt(v);st.ans=v;st.fresh=true;return k==='ok'?'eval':undefined;}
+      catch(e){st.err=e.calc?e.message:'Error';return 'err';}
+    }
+  }
+
+  /* ---------- the keypad (5 columns) ---------- */
+  const LAYOUT=[
+    ['sin','sin','fn'],['cos','cos','fn'],['tan','tan','fn'],['(','(','fn'],[')',')','fn'],
+    ['asin','sin⁻¹','fn'],['acos','cos⁻¹','fn'],['atan','tan⁻¹','fn'],['sq','x²','fn'],['sqrt','√','fn'],
+    ['7','7'],['8','8'],['9','9'],['÷','÷','op'],['del','⌫','del'],
+    ['4','4'],['5','5'],['6','6'],['×','×','op'],['clr','AC','del'],
+    ['1','1'],['2','2'],['3','3'],['−','−','op'],['ans','Ans','fn'],
+    ['0','0'],['.','.'],['pi','π','fn'],['^','xʸ','op'],['+','+','op'],
+    ['=','=','eq w2'],['ok','✓ Submit','ok w3']];
+  function pad(onKey){
+    const p=document.createElement('div');p.className='npad cc';
+    LAYOUT.forEach(([k,l,c])=>{const b=document.createElement('button');b.className='key '+(c||'');b.textContent=l;b.dataset.k=k;b.onclick=()=>onKey(k);p.appendChild(b);});
+    return p;
+  }
+  /* keyboard → pad key (null = not a calculator key) */
+  const fromKeyboard=e=>{const c=e.key;
+    if(/^[0-9.]$/.test(c))return c;
+    if(OPS[c])return OPS[c];
+    if(c==='('||c===')')return c;
+    if(c==='=')return '=';
+    if(c==='Backspace')return 'del';
+    if(c==='Enter')return 'ok';
+    return null;};
+  return{evaluate,fmt,plain,canon,key,pad,fromKeyboard,fresh:()=>({buf:'',hist:'',fresh:false,ans:0,err:''})};
+})();
 
 /* ---------- question tags ----------
    One shared vocabulary so every game can label its levels AND each generated question.
@@ -1212,33 +1363,41 @@ async function bootAccount(){
 
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
-  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0;
+  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false;
+  const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();buf='';pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=o.QT[qs[qi]]();buf='';cst=Calc.fresh();scrolled=false;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   function draw(msg,ok){
     const pop=!!o.popup&&!answered&&!cur.nopad;   /* popup: the number pad only appears when the player taps to answer */
-    root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
+    root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''} ${pop&&padOpen&&isCalc()?'cc':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
      <div class="ch-vis">${cur.visf?cur.visf(buf,answered,ok):(cur.vis||'')}</div><div class="ch-q">${cur.qf?cur.qf():cur.q}</div>
-     <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''}" id="chin" ${cur.nopad?'hidden':''}>${cur.parts?pslots(ok):(buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;'))}</div>
+     <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''} ${isCalc()?'cx':''}" id="chin" ${cur.nopad?'hidden':''}>${cur.parts?pslots(ok):isCalc()?calcLine(pop):(buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;'))}</div>
      <div class="msg">${msg||(cur.parts&&!answered?'Type the '+cur.parts[pi].lab+', then press ✓':'&nbsp;')}</div><div id="chp"></div>
      <div class="toolrow">${answered?`<button class="btn" id="nx">${o.single?(ok?'Next ▶':'Try another ▶'):qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
-    if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>Type your answer</span><button class="padx" id="padx">✕ Close</button></div>';}pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot}));if(pop)$('#padx').onclick=()=>{padOpen=false;draw(msg,ok);};}
+    if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>'+(isCalc()?'🧮 Calculator · type a sum, press =':'Type your answer')+'</span><button class="padx" id="padx">✕ Close</button></div>';}if(pop&&isCalc()){const mr=el('div','ch-in cx cxs',calcLine(false));pd.appendChild(mr);}   /* the calculator line also sits just above the keys, so it is never hidden */
+      pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot,calc:isCalc()}));if(pop)$('#padx').onclick=()=>{padOpen=false;scrolled=false;draw(msg,ok);};
+      if(pop&&isCalc()&&!scrolled){scrolled=true;const v=root.querySelector('.ch-vis');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});}}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
     if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
     if($('#nx'))$('#nx').onclick=advance;
   }
+  /* calculator mode: the answer box is the calculator line: the last sum (small) above what you are typing */
+  function calcLine(pop){const h=cst.hist?`<span class="cx-h">${esc(cst.hist)} =</span>`:'',e=cst.err?`<span class="cx-e">${esc(cst.err)}</span>`:'';
+    return h+(buf?`<span class="cx-b ${buf.length>14?'sm':''}">${esc(buf)}</span>`:(pop&&!e?'<span class="ph">Tap here to type or use the calculator 🧮</span>':'&nbsp;'))+e;}
   /* multi-part answers (e.g. 6x⁵): one slot per part, ✓ moves to the next slot and submits after the last */
   function pslots(ok){return cur.pshow(cur.parts.map((p,i)=>{const t=answered?(pv[i]!=null?pv[i]:'?'):i<pi?pv[i]:i===pi?(buf||'?'):'?';return `<span class="ps${i===pi&&!answered?' on':''}">${t}</span>`;}));}
   function nextPart(){const p=o.parse(buf);if(!p){draw('Type the '+cur.parts[pi].lab+' first');return;}pv[pi]=p.v;if(pi<cur.parts.length-1){pi++;buf='';draw();return;}submit();}
   function press(k){
     if(answered||(cur.nopad&&k!=='ok'))return;
+    if(isCalc()){cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();draw(r==='eval'?'🧮 '+buf+' · round it if the question asks, then press ✓':'');return;}
     if(k==='del'){if(cur.parts&&buf===''&&pi>0){pi--;buf=String(pv[pi]);pv.length=pi;}else buf=buf.slice(0,-1);}else if(k==='ok')return cur.parts?nextPart():submit();else if(buf.length<12)buf+=k;
     draw();
   }
   const near=(a,b)=>Math.abs(a-b)<=Math.min(1e-6,Math.abs(b)*1e-6||1e-6);   /* tight enough for tiny answers like 0.0002 */
   function submit(){
     if(cur.nopad&&buf==='')buf=String(cur.start);
+    if(isCalc())buf=Calc.canon(buf);
     const p=o.parse(buf);if(!p){draw(o.slash?'Type an answer first, e.g. 3/10':'Type an answer first');return;}
     answered=true;
     if(cur.parts)pv[pi]=p.v;const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):near(p.v,cur.ans);let ok=val;
@@ -1257,7 +1416,7 @@ function mountQuiz(root,ctx,o){
     if(right>=4)ctx.win(o.winTitle||'Well done!',`You got ${right}/5 right.`,start,'Play again');
     else{ctx.log('fail',ctx.perf);root.innerHTML=`<div class="ch"><div class="big-emo" style="text-align:center">💪</div><div class="ch-q" style="text-align:center">You got ${right}/5. You need 4 to pass — have another go!</div><div class="toolrow"><button class="btn" id="rt">Try again</button></div></div>`;$('#rt').onclick=start;}
   }
-  ctx.keys=e=>{if(/^[0-9.]$/.test(e.key)||(o.slash&&e.key==='/')||(o.minus&&e.key==='-'))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
+  ctx.keys=e=>{if(isCalc()&&!answered){const k=Calc.fromKeyboard(e);if(k){e.preventDefault&&e.preventDefault();press(k);}return;}if(/^[0-9.]$/.test(e.key)||(o.slash&&e.key==='/')||(o.minus&&e.key==='-'))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
   start();
   return{QT:o.QT};
 }
@@ -6282,9 +6441,9 @@ window.__trig={QT,TRIGQ,variantOf,figSvg,solveSide,build};
 REG.push({id:'trig',name:'Trig Trail',emoji:'🧭',color:'#1864ab',cat:'Geometry',qmeta,
  desc:'Right-angled trigonometry from the ground up: name the sides, learn SOH CAH TOA, then use sin, cos and tan to find lengths. Every level is one question, from easy to hard.',
  skills:['naming the sides','SOH CAH TOA','sin, cos, tan as fractions','finding a side','bearings'],levels:LV,
- how:'Read the question and look at the triangle. Some questions ask you to tap an answer; others ask for a number (tap the box, type it, press ✓). Lengths and angles are rounded to 1 decimal place.',
+ how:'Read the question and look at the triangle. Some questions ask you to tap an answer; others ask for a number (tap the box, use the calculator or type it, then press ✓). Lengths and angles are rounded to 1 decimal place.',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 68H104V14Z"/><path d="M92 68V56H104"/><path d="M30 68A18 18 0 0 0 26 59"/></svg>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,winTitle:'Trig tracker!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,winTitle:'Trig tracker!'});}});
 })();
 
 /* ---------- question tags for the GCSE games (everything except Balance Scale, which tags itself) ----------
@@ -6885,7 +7044,7 @@ D.trig={seed:1,steps:[
  {say:"Hi there! Welcome to Trig Trail. Trigonometry is all about right-angled triangles. This one has a square corner at C.",cap:'Right-angled triangle · square corner at C',async do(h){hl(h,'.ch-vis');await h.wait(2500);},min:3500},
  {say:"Every side has a job. The hypotenuse is the longest side, opposite the right angle. The opposite side faces the angle we are looking from. The adjacent side touches that angle.",cap:'Hypotenuse · Opposite · Adjacent',async do(h){await h.wait(3000);},min:5500},
  {say:"Here we look from angle A. The side across from A, not touching it, is B C. Tap it!",cap:'Tap the side opposite angle A',async do(h){h.unhl();h.hide();await h.tap('.tg-opt[data-ok="1"]');},min:4000},
- {say:"Later levels use sine, cosine and tangent. Remember S O H, C A H, T O A, to pick the right ratio, then find missing sides and angles. Good luck!",cap:'SOH · CAH · TOA',async do(h){h.hide();await h.wait(1000);},last:1,min:5000}
+ {say:"Later levels use sine, cosine and tangent. Remember S O H, C A H, T O A, to pick the right ratio. Number questions open a calculator keypad, so you can work out sine, cosine and tangent, then type your rounded answer. Good luck!",cap:'SOH · CAH · TOA',async do(h){h.hide();await h.wait(1000);},last:1,min:5000}
 ]};
 window.__DEMOS=D;
 REG.forEach(g=>{if(D[g.id]){g.demo={seed:D[g.id].seed,lv:D[g.id].lv||1};g.anim=mkDemo(g.id,D[g.id].steps);}});

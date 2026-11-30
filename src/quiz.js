@@ -1,32 +1,40 @@
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
-  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0;
+  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false;
+  const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();buf='';pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=o.QT[qs[qi]]();buf='';cst=Calc.fresh();scrolled=false;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   function draw(msg,ok){
     const pop=!!o.popup&&!answered&&!cur.nopad;   /* popup: the number pad only appears when the player taps to answer */
-    root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
+    root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''} ${pop&&padOpen&&isCalc()?'cc':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
      <div class="ch-vis">${cur.visf?cur.visf(buf,answered,ok):(cur.vis||'')}</div><div class="ch-q">${cur.qf?cur.qf():cur.q}</div>
-     <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''}" id="chin" ${cur.nopad?'hidden':''}>${cur.parts?pslots(ok):(buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;'))}</div>
+     <div class="ch-in ${ok===true?'good':ok===false?'bad':''} ${pop?'tap':''} ${isCalc()?'cx':''}" id="chin" ${cur.nopad?'hidden':''}>${cur.parts?pslots(ok):isCalc()?calcLine(pop):(buf||(pop?'<span class="ph">Tap here to type your answer ⌨</span>':'&nbsp;'))}</div>
      <div class="msg">${msg||(cur.parts&&!answered?'Type the '+cur.parts[pi].lab+', then press ✓':'&nbsp;')}</div><div id="chp"></div>
      <div class="toolrow">${answered?`<button class="btn" id="nx">${o.single?(ok?'Next ▶':'Try another ▶'):qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
-    if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>Type your answer</span><button class="padx" id="padx">✕ Close</button></div>';}pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot}));if(pop)$('#padx').onclick=()=>{padOpen=false;draw(msg,ok);};}
+    if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>'+(isCalc()?'🧮 Calculator · type a sum, press =':'Type your answer')+'</span><button class="padx" id="padx">✕ Close</button></div>';}if(pop&&isCalc()){const mr=el('div','ch-in cx cxs',calcLine(false));pd.appendChild(mr);}   /* the calculator line also sits just above the keys, so it is never hidden */
+      pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot,calc:isCalc()}));if(pop)$('#padx').onclick=()=>{padOpen=false;scrolled=false;draw(msg,ok);};
+      if(pop&&isCalc()&&!scrolled){scrolled=true;const v=root.querySelector('.ch-vis');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});}}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
     if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
     if($('#nx'))$('#nx').onclick=advance;
   }
+  /* calculator mode: the answer box is the calculator line: the last sum (small) above what you are typing */
+  function calcLine(pop){const h=cst.hist?`<span class="cx-h">${esc(cst.hist)} =</span>`:'',e=cst.err?`<span class="cx-e">${esc(cst.err)}</span>`:'';
+    return h+(buf?`<span class="cx-b ${buf.length>14?'sm':''}">${esc(buf)}</span>`:(pop&&!e?'<span class="ph">Tap here to type or use the calculator 🧮</span>':'&nbsp;'))+e;}
   /* multi-part answers (e.g. 6x⁵): one slot per part, ✓ moves to the next slot and submits after the last */
   function pslots(ok){return cur.pshow(cur.parts.map((p,i)=>{const t=answered?(pv[i]!=null?pv[i]:'?'):i<pi?pv[i]:i===pi?(buf||'?'):'?';return `<span class="ps${i===pi&&!answered?' on':''}">${t}</span>`;}));}
   function nextPart(){const p=o.parse(buf);if(!p){draw('Type the '+cur.parts[pi].lab+' first');return;}pv[pi]=p.v;if(pi<cur.parts.length-1){pi++;buf='';draw();return;}submit();}
   function press(k){
     if(answered||(cur.nopad&&k!=='ok'))return;
+    if(isCalc()){cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();draw(r==='eval'?'🧮 '+buf+' · round it if the question asks, then press ✓':'');return;}
     if(k==='del'){if(cur.parts&&buf===''&&pi>0){pi--;buf=String(pv[pi]);pv.length=pi;}else buf=buf.slice(0,-1);}else if(k==='ok')return cur.parts?nextPart():submit();else if(buf.length<12)buf+=k;
     draw();
   }
   const near=(a,b)=>Math.abs(a-b)<=Math.min(1e-6,Math.abs(b)*1e-6||1e-6);   /* tight enough for tiny answers like 0.0002 */
   function submit(){
     if(cur.nopad&&buf==='')buf=String(cur.start);
+    if(isCalc())buf=Calc.canon(buf);
     const p=o.parse(buf);if(!p){draw(o.slash?'Type an answer first, e.g. 3/10':'Type an answer first');return;}
     answered=true;
     if(cur.parts)pv[pi]=p.v;const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):near(p.v,cur.ans);let ok=val;
@@ -45,7 +53,7 @@ function mountQuiz(root,ctx,o){
     if(right>=4)ctx.win(o.winTitle||'Well done!',`You got ${right}/5 right.`,start,'Play again');
     else{ctx.log('fail',ctx.perf);root.innerHTML=`<div class="ch"><div class="big-emo" style="text-align:center">💪</div><div class="ch-q" style="text-align:center">You got ${right}/5. You need 4 to pass — have another go!</div><div class="toolrow"><button class="btn" id="rt">Try again</button></div></div>`;$('#rt').onclick=start;}
   }
-  ctx.keys=e=>{if(/^[0-9.]$/.test(e.key)||(o.slash&&e.key==='/')||(o.minus&&e.key==='-'))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
+  ctx.keys=e=>{if(isCalc()&&!answered){const k=Calc.fromKeyboard(e);if(k){e.preventDefault&&e.preventDefault();press(k);}return;}if(/^[0-9.]$/.test(e.key)||(o.slash&&e.key==='/')||(o.minus&&e.key==='-'))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
   start();
   return{QT:o.QT};
 }

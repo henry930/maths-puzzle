@@ -597,3 +597,21 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tg-opt:active{transform:translateY(2px)}.tg-opt:disabled{cursor:default}
 .tg-opt.good{background:#ebfbee;border-color:#2eaa5e;color:#1b6e3a}.tg-opt.bad{background:#fff5f5;border-color:#e5484d;color:#a61e2d}.tg-opt.dim{opacity:.5}
 .tg-opt .fr{font-size:.9em}
+
+/* shared calculator pad (calc.js) */
+.npad.cc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:380px;margin:2px auto}
+.npad.cc .key{border:0;border-radius:10px;background:#fff;font-size:20px;font-weight:800;padding:9px 0;cursor:pointer;color:#2b2160;box-shadow:0 2px 0 #d8d3f5;touch-action:manipulation}
+.npad.cc .key:active{transform:translateY(2px);box-shadow:none}
+.npad.cc .key.fn{background:#edf2ff;color:#364fc7;font-size:16px;box-shadow:0 2px 0 #bac8ff}
+.npad.cc .key.op{background:#fff4e6;color:#d9480f;box-shadow:0 2px 0 #ffd8a8}
+.npad.cc .key.del{background:#ffe3e3;color:#c92a2a;box-shadow:0 2px 0 #f2bcbc;font-size:17px}
+.npad.cc .key.eq{background:#fff9db;color:#e67700;box-shadow:0 2px 0 #ffe066;grid-column:span 2}
+.npad.cc .key.ok{background:#2eaa5e;color:#fff;box-shadow:0 2px 0 #1f7d42;grid-column:span 3;font-size:19px}
+.ch-in.cx{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;padding:4px 10px;margin-left:16px;margin-right:16px;min-height:62px;overflow:hidden}
+.ch-in.cx .cx-h{font-size:14px;font-weight:700;color:#868e96;white-space:nowrap}
+.ch-in.cx .cx-b{font-size:34px;font-weight:900;color:#c2255c;white-space:nowrap}.ch-in.cx .cx-b.sm{font-size:22px}
+.ch-in.cx .cx-e{font-size:14px;font-weight:800;color:#e5484d}
+.ch-in.cx .ph{align-self:center}
+.ch.padopen.cc{padding-bottom:300px}
+.padsheet .ch-in.cxs{margin:0 4px 5px;min-height:48px;background:#fff;border:2px solid #d8d3f5;border-radius:10px}.padsheet .ch-in.cxs .cx-b{font-size:28px}
+.padsheet .npad.cc .key{padding:6px 0;font-size:19px}.padsheet .npad.cc .key.fn{font-size:15px}

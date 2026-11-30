@@ -92,7 +92,7 @@ D.trig={seed:1,steps:[
  {say:"Hi there! Welcome to Trig Trail. Trigonometry is all about right-angled triangles. This one has a square corner at C.",cap:'Right-angled triangle · square corner at C',async do(h){hl(h,'.ch-vis');await h.wait(2500);},min:3500},
  {say:"Every side has a job. The hypotenuse is the longest side, opposite the right angle. The opposite side faces the angle we are looking from. The adjacent side touches that angle.",cap:'Hypotenuse · Opposite · Adjacent',async do(h){await h.wait(3000);},min:5500},
  {say:"Here we look from angle A. The side across from A, not touching it, is B C. Tap it!",cap:'Tap the side opposite angle A',async do(h){h.unhl();h.hide();await h.tap('.tg-opt[data-ok="1"]');},min:4000},
- {say:"Later levels use sine, cosine and tangent. Remember S O H, C A H, T O A, to pick the right ratio, then find missing sides and angles. Good luck!",cap:'SOH · CAH · TOA',async do(h){h.hide();await h.wait(1000);},last:1,min:5000}
+ {say:"Later levels use sine, cosine and tangent. Remember S O H, C A H, T O A, to pick the right ratio. Number questions open a calculator keypad, so you can work out sine, cosine and tangent, then type your rounded answer. Good luck!",cap:'SOH · CAH · TOA',async do(h){h.hide();await h.wait(1000);},last:1,min:5000}
 ]};
 window.__DEMOS=D;
 REG.forEach(g=>{if(D[g.id]){g.demo={seed:D[g.id].seed,lv:D[g.id].lv||1};g.anim=mkDemo(g.id,D[g.id].steps);}});
