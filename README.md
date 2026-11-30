@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, 100+ separate questions 
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -66,3 +66,7 @@ Every generated question can carry tags, so later we can match questions to what
 ## Ratio Rally (ratio, proportion and rates of change)
 - Source: `src/ratio.js` (107 entries, easy/medium/hard). Every question is built backwards from whole numbers so answers are exact; "which is better" questions ask for 1 or 2.
 - `node tools/test-ratio.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `ratio` (covers all 26 ratio, proportion and rates points with Measure Master's unit-conversion questions).
+
+## Number Ninja (number skills)
+- Source: `src/numbers.js` (117 entries, easy/medium/hard). Place value, decimals, negatives, BIDMAS, rounding, estimating, bounds, multiples, divisibility, prime factors, HCF/LCM, reciprocals and surds (answers are the number the question asks for, e.g. the coefficient of the root). Negative answers use the − key.
+- `node tools/test-numbers.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `numbers` (covers most of the Number area: 70/79 points).

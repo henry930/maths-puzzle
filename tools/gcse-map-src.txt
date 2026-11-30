@@ -17,24 +17,24 @@
 
 @ N ~ Number
 # N-place ~ Place value and decimals
-n-place-int ~ Place value and ordering of integers ~ F
-n-place-dec ~ Place value and ordering of decimals ~ F
-n-dec-addsub ~ Add and subtract decimals ~ F
-n-dec-mul ~ Multiply decimals ~ F
-n-dec-div ~ Divide by decimals ~ F
+n-place-int ~ Place value and ordering of integers ~ F ~ numbers:^Place value
+n-place-dec ~ Place value and ordering of decimals ~ F ~ numbers:^Place value
+n-dec-addsub ~ Add and subtract decimals ~ F ~ numbers:^Adding and subtracting decimals
+n-dec-mul ~ Multiply decimals ~ F ~ numbers:^Multiplying decimals
+n-dec-div ~ Divide by decimals ~ F ~ numbers:^Dividing by decimals
 # N-mental ~ Mental arithmetic and times tables
 n-bonds ~ Number bonds and pairs to 10, 20, 100 ~ F ~ match:.
 n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.
 n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract))
 n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide))
 # N-neg ~ Negative numbers
-n-neg-order ~ Order and compare negative numbers ~ F
-n-neg-addsub ~ Add and subtract negative numbers ~ F
-n-neg-muldiv ~ Multiply and divide negative numbers ~ F
+n-neg-order ~ Order and compare negative numbers ~ F ~ numbers:^Ordering negative
+n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtracting negatives
+n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives
 # N-bidmas ~ Order of operations and calculator skills
-n-bidmas ~ Order of operations (BIDMAS) ~ F
+n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations
 n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F
-n-inverse ~ Use inverse operations to check an answer ~ F
+n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations
 # N-pow ~ Powers and roots
 n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
 n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
@@ -42,19 +42,19 @@ n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Eva
 n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power))
 n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices)
 n-index-frac ~ Fractional indices (roots and p/q) ~ H ~ indices:^(Fractional index|Roots written as indices|Fractional index of a fraction|Fractional index and powers|Review fractional indices|Build fractional index|Build roots)
-n-recip ~ Reciprocals ~ F
+n-recip ~ Reciprocals ~ F ~ numbers:^Reciprocals
 # N-fm ~ Factors, multiples and primes
-n-multiples ~ Multiples of a number ~ F
-n-divisibility ~ Tests of divisibility ~ F
+n-multiples ~ Multiples of a number ~ F ~ numbers:^Multiples
+n-divisibility ~ Tests of divisibility ~ F ~ numbers:^Tests of divisibility
 n-factors ~ List all factors of a number ~ F ~ factors:.
 n-primes ~ Recognise prime numbers ~ F ~ factors:Factors of (7|11|13|17|19|23)$
 n-factor-pairs ~ Factor pairs and composite numbers ~ F ~ factors:.
 # N-pf ~ Prime factors, HCF and LCM
-n-prime-factors ~ Write a number as a product of prime factors ~ F
-n-hcf ~ Highest common factor (HCF) ~ F
-n-lcm ~ Lowest common multiple (LCM) ~ F
+n-prime-factors ~ Write a number as a product of prime factors ~ F ~ numbers:^Prime factors
+n-hcf ~ Highest common factor (HCF) ~ F ~ numbers:^Highest common factor
+n-lcm ~ Lowest common multiple (LCM) ~ F ~ numbers:^Lowest common multiple
 n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F
-n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F
+n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F ~ numbers:^HCF and LCM problems
 # N-frac-basic ~ Fraction basics: naming, equivalent, simplifying, ordering
 n-frac-name ~ Name and write fractions from diagrams ~ F ~ fraction:^Name the fraction
 n-frac-equiv ~ Equivalent fractions ~ F ~ fraction:^Equivalent
@@ -102,19 +102,19 @@ n-idx-laws ~ Laws of indices for numbers ~ F ~ indices:^(Index law: (multiply|di
 n-idx-neg ~ Negative indices ~ F ~ indices:^(Index laws with negative indices|Negative index|Build negative index)
 n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional index and powers|Build fractional index)
 # N-surd ~ Surds and exact values
-n-surd-simplify ~ Simplify surds ~ H
-n-surd-calc ~ Add, subtract and multiply surds ~ H
-n-surd-rat ~ Rationalise a denominator ~ H
+n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds
+n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds)
+n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising
 n-exact-pi ~ Leave answers exactly in terms of π ~ F
 # N-round ~ Rounding and estimating
-n-round-dp ~ Round to decimal places ~ F
-n-round-sf ~ Round to significant figures ~ F
-n-estimate ~ Estimate answers by rounding to 1 significant figure ~ F
-n-trunc ~ Truncation ~ F
+n-round-dp ~ Round to decimal places ~ F ~ numbers:^Rounding
+n-round-sf ~ Round to significant figures ~ F ~ numbers:^Significant figures
+n-estimate ~ Estimate answers by rounding to 1 significant figure ~ F ~ numbers:^Estimating
+n-trunc ~ Truncation ~ F ~ numbers:^Truncation
 # N-bounds ~ Error intervals and bounds
-n-err-int ~ Error intervals ~ F
-n-bounds ~ Upper and lower bounds ~ H
-n-bounds-calc ~ Calculate with bounds ~ H
+n-err-int ~ Error intervals ~ F ~ numbers:^Error intervals
+n-bounds ~ Upper and lower bounds ~ H ~ numbers:^Upper and lower bounds
+n-bounds-calc ~ Calculate with bounds ~ H ~ numbers:^Calculating with bounds
 
 @ A ~ Algebra
 # A-notation ~ Algebraic notation and substitution
