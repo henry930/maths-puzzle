@@ -1,14 +1,14 @@
 // node tools/build-gcse-map.js
-// Reads tools/gcse-map-src.txt and the games' real level names, checks the coverage rules, then writes
+// Reads tools/gcse-map-src.txt and the games' real question names, checks the coverage rules, then writes
 //   data/gcse-spec.json  (areas > topics > knowledge points, with the games/skills that cover each point)
 //   data/gcse-map.md     (readable coverage report, gaps first)
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const root=path.join(__dirname,'..');
 const STAGE=/ · (warm-up|easy|medium|hard|tough)$/;
 
-/* ---- 1. real skills per game (levels grouped by name, same rule as the in-game profile) ---- */
+/* ---- 1. real skills per game (questions grouped by name, same rule as the in-game profile) ---- */
 const gameFiles=['balance','expand','factorise','quad','lines','factors','fraction','percent','chance','angles','transform','times','match'];
-const src=['tags.js',...gameFiles.map(g=>g+'.js'),'qtags.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
+const src=['tags.js','quiz.js',...gameFiles.map(g=>g+'.js'),'qtags.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const pre=`const window={};const REG=[];const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[R(0,a.length-1)];const shuffle=a=>a;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const esc=String;`;
 const {REG}=vm.runInNewContext(pre+src+';({REG})',{Math,String,Array,Object,Set,Map});
 const skills={},gname={};
@@ -74,7 +74,7 @@ areas.forEach(a=>{
     t.points.forEach(p=>{md+=`- ${p.games.length?'✅':'⬜'} ${p.name}${p.tier==='H'?' (H)':p.tier==='X'?' (extension)':''}${p.games.length?' — '+p.games.map(g=>gname[g.game]).join(', '):''}\n`;});
   });
 });
-md+=`\n## Game skills not linked to any knowledge point\n\nThese are mostly "Boss" and mixed levels that practise several knowledge points at once.\n\n`;
+md+=`\n## Game skills not linked to any knowledge point\n\nThese are mostly "Boss" and mixed questions that practise several knowledge points at once.\n\n`;
 const orphan=Object.keys(skills).flatMap(g=>skills[g].filter(s=>!used.has(g+'|'+s)).map(s=>`${gname[g]}: ${s}`));
 md+=orphan.length?orphan.slice(0,400).map(x=>'- '+x).join('\n')+(orphan.length>400?`\n- … and ${orphan.length-400} more`:''):'None.';
 fs.writeFileSync(path.join(root,'data','gcse-map.md'),md+'\n');

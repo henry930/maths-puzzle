@@ -24,7 +24,7 @@ QT.P12=()=>{const k=pick(['P6','P8','P9','P10','P11','P7']),r=QT[k]();r.k=k;retu
 const r6=x=>Math.round(x*1e6)/1e6;
 const big=e=>`<div class="ch-big">${e}</div>`;
 const O=(vis,q,ans,ex,extra)=>({vis,q,ans:r6(ans),ex,extra});
-const V=(id,arr)=>{QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};};
+const VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
 const fmt=x=>String(r6(x));
 const m=p=>r6(1+p/100),d=p=>r6(1-p/100);
 const int=(f)=>{let r;for(let i=0;i<200;i++){r=f();if(r)return r;}return f()||{};};
@@ -208,13 +208,16 @@ V('P31',[
 ]);
 const MIX=['P13','P14','P15','P16','P17','P18','P19','P20','P21','P22','P23','P24','P25','P26','P27','P28','P29','P30','P31'];
 QT.P32=()=>{const k=pick(MIX),r=QT[k]();r.k=k;return r;};
-const POOL=[['P1'],['P1','P2'],['P2','P3'],['P3','P4'],['P4','P5'],['P5','P6'],['P6','P7'],['P7','P8'],['P9'],['P9','P10'],['P11'],['P12'],['P13'],['P14'],['P15'],['P16'],['P17'],['P18'],['P19'],['P20'],['P21'],['P22'],['P23'],['P24'],['P25'],['P26'],['P27'],['P28'],['P29'],['P30'],['P31'],['P32']];
+const DF={P1:1,P2:2,P3:3,P4:3,P5:3,P6:4,P7:3,P8:5,P9:6,P10:6,P11:6,P13:4,P14:5,P15:4,P16:4,P17:3,P18:4,P19:5,P20:5,P21:4,P22:5,P23:7,P24:7,P25:7,P26:5,P27:7,P28:6,P29:5,P30:5,P31:5};
+const SKILLS=[['Percent of a grid','P1',0],['10%, 25%, 50%…','P2',0],['Convert fractions & decimals','P3',0],['Any percentage of an amount','P4',0],['Sale prices','P5',0],['Increase (VAT, pay rises)','P6',0],['Test scores as %','P7',0],['Percentage change','P8',0],['Reverse percentages','P9',0],['Reverse · sales','P10',0],['Interest','P11',0],
+ ['Mental percentages','P13',8],['Multipliers','P14',7],['Increase with a multiplier','P15',6],['Decrease with a multiplier','P16',6],['Express as a percentage','P17',7],['Parts of a total','P18',6],['Find the whole','P19',6],['Awkward conversions','P20',7],['Percentage points & marks','P21',5],['Profit & loss','P22',6],['Successive changes','P23',6],['Compound growth','P24',7],['Depreciation','P25',6],['Simple interest (any unknown)','P26',6],['Reverse with multipliers','P27',6],['Ratio & percentage','P28',5],['Comparing offers','P29',6],['Tax, tips & commission','P30',6],['Pie charts & units','P31',7]];
+const ENT=makeEntries(SKILLS,DF),POOL=ENT.map(e=>[e.k]);
 const num=s=>{const v=parseFloat(s);return isNaN(v)?null:{v,n:null,d:1};};
-window.__pc={QT,POOL};
+window.__pc={QT,POOL,VN,ENT};
 REG.push({id:'percent',name:'Percent Shop',emoji:'🏷️',color:'#2b8a3e',cat:'Arithmetic',
- desc:'Sales, VAT, pay rises, test scores and bank interest — real-life percentages! 5 questions per level, 4 to pass.',skills:['percentages of amounts','fraction ↔ percentage','percentage change','reverse percentages','compound interest'],
- levels:['Percent of a grid','10%, 25%, 50%…','Convert fractions & decimals','Any percentage of an amount','Sale prices','Increase (VAT, pay rises)','Test scores as %','Percentage change','Reverse percentages','Reverse · sales','Interest','Boss mix','Mental percentages','Multipliers','Increase with a multiplier','Decrease with a multiplier','Express as a percentage','Parts of a total','Find the whole','Awkward conversions','Percentage points & marks','Profit & loss','Successive changes','Compound growth','Depreciation','Simple interest (any unknown)','Reverse with multipliers','Ratio & percentage','Comparing offers','Tax, tips & commission','Pie charts & units','Grand boss'],
+ desc:'Sales, VAT, pay rises, test scores and bank interest — real-life percentages! Every question is different, from easy to hard.',skills:['percentages of amounts','fraction ↔ percentage','percentage change','reverse percentages','compound interest'],
+ levels:ENT.map(e=>e.nm),
  how:'Type your answer as a number (no % or £ needed). Tip: find 10% first (÷10), then build any other percentage from it. For reverse percentages, work out 1% first.',
  art:'<div class="minibal">🏷️</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{game:'percent',QT,pool:POOL[lv-1],parse:num,slash:false,winTitle:'Percentage pro!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'percent',QT,pool:POOL[lv-1],parse:num,slash:false,winTitle:'Percentage pro!'});}});
 })();

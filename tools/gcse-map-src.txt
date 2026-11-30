@@ -63,11 +63,11 @@ n-frac-order ~ Order and compare fractions ~ F
 n-frac-mixed ~ Convert between mixed numbers and improper fractions ~ F ~ fraction:^Mixed
 # N-frac-addsub ~ Adding and subtracting fractions
 n-frac-add-same ~ Add and subtract fractions with the same denominator ~ F ~ fraction:^Add · same
-n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Add & subtract
+n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Subtract · different
 n-frac-mixed-addsub ~ Add and subtract mixed numbers ~ F
 # N-frac-muldiv ~ Multiplying and dividing fractions
 n-frac-mul ~ Multiply fractions ~ F ~ fraction:^Multiply fractions
-n-frac-div ~ Divide fractions ~ F ~ fraction:^Multiply & divide
+n-frac-div ~ Divide fractions ~ F ~ fraction:^Divide fractions
 n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F
 # N-frac-of ~ Fractions of amounts and worded fraction problems
 n-frac-of ~ Find a fraction of an amount ~ F ~ fraction:^Fraction of an amount
@@ -76,8 +76,8 @@ n-frac-reverse ~ Find the whole from a fraction of it ~ F ~ fraction:^Reverse
 n-frac-problems ~ Solve worded fraction problems ~ F
 # N-frd ~ Fractions, decimals and recurring decimals
 n-frac-dec ~ Convert between fractions and decimals ~ F ~ percent:^Convert
-n-dec-recurring ~ Terminating and recurring decimals ~ F
-n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H
+n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating
+n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H ~ fraction:^Recurring decimals
 # N-pct-basic ~ Percentages of amounts
 n-pct-meaning ~ Percentages as parts of 100 (grids and diagrams) ~ F ~ percent:^Percent of a grid
 n-pct-easy ~ Find 10%, 25%, 50% and 1% of an amount ~ F ~ percent:^10%
@@ -359,26 +359,26 @@ g-circ-proof ~ Prove circle theorems ~ H
 @ P ~ Probability
 # P-basic ~ Probability basics
 p-scale ~ The probability scale: impossible, certain, likely, unlikely ~ F ~ chance:^Certain
-p-single ~ Probability of a single event ~ F ~ chance:^Bags · one;chance:^Spinners;chance:^Certain;chance:^Playing cards;chance:^Letters
-p-not ~ Probability that an event does not happen ~ F ~ chance:^Bags · “not”;chance:^Probability rules
-p-sum-one ~ Probabilities of all outcomes add up to 1 ~ F ~ chance:^Probability rules
+p-single ~ Probability of a single event ~ F ~ chance:^Bag · one;chance:^Spinner events;chance:^Certain;chance:^Playing cards;chance:^Letters;chance:^One dice;chance:^Number cards
+p-not ~ Probability that an event does not happen ~ F ~ chance:^Bag · “not”;chance:^Probability rules
+p-sum-one ~ Probabilities of all outcomes add up to 1 ~ F ~ chance:^Probability rules;chance:^Missing probabilities
 p-fmt ~ Write probabilities as fractions, decimals and percentages ~ F ~ chance:^Fractions, decimals
 # P-exp ~ Relative frequency and expected outcomes
-p-rel-freq ~ Relative frequency ~ F ~ chance:^Expected & relative
-p-expected ~ Expected number of outcomes ~ F ~ chance:^Expected & relative;chance:^Estimates & expected
+p-rel-freq ~ Relative frequency ~ F ~ chance:^Relative frequency;chance:^Frequency tables;chance:^Estimates
+p-expected ~ Expected number of outcomes ~ F ~ chance:^Expected number;chance:^Estimates
 p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F
 # P-list ~ Listing outcomes, sample spaces and counting
 p-list ~ List outcomes systematically ~ F ~ chance:^Listing outcomes
 p-sample ~ Sample space diagrams ~ F ~ chance:^Two dice
-p-product ~ The product rule for counting ~ F ~ chance:^Counting · product;chance:^Pairs & handshakes;chance:^Counting extras
+p-product ~ The product rule for counting ~ F ~ chance:^Counting · menus;chance:^Counting · codes;chance:^Pairs and handshakes;chance:^Counting extras
 p-arrange ~ Arrangements and permutations ~ H ~ chance:^Counting · arrangements
 # P-tables ~ Two-way tables, Venn diagrams and frequency trees
 p-two-way ~ Two-way tables ~ F ~ chance:^Two-way tables
 p-venn ~ Venn diagrams ~ F ~ chance:^Venn diagrams
 p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H
-p-freq-tree ~ Frequency trees ~ F ~ chance:^Overlapping events
+p-freq-tree ~ Frequency trees ~ F ~ chance:^Overlapping events;chance:^Frequency trees
 # P-comb ~ Combined events: and, or, at least one
-p-or ~ Mutually exclusive events: the “or” rule ~ F ~ chance:^Bags · “or”
+p-or ~ Mutually exclusive events: the “or” rule ~ F ~ chance:^Bag · “or”
 p-and ~ Independent events: the “and” rule ~ F ~ chance:^Two spinners;chance:^Combined events;chance:^Probability arithmetic
 p-at-least ~ “At least one” probabilities ~ H ~ chance:^Two dice · at least
 # P-tree ~ Tree diagrams and conditional probability

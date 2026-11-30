@@ -29,7 +29,7 @@ function markDone(id,lv){
 }
 
 /* ---------- adaptive next question (one place decides what comes after every finished question) ----------
-   Only games with level tags (qmeta) are adaptive; the other games keep the old "next level" behaviour.
+   Only games with level tags (qmeta) are adaptive; the other games keep the old "next question" behaviour.
    A game can override this with its own `nextRule(info)` (see below); return null to fall back to the default.
    struggle (stored as done[id][lv].s): 0 clean · 1 shaky · 2 struggled (many hints/undos/wrong answers) */
 
@@ -57,29 +57,29 @@ function struggleOf(p){
   let s=0;if(p.hints>=1)s++;if(p.hints>=3||p.undos>=5||p.restarts>=2)s++;if(p.best&&p.moves>p.best+2)s++;
   return Math.min(2,s);
 }
-let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one level */
+let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one question */
 function pickNext(id,lv,again,first){
   const G=REG.find(x=>x.id===id),N=G.levels.length,d=done[id]||{};
   const key=id+'#'+lv;
   if(G.nextRule){const o=G.nextRule({lv,N,done:d,again:!!again,first,score:l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;}});if(o)return o;}   /* a game can set its own rule: return {lv|again|none,label} or null for the default */
   if(!G.qmeta){                                                              /* legacy behaviour */
-    if(first&&lv<N)return{lv:lv+1,label:'Next: level '+(lv+1)+' ▶'};
+    if(first&&lv<N)return{lv:lv+1,label:'Next: question '+(lv+1)+' ▶'};
     if(again)return{again:true,label:'Next puzzle ▶'};
-    return lv<N?{lv:lv+1,label:'Next: level '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
+    return lv<N?{lv:lv+1,label:'Next: question '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
   }
   const score=l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;};
   const grp=l=>String(G.levels[l-1]).replace(STAGE_RE,'');
   const all=G.levels.map((_,i)=>i+1);
   const r=d[lv]||{},total=all.reduce((a,l)=>a+(d[l]?(d[l].n||1):0),0);
-  const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' level '+l+' ▶',why:tag};};
+  const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' question '+l+' ▶',why:tag};};
   /* 1. struggled: one more question of the same kind (at most twice in a row) */
   if(r.s===2&&again){_rep=_rep.k===key?{k:key,n:_rep.n+1}:{k:key,n:1};if(_rep.n<=2)return{again:true,label:'One more like this ▶',why:'practice'};}
-  /* 2. every 4th question: revisit the level that went worst */
+  /* 2. every 4th question: revisit the question that went worst */
   if(total>0&&total%4===0){
     const weak=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s||score(a)-score(b))[0];
     if(weak)return lvl(weak,'Quick revisit:');
   }
-  /* 3. ladder: easiest level not cleared yet, staying in the same skill if it is about as easy */
+  /* 3. ladder: easiest question not cleared yet, staying in the same skill if it is about as easy */
   const open=all.filter(l=>!d[l]&&l!==lv).sort((a,b)=>score(a)-score(b)||a-b);
   if(open.length){
     const same=open.find(l=>grp(l)===grp(lv));
@@ -138,7 +138,7 @@ function demoBegin(g){ // remount the REAL game at level 1 with a seeded questio
   let s=g.demo.seed>>>0;Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   const dc={id:g.id,lv:1,N:g.levels.length,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,log(){},win(){},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h}};
-  ctx=dc;demoSt.dc=dc;document.querySelectorAll('.overlay').forEach(o=>o.remove());root.innerHTML='';window.scrollTo(0,0);if(g.demo.lv){const n=$('#glvname');if(n)n.innerHTML=`<b>Level ${g.demo.lv}/${g.levels.length}</b> · ${g.levels[g.demo.lv-1]}`;}
+  ctx=dc;demoSt.dc=dc;document.querySelectorAll('.overlay').forEach(o=>o.remove());root.innerHTML='';window.scrollTo(0,0);if(g.demo.lv){const n=$('#glvname');if(n)n.innerHTML=`<b>Question ${g.demo.lv}/${g.levels.length}</b> · ${g.levels[g.demo.lv-1]}`;}
   g.mount(root,g.demo.lv||1,dc);
 }
 function demoRestart(){if(!demoSt)return;const g=demoSt.g;try{demoSt.dc.cleanups.forEach(f=>{try{f()}catch(e){}});}catch(e){}demoSt.dc.cleanups.length=0;let s=g.demo.seed>>>0;Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};document.querySelectorAll('.overlay').forEach(o=>o.remove());$('#groot').innerHTML='';g.mount($('#groot'),g.demo.lv||1,demoSt.dc);}
@@ -169,10 +169,10 @@ function openGame(id,lv,fromRoute){
   $('#gtitle').innerHTML=`<span class="gemo">${g.emoji}</span> ${g.name}`;
   {const pb=$('#pbtn');pb.textContent='👤 '+(DB.cur||'Player');pb.onclick=()=>me()?showProfile(id):showLogin(true);}
   document.documentElement.style.setProperty('--gc',g.color);$('#gbar').style.setProperty('--c',g.color);
-  const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent='Levels '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
+  const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent='Questions '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
   g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>openGame(id,i+1);pills.appendChild(b);});
   if(N>24){const cur=pills.children[lv-1];if(cur)setTimeout(()=>{try{pills.scrollLeft=cur.offsetLeft-pills.clientWidth/2+cur.offsetWidth/2}catch(e){}},0);}
-  {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>Level ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
+  {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>Question ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
   ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
     log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:this.q},detail):detail);},
@@ -182,7 +182,7 @@ function openGame(id,lv,fromRoute){
   {const hw=$('#howto'),hb=$('#hbtn');hw.classList.remove('anim');if(g.anim){hw.hidden=true;hb.hidden=false;hb.onclick=()=>showIntro(g);}else{hw.hidden=!g.how;hw.textContent=g.how;hb.hidden=true;}}
   window.scrollTo(0,0);
   try{const base=ROOT+id+'/',hs='#'+lv;if(location.pathname!==base||location.hash!==hs){const u=base+location.search.replace(/[?&]l=\d+/,'')+hs;history[fromRoute?'replaceState':'pushState'](null,'',u);}}catch(e){}
-  document.title=g.name+' · Level '+lv+' · Maths Puzzle Arcade';
+  document.title=g.name+' · Question '+lv+' · Maths Puzzle Arcade';
   g.mount(root,lv,ctx);
   if(g.anim){let seen=false;try{seen=localStorage.getItem('pz-intro-'+id)==='1';}catch(e){}if(!seen){try{localStorage.setItem('pz-intro-'+id,'1');}catch(e){}setTimeout(()=>{if(ctx&&ctx.id===id)showIntro(g);},200);}}
 }
@@ -219,7 +219,7 @@ function renderMenu(){
   CATS.forEach(c=>{const b=el('button','cat'+(c===curCat?' on':''),(CAT_EMO[c]?CAT_EMO[c]+' ':'')+c);b.onclick=()=>{curCat=c;curTag='All';renderMenu()};bar.appendChild(b);});
   const g=$('#cards');g.innerHTML='';g.classList.toggle('newsgrid',curCat==='News and Video');
   const VIS=REG.filter(visibleGame);const total=VIS.reduce((a,G)=>a+doneCount(G.id),0),all=VIS.reduce((a,G)=>a+G.levels.length,0);
-  const u=me()||{done:{}};$('#overall').innerHTML=`<button class="who" id="who">👤 ${esc(DB.cur||'Player')} ▾</button><span class="pts">⭐ ${ptsOf(u)} pts</span><span>${total} / ${all} levels</span>`;$('#who').onclick=()=>me()?showProfile():showLogin(true);
+  const u=me()||{done:{}};$('#overall').innerHTML=`<button class="who" id="who">👤 ${esc(DB.cur||'Player')} ▾</button><span class="pts">⭐ ${ptsOf(u)} pts</span><span>${total} / ${all} questions</span>`;$('#who').onclick=()=>me()?showProfile():showLogin(true);
   const tb=$('#tagbar');tb.innerHTML='';
   if(curCat==='News and Video'){tb.hidden=true;renderNews(g);return;}
   tb.hidden=false;
@@ -272,6 +272,6 @@ function showClassLocal(){
    <div class="row"><button class="btn" id="cim">Import codes</button><button class="btn alt" id="ccs">Copy as table (CSV)</button><button class="btn alt" id="cclr">Clear imported</button><button class="btn alt" id="cx">Close</button></div>`,'big');
   $('#cx',o).onclick=()=>o.remove();
   $('#cim',o).onclick=()=>{let n=0;$('#cin',o).value.split(/\s+/).forEach(c=>{const p=parseCode(c);if(p){if(!DB.users[p.n]){CLASS[p.n]=p;}n++;}});persist();o.remove();if(n)showClassLocal();else toast('No valid codes found');};
-  $('#ccs',o).onclick=()=>{const head=['Name','Points','Levels',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
+  $('#ccs',o).onclick=()=>{const head=['Name','Points','Questions',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
   $('#cclr',o).onclick=()=>{CLASS={};persist();o.remove();showClassLocal();};
 }

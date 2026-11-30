@@ -23,14 +23,14 @@ D.lines={seed:1,steps:[
  {say:"Hi there! Here's a graph with a star on it. Your job is to make the line pass through the star!",cap:'Make the line pass through the ⭐',async do(h){hl(h,'.ln-svg');await h.wait(2500);},min:3000},
  {say:"The line is y equals m x plus c, and you can see its equation up here.",cap:'y = mx + c',async do(h){hl(h,'.ln-eq');await h.wait(2000);},min:2500},
  {say:"M is the gradient. It tells you how steep the line is. Tap plus, and watch the line tilt towards the star!",cap:'m = gradient (steepness) · tap +',async do(h){h.unhl();for(let i=0;i<8&&!document.querySelector('.ln-l.ok');i++)await h.tap('[data-a="m+"]');},min:4000},
- {say:"The line goes right through the star, so you win! In later levels, c moves the line up and down. Good luck!",cap:'Line through every ⭐ = win!',async do(h){h.hide();hl(h,'.ln-svg');await h.wait(1500);},last:1,min:3000}
+ {say:"The line goes right through the star, so you win! In later questions, c moves the line up and down. Good luck!",cap:'Line through every ⭐ = win!',async do(h){h.hide();hl(h,'.ln-svg');await h.wait(1500);},last:1,min:3000}
 ]};
 // ---------- Angle Hunter  (seed 1 → 60°)
 D.angles={seed:1,steps:[
  {say:"Hi there! In this game, you hunt for the missing angle. It's marked with a question mark.",cap:'Find the angle marked ?',async do(h){hl(h,'.ch-vis');await h.wait(2500);},min:3000},
- {say:"At this level, you estimate it. A square corner is ninety degrees, and this angle is a bit smaller. About sixty!",cap:'Estimate: smaller than 90° → about 60°',async do(h){await h.point('.ch-vis svg',900);},min:3500},
+ {say:"In this question, you estimate it. A square corner is ninety degrees, and this angle is a bit smaller. About sixty!",cap:'Estimate: smaller than 90° → about 60°',async do(h){await h.point('.ch-vis svg',900);},min:3500},
  {say:"Type sixty on the keypad, then press the tick.",cap:'Type 60 · press ✓',async do(h){h.unhl();await h.type('60');await h.key('✓');},min:3000},
- {say:"Later levels use rules. Angles on a straight line make one eighty. Angles in a triangle make one eighty. Angles around a point make three sixty. Diagrams are not always to scale! Good luck!",cap:'Straight line 180° · Triangle 180° · Point 360°',async do(h){h.hide();await h.wait(1000);},last:1,min:7000}
+ {say:"Later questions use rules. Angles on a straight line make one eighty. Angles in a triangle make one eighty. Angles around a point make three sixty. Diagrams are not always to scale! Good luck!",cap:'Straight line 180° · Triangle 180° · Point 360°',async do(h){h.hide();await h.wait(1000);},last:1,min:7000}
 ]};
 // ---------- Transform Quest  (seed 1 → translate by (2, 4))
 const gx=(x)=>(x+7)/14,gy=(y)=>(7-y)/14;

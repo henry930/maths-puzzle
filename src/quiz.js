@@ -1,3 +1,6 @@
+/* One question = one entry. SKILLS = [[skill name, template key, n]]: n kinds of question are stored as key~0 … key~(n-1) (n = 0: the key itself).
+   DF = difficulty 1-10 per key. The name is “skill · easy|medium|hard” (same bands as the player profile); questions are listed easy -> hard. */
+function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=DF[k];for(let v=0;v<Math.max(n,1);v++)E.push({nm:nm+' · '+(d<=3?'easy':d<=6?'medium':'hard'),k:n?k+'~'+v:k,d,i:E.length});});return E.sort((a,b)=>a.d-b.d||a.i-b.i);}
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0;
@@ -37,7 +40,7 @@ function mountQuiz(root,ctx,o){
   }
   function advance(){
     if(o.single){                                   /* one question = one level: solve it to clear the level, otherwise try another */
-      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Level cleared!',()=>{slips=0;start();},'Play again');}
+      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Question cleared!',()=>{slips=0;start();},'Play again');}
       else start();
       return;}
     if(qi<4){qi++;next();return;}

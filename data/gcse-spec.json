@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "note": "Teaching-level knowledge points grouped under the six content areas of the DfE national GCSE Maths content. Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Point ids are permanent.",
  "areas": [
   {
@@ -590,8 +590,8 @@
          "game": "fraction",
          "skills": [
           "Mixed → improper",
-          "Mixed numbers + / −",
-          "Mixed & improper"
+          "Mixed & improper",
+          "Mixed numbers + / −"
          ]
         }
        ]
@@ -630,7 +630,7 @@
          "game": "fraction",
          "skills": [
           "Add · different denominators",
-          "Add & subtract"
+          "Subtract · different denominators"
          ]
         }
        ]
@@ -674,7 +674,7 @@
         {
          "game": "fraction",
          "skills": [
-          "Multiply & divide"
+          "Divide fractions"
          ]
         }
        ]
@@ -765,21 +765,37 @@
        "id": "n-dec-recurring",
        "name": "Terminating and recurring decimals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "fraction",
+         "skills": [
+          "Terminating and recurring decimals",
+          "Terminating or recurring?"
+         ]
+        }
+       ]
       },
       {
        "id": "n-dec-rec-frac",
        "name": "Convert recurring decimals to fractions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "fraction",
+         "skills": [
+          "Recurring decimals → fractions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 3,
      "total": 3,
      "games": [
-      "percent"
+      "percent",
+      "fraction"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-pct-basic",
@@ -1391,7 +1407,16 @@
           "Challenge: three letters · 2 terms",
           "Challenge: three letters · 3 terms",
           "Challenge: three letters with squares",
-          "Boss 2: anything goes!"
+          "Boss 2: anything goes!",
+          "Common number factor",
+          "Common letter factor",
+          "Two-letter factor",
+          "Squared letter factor",
+          "Either letter factor",
+          "Cubes",
+          "Number and letter factor",
+          "Three letters",
+          "Factorising by grouping"
          ]
         }
        ]
@@ -2948,7 +2973,10 @@
          "skills": [
           "Translations · positive vectors",
           "Translations · negative vectors",
-          "Translations · bigger vectors"
+          "Translations · bigger vectors",
+          "Translations",
+          "Translations · describe it",
+          "Translations · undo it"
          ]
         }
        ]
@@ -2969,7 +2997,14 @@
           "Reflect in x = k",
           "Reflect in y = k",
           "Reflect in any horizontal or vertical line",
-          "Reflect · all mirror lines"
+          "Reflect · all mirror lines",
+          "Reflections in x = k",
+          "Reflections in y = k",
+          "Reflections in y = ±x",
+          "Reflections in x = k · describe it",
+          "Reflections in y = ±x · describe it",
+          "Reflections in x = k · undo it",
+          "Reflections in y = ±x · undo it"
          ]
         }
        ]
@@ -3023,7 +3058,10 @@
           "Enlarge · scale factor −1",
           "Enlarge · scale factor −2",
           "Enlarge · negative scale factor, any centre",
-          "Enlarge · any scale factor, any centre"
+          "Enlarge · any scale factor, any centre",
+          "Enlargements",
+          "Enlargements · describe it",
+          "Enlargements · undo it"
          ]
         }
        ]
@@ -3306,7 +3344,7 @@
         {
          "game": "chance",
          "skills": [
-          "Certain, impossible & one dice"
+          "Certain and impossible"
          ]
         }
        ]
@@ -3319,11 +3357,13 @@
         {
          "game": "chance",
          "skills": [
-          "Bags · one colour",
-          "Spinners",
-          "Certain, impossible & one dice",
+          "Bag · one colour",
+          "Spinner events",
+          "Certain and impossible",
           "Playing cards",
-          "Letters & number cards"
+          "Letters in a word",
+          "One dice",
+          "Number cards"
          ]
         }
        ]
@@ -3336,7 +3376,7 @@
         {
          "game": "chance",
          "skills": [
-          "Bags · “not” events",
+          "Bag · “not” a colour",
           "Probability rules"
          ]
         }
@@ -3350,7 +3390,8 @@
         {
          "game": "chance",
          "skills": [
-          "Probability rules"
+          "Probability rules",
+          "Missing probabilities"
          ]
         }
        ]
@@ -3363,7 +3404,7 @@
         {
          "game": "chance",
          "skills": [
-          "Fractions, decimals & %"
+          "Fractions, decimals and percentages"
          ]
         }
        ]
@@ -3388,7 +3429,9 @@
         {
          "game": "chance",
          "skills": [
-          "Expected & relative frequency"
+          "Relative frequency",
+          "Frequency tables",
+          "Estimates and expected number"
          ]
         }
        ]
@@ -3401,8 +3444,8 @@
         {
          "game": "chance",
          "skills": [
-          "Expected & relative frequency",
-          "Estimates & expected"
+          "Expected number",
+          "Estimates and expected number"
          ]
         }
        ]
@@ -3433,7 +3476,8 @@
         {
          "game": "chance",
          "skills": [
-          "Listing outcomes"
+          "Listing outcomes · how many",
+          "Listing outcomes · coin flips"
          ]
         }
        ]
@@ -3446,9 +3490,9 @@
         {
          "game": "chance",
          "skills": [
-          "Two dice · sums",
+          "Two dice · total",
           "Two dice · at least / less than",
-          "Two dice · tricky events"
+          "Two dice · special events"
          ]
         }
        ]
@@ -3461,8 +3505,9 @@
         {
          "game": "chance",
          "skills": [
-          "Counting · product rule (H)",
-          "Pairs & handshakes",
+          "Counting · menus and outfits",
+          "Counting · codes and PINs",
+          "Pairs and handshakes",
           "Counting extras"
          ]
         }
@@ -3533,7 +3578,8 @@
         {
          "game": "chance",
          "skills": [
-          "Overlapping events & frequency trees"
+          "Overlapping events",
+          "Frequency trees"
          ]
         }
        ]
@@ -3558,7 +3604,7 @@
         {
          "game": "chance",
          "skills": [
-          "Bags · “or” events"
+          "Bag · “or” events"
          ]
         }
        ]

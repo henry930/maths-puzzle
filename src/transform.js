@@ -83,6 +83,47 @@ const LV=[
  {n:'Undo it · rotations',g:ROTC([90,180],['c','a'],()=>pick([[0,0],cen()])),shape:3,mode:'inverse'},
  {n:'Undo it · enlargements',g:ENLC([2,.5,-1],()=>pick([[0,0],cen()])),shape:3,small:true,mode:'inverse'}
 ];
+/* ---- more questions (GCSE: translations, reflections, rotations, enlargements incl. negative / fractional scale factors, combining transformations).
+   Every entry is [skill, mode, generator, corners, small shape]; it is named “skill · easy|medium|hard” (+ “describe it” / “undo it”) once its difficulty is known (see qtags.js). */
+const kp=()=>R(1,4),kn=()=>-R(1,4),O0=()=>[0,0],ANYC=()=>pick([[0,0],cen()]);
+const MORE=[
+ // --- make the image ---
+ ['Translations','make',()=>T.trans(nz(-6,6),0),3],['Translations','make',()=>T.trans(0,nz(-6,6)),3],['Translations','make',()=>{const a=nz(-5,5);return T.trans(a,a);},3],['Translations','make',()=>{const a=nz(-5,5);return T.trans(a,-a);},3],
+ ['Reflections in x = k','make',()=>T.rxk(kp()),3],['Reflections in x = k','make',()=>T.rxk(kn()),3],['Reflections in y = k','make',()=>T.ryk(kp()),3],['Reflections in y = k','make',()=>T.ryk(kn()),3],
+ ['Reflections in y = ±x','make',()=>T.ryx(),4],['Reflections in y = ±x','make',()=>T.rymx(),4],
+ ['Rotations about the origin','make',()=>T.rot(90,'c'),4],['Rotations about the origin','make',()=>T.rot(90,'a'),4],['Rotations about the origin','make',()=>T.rot(180,'c'),4],
+ ['Rotations about any point','make',ROTC([270],['c'],cen),3],['Rotations about any point','make',ROTC([270],['a'],cen),3],['Rotations about any point','make',ROTC([90],['a'],cen),4],['Rotations about any point','make',ROTC([180],['c'],cen),4],
+ ['Enlargements','make',ENLC([3],()=>[0,0]),3,true],['Enlargements','make',ENLC([3],cen),3,true],['Enlargements','make',ENLC([.5],cen),4,true],
+ ['Negative and fractional enlargements','make',ENLC([-.5],O0),3,true],['Negative and fractional enlargements','make',ENLC([-.5],cen),3,true],['Negative and fractional enlargements','make',ENLC([-3],O0),3,true],['Negative and fractional enlargements','make',ENLC([.5],O0),4,true],
+ ['Combining transformations','make',()=>{const a=R(-3,-1),b=R(1,3);return T.then(T.rxk(a),T.rxk(b));},3],
+ ['Combining transformations','make',()=>{const a=R(-3,-1),b=R(1,3);return T.then(T.ryk(a),T.ryk(b));},3],
+ ['Combining transformations','make',()=>T.then(T.rot(90,'c',O0()),T.rot(90,'c',O0())),3],
+ ['Combining transformations','make',()=>T.then(pick([T.rx,T.ry])(),T.rot(pick([90,180]),pick(['c','a']),O0())),3],
+ ['Combining transformations','make',()=>T.then(T.trans(nz(-3,3),nz(-3,3)),pick([T.rx,T.ry])()),3],
+ ['Combining transformations','make',()=>T.then(T.enl(pick([2,3]),O0()),T.trans(nz(-2,2),nz(-2,2))),3,true],
+ ['Combining transformations','make',()=>T.then(T.rot(90,pick(['c','a']),O0()),T.enl(2,O0())),3,true],
+ ['Combining transformations','make',()=>T.then(T.rxk(kp()),T.ryk(kn())),3],
+ // --- describe it ---
+ ['Translations','describe',()=>T.trans(nz(-3,3),nz(-3,3)),3],['Translations','describe',()=>T.trans(nz(-6,6),nz(-6,6)),3],
+ ['Reflections in x = k','describe',()=>pick([()=>T.rxk(nz(-4,4)),()=>T.ryk(nz(-4,4))])(),3],['Reflections in x = k','describe',()=>T.ryk(nz(-4,4)),3],
+ ['Reflections in y = ±x','describe',()=>pick([T.ryx,T.rymx])(),3],
+ ['Rotations about the origin','describe',()=>T.rot(90,pick(['c','a']),O0()),3],['Rotations about the origin','describe',()=>T.rot(180,'c',O0()),3],['Rotations about the origin','describe',()=>T.rot(270,pick(['c','a']),O0()),3],
+ ['Rotations about any point','describe',ROTC([90],['c','a'],cen),3],['Rotations about any point','describe',ROTC([180],['c'],cen),3],
+ ['Enlargements','describe',ENLC([3],()=>pick([[0,0],cen()])),3,true],['Enlargements','describe',ENLC([2],cen),4,true],
+ ['Negative and fractional enlargements','describe',ENLC([-.5],ANYC),3,true],['Negative and fractional enlargements','describe',ENLC([-2],O0),3,true],
+ ['Combining transformations','describe',()=>{const a=R(-3,-1),b=R(1,3);return T.then(T.rxk(a),T.rxk(b));},3],['Combining transformations','describe',()=>T.then(T.rot(90,'c',O0()),T.rot(90,'c',O0())),3],
+ // --- undo it ---
+ ['Translations','inverse',()=>T.trans(nz(-6,6),nz(-6,6)),3],
+ ['Reflections in x = k','inverse',()=>pick([()=>T.rxk(nz(-4,4)),()=>T.ryk(nz(-4,4))])(),3],['Reflections in x = k','inverse',()=>T.rxk(nz(-4,4)),3],
+ ['Reflections in y = ±x','inverse',()=>pick([T.ryx,T.rymx])(),3],
+ ['Rotations about the origin','inverse',()=>T.rot(pick([90,270]),pick(['c','a']),O0()),3],
+ ['Rotations about any point','inverse',ROTC([90],['c','a'],cen),3],['Rotations about any point','inverse',ROTC([180],['c'],cen),3],
+ ['Enlargements','inverse',ENLC([3],ANYC),3,true],['Enlargements','inverse',ENLC([.5],cen),3,true],
+ ['Negative and fractional enlargements','inverse',ENLC([-1],ANYC),3,true],['Negative and fractional enlargements','inverse',ENLC([-2],O0),3,true],
+ ['Combining transformations','inverse',()=>T.then(pick([T.rx,T.ry])(),T.trans(nz(-3,3),nz(-3,3))),3],['Combining transformations','inverse',()=>T.then(T.rot(pick([90,180]),pick(['c','a']),O0()),T.trans(nz(-3,3),nz(-3,3))),3]
+];
+const MODEWORD={make:'',describe:' · describe it',inverse:' · undo it'};
+MORE.forEach(([sk,mode,g,shape,small])=>LV.push({n:sk+MODEWORD[mode],s:sk+MODEWORD[mode],g,shape,small:!!small,mode:mode==='make'?undefined:mode}));
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function shapeFor(n,small){
   for(;;){
