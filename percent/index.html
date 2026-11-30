@@ -930,7 +930,6 @@ function openGame(id,lv,fromRoute){
   try{const base=ROOT+id+'/',hs='#'+lv;if(location.pathname!==base||location.hash!==hs){const u=base+location.search.replace(/[?&]l=\d+/,'')+hs;history[fromRoute?'replaceState':'pushState'](null,'',u);}}catch(e){}
   document.title=g.name+' · '+unitOf(g)+' '+lv+' · Maths Puzzle Arcade';
   g.mount(root,lv,ctx);
-  if(g.anim){let seen=false;try{seen=localStorage.getItem('pz-intro-'+id)==='1';}catch(e){}if(!seen){try{localStorage.setItem('pz-intro-'+id,'1');}catch(e){}setTimeout(()=>{if(ctx&&ctx.id===id)showIntro(g);},200);}}
 }
 function showWin(title,text,again,nx,stay){
   confetti();const id=ctx.id;
