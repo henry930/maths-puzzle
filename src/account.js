@@ -171,8 +171,8 @@ function syncLabel(){return !CLOUD?'📱 Saved on this device':SYNC==='ok'?'☁ 
 function showProfile(gid){
   const u=me(),G=gid&&REG.find(x=>x.id===gid);
   const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3><div class="sk">${skillHtml(G)}</div>`:'';
-  const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> levels cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
-   <p class="small">Points: first clear of a level = 50 + 10 × level (up to level 20). Replaying a level gives +5.</p>
+  const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
+   <p class="small">Points: first clear of a question = 50 + 10 × question number (up to question 20). Replaying a question gives +5.</p>
    <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
   $('#pcx',o).onclick=()=>o.remove();
   $('#psw',o).onclick=()=>{o.remove();logout();};
@@ -201,7 +201,7 @@ function showClass(){
     const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-new Date(t))/60000);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
     $('#tout',o).innerHTML=`<div class="ctab">${list.map((x,i)=>`<div class="crow"><span class="cr">${i+1}</span><span class="cn">${esc(x.n)}</span><span class="cp">⭐${x.p}</span><span class="cl">${x.l} lv</span><span class="cl">${ago(x.seen)}</span></div>`).join('')||'<i>No players yet.</i>'}</div>
      <div class="row"><button class="btn alt" id="tcsv">Copy as table (CSV)</button></div>`;
-    $('#tcsv',o).onclick=()=>{const head=['Name','Points','Levels','Last seen',...REG.map(G=>G.name)];
+    $('#tcsv',o).onclick=()=>{const head=['Name','Points','Questions','Last seen',...REG.map(G=>G.name)];
       copyText([head.join(',')].concat(list.map(x=>[x.n.replace(/,/g,' '),x.p,x.l,x.seen||'',...REG.map(G=>x.g[G.id]||0)].join(','))).join('\n'),'Table copied — paste into Excel / Sheets');};
   };
 }

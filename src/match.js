@@ -45,7 +45,7 @@ window.__nm={LV,mkBoard,canPair,findMove,COLS};
 REG.push({id:'match',name:'Number Match',emoji:'🔢',color:'#e8590c',cat:'Arithmetic',
  desc:'The mobile classic! Tap two numbers that are equal or add up to the target to clear them. Clear the whole board!',skills:['number bonds','mental addition','complements','pattern spotting'],
  levels:LV.map((s,i)=>['Pairs of 10 · small board','Pairs of 10','Pairs of 10 · bigger','Pairs of 10 · big board','Sums only · target 10','Target 12','Target 12 · up to 11','Target 15','Target 20','Target 20 · sums only','Target 25','Boss: target 100'][i]),
- how:'Tap two numbers that are EQUAL or ADD UP TO the target. In the first four levels they must be able to “see” each other (only cleared gaps between them, along a row, column, diagonal or reading order); later levels let you match any two numbers. No moves left? Press ➕ Add numbers to copy the remaining numbers onto the end (the fewer times you need it, the better!).',
+ how:'Tap two numbers that are EQUAL or ADD UP TO the target. In the first four questions they must be able to “see” each other (only cleared gaps between them, along a row, column, diagonal or reading order); later questions let you match any two numbers. No moves left? Press ➕ Add numbers to copy the remaining numbers onto the end (the fewer times you need it, the better!).',
  art:'<div class="minibal">🔢</div>',
  mount(root,lv,ctx){
   const s=LV[lv-1];let g,sel,adds,over,cleared;

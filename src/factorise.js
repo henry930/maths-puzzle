@@ -49,6 +49,99 @@ const LV=[
  {n:'Challenge: three letters with squares',nT:3,H:[2,6],cv:['x','y','z','xy','xz','yz','xx'],pool:['x','y','z','xx','yy','zz','xy',''],neg:1,L:3},
  {n:'Boss 2: anything goes!',nT:[3,5],H:[2,20],cv:['x','y','xy','xx','yy',''],pool:['x','y','xy','xx','yy','xyy','xxy',''],neg:2,L:2}
 ];
+/* ---- more questions: every common-factor question type (number / letter / both, squares, two and three letters, cubes, negative terms, 2 to 5 terms, bigger numbers).
+   These are listed after the first 28 so saved progress keeps its meaning. Each is named “skill · easy|medium|hard” (the word is added from the question tags, see qtags.js). ---- */
+LV.push(
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[2,5],cv:[''],pool:['x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[6,12],cv:[''],pool:['x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[12,20],cv:[''],pool:['x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[12,20],cv:[''],pool:['x',''],neg:2,L:1},
+ {n:"Common letter factor",s:"Common letter factor",nT:2,H:[1,1],cv:['x'],pool:['x',''],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[2,5],cv:[''],pool:['xx','x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[6,12],cv:[''],pool:['xx','x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[2,5],cv:[''],pool:['xx','x',''],neg:2,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[6,12],cv:[''],pool:['xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[12,20],cv:[''],pool:['xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[6,12],cv:[''],pool:['xxx','xx','x',''],neg:0,L:1},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[1,1],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[12,20],cv:[''],pool:['xxx','xx','x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[2,5],cv:[''],pool:['xxx','xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[2,5],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:2,H:[2,5],cv:['x','y'],pool:['x','y','xy',''],neg:1,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[6,12],cv:[''],pool:['xxx','xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:3,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[1,1],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Cubes",s:"Cubes",nT:2,H:[1,1],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:2,H:[2,5],cv:['x','y'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:2,H:[12,20],cv:['x','y'],pool:['x','y','xy',''],neg:1,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:2,H:[6,12],cv:['x','y'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[2,5],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:3,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Three letters",s:"Three letters",nT:2,H:[2,5],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Cubes",s:"Cubes",nT:2,H:[2,5],cv:['xxx'],pool:['','y','yy'],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[6,12],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[2,5],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[1,1],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Cubes",s:"Cubes",nT:3,H:[1,1],cv:['xxx'],pool:['','y','yy'],neg:0,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:3,H:[2,9],cv:['x','y'],pool:['x','y','xy','xx',''],neg:0,L:2},
+ {n:"Cubes",s:"Cubes",nT:2,H:[2,5],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:4,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[6,12],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Cubes",s:"Cubes",nT:3,H:[1,1],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx',''],neg:1,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:3,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx',''],neg:2,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:3,H:[2,9],cv:['x','y'],pool:['x','y','xy','xx',''],neg:2,L:2},
+ {n:"Common letter factor",s:"Common letter factor",nT:4,H:[1,1],cv:['x'],pool:['xx','x','y',''],neg:2,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[6,12],cv:[''],pool:['xxx','xx','x','','y'],neg:0,L:1},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx',''],neg:1,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[12,20],cv:[''],pool:['xxx','xx','x','','y'],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[2,5],cv:[''],pool:['xxx','xx','x','','y'],neg:2,L:1},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[2,5],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Three letters",s:"Three letters",nT:3,H:[2,5],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx',''],neg:2,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:4,H:[1,1],cv:['xx'],pool:['x','','y','xy'],neg:0,L:2},
+ {n:"Three letters",s:"Three letters",nT:3,H:[2,9],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Common letter factor",s:"Common letter factor",nT:5,H:[1,1],cv:['x'],pool:['xx','x','y','xy',''],neg:0,L:2},
+ {n:"Cubes",s:"Cubes",nT:3,H:[2,5],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[6,12],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[12,20],cv:[''],pool:['xxx','xx','x','','y'],neg:2,L:1},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[2,5],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:4,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:4,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:1,L:2},
+ {n:"Three letters",s:"Three letters",nT:3,H:[2,9],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:2,L:3},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:4,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:2,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:4,H:[2,9],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:2,L:2},
+ {n:"Common letter factor",s:"Common letter factor",nT:5,H:[1,1],cv:['x'],pool:['xx','x','y','xy',''],neg:2,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:4,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:4,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:1,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:4,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:2,L:2},
+ {n:"Three letters",s:"Three letters",nT:4,H:[2,5],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:4,H:[6,12],cv:['xx'],pool:['x','','y','xy'],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:4,H:[2,5],cv:['xx'],pool:['x','','y','xy'],neg:2,L:2},
+ {n:"Three letters",s:"Three letters",nT:4,H:[2,9],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:2,L:3},
+ {n:'Factorising by grouping',s:'Factorising by grouping',grp:'G1'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G2'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G3'},
+ {n:'Factorising by grouping',s:'Factorising by grouping',grp:'G4'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G5'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G6'}
+);
+/* ---- factorising by grouping (H): four terms  AC·uv + AD·u + BC·v + BD  =  (A·u + B)(C·v + D); the player fills the two missing numbers ---- */
+const gnum=t=>{const v=parseFloat(t);return isNaN(v)?null:{v,n:null,d:1};};
+const GRP={ // key: [A range, C range, sign of B, sign of D]
+ G1:[[1,1],[1,1],1,1],G2:[[1,1],[1,1],1,-1],G3:[[1,1],[1,1],-1,1],G4:[[2,4],[1,1],1,1],G5:[[2,3],[2,3],1,1],G6:[[2,4],[1,1],-1,1]};
+const GQT={};
+Object.keys(GRP).forEach(k=>{GQT[k]=()=>{
+  const[ar,cr,sb,sd]=GRP[k],[u,v]=pick(SETS2);let A,B,C,D;
+  do{A=r(ar[0],ar[1]);C=r(cr[0],cr[1]);B=r(1,6);D=r(1,6);}while(gcd(A,B)!==1||gcd(C,D)!==1||(A===C&&B===D&&k==='G5'));
+  const bS=sb*B,dS=sd*D,terms=[{c:A*C,p:{[u]:1,[v]:1}},{c:A*dS,p:{[u]:1}},{c:bS*C,p:{[v]:1}},{c:bS*dS,p:{}}];
+  const l1=A===1?u:A+u,l2=C===1?v:C+v,sg=x=>x<0?'−':'+';
+  const pair1=fmtExpr([terms[0],terms[1]]),pair2=fmtExpr([terms[2],terms[3]]);
+  const inner=fmtExpr([{c:C,p:{[v]:1}},{c:dS,p:{}}]);
+  return{vis:`<div class="ch-big">🧩</div><div class="ch-cap">${fmtExpr(terms)}</div>`,
+   q:`Factorise by grouping: <b>${fmtExpr(terms)}</b>`,
+   parts:[{lab:'first number',ans:B},{lab:'second number',ans:D}],pshow:sl=>`(${l1} ${sg(bS)} ${sl[0]})(${l2} ${sg(dS)} ${sl[1]})`,
+   ex:`Group in pairs: (${pair1}) + (${pair2}). Take out ${fmtT({c:A,p:{[u]:1}},true)} from the first pair and ${bS<0?'−':''}${B} from the second: ${fmtT({c:A,p:{[u]:1}},true)}(${inner}) ${sg(bS)} ${B}(${inner}). The bracket (${inner}) matches, so the answer is (${l1} ${sg(bS)} ${B})(${l2} ${sg(dS)} ${D}).`};};});
 const cnt=s=>{const p={};for(const ch of s)p[ch]=(p[ch]||0)+1;return p;};
 function gen(spec){
   for(let at=0;at<500;at++){
@@ -71,7 +164,7 @@ function gen(spec){
   }
   return null;
 }
-window.__fx={LV,gen,fmtExpr,parseMono};
+window.__fx={LV,gen,fmtExpr,parseMono,GQT};
 const mulT=(a,b)=>{const p=Object.assign({},a.p);for(const k in b.p)p[k]=(p[k]||0)+b.p[k];return{c:a.c*b.c,p};};
 const blkT=s=>{if(/^\d+$/.test(s))return{c:+s,p:{}};const m=s.match(/^([a-z])([²³]?)$/);return{c:1,p:{[m[1]]:m[2]==='²'?2:m[2]==='³'?3:1}}};
 const reqOf=t=>{const o=facs(Math.abs(t.c)).filter(n=>n>1).map(String);for(const k of Object.keys(t.p).sort())for(let e=1;e<=t.p[k];e++)o.push(k+sup(e));return o;};
@@ -160,7 +253,9 @@ REG.push({id:'factorise',name:'Factorise It!',emoji:'🧩',color:'#7048e8',cat:'
  how:'Tap a part of a term and enter one of its factors on the number pad — a number, a letter, or both together (for 9n² you can enter 9, n, n² or 9n). It splits into factor × something, e.g. 30x → 5 × 6x. If the next term you tap has that same factor, it splits automatically; otherwise you enter its factor yourself. Tap any part again to split it further (6x → 2 × 3x). Tap a × to join two parts back together. A split only lasts about 30 seconds. When the same factor appears in EVERY term, the common factor turns green — tap it and the factorised expression appears on the next line. Keep going until nothing more can be taken out.',
  art:'<div class="minibal tx">6(2x+3)</div>',anim:factAnim,
  mount(root,lv,ctx){
-  const spec=LV[lv-1];let terms,orig,L,CF,chains,tok,selI,selJ,buf,steps,ended,lastBlk,lastI;const timers=[];
+  const spec=LV[lv-1];
+  if(spec.grp)return mountQuiz(root,ctx,{single:true,game:'factorise',QT:GQT,pool:[spec.grp],parse:gnum,compact:true,winTitle:'Grouping star!'});
+  let terms,orig,L,CF,chains,tok,selI,selJ,buf,steps,ended,lastBlk,lastI;const timers=[];
   root.innerHTML=`<div class="fx" id="fxr"><div class="fx-top" id="fxt"></div><div class="fx-stage" id="fxs"></div><div class="msg" id="fxm">&nbsp;</div>
    <div class="toolrow"><button class="btn alt" id="fxh">💡 Hint</button><button class="btn alt" id="fxn">New question ⏭</button></div></div><div class="fxp" id="fxpad" style="display:none"></div>`;
   const msg=h=>{const a=$('#fxm'),b=$('#fxpm');if(a)a.innerHTML=h||'&nbsp;';if(b)b.innerHTML=h||'&nbsp;';};

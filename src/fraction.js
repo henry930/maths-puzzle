@@ -36,7 +36,7 @@ const QT={
 const r6=x=>Math.round(x*1e6)/1e6;
 const big=e=>`<div class="ch-big">${e}</div>`;
 const O=(vis,q,ans,ex,extra,simplest)=>({vis,q,ans:r6(ans),ex:String(ex).replace(/(\d+\/\d+) = \1(?![\d\/])/g,'$1'),extra,simplest:!!simplest});
-const V=(id,arr)=>{QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};};
+const VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
 const int=f=>{let r;for(let i=0;i<300;i++){r=f();if(r)return r;}return f()||{};};
 const DEN=[2,3,4,5,6,7,8,9,10,12];
 const prop=(ds)=>{const d=pick(ds||DEN),n=R(1,d-1);return[n,d];};
@@ -218,13 +218,29 @@ V('B19',[
 ]);
 const MIXB=['B1','B2','B3','B4','B5','B6','B7','B8','B9','B10','B11','B12','B13','B14','B15','B16','B17','B18','B19'];
 QT.B20=()=>{const k=pick(MIXB),r=QT[k]();r.k=k;return r;};
-const POOL=[['A1'],['A1','A2'],['A2','A3'],['A3','A4'],['A5'],['A6'],['A6','A7'],['A8','A4'],['A9'],['A9','A10'],['A11','A4'],['A7','A10','A11','A12','A9'],['B1'],['B2'],['B3'],['B4'],['B5'],['B6'],['B7'],['B8'],['B9'],['B10'],['B11'],['B12'],['B13'],['B14'],['B15'],['B16'],['B17'],['B18'],['B19'],['B20']];
+// ---- recurring and terminating decimals (GCSE: terminating and recurring decimals; recurring decimal -> fraction (H)) ----
+V('C1',[
+ ()=>{const a=R(1,8),g=gcd(a,9);return O(big('🔁'),`The decimal <b>0.${a}${a}${a}${a}…</b> repeats the digit ${a} for ever. Write it as a fraction. (simplest form)`,a/9,`Let x = 0.${a}${a}${a}…  Then 10x = ${a}.${a}${a}${a}… so 10x − x = ${a}, 9x = ${a}, x = ${a}/9 = ${frac(a,9)}`,['fr-recurring'],true);},
+ ()=>{let a,b,n;do{a=R(1,9);b=R(0,9);n=10*a+b;}while(a===b||n%11===0);return O(big('🔁'),`The decimal <b>0.${a}${b}${a}${b}${a}${b}…</b> repeats the two digits ${a}${b}. Write it as a fraction. (simplest form)`,n/99,`Let x = 0.${a}${b}${a}${b}…  Then 100x − x = ${n}, so 99x = ${n}, x = ${n}/99 = ${frac(n,99)}`,['fr-recurring'],true);},
+ ()=>{let a,b;do{a=R(1,9);b=R(1,9);}while(a===b);const n=10*a+b-a;return O(big('🔁'),`The decimal <b>0.${a}${b}${b}${b}${b}…</b> has the digit ${b} repeating after the ${a}. Write it as a fraction. (simplest form)`,n/90,`Let x = 0.${a}${b}${b}…  Then 100x − 10x = ${10*a+b} − ${a} = ${n}, so 90x = ${n}, x = ${n}/90 = ${frac(n,90)}`,['fr-recurring'],true);}
+]);
+V('C2',[
+ ()=>{const[n,d]=pick([[3,8],[7,8],[5,16],[3,20],[9,40],[7,25],[11,50],[1,32],[13,80]]);return O(big('➗'),`Write ${fh(n,d)} as a <b>decimal</b>.`,n/d,`${n} ÷ ${d} = ${r6(n/d)}. It stops, so it is a terminating decimal`,['fr-decimal','fr-terminating']);},
+ ()=>{const[n,d]=pick([[1,6],[5,6],[1,7],[2,9],[5,12],[1,11],[7,12],[2,3]]);return O(big('➗'),`Write ${fh(n,d)} as a decimal, <b>correct to 3 decimal places</b>.`,Math.round(n/d*1000)/1000,`${n} ÷ ${d} = ${(n/d).toFixed(6)}… it never stops, so round: ${(Math.round(n/d*1000)/1000).toFixed(3)}`,['fr-decimal','fr-recurring']);}
+]);
+QT.C3=()=>{const term=R(0,1),d=term?pick([8,20,25,40,16,50,80]):pick([3,6,7,9,11,12,15,18,21]),n=pick([1,3,7,9,11,13].filter(x=>x<d&&gcd(x,d)===1));const f=simp(n,d);let dd=f[1];while(dd%2===0)dd/=2;while(dd%5===0)dd/=5;const t=dd===1;
+  return O(big('🔎'),`Does ${fh(f[0],f[1])} give a <b>terminating</b> decimal or a <b>recurring</b> one? Type <b>1</b> for terminating, <b>2</b> for recurring.`,t?1:2,`Simplest form has denominator ${f[1]}. ${t?'It has only the prime factors 2 and 5, so the decimal stops → 1':'It has a prime factor other than 2 or 5, so the decimal repeats → 2'}`,['fr-terminating','fr-recurring']);};
+const DF={A1:1,A2:2,A3:2,A4:3,A5:2,A6:4,A7:4,A8:3,A9:4,A10:5,A11:5,A12:6,B1:4,B2:3,B3:3,B4:4,B5:4,B6:5,B7:6,B8:3,B9:5,B10:6,B11:7,B12:4,B13:4,B14:4,B15:6,B16:7,B17:5,B18:5,B19:6,C1:7,C2:4,C3:5};
+const SKILLS=[['Name the fraction','A1',0],['Equivalent fractions','A2',0],['Simplify','A3',0],['Fraction of an amount','A4',0],['Add · same denominator','A5',0],['Add · different denominators','A6',0],['Subtract · different denominators','A7',0],['Mixed → improper','A8',0],['Multiply fractions','A9',0],['Divide fractions','A10',0],['Reverse fractions','A11',0],['Add mixed numbers','A12',0],
+ ['Compare & order','B1',6],['Equivalent fractions','B2',6],['Simplify & HCF','B3',6],['Fraction of an amount','B4',7],['Express as a fraction','B5',6],['Fractions of fractions','B6',6],['Mixed numbers + / −','B7',6],['Mixed & improper','B8',6],['Multiply fractions','B9',6],['Divide fractions','B10',6],['Brackets & BIDMAS','B11',5],['Reciprocals','B12',5],['Fractions & decimals','B13',6],['Fractions & percentages','B14',6],['Word problems','B15',6],['Reverse problems','B16',6],['Ratio & fractions','B17',5],['Unit fractions','B18',4],['Fractions in algebra','B19',5],
+ ['Recurring decimals → fractions','C1',3],['Terminating and recurring decimals','C2',2],['Terminating or recurring?','C3',0]];
+const ENT=makeEntries(SKILLS,DF),POOL=ENT.map(e=>[e.k]);
 const num=s=>{s=s.trim();if(!s)return null;if(s.includes('/')){const[a,b]=s.split('/').map(Number);if(!b||isNaN(a))return null;return{v:a/b,n:a,d:b};}const v=parseFloat(s);return isNaN(v)?null:{v,n:null,d:1};};
-window.__fr={QT,POOL};
+window.__fr={QT,POOL,VN,ENT};
 REG.push({id:'fraction',name:'Fraction Factory',emoji:'🍕',color:'#e8590c',cat:'Arithmetic',
- desc:'Pizzas and chocolate bars make fractions visible. Name, simplify, add, subtract, multiply and divide fractions — 5 questions per level, 4 to pass!',skills:['equivalent fractions','simplifying','fraction of an amount','adding & subtracting fractions','multiplying & dividing fractions'],
- levels:['Name the fraction','Equivalent fractions','Simplify','Fraction of an amount','Add · same denominator','Add · different denominators','Add & subtract','Mixed → improper','Multiply fractions','Multiply & divide','Reverse fractions','Boss mix','Compare & order','Equivalent fractions','Simplify & HCF','Fraction of an amount','Express as a fraction','Fractions of fractions','Mixed numbers + / −','Mixed & improper','Multiply fractions','Divide fractions','Brackets & BIDMAS','Reciprocals','Fractions & decimals','Fractions & percentages','Word problems','Reverse problems','Ratio & fractions','Unit fractions','Fractions in algebra','Grand boss'],
+ desc:'Pizzas and chocolate bars make fractions visible. Name, compare, simplify, add, subtract, multiply and divide fractions, mixed numbers, word problems and recurring decimals — every question is different, from easy to hard.',skills:['equivalent fractions','simplifying','fraction of an amount','adding & subtracting fractions','multiplying & dividing fractions'],
+ levels:ENT.map(e=>e.nm),
  how:'Look at the picture, then type your answer as a fraction like 3/4 (use the / key) or a whole number. When it says “simplest form”, divide the top and bottom by the same number until you can’t any more.',
  art:'<div class="minibal">🍕</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,winTitle:'Fraction master!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,winTitle:'Fraction master!'});}});
 })();

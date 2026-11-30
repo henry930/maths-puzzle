@@ -1,4 +1,4 @@
-level,name,difficulty,score,steps,ops,tags,sometimes
+question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Label the sides · opposite (angle at A) · easy",1,1,,,tg-angle-a tg-label tg-opp,
 2,"Label the sides · adjacent (angle at A) · easy",1,1,,,tg-adj tg-angle-a tg-label,
 3,"Label the sides · hypotenuse (angle at A) · easy",1,1,,,tg-angle-a tg-hyp tg-label,

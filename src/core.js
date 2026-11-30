@@ -29,7 +29,7 @@ function markDone(id,lv){
 }
 
 /* ---------- adaptive next question (one place decides what comes after every finished question) ----------
-   Only games with level tags (qmeta) are adaptive; the other games keep the old "next level" behaviour.
+   Only games with level tags (qmeta) are adaptive; the other games keep the old "next question" behaviour.
    A game can override this with its own `nextRule(info)` (see below); return null to fall back to the default.
    struggle (stored as done[id][lv].s): 0 clean · 1 shaky · 2 struggled (many hints/undos/wrong answers) */
 
@@ -57,7 +57,7 @@ function struggleOf(p){
   let s=0;if(p.hints>=1)s++;if(p.hints>=3||p.undos>=5||p.restarts>=2)s++;if(p.best&&p.moves>p.best+2)s++;
   return Math.min(2,s);
 }
-const unitOf=g=>g.unit||'Level';                                              /* a game can call its steps something else, e.g. unit:'Question' */
+const unitOf=g=>g.unit||'Question';                                              /* a game can call its steps something else, e.g. unit:'Question' */
 let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one level */
 function pickNext(id,lv,again,first){
   const G=REG.find(x=>x.id===id),N=G.levels.length,d=done[id]||{};
@@ -75,12 +75,12 @@ function pickNext(id,lv,again,first){
   const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' '+unitOf(G).toLowerCase()+' '+l+' ▶',why:tag};};
   /* 1. struggled: one more question of the same kind (at most twice in a row) */
   if(r.s===2&&again){_rep=_rep.k===key?{k:key,n:_rep.n+1}:{k:key,n:1};if(_rep.n<=2)return{again:true,label:'One more like this ▶',why:'practice'};}
-  /* 2. every 4th question: revisit the level that went worst */
+  /* 2. every 4th question: revisit the question that went worst */
   if(total>0&&total%4===0){
     const weak=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s||score(a)-score(b))[0];
     if(weak)return lvl(weak,'Quick revisit:');
   }
-  /* 3. ladder: easiest level not cleared yet, staying in the same skill if it is about as easy */
+  /* 3. ladder: easiest question not cleared yet, staying in the same skill if it is about as easy */
   const open=all.filter(l=>!d[l]&&l!==lv).sort((a,b)=>score(a)-score(b)||a-b);
   if(open.length){
     const same=open.find(l=>grp(l)===grp(lv));
@@ -113,7 +113,7 @@ const CATALOG={
  g24:['General Puzzles',['Number and Arithmetic','Strategies and planning']],
  match:['General Puzzles',['Number and Arithmetic']],p2048:['General Puzzles',['Number and Arithmetic','Strategies and planning']],
  sudoku:['General Puzzles',['Strategies and planning']],river:['General Puzzles',['Strategies and planning']],nim:['General Puzzles',['Strategies and planning']],
- klotski:['General Puzzles',['Strategies and planning','Geometry']],euler:['General Puzzles',['Strategies and planning','Geometry']]};
+ klotski:['General Puzzles',['Strategies and planning','Geometry']],watersort:['General Puzzles',['Strategies and planning']],euler:['General Puzzles',['Strategies and planning','Geometry']]};
 const catOf=G=>(CATALOG[G.id]||['General Puzzles',[]])[0];
 const tagsOf=G=>(CATALOG[G.id]||['General Puzzles',[]])[1];
 
@@ -221,7 +221,7 @@ function renderMenu(){
   CATS.forEach(c=>{const b=el('button','cat'+(c===curCat?' on':''),(CAT_EMO[c]?CAT_EMO[c]+' ':'')+c);b.onclick=()=>{curCat=c;curTag='All';renderMenu()};bar.appendChild(b);});
   const g=$('#cards');g.innerHTML='';g.classList.toggle('newsgrid',curCat==='News and Video');
   const VIS=REG.filter(visibleGame);const total=VIS.reduce((a,G)=>a+doneCount(G.id),0),all=VIS.reduce((a,G)=>a+G.levels.length,0);
-  const u=me()||{done:{}};$('#overall').innerHTML=`<button class="who" id="who">👤 ${esc(DB.cur||'Player')} ▾</button><span class="pts">⭐ ${ptsOf(u)} pts</span><span>${total} / ${all} levels</span>`;$('#who').onclick=()=>me()?showProfile():showLogin(true);
+  const u=me()||{done:{}};$('#overall').innerHTML=`<button class="who" id="who">👤 ${esc(DB.cur||'Player')} ▾</button><span class="pts">⭐ ${ptsOf(u)} pts</span><span>${total} / ${all} questions</span>`;$('#who').onclick=()=>me()?showProfile():showLogin(true);
   const tb=$('#tagbar');tb.innerHTML='';
   if(curCat==='News and Video'){tb.hidden=true;renderNews(g);return;}
   tb.hidden=false;
@@ -232,7 +232,10 @@ function renderMenu(){
   const list=inCat.filter(G=>curTag==='All'||tagsOf(G).includes(curTag)).map((G,i)=>({G,i})).sort((a,b)=>((pl[b.G.id]||0)-(pl[a.G.id]||0))||a.i-b.i).map(x=>x.G);
   if(!list.length){g.innerHTML=`<div class="empty">🚧<b>No games here yet</b><span>${curTag==='Calculus'?'Calculus games are coming soon!':'Pick another topic.'}</span></div>`;return;}
   const mkCard=G=>{const c=el('button','card game');c.style.setProperty('--c',G.color);const d=doneCount(G.id);
-    c.innerHTML=`<div class="art">${G.art}${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div><h3>${G.name}</h3>`;
+    const A=CARDART[G.id];
+    if(A){c.classList.add('pic');c.style.setProperty('--bg',A.bg);c.style.setProperty('--ink',A.ink);
+      c.innerHTML=`<div class="gc"><h3>${G.name.replace(/\s*[（(].*$/,"")}<i></i></h3><div class="gpic">${A.svg}</div>${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div>`;}
+    else c.innerHTML=`<div class="art">${G.art}${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div><h3>${G.name}</h3>`;
     c.onclick=()=>openGame(G.id,Math.min(G.levels.length,d+1));return c;};
   if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}
   const BATCH=6;let shown=0;const sent=el('div','sentinel');g.appendChild(sent);
@@ -274,6 +277,6 @@ function showClassLocal(){
    <div class="row"><button class="btn" id="cim">Import codes</button><button class="btn alt" id="ccs">Copy as table (CSV)</button><button class="btn alt" id="cclr">Clear imported</button><button class="btn alt" id="cx">Close</button></div>`,'big');
   $('#cx',o).onclick=()=>o.remove();
   $('#cim',o).onclick=()=>{let n=0;$('#cin',o).value.split(/\s+/).forEach(c=>{const p=parseCode(c);if(p){if(!DB.users[p.n]){CLASS[p.n]=p;}n++;}});persist();o.remove();if(n)showClassLocal();else toast('No valid codes found');};
-  $('#ccs',o).onclick=()=>{const head=['Name','Points','Levels',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
+  $('#ccs',o).onclick=()=>{const head=['Name','Points','Questions',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
   $('#cclr',o).onclick=()=>{CLASS={};persist();o.remove();showClassLocal();};
 }

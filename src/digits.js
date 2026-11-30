@@ -11,7 +11,7 @@ const LVS=[
  {op:'÷',q:[10,99],d:[11,25],k:4,tip:'Think: how many times does the divisor go in? Estimate with round numbers.'},
  {op:'÷',q:[100,999],d:[11,25],k:5,tip:'Use inverse thinking: answer × divisor must give the big number.'},
  {op:'÷r',q:[10,99],d:[3,9],k:4,tip:'With a remainder: dividend = answer × divisor + remainder, and the remainder is smaller than the divisor.'},
- {op:'÷r',q:[10,99],d:[11,25],k:5,tip:'Boss level! dividend = answer × divisor + remainder (remainder < divisor).'}
+ {op:'÷r',q:[10,99],d:[11,25],k:5,tip:'Boss question! dividend = answer × divisor + remainder (remainder < divisor).'}
 ];
 function build(L){
   for(;;){
