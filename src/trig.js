@@ -96,7 +96,8 @@ function build(q,v){
   const base={k:q.id,vis:fig?figSvg(fig):'<div class="ch-big">🧭</div>',q:esc(prompt),meta};
   if(q.kind==='numeric'){
     const ans=v?v.ans:q.answer.value,u=q.answer.unit;
-    return Object.assign(base,{ans,ex:exH(lines)+`<br><b>Answer: ${ans}${u?' '+u:''}</b>`});
+    const dm=/(\d+) decimal place/.exec(prompt);   /* "to 1 decimal place" → a long calculator answer that rounds to it is accepted */
+    return Object.assign(base,{ans,dp:dm?+dm[1]:null,ex:exH(lines)+`<br><b>Answer: ${ans}${u?' '+u:''}</b>`});
   }
   const opts=q.options;meta.opts=opts;meta.correct=q.correct;
   const cur=Object.assign(base,{ans:q.correct,start:-1,nopad:true,chosen:null,ex:exH(lines)+`<br><b>Answer: ${esc(opts[q.correct])}</b>`,
@@ -118,7 +119,7 @@ window.__trig={QT,TRIGQ,variantOf,figSvg,solveSide,build};
 
 REG.push({id:'trig',name:'Trig Trail',emoji:'🧭',color:'#1864ab',cat:'Geometry',qmeta,
  desc:'Right-angled trigonometry from the ground up: name the sides, learn SOH CAH TOA, then use sin, cos and tan to find lengths. Every level is one question, from easy to hard.',
- skills:['naming the sides','SOH CAH TOA','sin, cos, tan as fractions','finding a side','bearings'],levels:LV,
+ skills:['naming the sides','SOH CAH TOA','sin, cos, tan as fractions','finding a side','bearings'],levels:LV,unit:'Question',
  how:'Read the question and look at the triangle. Some questions ask you to tap an answer; others ask for a number (tap the box, use the calculator or type it, then press ✓). Lengths and angles are rounded to 1 decimal place.',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 68H104V14Z"/><path d="M92 68V56H104"/><path d="M30 68A18 18 0 0 0 26 59"/></svg>',
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,winTitle:'Trig tracker!'});}});

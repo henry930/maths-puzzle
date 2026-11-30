@@ -39,15 +39,17 @@ function mountQuiz(root,ctx,o){
     if(isCalc())buf=Calc.canon(buf);
     const p=o.parse(buf);if(!p){draw(o.slash?'Type an answer first, e.g. 3/10':'Type an answer first');return;}
     answered=true;
-    if(cur.parts)pv[pi]=p.v;const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):near(p.v,cur.ans);let ok=val;
+    if(cur.parts)pv[pi]=p.v;let rnd=false;                                       /* calculator answers: a long decimal that rounds to the asked decimal places is right (cur.dp = decimal places asked) */
+    if(isCalc()&&cur.dp!=null&&!cur.parts&&!near(p.v,cur.ans)){const f=Math.pow(10,cur.dp);rnd=Math.abs(Math.round(p.v*f+1e-9)/f-cur.ans)<1e-9;}
+    const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):(near(p.v,cur.ans)||rnd);let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
     if(ok)right++;else slips++;
     res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
-    draw((ok?'✅ Correct! ':'❌ Not quite. ')+cur.ex,ok);
+    draw((ok?'✅ Correct! '+(rnd?buf+' rounds to '+cur.ans+' to '+cur.dp+' d.p. ':''):'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){
     if(o.single){                                   /* one question = one level: solve it to clear the level, otherwise try another */
-      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Level cleared!',()=>{slips=0;start();},'Play again');}
+      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!',((REG.find(x=>x.id===ctx.id)||{}).unit||'Level')+' cleared!',()=>{slips=0;start();},'Play again');}
       else start();
       return;}
     if(qi<4){qi++;next();return;}
