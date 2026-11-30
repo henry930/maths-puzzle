@@ -81,5 +81,7 @@ A.sequences={bg:'linear-gradient(160deg,#e5dbff,#7048e8)',ink:'#3b1f8f',svg:S(
  T(30,70,'3',30,'#fff')+T(75,70,'7',30,'#fff')+T(120,70,'11',30,'#fff')+T(170,70,'…',30,'#fff')+T(100,125,'4n − 1',26,'#3b1f8f'))};
 A.algebra={bg:'linear-gradient(160deg,#d0ebff,#1971c2)',ink:'#0b3d6e',svg:S(
  T(60,70,'3x',34,'#fff')+T(110,70,'+',30,'#0b3d6e')+T(150,70,'2',34,'#fff')+T(100,122,'x &lt; 5',26,'#0b3d6e'))};
+A.solving={bg:'linear-gradient(160deg,#ffdeeb,#c2255c)',ink:'#6b0f2f',svg:S(
+ T(55,66,'x² = 9',26,'#fff')+T(145,66,'f(x)',26,'#6b0f2f')+T(100,118,'x = ±3',28,'#fff'))};
 return A;
 })();

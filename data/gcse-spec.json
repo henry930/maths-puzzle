@@ -2261,16 +2261,24 @@
        "id": "a-eq-algfrac",
        "name": "Solve equations with algebraic fractions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Algebraic fractions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 7,
+     "covered": 8,
      "total": 8,
      "games": [
       "balance",
-      "algebra"
+      "algebra",
+      "solving"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-eq-form",
@@ -2323,7 +2331,15 @@
        "id": "a-sim-linear",
        "name": "Solve linear simultaneous equations algebraically",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Simultaneous equations",
+          "Simultaneous equations in context"
+         ]
+        }
+       ]
       },
       {
        "id": "a-sim-quad",
@@ -2332,10 +2348,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "solving"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-quadeq",
@@ -2345,19 +2363,40 @@
        "id": "a-quad-factorise",
        "name": "Solve quadratic equations by factorising",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Solving quadratics by factorising"
+         ]
+        }
+       ]
       },
       {
        "id": "a-quad-square",
        "name": "Solve quadratic equations by completing the square",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Completing the square"
+         ]
+        }
+       ]
       },
       {
        "id": "a-quad-formula",
        "name": "Solve quadratic equations using the formula",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Quadratic formula and roots"
+         ]
+        }
+       ]
       },
       {
        "id": "a-quad-graph",
@@ -2369,13 +2408,22 @@
        "id": "a-quad-form",
        "name": "Form and solve quadratic equations from a situation",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Forming quadratic equations"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "solving"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-ineq",
@@ -2425,7 +2473,14 @@
        "id": "a-ineq-quad",
        "name": "Solve quadratic inequalities",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Quadratic inequalities"
+         ]
+        }
+       ]
       },
       {
        "id": "a-ineq-region",
@@ -2434,10 +2489,11 @@
        "games": []
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 5,
      "games": [
-      "algebra"
+      "algebra",
+      "solving"
      ],
      "status": "partial"
     },
@@ -2587,7 +2643,14 @@
        "id": "a-line-plot",
        "name": "Plot straight-line graphs from a table of values",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Tables for graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-line-grad",
@@ -2644,9 +2707,10 @@
        ]
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 5,
      "games": [
+      "solving",
       "lines"
      ],
      "status": "partial"
@@ -2659,37 +2723,74 @@
        "id": "a-line-through",
        "name": "Find the equation of a line through two points or a point and a gradient",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Lines: midpoints, lengths, gradients"
+         ]
+        }
+       ]
       },
       {
        "id": "a-line-parallel",
        "name": "Parallel lines",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Lines: midpoints, lengths, gradients"
+         ]
+        }
+       ]
       },
       {
        "id": "a-line-perp",
        "name": "Perpendicular lines",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Lines: midpoints, lengths, gradients"
+         ]
+        }
+       ]
       },
       {
        "id": "a-line-midpoint",
        "name": "Midpoint of a line segment",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Lines: midpoints, lengths, gradients"
+         ]
+        }
+       ]
       },
       {
        "id": "a-line-length",
        "name": "Length of a line segment",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Lines: midpoints, lengths, gradients"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 5,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "solving"
+     ],
+     "status": "full"
     },
     {
      "id": "A-graphs",
@@ -2699,13 +2800,28 @@
        "id": "a-quad-plot",
        "name": "Plot and read quadratic graphs",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Quadratic graphs",
+          "Tables for graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-quad-features",
        "name": "Roots, intercepts and turning points of quadratics",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Quadratic graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-cubic",
@@ -2750,9 +2866,10 @@
        ]
       }
      ],
-     "covered": 1,
+     "covered": 3,
      "total": 5,
      "games": [
+      "solving",
       "trig"
      ],
      "status": "partial"
@@ -2765,13 +2882,27 @@
        "id": "a-graph-trans",
        "name": "Transformations of graphs",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Transforming graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-circle-eq",
        "name": "Equation of a circle",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Circle equations"
+         ]
+        }
+       ]
       },
       {
        "id": "a-tangent-eq",
@@ -2780,10 +2911,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "solving"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-real",
@@ -2793,37 +2926,74 @@
        "id": "a-real-graphs",
        "name": "Interpret real-life graphs",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Real-life graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-dist-time",
        "name": "Distance-time graphs",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Real-life graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-vel-time",
        "name": "Velocity-time graphs",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Real-life graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-gradient-curve",
        "name": "Gradient of a curve as a rate of change",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Real-life graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-area-curve",
        "name": "Area under a graph",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Real-life graphs"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 5,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "solving"
+     ],
+     "status": "full"
     },
     {
      "id": "A-func",
@@ -2833,25 +3003,48 @@
        "id": "a-func-notation",
        "name": "Function notation",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Function notation"
+         ]
+        }
+       ]
       },
       {
        "id": "a-func-compose",
        "name": "Composite functions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Composite functions"
+         ]
+        }
+       ]
       },
       {
        "id": "a-func-inverse",
        "name": "Inverse functions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "solving",
+         "skills": [
+          "Inverse functions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "solving"
+     ],
+     "status": "full"
     },
     {
      "id": "X-log",
