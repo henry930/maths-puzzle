@@ -100,3 +100,6 @@ Geometry, graph and coordinate questions now show a drawn figure instead of only
 
 ## Quadratic Quest (`quadratics`)
 101 questions, easy to hard, all about GCSE quadratics: expanding, factorising, solving by factorising, roots and graphs, turning points (max/min), completing the square, the formula and discriminant, sum/product of roots, word problems, inequalities, transformations and lines meeting parabolas. Most graph questions show the parabola. Test: `node tools/test-quadratics.js`.
+
+## Simultaneous Showdown (`simult`)
+102 questions on simultaneous equations: solving from graphs, checking solutions, elimination, substitution, forming from words, unknown coefficients, symmetric tricks, number of solutions, lines and shapes on a graph, parallel/identical lines, and a line meeting a curve. Tags `si-*`; test with `node tools/test-simult.js 300`.

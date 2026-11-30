@@ -2469,6 +2469,12 @@
          "skills": [
           "Simultaneous equations from graphs"
          ]
+        },
+        {
+         "game": "simult",
+         "skills": [
+          "Solving from graphs"
+         ]
         }
        ]
       },
@@ -2483,6 +2489,17 @@
           "Simultaneous equations",
           "Simultaneous equations in context"
          ]
+        },
+        {
+         "game": "simult",
+         "skills": [
+          "Checking solutions",
+          "Elimination: adding and subtracting",
+          "Substitution",
+          "Forming from words",
+          "Finding unknown coefficients",
+          "Symmetric tricks"
+         ]
         }
        ]
       },
@@ -2496,6 +2513,12 @@
          "skills": [
           "Linear and quadratic simultaneous equations"
          ]
+        },
+        {
+         "game": "simult",
+         "skills": [
+          "Linear and quadratic or circle"
+         ]
         }
        ]
       }
@@ -2504,6 +2527,7 @@
      "total": 3,
      "games": [
       "gaps",
+      "simult",
       "solving"
      ],
      "status": "full"

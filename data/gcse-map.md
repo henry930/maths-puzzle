@@ -50,7 +50,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena |
 | ✅ | Solving linear equations | 8/8 | Balance Scale, Algebra Arena, Equation Engine |
 | ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer |
-| ✅ | Simultaneous equations | 3/3 | Gap Closer, Equation Engine |
+| ✅ | Simultaneous equations | 3/3 | Gap Closer, Simultaneous Showdown, Equation Engine |
 | ✅ | Solving quadratic equations | 5/5 | Equation Engine, Quadratic Quest, Gap Closer |
 | ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Quadratic Quest, Gap Closer |
 | ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint |
@@ -154,6 +154,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Gap Closer: 26/29 skills mapped to a knowledge point
 - Why Wizard: 10/17 skills mapped to a knowledge point
 - Quadratic Quest: 11/19 skills mapped to a knowledge point
+- Simultaneous Showdown: 8/14 skills mapped to a knowledge point
 
 ## Number
 
@@ -361,9 +362,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Simultaneous equations (3/3 covered)
 
-- ✅ Solve simultaneous equations from graphs — Gap Closer
-- ✅ Solve linear simultaneous equations algebraically (H) — Equation Engine
-- ✅ Solve simultaneous equations (one linear, one quadratic) (H) — Gap Closer
+- ✅ Solve simultaneous equations from graphs — Gap Closer, Simultaneous Showdown
+- ✅ Solve linear simultaneous equations algebraically (H) — Equation Engine, Simultaneous Showdown
+- ✅ Solve simultaneous equations (one linear, one quadratic) (H) — Gap Closer, Simultaneous Showdown
 
 ### Solving quadratic equations (5/5 covered)
 
@@ -930,3 +931,9 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Quadratic Quest: The discriminant
 - Quadratic Quest: Graphs boss mix
 - Quadratic Quest: Higher quadratics boss mix
+- Simultaneous Showdown: How many solutions?
+- Simultaneous Showdown: Lines and shapes on a graph
+- Simultaneous Showdown: Basic systems boss mix
+- Simultaneous Showdown: Parallel and identical lines
+- Simultaneous Showdown: Graphs and words boss mix
+- Simultaneous Showdown: Higher simultaneous boss mix
