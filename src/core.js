@@ -99,7 +99,7 @@ const REG=[];
 const STUDENT_HIDDEN=['angles','lines','fraction','quad'];
 const SHOW_ALL=/[?&]preview=all\b/.test(location.search);
 /* games added recently: shown first in their list with a NEW badge (remove an id once it is no longer new) */
-const NEW_GAMES=['numbers','ratio','stats','measure','trig'];
+const NEW_GAMES=['sequences','numbers','ratio','stats','measure','trig'];
 const visibleGame=G=>SHOW_ALL||!STUDENT_HIDDEN.includes(G.id);
 let ctx=null;
 const CATS=['All','GCSE Maths','General Puzzles','Basic Skills Practice','News and Video'];let curCat='GCSE Maths',curTag='All';
@@ -108,7 +108,7 @@ const CAT_EMO={'GCSE Maths':'🎓','General Puzzles':'🧩','Basic Skills Practi
 /* every game belongs to ONE category and can carry several tags */
 const CATALOG={
  balance:['GCSE Maths',['Algebra']],indices:['GCSE Maths',['Algebra','Number and Arithmetic']],expand:['GCSE Maths',['Algebra']],lines:['GCSE Maths',['Algebra','Geometry']],
- angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],
+ angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],sequences:['GCSE Maths',['Algebra']],
  fraction:['GCSE Maths',['Number and Arithmetic']],percent:['GCSE Maths',['Number and Arithmetic']],factors:['GCSE Maths',['Number and Arithmetic']],
  chance:['GCSE Maths',['Probability / Statistics']],
  factorise:['GCSE Maths',['Algebra','Number and Arithmetic']],quad:['GCSE Maths',['Algebra']],times:['Basic Skills Practice',['Number and Arithmetic']],quicksums:['Basic Skills Practice',['Number and Arithmetic']],digits:['Basic Skills Practice',['Number and Arithmetic']],grid:['Basic Skills Practice',['Number and Arithmetic']],

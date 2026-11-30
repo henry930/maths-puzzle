@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **203 covered** by a game, **107 gaps**.
+310 knowledge points in 82 topics. **210 covered** by a game, **100 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **40 fully covered**, **23 partly covered** (a game exists but more can be added), **19 with no game yet**.
+82 game-sized topics: **42 fully covered**, **23 partly covered** (a game exists but more can be added), **17 with no game yet**.
 
 ## Topics and games
 
@@ -53,8 +53,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | Simultaneous equations | 0/3 | — |
 | ⬜ | Solving quadratic equations | 0/5 | — |
 | ⬜ | Inequalities | 0/5 | — |
-| ⬜ | Sequences: patterns and rules | 0/4 | — |
-| ⬜ | nth term of a sequence | 0/3 | — |
+| ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint |
+| ✅ | nth term of a sequence | 3/3 | Sequence Sprint |
 | 🟡 | Coordinates and straight-line graphs | 3/5 | Line Hunter |
 | ⬜ | Equations of lines, midpoints and lengths | 0/5 | — |
 | 🟡 | Quadratic, cubic, reciprocal and other graphs | 1/5 | Trig Trail |
@@ -147,6 +147,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Data Detective: 17/20 skills mapped to a knowledge point
 - Ratio Rally: 25/28 skills mapped to a knowledge point
 - Number Ninja: 28/30 skills mapped to a knowledge point
+- Sequence Sprint: 24/27 skills mapped to a knowledge point
 
 ## Number
 
@@ -374,18 +375,18 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Solve quadratic inequalities (H)
 - ⬜ Show inequalities as regions on a graph (H)
 
-### Sequences: patterns and rules (0/4 covered)
+### Sequences: patterns and rules (4/4 covered)
 
-- ⬜ Continue and describe sequences
-- ⬜ Term-to-term rules
-- ⬜ Square, cube, triangular and Fibonacci-type sequences
-- ⬜ Geometric sequences
+- ✅ Continue and describe sequences — Sequence Sprint
+- ✅ Term-to-term rules — Sequence Sprint
+- ✅ Square, cube, triangular and Fibonacci-type sequences — Sequence Sprint
+- ✅ Geometric sequences — Sequence Sprint
 
-### nth term of a sequence (0/3 covered)
+### nth term of a sequence (3/3 covered)
 
-- ⬜ Find the nth term of a linear sequence
-- ⬜ Decide whether a number is in a sequence
-- ⬜ Find the nth term of a quadratic sequence (H)
+- ✅ Find the nth term of a linear sequence — Sequence Sprint
+- ✅ Decide whether a number is in a sequence — Sequence Sprint
+- ✅ Find the nth term of a quadratic sequence (H) — Sequence Sprint
 
 ### Coordinates and straight-line graphs (3/5 covered)
 
@@ -892,3 +893,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Ratio Rally: Higher boss mix
 - Number Ninja: Number basics boss mix
 - Number Ninja: Higher number boss mix
+- Sequence Sprint: Foundation sequences boss mix
+- Sequence Sprint: Nth term boss mix
+- Sequence Sprint: Higher sequences boss mix

@@ -2334,31 +2334,70 @@
        "id": "a-seq-continue",
        "name": "Continue and describe sequences",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Continuing sequences",
+          "Sequences with negatives",
+          "Pattern problems",
+          "Pattern problems 2",
+          "Sums of terms",
+          "Longer sequences"
+         ]
+        }
+       ]
       },
       {
        "id": "a-seq-term",
        "name": "Term-to-term rules",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Term-to-term rules",
+          "Missing terms",
+          "Arithmetic sequences from two terms"
+         ]
+        }
+       ]
       },
       {
        "id": "a-seq-special",
        "name": "Square, cube, triangular and Fibonacci-type sequences",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Special sequences",
+          "Fibonacci-type sequences"
+         ]
+        }
+       ]
       },
       {
        "id": "a-seq-geo",
        "name": "Geometric sequences",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Geometric sequences",
+          "More geometric sequences"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "sequences"
+     ],
+     "status": "full"
     },
     {
      "id": "A-nth",
@@ -2368,25 +2407,56 @@
        "id": "a-seq-nth",
        "name": "Find the nth term of a linear sequence",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Simple nth term rules",
+          "Using the nth term",
+          "Finding the nth term",
+          "Sequences in context",
+          "Terms of an nth term rule",
+          "Nth terms with minus signs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-seq-test",
        "name": "Decide whether a number is in a sequence",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Is it in the sequence?"
+         ]
+        }
+       ]
       },
       {
        "id": "a-seq-quad",
        "name": "Find the nth term of a quadratic sequence",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "sequences",
+         "skills": [
+          "Second differences",
+          "Using a quadratic nth term",
+          "Quadratic sequences: next terms",
+          "Quadratic sequences: testing terms"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "sequences"
+     ],
+     "status": "full"
     },
     {
      "id": "A-coord",

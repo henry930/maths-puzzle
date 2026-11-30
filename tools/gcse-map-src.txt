@@ -177,14 +177,14 @@ a-ineq-int ~ List the integers that satisfy an inequality ~ F
 a-ineq-quad ~ Solve quadratic inequalities ~ H
 a-ineq-region ~ Show inequalities as regions on a graph ~ H
 # A-seq ~ Sequences: patterns and rules
-a-seq-continue ~ Continue and describe sequences ~ F
-a-seq-term ~ Term-to-term rules ~ F
-a-seq-special ~ Square, cube, triangular and Fibonacci-type sequences ~ F
-a-seq-geo ~ Geometric sequences ~ F
+a-seq-continue ~ Continue and describe sequences ~ F ~ sequences:^(Continuing sequences|Sequences with negatives|Longer sequences|Sums of terms|Pattern problems)
+a-seq-term ~ Term-to-term rules ~ F ~ sequences:^(Term-to-term rules|Missing terms|Arithmetic sequences from two terms)
+a-seq-special ~ Square, cube, triangular and Fibonacci-type sequences ~ F ~ sequences:^(Special sequences|Fibonacci-type)
+a-seq-geo ~ Geometric sequences ~ F ~ sequences:^(Geometric sequences|More geometric)
 # A-nth ~ nth term of a sequence
-a-seq-nth ~ Find the nth term of a linear sequence ~ F
-a-seq-test ~ Decide whether a number is in a sequence ~ F
-a-seq-quad ~ Find the nth term of a quadratic sequence ~ H
+a-seq-nth ~ Find the nth term of a linear sequence ~ F ~ sequences:^(Using the nth term|Finding the nth term|Terms of an nth term|Simple nth term|Nth terms with minus|Sequences in context)
+a-seq-test ~ Decide whether a number is in a sequence ~ F ~ sequences:^Is it in the sequence
+a-seq-quad ~ Find the nth term of a quadratic sequence ~ H ~ sequences:^(Second differences|Using a quadratic|Quadratic sequences)
 # A-coord ~ Coordinates and straight-line graphs
 a-coord ~ Coordinates in all four quadrants ~ F
 a-line-plot ~ Plot straight-line graphs from a table of values ~ F
