@@ -1201,6 +1201,9 @@ async function bootAccount(){
   }else{DB.cur=null;done={};showLogin(true);}
 }
 
+/* One question = one entry. SKILLS = [[skill name, template key, n]]: n kinds of question are stored as key~0 … key~(n-1) (n = 0: the key itself).
+   DF = difficulty 1-10 per key. The name is “skill · easy|medium|hard” (same bands as the player profile); questions are listed easy -> hard. */
+function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=DF[k];for(let v=0;v<Math.max(n,1);v++)E.push({nm:nm+' · '+(d<=3?'easy':d<=6?'medium':'hard'),k:n?k+'~'+v:k,d,i:E.length});});return E.sort((a,b)=>a.d-b.d||a.i-b.i);}
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0;
@@ -2686,6 +2689,47 @@ const LV=[
  {n:'Undo it · rotations',g:ROTC([90,180],['c','a'],()=>pick([[0,0],cen()])),shape:3,mode:'inverse'},
  {n:'Undo it · enlargements',g:ENLC([2,.5,-1],()=>pick([[0,0],cen()])),shape:3,small:true,mode:'inverse'}
 ];
+/* ---- more questions (GCSE: translations, reflections, rotations, enlargements incl. negative / fractional scale factors, combining transformations).
+   Every entry is [skill, mode, generator, corners, small shape]; it is named “skill · easy|medium|hard” (+ “describe it” / “undo it”) once its difficulty is known (see qtags.js). */
+const kp=()=>R(1,4),kn=()=>-R(1,4),O0=()=>[0,0],ANYC=()=>pick([[0,0],cen()]);
+const MORE=[
+ // --- make the image ---
+ ['Translations','make',()=>T.trans(nz(-6,6),0),3],['Translations','make',()=>T.trans(0,nz(-6,6)),3],['Translations','make',()=>{const a=nz(-5,5);return T.trans(a,a);},3],['Translations','make',()=>{const a=nz(-5,5);return T.trans(a,-a);},3],
+ ['Reflections in x = k','make',()=>T.rxk(kp()),3],['Reflections in x = k','make',()=>T.rxk(kn()),3],['Reflections in y = k','make',()=>T.ryk(kp()),3],['Reflections in y = k','make',()=>T.ryk(kn()),3],
+ ['Reflections in y = ±x','make',()=>T.ryx(),4],['Reflections in y = ±x','make',()=>T.rymx(),4],
+ ['Rotations about the origin','make',()=>T.rot(90,'c'),4],['Rotations about the origin','make',()=>T.rot(90,'a'),4],['Rotations about the origin','make',()=>T.rot(180,'c'),4],
+ ['Rotations about any point','make',ROTC([270],['c'],cen),3],['Rotations about any point','make',ROTC([270],['a'],cen),3],['Rotations about any point','make',ROTC([90],['a'],cen),4],['Rotations about any point','make',ROTC([180],['c'],cen),4],
+ ['Enlargements','make',ENLC([3],()=>[0,0]),3,true],['Enlargements','make',ENLC([3],cen),3,true],['Enlargements','make',ENLC([.5],cen),4,true],
+ ['Negative and fractional enlargements','make',ENLC([-.5],O0),3,true],['Negative and fractional enlargements','make',ENLC([-.5],cen),3,true],['Negative and fractional enlargements','make',ENLC([-3],O0),3,true],['Negative and fractional enlargements','make',ENLC([.5],O0),4,true],
+ ['Combining transformations','make',()=>{const a=R(-3,-1),b=R(1,3);return T.then(T.rxk(a),T.rxk(b));},3],
+ ['Combining transformations','make',()=>{const a=R(-3,-1),b=R(1,3);return T.then(T.ryk(a),T.ryk(b));},3],
+ ['Combining transformations','make',()=>T.then(T.rot(90,'c',O0()),T.rot(90,'c',O0())),3],
+ ['Combining transformations','make',()=>T.then(pick([T.rx,T.ry])(),T.rot(pick([90,180]),pick(['c','a']),O0())),3],
+ ['Combining transformations','make',()=>T.then(T.trans(nz(-3,3),nz(-3,3)),pick([T.rx,T.ry])()),3],
+ ['Combining transformations','make',()=>T.then(T.enl(pick([2,3]),O0()),T.trans(nz(-2,2),nz(-2,2))),3,true],
+ ['Combining transformations','make',()=>T.then(T.rot(90,pick(['c','a']),O0()),T.enl(2,O0())),3,true],
+ ['Combining transformations','make',()=>T.then(T.rxk(kp()),T.ryk(kn())),3],
+ // --- describe it ---
+ ['Translations','describe',()=>T.trans(nz(-3,3),nz(-3,3)),3],['Translations','describe',()=>T.trans(nz(-6,6),nz(-6,6)),3],
+ ['Reflections in x = k','describe',()=>pick([()=>T.rxk(nz(-4,4)),()=>T.ryk(nz(-4,4))])(),3],['Reflections in x = k','describe',()=>T.ryk(nz(-4,4)),3],
+ ['Reflections in y = ±x','describe',()=>pick([T.ryx,T.rymx])(),3],
+ ['Rotations about the origin','describe',()=>T.rot(90,pick(['c','a']),O0()),3],['Rotations about the origin','describe',()=>T.rot(180,'c',O0()),3],['Rotations about the origin','describe',()=>T.rot(270,pick(['c','a']),O0()),3],
+ ['Rotations about any point','describe',ROTC([90],['c','a'],cen),3],['Rotations about any point','describe',ROTC([180],['c'],cen),3],
+ ['Enlargements','describe',ENLC([3],()=>pick([[0,0],cen()])),3,true],['Enlargements','describe',ENLC([2],cen),4,true],
+ ['Negative and fractional enlargements','describe',ENLC([-.5],ANYC),3,true],['Negative and fractional enlargements','describe',ENLC([-2],O0),3,true],
+ ['Combining transformations','describe',()=>{const a=R(-3,-1),b=R(1,3);return T.then(T.rxk(a),T.rxk(b));},3],['Combining transformations','describe',()=>T.then(T.rot(90,'c',O0()),T.rot(90,'c',O0())),3],
+ // --- undo it ---
+ ['Translations','inverse',()=>T.trans(nz(-6,6),nz(-6,6)),3],
+ ['Reflections in x = k','inverse',()=>pick([()=>T.rxk(nz(-4,4)),()=>T.ryk(nz(-4,4))])(),3],['Reflections in x = k','inverse',()=>T.rxk(nz(-4,4)),3],
+ ['Reflections in y = ±x','inverse',()=>pick([T.ryx,T.rymx])(),3],
+ ['Rotations about the origin','inverse',()=>T.rot(pick([90,270]),pick(['c','a']),O0()),3],
+ ['Rotations about any point','inverse',ROTC([90],['c','a'],cen),3],['Rotations about any point','inverse',ROTC([180],['c'],cen),3],
+ ['Enlargements','inverse',ENLC([3],ANYC),3,true],['Enlargements','inverse',ENLC([.5],cen),3,true],
+ ['Negative and fractional enlargements','inverse',ENLC([-1],ANYC),3,true],['Negative and fractional enlargements','inverse',ENLC([-2],O0),3,true],
+ ['Combining transformations','inverse',()=>T.then(pick([T.rx,T.ry])(),T.trans(nz(-3,3),nz(-3,3))),3],['Combining transformations','inverse',()=>T.then(T.rot(pick([90,180]),pick(['c','a']),O0()),T.trans(nz(-3,3),nz(-3,3))),3]
+];
+const MODEWORD={make:'',describe:' · describe it',inverse:' · undo it'};
+MORE.forEach(([sk,mode,g,shape,small])=>LV.push({n:sk+MODEWORD[mode],s:sk+MODEWORD[mode],g,shape,small:!!small,mode:mode==='make'?undefined:mode}));
 const same=(a,b)=>a[0]===b[0]&&a[1]===b[1];
 function shapeFor(n,small){
   for(;;){
@@ -3444,7 +3488,7 @@ const QT={
 const r6=x=>Math.round(x*1e6)/1e6;
 const big=e=>`<div class="ch-big">${e}</div>`;
 const O=(vis,q,ans,ex,extra,simplest)=>({vis,q,ans:r6(ans),ex:String(ex).replace(/(\d+\/\d+) = \1(?![\d\/])/g,'$1'),extra,simplest:!!simplest});
-const V=(id,arr)=>{QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};};
+const VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
 const int=f=>{let r;for(let i=0;i<300;i++){r=f();if(r)return r;}return f()||{};};
 const DEN=[2,3,4,5,6,7,8,9,10,12];
 const prop=(ds)=>{const d=pick(ds||DEN),n=R(1,d-1);return[n,d];};
@@ -3626,15 +3670,31 @@ V('B19',[
 ]);
 const MIXB=['B1','B2','B3','B4','B5','B6','B7','B8','B9','B10','B11','B12','B13','B14','B15','B16','B17','B18','B19'];
 QT.B20=()=>{const k=pick(MIXB),r=QT[k]();r.k=k;return r;};
-const POOL=[['A1'],['A1','A2'],['A2','A3'],['A3','A4'],['A5'],['A6'],['A6','A7'],['A8','A4'],['A9'],['A9','A10'],['A11','A4'],['A7','A10','A11','A12','A9'],['B1'],['B2'],['B3'],['B4'],['B5'],['B6'],['B7'],['B8'],['B9'],['B10'],['B11'],['B12'],['B13'],['B14'],['B15'],['B16'],['B17'],['B18'],['B19'],['B20']];
+// ---- recurring and terminating decimals (GCSE: terminating and recurring decimals; recurring decimal -> fraction (H)) ----
+V('C1',[
+ ()=>{const a=R(1,8),g=gcd(a,9);return O(big('🔁'),`The decimal <b>0.${a}${a}${a}${a}…</b> repeats the digit ${a} for ever. Write it as a fraction. (simplest form)`,a/9,`Let x = 0.${a}${a}${a}…  Then 10x = ${a}.${a}${a}${a}… so 10x − x = ${a}, 9x = ${a}, x = ${a}/9 = ${frac(a,9)}`,['fr-recurring'],true);},
+ ()=>{let a,b,n;do{a=R(1,9);b=R(0,9);n=10*a+b;}while(a===b||n%11===0);return O(big('🔁'),`The decimal <b>0.${a}${b}${a}${b}${a}${b}…</b> repeats the two digits ${a}${b}. Write it as a fraction. (simplest form)`,n/99,`Let x = 0.${a}${b}${a}${b}…  Then 100x − x = ${n}, so 99x = ${n}, x = ${n}/99 = ${frac(n,99)}`,['fr-recurring'],true);},
+ ()=>{let a,b;do{a=R(1,9);b=R(1,9);}while(a===b);const n=10*a+b-a;return O(big('🔁'),`The decimal <b>0.${a}${b}${b}${b}${b}…</b> has the digit ${b} repeating after the ${a}. Write it as a fraction. (simplest form)`,n/90,`Let x = 0.${a}${b}${b}…  Then 100x − 10x = ${10*a+b} − ${a} = ${n}, so 90x = ${n}, x = ${n}/90 = ${frac(n,90)}`,['fr-recurring'],true);}
+]);
+V('C2',[
+ ()=>{const[n,d]=pick([[3,8],[7,8],[5,16],[3,20],[9,40],[7,25],[11,50],[1,32],[13,80]]);return O(big('➗'),`Write ${fh(n,d)} as a <b>decimal</b>.`,n/d,`${n} ÷ ${d} = ${r6(n/d)}. It stops, so it is a terminating decimal`,['fr-decimal','fr-terminating']);},
+ ()=>{const[n,d]=pick([[1,6],[5,6],[1,7],[2,9],[5,12],[1,11],[7,12],[2,3]]);return O(big('➗'),`Write ${fh(n,d)} as a decimal, <b>correct to 3 decimal places</b>.`,Math.round(n/d*1000)/1000,`${n} ÷ ${d} = ${(n/d).toFixed(6)}… it never stops, so round: ${(Math.round(n/d*1000)/1000).toFixed(3)}`,['fr-decimal','fr-recurring']);}
+]);
+QT.C3=()=>{const term=R(0,1),d=term?pick([8,20,25,40,16,50,80]):pick([3,6,7,9,11,12,15,18,21]),n=pick([1,3,7,9,11,13].filter(x=>x<d&&gcd(x,d)===1));const f=simp(n,d);let dd=f[1];while(dd%2===0)dd/=2;while(dd%5===0)dd/=5;const t=dd===1;
+  return O(big('🔎'),`Does ${fh(f[0],f[1])} give a <b>terminating</b> decimal or a <b>recurring</b> one? Type <b>1</b> for terminating, <b>2</b> for recurring.`,t?1:2,`Simplest form has denominator ${f[1]}. ${t?'It has only the prime factors 2 and 5, so the decimal stops → 1':'It has a prime factor other than 2 or 5, so the decimal repeats → 2'}`,['fr-terminating','fr-recurring']);};
+const DF={A1:1,A2:2,A3:2,A4:3,A5:2,A6:4,A7:4,A8:3,A9:4,A10:5,A11:5,A12:6,B1:4,B2:3,B3:3,B4:4,B5:4,B6:5,B7:6,B8:3,B9:5,B10:6,B11:7,B12:4,B13:4,B14:4,B15:6,B16:7,B17:5,B18:5,B19:6,C1:7,C2:4,C3:5};
+const SKILLS=[['Name the fraction','A1',0],['Equivalent fractions','A2',0],['Simplify','A3',0],['Fraction of an amount','A4',0],['Add · same denominator','A5',0],['Add · different denominators','A6',0],['Subtract · different denominators','A7',0],['Mixed → improper','A8',0],['Multiply fractions','A9',0],['Divide fractions','A10',0],['Reverse fractions','A11',0],['Add mixed numbers','A12',0],
+ ['Compare & order','B1',6],['Equivalent fractions','B2',6],['Simplify & HCF','B3',6],['Fraction of an amount','B4',7],['Express as a fraction','B5',6],['Fractions of fractions','B6',6],['Mixed numbers + / −','B7',6],['Mixed & improper','B8',6],['Multiply fractions','B9',6],['Divide fractions','B10',6],['Brackets & BIDMAS','B11',5],['Reciprocals','B12',5],['Fractions & decimals','B13',6],['Fractions & percentages','B14',6],['Word problems','B15',6],['Reverse problems','B16',6],['Ratio & fractions','B17',5],['Unit fractions','B18',4],['Fractions in algebra','B19',5],
+ ['Recurring decimals → fractions','C1',3],['Terminating and recurring decimals','C2',2],['Terminating or recurring?','C3',0]];
+const ENT=makeEntries(SKILLS,DF),POOL=ENT.map(e=>[e.k]);
 const num=s=>{s=s.trim();if(!s)return null;if(s.includes('/')){const[a,b]=s.split('/').map(Number);if(!b||isNaN(a))return null;return{v:a/b,n:a,d:b};}const v=parseFloat(s);return isNaN(v)?null:{v,n:null,d:1};};
-window.__fr={QT,POOL};
+window.__fr={QT,POOL,VN,ENT};
 REG.push({id:'fraction',name:'Fraction Factory',emoji:'🍕',color:'#e8590c',cat:'Arithmetic',
- desc:'Pizzas and chocolate bars make fractions visible. Name, simplify, add, subtract, multiply and divide fractions — 5 questions per level, 4 to pass!',skills:['equivalent fractions','simplifying','fraction of an amount','adding & subtracting fractions','multiplying & dividing fractions'],
- levels:['Name the fraction','Equivalent fractions','Simplify','Fraction of an amount','Add · same denominator','Add · different denominators','Add & subtract','Mixed → improper','Multiply fractions','Multiply & divide','Reverse fractions','Boss mix','Compare & order','Equivalent fractions','Simplify & HCF','Fraction of an amount','Express as a fraction','Fractions of fractions','Mixed numbers + / −','Mixed & improper','Multiply fractions','Divide fractions','Brackets & BIDMAS','Reciprocals','Fractions & decimals','Fractions & percentages','Word problems','Reverse problems','Ratio & fractions','Unit fractions','Fractions in algebra','Grand boss'],
+ desc:'Pizzas and chocolate bars make fractions visible. Name, compare, simplify, add, subtract, multiply and divide fractions, mixed numbers, word problems and recurring decimals — every question is different, from easy to hard.',skills:['equivalent fractions','simplifying','fraction of an amount','adding & subtracting fractions','multiplying & dividing fractions'],
+ levels:ENT.map(e=>e.nm),
  how:'Look at the picture, then type your answer as a fraction like 3/4 (use the / key) or a whole number. When it says “simplest form”, divide the top and bottom by the same number until you can’t any more.',
  art:'<div class="minibal">🍕</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,winTitle:'Fraction master!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,winTitle:'Fraction master!'});}});
 })();
 
 (function(){
@@ -3663,7 +3723,7 @@ QT.P12=()=>{const k=pick(['P6','P8','P9','P10','P11','P7']),r=QT[k]();r.k=k;retu
 const r6=x=>Math.round(x*1e6)/1e6;
 const big=e=>`<div class="ch-big">${e}</div>`;
 const O=(vis,q,ans,ex,extra)=>({vis,q,ans:r6(ans),ex,extra});
-const V=(id,arr)=>{QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};};
+const VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
 const fmt=x=>String(r6(x));
 const m=p=>r6(1+p/100),d=p=>r6(1-p/100);
 const int=(f)=>{let r;for(let i=0;i<200;i++){r=f();if(r)return r;}return f()||{};};
@@ -3847,15 +3907,18 @@ V('P31',[
 ]);
 const MIX=['P13','P14','P15','P16','P17','P18','P19','P20','P21','P22','P23','P24','P25','P26','P27','P28','P29','P30','P31'];
 QT.P32=()=>{const k=pick(MIX),r=QT[k]();r.k=k;return r;};
-const POOL=[['P1'],['P1','P2'],['P2','P3'],['P3','P4'],['P4','P5'],['P5','P6'],['P6','P7'],['P7','P8'],['P9'],['P9','P10'],['P11'],['P12'],['P13'],['P14'],['P15'],['P16'],['P17'],['P18'],['P19'],['P20'],['P21'],['P22'],['P23'],['P24'],['P25'],['P26'],['P27'],['P28'],['P29'],['P30'],['P31'],['P32']];
+const DF={P1:1,P2:2,P3:3,P4:3,P5:3,P6:4,P7:3,P8:5,P9:6,P10:6,P11:6,P13:4,P14:5,P15:4,P16:4,P17:3,P18:4,P19:5,P20:5,P21:4,P22:5,P23:7,P24:7,P25:7,P26:5,P27:7,P28:6,P29:5,P30:5,P31:5};
+const SKILLS=[['Percent of a grid','P1',0],['10%, 25%, 50%…','P2',0],['Convert fractions & decimals','P3',0],['Any percentage of an amount','P4',0],['Sale prices','P5',0],['Increase (VAT, pay rises)','P6',0],['Test scores as %','P7',0],['Percentage change','P8',0],['Reverse percentages','P9',0],['Reverse · sales','P10',0],['Interest','P11',0],
+ ['Mental percentages','P13',8],['Multipliers','P14',7],['Increase with a multiplier','P15',6],['Decrease with a multiplier','P16',6],['Express as a percentage','P17',7],['Parts of a total','P18',6],['Find the whole','P19',6],['Awkward conversions','P20',7],['Percentage points & marks','P21',5],['Profit & loss','P22',6],['Successive changes','P23',6],['Compound growth','P24',7],['Depreciation','P25',6],['Simple interest (any unknown)','P26',6],['Reverse with multipliers','P27',6],['Ratio & percentage','P28',5],['Comparing offers','P29',6],['Tax, tips & commission','P30',6],['Pie charts & units','P31',7]];
+const ENT=makeEntries(SKILLS,DF),POOL=ENT.map(e=>[e.k]);
 const num=s=>{const v=parseFloat(s);return isNaN(v)?null:{v,n:null,d:1};};
-window.__pc={QT,POOL};
+window.__pc={QT,POOL,VN,ENT};
 REG.push({id:'percent',name:'Percent Shop',emoji:'🏷️',color:'#2b8a3e',cat:'Arithmetic',
- desc:'Sales, VAT, pay rises, test scores and bank interest — real-life percentages! 5 questions per level, 4 to pass.',skills:['percentages of amounts','fraction ↔ percentage','percentage change','reverse percentages','compound interest'],
- levels:['Percent of a grid','10%, 25%, 50%…','Convert fractions & decimals','Any percentage of an amount','Sale prices','Increase (VAT, pay rises)','Test scores as %','Percentage change','Reverse percentages','Reverse · sales','Interest','Boss mix','Mental percentages','Multipliers','Increase with a multiplier','Decrease with a multiplier','Express as a percentage','Parts of a total','Find the whole','Awkward conversions','Percentage points & marks','Profit & loss','Successive changes','Compound growth','Depreciation','Simple interest (any unknown)','Reverse with multipliers','Ratio & percentage','Comparing offers','Tax, tips & commission','Pie charts & units','Grand boss'],
+ desc:'Sales, VAT, pay rises, test scores and bank interest — real-life percentages! Every question is different, from easy to hard.',skills:['percentages of amounts','fraction ↔ percentage','percentage change','reverse percentages','compound interest'],
+ levels:ENT.map(e=>e.nm),
  how:'Type your answer as a number (no % or £ needed). Tip: find 10% first (÷10), then build any other percentage from it. For reverse percentages, work out 1% first.',
  art:'<div class="minibal">🏷️</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{game:'percent',QT,pool:POOL[lv-1],parse:num,slash:false,winTitle:'Percentage pro!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'percent',QT,pool:POOL[lv-1],parse:num,slash:false,winTitle:'Percentage pro!'});}});
 })();
 
 (function(){
@@ -4756,6 +4819,99 @@ const LV=[
  {n:'Challenge: three letters with squares',nT:3,H:[2,6],cv:['x','y','z','xy','xz','yz','xx'],pool:['x','y','z','xx','yy','zz','xy',''],neg:1,L:3},
  {n:'Boss 2: anything goes!',nT:[3,5],H:[2,20],cv:['x','y','xy','xx','yy',''],pool:['x','y','xy','xx','yy','xyy','xxy',''],neg:2,L:2}
 ];
+/* ---- more questions: every common-factor question type (number / letter / both, squares, two and three letters, cubes, negative terms, 2 to 5 terms, bigger numbers).
+   These are listed after the first 28 so saved progress keeps its meaning. Each is named “skill · easy|medium|hard” (the word is added from the question tags, see qtags.js). ---- */
+LV.push(
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[2,5],cv:[''],pool:['x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[6,12],cv:[''],pool:['x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[12,20],cv:[''],pool:['x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:2,H:[12,20],cv:[''],pool:['x',''],neg:2,L:1},
+ {n:"Common letter factor",s:"Common letter factor",nT:2,H:[1,1],cv:['x'],pool:['x',''],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[2,5],cv:[''],pool:['xx','x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[6,12],cv:[''],pool:['xx','x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[2,5],cv:[''],pool:['xx','x',''],neg:2,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[6,12],cv:[''],pool:['xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:3,H:[12,20],cv:[''],pool:['xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[6,12],cv:[''],pool:['xxx','xx','x',''],neg:0,L:1},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[1,1],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[12,20],cv:[''],pool:['xxx','xx','x',''],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[2,5],cv:[''],pool:['xxx','xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[2,5],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:2,H:[2,5],cv:['x','y'],pool:['x','y','xy',''],neg:1,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:4,H:[6,12],cv:[''],pool:['xxx','xx','x',''],neg:2,L:1},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:3,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[1,1],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Cubes",s:"Cubes",nT:2,H:[1,1],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:2,H:[2,5],cv:['x','y'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:2,H:[12,20],cv:['x','y'],pool:['x','y','xy',''],neg:1,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:2,H:[6,12],cv:['x','y'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[2,5],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:3,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Three letters",s:"Three letters",nT:2,H:[2,5],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:2,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Cubes",s:"Cubes",nT:2,H:[2,5],cv:['xxx'],pool:['','y','yy'],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[6,12],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[2,5],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[1,1],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Cubes",s:"Cubes",nT:3,H:[1,1],cv:['xxx'],pool:['','y','yy'],neg:0,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:3,H:[2,9],cv:['x','y'],pool:['x','y','xy','xx',''],neg:0,L:2},
+ {n:"Cubes",s:"Cubes",nT:2,H:[2,5],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:4,H:[1,1],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:2,H:[6,12],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Cubes",s:"Cubes",nT:3,H:[1,1],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx',''],neg:1,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:3,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx',''],neg:2,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:3,H:[2,9],cv:['x','y'],pool:['x','y','xy','xx',''],neg:2,L:2},
+ {n:"Common letter factor",s:"Common letter factor",nT:4,H:[1,1],cv:['x'],pool:['xx','x','y',''],neg:2,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[6,12],cv:[''],pool:['xxx','xx','x','','y'],neg:0,L:1},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx',''],neg:1,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[12,20],cv:[''],pool:['xxx','xx','x','','y'],neg:0,L:1},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[2,5],cv:[''],pool:['xxx','xx','x','','y'],neg:2,L:1},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[2,5],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Three letters",s:"Three letters",nT:3,H:[2,5],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Either letter factor",s:"Either letter factor",nT:3,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx',''],neg:2,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:4,H:[1,1],cv:['xx'],pool:['x','','y','xy'],neg:0,L:2},
+ {n:"Three letters",s:"Three letters",nT:3,H:[2,9],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Common letter factor",s:"Common letter factor",nT:5,H:[1,1],cv:['x'],pool:['xx','x','y','xy',''],neg:0,L:2},
+ {n:"Cubes",s:"Cubes",nT:3,H:[2,5],cv:['xxx'],pool:['','y','yy'],neg:1,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[6,12],cv:['xx'],pool:['x','','y'],neg:0,L:2},
+ {n:"Common number factor",s:"Common number factor",nT:5,H:[12,20],cv:[''],pool:['xxx','xx','x','','y'],neg:2,L:1},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:3,H:[2,5],cv:['xx'],pool:['x','','y'],neg:2,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:4,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:0,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:4,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:1,L:2},
+ {n:"Three letters",s:"Three letters",nT:3,H:[2,9],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:2,L:3},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:4,H:[2,5],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:2,L:2},
+ {n:"Number and letter factor",s:"Number and letter factor",nT:4,H:[2,9],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:2,L:2},
+ {n:"Common letter factor",s:"Common letter factor",nT:5,H:[1,1],cv:['x'],pool:['xx','x','y','xy',''],neg:2,L:2},
+ {n:"Two-letter factor",s:"Two-letter factor",nT:4,H:[6,12],cv:['xy'],pool:['x','y','xy',''],neg:2,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:4,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:1,L:2},
+ {n:"Either letter factor",s:"Either letter factor",nT:4,H:[12,20],cv:['x','y'],pool:['x','y','xy','xx','yy',''],neg:2,L:2},
+ {n:"Three letters",s:"Three letters",nT:4,H:[2,5],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:0,L:3},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:4,H:[6,12],cv:['xx'],pool:['x','','y','xy'],neg:0,L:2},
+ {n:"Squared letter factor",s:"Squared letter factor",nT:4,H:[2,5],cv:['xx'],pool:['x','','y','xy'],neg:2,L:2},
+ {n:"Three letters",s:"Three letters",nT:4,H:[2,9],cv:['x','y','z','xy','xz','yz','xyz'],pool:['x','y','z','xy','xz','yz',''],neg:2,L:3},
+ {n:'Factorising by grouping',s:'Factorising by grouping',grp:'G1'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G2'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G3'},
+ {n:'Factorising by grouping',s:'Factorising by grouping',grp:'G4'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G5'},{n:'Factorising by grouping',s:'Factorising by grouping',grp:'G6'}
+);
+/* ---- factorising by grouping (H): four terms  AC·uv + AD·u + BC·v + BD  =  (A·u + B)(C·v + D); the player fills the two missing numbers ---- */
+const gnum=t=>{const v=parseFloat(t);return isNaN(v)?null:{v,n:null,d:1};};
+const GRP={ // key: [A range, C range, sign of B, sign of D]
+ G1:[[1,1],[1,1],1,1],G2:[[1,1],[1,1],1,-1],G3:[[1,1],[1,1],-1,1],G4:[[2,4],[1,1],1,1],G5:[[2,3],[2,3],1,1],G6:[[2,4],[1,1],-1,1]};
+const GQT={};
+Object.keys(GRP).forEach(k=>{GQT[k]=()=>{
+  const[ar,cr,sb,sd]=GRP[k],[u,v]=pick(SETS2);let A,B,C,D;
+  do{A=r(ar[0],ar[1]);C=r(cr[0],cr[1]);B=r(1,6);D=r(1,6);}while(gcd(A,B)!==1||gcd(C,D)!==1||(A===C&&B===D&&k==='G5'));
+  const bS=sb*B,dS=sd*D,terms=[{c:A*C,p:{[u]:1,[v]:1}},{c:A*dS,p:{[u]:1}},{c:bS*C,p:{[v]:1}},{c:bS*dS,p:{}}];
+  const l1=A===1?u:A+u,l2=C===1?v:C+v,sg=x=>x<0?'−':'+';
+  const pair1=fmtExpr([terms[0],terms[1]]),pair2=fmtExpr([terms[2],terms[3]]);
+  const inner=fmtExpr([{c:C,p:{[v]:1}},{c:dS,p:{}}]);
+  return{vis:`<div class="ch-big">🧩</div><div class="ch-cap">${fmtExpr(terms)}</div>`,
+   q:`Factorise by grouping: <b>${fmtExpr(terms)}</b>`,
+   parts:[{lab:'first number',ans:B},{lab:'second number',ans:D}],pshow:sl=>`(${l1} ${sg(bS)} ${sl[0]})(${l2} ${sg(dS)} ${sl[1]})`,
+   ex:`Group in pairs: (${pair1}) + (${pair2}). Take out ${fmtT({c:A,p:{[u]:1}},true)} from the first pair and ${bS<0?'−':''}${B} from the second: ${fmtT({c:A,p:{[u]:1}},true)}(${inner}) ${sg(bS)} ${B}(${inner}). The bracket (${inner}) matches, so the answer is (${l1} ${sg(bS)} ${B})(${l2} ${sg(dS)} ${D}).`};};});
 const cnt=s=>{const p={};for(const ch of s)p[ch]=(p[ch]||0)+1;return p;};
 function gen(spec){
   for(let at=0;at<500;at++){
@@ -4778,7 +4934,7 @@ function gen(spec){
   }
   return null;
 }
-window.__fx={LV,gen,fmtExpr,parseMono};
+window.__fx={LV,gen,fmtExpr,parseMono,GQT};
 const mulT=(a,b)=>{const p=Object.assign({},a.p);for(const k in b.p)p[k]=(p[k]||0)+b.p[k];return{c:a.c*b.c,p};};
 const blkT=s=>{if(/^\d+$/.test(s))return{c:+s,p:{}};const m=s.match(/^([a-z])([²³]?)$/);return{c:1,p:{[m[1]]:m[2]==='²'?2:m[2]==='³'?3:1}}};
 const reqOf=t=>{const o=facs(Math.abs(t.c)).filter(n=>n>1).map(String);for(const k of Object.keys(t.p).sort())for(let e=1;e<=t.p[k];e++)o.push(k+sup(e));return o;};
@@ -4867,7 +5023,9 @@ REG.push({id:'factorise',name:'Factorise It!',emoji:'🧩',color:'#7048e8',cat:'
  how:'Tap a part of a term and enter one of its factors on the number pad — a number, a letter, or both together (for 9n² you can enter 9, n, n² or 9n). It splits into factor × something, e.g. 30x → 5 × 6x. If the next term you tap has that same factor, it splits automatically; otherwise you enter its factor yourself. Tap any part again to split it further (6x → 2 × 3x). Tap a × to join two parts back together. A split only lasts about 30 seconds. When the same factor appears in EVERY term, the common factor turns green — tap it and the factorised expression appears on the next line. Keep going until nothing more can be taken out.',
  art:'<div class="minibal tx">6(2x+3)</div>',anim:factAnim,
  mount(root,lv,ctx){
-  const spec=LV[lv-1];let terms,orig,L,CF,chains,tok,selI,selJ,buf,steps,ended,lastBlk,lastI;const timers=[];
+  const spec=LV[lv-1];
+  if(spec.grp)return mountQuiz(root,ctx,{single:true,game:'factorise',QT:GQT,pool:[spec.grp],parse:gnum,compact:true,winTitle:'Grouping star!'});
+  let terms,orig,L,CF,chains,tok,selI,selJ,buf,steps,ended,lastBlk,lastI;const timers=[];
   root.innerHTML=`<div class="fx" id="fxr"><div class="fx-top" id="fxt"></div><div class="fx-stage" id="fxs"></div><div class="msg" id="fxm">&nbsp;</div>
    <div class="toolrow"><button class="btn alt" id="fxh">💡 Hint</button><button class="btn alt" id="fxn">New question ⏭</button></div></div><div class="fxp" id="fxpad" style="display:none"></div>`;
   const msg=h=>{const a=$('#fxm'),b=$('#fxpm');if(a)a.innerHTML=h||'&nbsp;';if(b)b.innerHTML=h||'&nbsp;';};
@@ -6187,6 +6345,7 @@ fc-terms-3|3 terms|3 項
 fc-terms-4|4 terms|4 項
 fc-terms-5|5 terms|5 項
 fc-three-letters|three letters|三個字母
+fc-grouping|factorising by grouping|分組分解
 fc-cubed|cubed letter|有立方
 fc-number-only|number only|只提數字
 fc-letter-only|letter only|只提字母
@@ -6240,6 +6399,8 @@ fr-mul|multiply|乘
 fr-div|divide|除
 fr-reverse|find the whole|倒推原數
 fr-compare|compare and order|比較大細
+fr-recurring|recurring decimals|循環小數
+fr-terminating|terminating decimals|有限小數
 fr-hcf|highest common factor|最大公因數
 fr-express|one quantity as a fraction of another|化為分數
 fr-remaining|what is left|剩下幾多
@@ -6500,7 +6661,8 @@ const QTAGS={
   B8:Q(['fr-mixed','fr-mixed-improper'],3,['fr-decimal','fr-improper']),B9:Q(['fr-mul'],5,['fr-mixed','fr-power']),B10:Q(['fr-div'],6,['fr-mixed']),B11:Q(['fr-brackets'],7,['fr-add','fr-sub','fr-mul','fr-div']),
   B12:Q(['fr-reciprocal'],4,['fr-mixed','fr-decimal']),B13:Q(['fr-decimal'],4,['fr-simplify','fr-compare']),B14:Q(['fr-percent'],4,['fr-decimal','fr-simplify','fr-improper']),
   B15:Q(['fr-word'],6,['fr-mul','fr-div','fr-of-amount','fr-remaining','fr-mixed']),B16:Q(['fr-reverse'],7,['fr-remaining','fr-add','fr-of-amount']),B17:Q(['fr-ratio'],5,['fr-remaining','fr-of-amount']),
-  B18:Q(['fr-unit-frac'],5,['fr-add','fr-div']),B19:Q(['fr-algebra'],6,['fr-equivalent'])},
+  B18:Q(['fr-unit-frac'],5,['fr-add','fr-div']),B19:Q(['fr-algebra'],6,['fr-equivalent']),
+  C1:Q(['fr-recurring'],7),C2:Q(['fr-decimal'],4,['fr-terminating','fr-recurring']),C3:Q(['fr-terminating','fr-recurring'],5)},
  percent:{P1:Q(['pc-read-grid'],1),P2:Q(['pc-of-amount','pc-easy'],2),P3:Q(['pc-convert'],3,['pc-from-fraction','pc-from-decimal']),P4:Q(['pc-of-amount','pc-any'],3),P5:Q(['pc-sale','pc-decrease'],3),
   P6:Q(['pc-increase'],4,['pc-vat']),P7:Q(['pc-as-percent'],3),P8:Q(['pc-change'],5),P9:Q(['pc-reverse','pc-increase'],6),P10:Q(['pc-reverse','pc-decrease'],6),P11:Q(['pc-interest'],6,['pc-simple-interest','pc-compound-interest']),
   P13:Q(['pc-of-amount','pc-mental'],4),P14:Q(['pc-multiplier'],5),P15:Q(['pc-increase','pc-multiplier'],4),P16:Q(['pc-decrease','pc-multiplier'],4),P17:Q(['pc-express'],3,['pc-unit']),
@@ -6518,6 +6680,7 @@ const QTAGS={
   M6:Q([],4,['pr-relative-freq','pr-estimate','pr-expected']),M7:Q(['pr-relative-freq','pr-frequency-table'],3),M8:Q(['pr-sample-space','pr-two-spinners'],4),
   M9:Q(['pr-overlap','pr-addition-rule'],6,['pr-or','pr-and']),M10:Q(['pr-frequency-tree'],5),M11:Q(['pr-tree','pr-dependent','pr-decimals'],7),
   M12:Q([],5,['pr-and','pr-independent','pr-at-least-one','pr-with-replacement']),M13:Q(['pr-forms'],2,['pr-not']),M14:Q(['pr-product-rule'],4,['pr-codes','pr-repeats','pr-no-repeats','pr-listing'])},
+ factorise:{G1:Q(['fc-grouping'],6),G2:Q(['fc-grouping','fc-neg-terms'],7),G3:Q(['fc-grouping','fc-neg-terms'],7),G4:Q(['fc-grouping'],7),G5:Q(['fc-grouping'],8),G6:Q(['fc-grouping','fc-neg-terms'],8)},
  angles:{A1:Q(['an-estimate'],2),A2:Q(['an-straight-line'],1),A3:Q(['an-around-point'],2),A4:Q(['an-triangle'],2),A5:Q(['an-triangle','an-isosceles'],3),
   A6:Q(['an-quadrilateral'],3),A7:Q(['an-crossing-lines'],3,['an-vertically-opposite','an-straight-line']),A8:Q(['an-parallel'],5,['an-corresponding','an-alternate','an-co-interior']),A9:Q(['an-triangle','an-exterior'],4),A10:Q([],5,['an-polygon-sum','an-polygon-exterior','an-polygon-interior']),
   A11:Q(['an-straight-line','an-algebra'],7),A12:Q(['an-triangle','an-algebra'],6),
@@ -6568,13 +6731,17 @@ const GM=id=>REG.find(g=>g.id===id);
 const samp=(f,n=60)=>levelFromSamples(f,n);
 window.tagExpand=tagExpand;window.tagFactorise=tagFactorise;window.tagQuad=tagQuad;window.tagLine=tagLine;window.tagFactors=tagFactors;window.tagTransform=tagTransform;
 GM('expand').qmeta=lv=>samp(()=>tagExpand(window.__ex.SPECS[lv-1].g()));
-GM('factorise').qmeta=lv=>samp(()=>{let q;do{q=window.__fx.gen(window.__fx.LV[lv-1]);}while(!q);return tagFactorise(q);});
+GM('factorise').qmeta=lv=>{const sp=window.__fx.LV[lv-1];if(sp.grp)return samp(()=>window.quizQ('factorise',sp.grp,window.__fx.GQT[sp.grp]()),20);return samp(()=>{let q;do{q=window.__fx.gen(sp);}while(!q);return tagFactorise(q);});};
 GM('quad').qmeta=lv=>samp(()=>tagQuad(window.__qd.gen(window.__qd.LV[lv-1])));
 GM('lines').qmeta=lv=>samp(()=>tagLine(window.__ln.gen(lv)));
 GM('factors').qmeta=lv=>samp(()=>tagFactors(window.__fac.NS[lv-1]),1);
-GM('transform').qmeta=lv=>{const L=window.__tf.LV[lv-1];return samp(()=>tagTransform(L.g(),L.shape));};
+GM('transform').qmeta=lv=>{const L=window.__tf.LV[lv-1];return samp(()=>{const t=L.g();t.tags=[...(t.tags||[])].concat(L.mode==='describe'?['tf-describe']:L.mode==='inverse'?['tf-inverse']:[]);return tagTransform(t,L.shape);});};
 GM('chance').qmeta=lv=>{const k=window.__ch.POOL[lv-1][0];return samp(()=>window.quizQ('chance',k,window.__ch.QT[k]()),40);};   /* one question per entry: tags and difficulty are sampled from the question itself */
-['fraction','percent','angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',angles:'an'})[g]].POOL[lv-1]);});
+['fraction','percent'].forEach(g=>{const W=window[({fraction:'__fr',percent:'__pc'})[g]];GM(g).qmeta=lv=>{const k=W.POOL[lv-1][0];return samp(()=>window.quizQ(g,k,W.QT[k]()),40);};});   /* one question per entry: tags and difficulty are sampled from the question */
+['angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',angles:'an'})[g]].POOL[lv-1]);});
+/* questions added later are named “skill · easy|medium|hard”, the word coming from their own tags (same bands as the player profile) */
+const BANDW=d=>d<=3?'easy':d<=6?'medium':'hard';
+[['factorise',window.__fx.LV],['transform',window.__tf.LV]].forEach(([id,LV])=>{const G=GM(id);G.levels=LV.map((l,i)=>l.s?l.s+' · '+BANDW(G.qmeta(i+1).diff):l.n);});
 })();
 
 // Live demo engine: the REAL game (seeded question) is driven by a pointer hand while a voice explains.

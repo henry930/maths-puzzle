@@ -590,8 +590,8 @@
          "game": "fraction",
          "skills": [
           "Mixed → improper",
-          "Mixed numbers + / −",
-          "Mixed & improper"
+          "Mixed & improper",
+          "Mixed numbers + / −"
          ]
         }
        ]
@@ -630,7 +630,7 @@
          "game": "fraction",
          "skills": [
           "Add · different denominators",
-          "Add & subtract"
+          "Subtract · different denominators"
          ]
         }
        ]
@@ -674,7 +674,7 @@
         {
          "game": "fraction",
          "skills": [
-          "Multiply & divide"
+          "Divide fractions"
          ]
         }
        ]
@@ -765,21 +765,37 @@
        "id": "n-dec-recurring",
        "name": "Terminating and recurring decimals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "fraction",
+         "skills": [
+          "Terminating and recurring decimals",
+          "Terminating or recurring?"
+         ]
+        }
+       ]
       },
       {
        "id": "n-dec-rec-frac",
        "name": "Convert recurring decimals to fractions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "fraction",
+         "skills": [
+          "Recurring decimals → fractions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 3,
      "total": 3,
      "games": [
-      "percent"
+      "percent",
+      "fraction"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-pct-basic",
@@ -1391,7 +1407,16 @@
           "Challenge: three letters · 2 terms",
           "Challenge: three letters · 3 terms",
           "Challenge: three letters with squares",
-          "Boss 2: anything goes!"
+          "Boss 2: anything goes!",
+          "Common number factor",
+          "Common letter factor",
+          "Two-letter factor",
+          "Squared letter factor",
+          "Either letter factor",
+          "Cubes",
+          "Number and letter factor",
+          "Three letters",
+          "Factorising by grouping"
          ]
         }
        ]
@@ -2948,7 +2973,10 @@
          "skills": [
           "Translations · positive vectors",
           "Translations · negative vectors",
-          "Translations · bigger vectors"
+          "Translations · bigger vectors",
+          "Translations",
+          "Translations · describe it",
+          "Translations · undo it"
          ]
         }
        ]
@@ -2969,7 +2997,14 @@
           "Reflect in x = k",
           "Reflect in y = k",
           "Reflect in any horizontal or vertical line",
-          "Reflect · all mirror lines"
+          "Reflect · all mirror lines",
+          "Reflections in x = k",
+          "Reflections in y = k",
+          "Reflections in y = ±x",
+          "Reflections in x = k · describe it",
+          "Reflections in y = ±x · describe it",
+          "Reflections in x = k · undo it",
+          "Reflections in y = ±x · undo it"
          ]
         }
        ]
@@ -3023,7 +3058,10 @@
           "Enlarge · scale factor −1",
           "Enlarge · scale factor −2",
           "Enlarge · negative scale factor, any centre",
-          "Enlarge · any scale factor, any centre"
+          "Enlarge · any scale factor, any centre",
+          "Enlargements",
+          "Enlargements · describe it",
+          "Enlargements · undo it"
          ]
         }
        ]

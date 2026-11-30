@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **84 covered** by a game, **226 gaps**.
+310 knowledge points in 82 topics. **86 covered** by a game, **224 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **9 fully covered**, **20 partly covered** (a game exists but more can be added), **53 with no game yet**.
+82 game-sized topics: **10 fully covered**, **19 partly covered** (a game exists but more can be added), **53 with no game yet**.
 
 ## Topics and games
 
@@ -27,7 +27,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | 🟡 | Adding and subtracting fractions | 2/3 | Fraction Factory |
 | 🟡 | Multiplying and dividing fractions | 2/3 | Fraction Factory |
 | 🟡 | Fractions of amounts and worded fraction problems | 2/4 | Fraction Factory |
-| 🟡 | Fractions, decimals and recurring decimals | 1/3 | Percent Shop |
+| ✅ | Fractions, decimals and recurring decimals | 3/3 | Percent Shop, Fraction Factory |
 | ✅ | Percentages of amounts | 5/5 | Percent Shop |
 | 🟡 | Percentage change and reverse percentages | 3/4 | Percent Shop |
 | 🟡 | Interest, growth and decay | 1/3 | Percent Shop |
@@ -129,15 +129,15 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 - Balance Scale: 30/32 skills mapped to a knowledge point
 - Break Bracket: 106/106 skills mapped to a knowledge point
-- Factorise It!: 28/28 skills mapped to a knowledge point
+- Factorise It!: 37/37 skills mapped to a knowledge point
 - Quadratic Factoriser: 26/53 skills mapped to a knowledge point
 - Line Hunter: 18/47 skills mapped to a knowledge point
 - Ball Factory: 100/100 skills mapped to a knowledge point
-- Fraction Factory: 15/29 skills mapped to a knowledge point
-- Percent Shop: 13/32 skills mapped to a knowledge point
+- Fraction Factory: 18/30 skills mapped to a knowledge point
+- Percent Shop: 13/30 skills mapped to a knowledge point
 - Chance Lab: 38/38 skills mapped to a knowledge point
 - Angle Hunter: 28/28 skills mapped to a knowledge point
-- Transform Quest: 33/50 skills mapped to a knowledge point
+- Transform Quest: 46/75 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
 
@@ -223,11 +223,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Find the whole from a fraction of it — Fraction Factory
 - ⬜ Solve worded fraction problems
 
-### Fractions, decimals and recurring decimals (1/3 covered)
+### Fractions, decimals and recurring decimals (3/3 covered)
 
 - ✅ Convert between fractions and decimals — Percent Shop
-- ⬜ Terminating and recurring decimals
-- ⬜ Convert recurring decimals to fractions (H)
+- ✅ Terminating and recurring decimals — Fraction Factory
+- ✅ Convert recurring decimals to fractions (H) — Fraction Factory
 
 ### Percentages of amounts (5/5 covered)
 
@@ -771,39 +771,35 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Line Hunter: Two stars · steep lines
 - Line Hunter: Fixed gradient · big intercepts
 - Line Hunter: Final boss · any kind of line puzzle
-- Fraction Factory: Boss mix
 - Fraction Factory: Compare & order
 - Fraction Factory: Express as a fraction
-- Fraction Factory: Fractions of fractions
-- Fraction Factory: Divide fractions
-- Fraction Factory: Brackets & BIDMAS
 - Fraction Factory: Reciprocals
 - Fraction Factory: Fractions & decimals
 - Fraction Factory: Fractions & percentages
-- Fraction Factory: Word problems
+- Fraction Factory: Fractions of fractions
 - Fraction Factory: Ratio & fractions
 - Fraction Factory: Unit fractions
+- Fraction Factory: Add mixed numbers
+- Fraction Factory: Word problems
 - Fraction Factory: Fractions in algebra
-- Fraction Factory: Grand boss
-- Percent Shop: Boss mix
-- Percent Shop: Mental percentages
-- Percent Shop: Multipliers
-- Percent Shop: Decrease with a multiplier
+- Fraction Factory: Brackets & BIDMAS
 - Percent Shop: Express as a percentage
+- Percent Shop: Mental percentages
+- Percent Shop: Decrease with a multiplier
 - Percent Shop: Parts of a total
+- Percent Shop: Percentage points & marks
+- Percent Shop: Multipliers
 - Percent Shop: Find the whole
 - Percent Shop: Awkward conversions
-- Percent Shop: Percentage points & marks
 - Percent Shop: Profit & loss
-- Percent Shop: Successive changes
-- Percent Shop: Compound growth
-- Percent Shop: Depreciation
 - Percent Shop: Simple interest (any unknown)
-- Percent Shop: Ratio & percentage
 - Percent Shop: Comparing offers
 - Percent Shop: Tax, tips & commission
 - Percent Shop: Pie charts & units
-- Percent Shop: Grand boss
+- Percent Shop: Ratio & percentage
+- Percent Shop: Successive changes
+- Percent Shop: Compound growth
+- Percent Shop: Depreciation
 - Transform Quest: Two steps: reflect then translate
 - Transform Quest: Two steps: rotate then translate
 - Transform Quest: Two steps: reflect in both axes
@@ -821,3 +817,15 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Transform Quest: Undo it · reflections
 - Transform Quest: Undo it · rotations
 - Transform Quest: Undo it · enlargements
+- Transform Quest: Rotations about the origin
+- Transform Quest: Rotations about any point
+- Transform Quest: Negative and fractional enlargements
+- Transform Quest: Combining transformations
+- Transform Quest: Rotations about the origin · describe it
+- Transform Quest: Rotations about any point · describe it
+- Transform Quest: Negative and fractional enlargements · describe it
+- Transform Quest: Combining transformations · describe it
+- Transform Quest: Rotations about the origin · undo it
+- Transform Quest: Rotations about any point · undo it
+- Transform Quest: Negative and fractional enlargements · undo it
+- Transform Quest: Combining transformations · undo it

@@ -525,6 +525,11 @@
    "en": "three letters",
    "zh": "三個字母"
   },
+  "fc-grouping": {
+   "g": "skill",
+   "en": "factorising by grouping",
+   "zh": "分組分解"
+  },
   "fc-cubed": {
    "g": "skill",
    "en": "cubed letter",
@@ -789,6 +794,16 @@
    "g": "skill",
    "en": "compare and order",
    "zh": "比較大細"
+  },
+  "fr-recurring": {
+   "g": "skill",
+   "en": "recurring decimals",
+   "zh": "循環小數"
+  },
+  "fr-terminating": {
+   "g": "skill",
+   "en": "terminating decimals",
+   "zh": "有限小數"
   },
   "fr-hcf": {
    "g": "skill",
@@ -1713,7 +1728,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.9
     },
     {
      "question": 5,
@@ -1732,7 +1747,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2
+     "score": 1.9
     },
     {
      "question": 6,
@@ -1770,7 +1785,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.1
+     "score": 2
     },
     {
      "question": 8,
@@ -1789,7 +1804,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.4
+     "score": 2.3
     },
     {
      "question": 9,
@@ -1827,7 +1842,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.5
+     "score": 2.6
     },
     {
      "question": 11,
@@ -1845,7 +1860,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 2.7
+     "score": 2.8
     },
     {
      "question": 12,
@@ -1885,7 +1900,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "question": 14,
@@ -1945,7 +1960,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3
+     "score": 3.1
     },
     {
      "question": 17,
@@ -1964,8 +1979,8 @@
       "sub"
      ],
      "steps": 2,
-     "diff": 3,
-     "score": 3.4
+     "diff": 4,
+     "score": 3.5
     },
     {
      "question": 18,
@@ -2005,7 +2020,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "question": 20,
@@ -2096,7 +2111,7 @@
       "add"
      ],
      "steps": 1,
-     "diff": 3,
+     "diff": 2,
      "score": 2.5
     },
     {
@@ -2176,7 +2191,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 29,
@@ -2218,7 +2233,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.5
+     "score": 4.6
     },
     {
      "question": 31,
@@ -2249,6 +2264,7 @@
      "sometimes": [
       "big-numbers",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2256,7 +2272,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 33,
@@ -2275,7 +2291,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 34,
@@ -2294,7 +2310,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 35,
@@ -2313,7 +2329,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.9
     },
     {
      "question": 36,
@@ -2352,7 +2368,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 38,
@@ -2370,8 +2386,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 5,
-     "score": 5.4
+     "diff": 6,
+     "score": 5.5
     },
     {
      "question": 39,
@@ -2390,7 +2406,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 40,
@@ -2431,7 +2447,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "question": 42,
@@ -2454,7 +2470,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 43,
@@ -2476,7 +2492,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6.2
     },
     {
      "question": 44,
@@ -2498,7 +2514,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 45,
@@ -2519,8 +2535,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.5
     },
     {
      "question": 46,
@@ -2539,7 +2555,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "question": 47,
@@ -2637,7 +2653,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.9
+     "score": 5.1
     },
     {
      "question": 52,
@@ -2647,7 +2663,6 @@
       "op-sub"
      ],
      "sometimes": [
-      "big-numbers",
       "neg-const",
       "op-div",
       "steps-2",
@@ -2658,9 +2673,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 2,
-     "diff": 5,
-     "score": 5.5
+     "steps": 3,
+     "diff": 6,
+     "score": 5.7
     },
     {
      "question": 53,
@@ -2683,7 +2698,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.9
+     "score": 5.7
     },
     {
      "question": 54,
@@ -2729,7 +2744,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.4
+     "score": 6.2
     },
     {
      "question": 56,
@@ -2749,9 +2764,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 2,
+     "steps": 3,
      "diff": 5,
-     "score": 4.9
+     "score": 5.1
     },
     {
      "question": 57,
@@ -2774,7 +2789,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.7
     },
     {
      "question": 58,
@@ -2797,7 +2812,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.9
     },
     {
      "question": 59,
@@ -2812,14 +2827,15 @@
       "neg-const",
       "op-add",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
       "sub"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 6.7
+     "diff": 6,
+     "score": 6.3
     },
     {
      "question": 60,
@@ -2881,7 +2897,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.9
+     "score": 3.7
     },
     {
      "question": 63,
@@ -2965,7 +2981,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "question": 67,
@@ -2986,7 +3002,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "question": 68,
@@ -3049,7 +3065,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 71,
@@ -3091,7 +3107,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 73,
@@ -3113,7 +3129,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 74,
@@ -3135,7 +3151,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "question": 75,
@@ -3203,7 +3219,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6
+     "score": 6.1
     },
     {
      "question": 78,
@@ -3249,7 +3265,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.3
+     "score": 6.4
     },
     {
      "question": 80,
@@ -3313,8 +3329,8 @@
       "mul"
      ],
      "steps": 2,
-     "diff": 5,
-     "score": 5.4
+     "diff": 6,
+     "score": 5.5
     },
     {
      "question": 83,
@@ -3336,7 +3352,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "question": 84,
@@ -3402,7 +3418,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.4
+     "score": 6.5
     },
     {
      "question": 87,
@@ -3474,7 +3490,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7
+     "score": 7.1
     },
     {
      "question": 90,
@@ -3498,7 +3514,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7.1
     },
     {
      "question": 91,
@@ -3523,7 +3539,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 7.8
+     "score": 8
     },
     {
      "question": 92,
@@ -3548,36 +3564,11 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.4
+     "score": 8.1
     },
     {
      "question": 93,
      "name": "x/a + b = x + c · medium",
-     "tags": [
-      "frac-unit",
-      "fractions",
-      "op-mul",
-      "op-sub",
-      "x-both-sides",
-      "x-on-right"
-     ],
-     "sometimes": [
-      "neg-const",
-      "op-add",
-      "op-div",
-      "steps-3"
-     ],
-     "ops": [
-      "mul",
-      "sub"
-     ],
-     "steps": 4,
-     "diff": 8,
-     "score": 8.3
-    },
-    {
-     "question": 94,
-     "name": "x/a + b = x + c · hard",
      "tags": [
       "frac-unit",
       "fractions",
@@ -3602,13 +3593,14 @@
      "score": 8.6
     },
     {
-     "question": 95,
-     "name": "x/a + b = x + c · tough",
+     "question": 94,
+     "name": "x/a + b = x + c · hard",
      "tags": [
       "frac-unit",
       "fractions",
       "op-mul",
       "op-sub",
+      "steps-3",
       "x-both-sides",
       "x-on-right"
      ],
@@ -3616,8 +3608,7 @@
       "big-numbers",
       "neg-const",
       "op-add",
-      "op-div",
-      "steps-3"
+      "op-div"
      ],
      "ops": [
       "mul",
@@ -3625,7 +3616,33 @@
      ],
      "steps": 4,
      "diff": 9,
-     "score": 8.8
+     "score": 8.6
+    },
+    {
+     "question": 95,
+     "name": "x/a + b = x + c · tough",
+     "tags": [
+      "frac-unit",
+      "fractions",
+      "op-mul",
+      "op-sub",
+      "steps-3",
+      "x-both-sides",
+      "x-on-right"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "neg-const",
+      "op-add",
+      "op-div"
+     ],
+     "ops": [
+      "mul",
+      "sub"
+     ],
+     "steps": 4,
+     "diff": 9,
+     "score": 8.7
     },
     {
      "question": 96,
@@ -3648,7 +3665,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.7
+     "score": 7.6
     },
     {
      "question": 97,
@@ -3685,7 +3702,8 @@
      "sometimes": [
       "big-numbers",
       "frac-both",
-      "frac-nonunit"
+      "frac-nonunit",
+      "frac-unit"
      ],
      "ops": [
       "mul",
@@ -3716,7 +3734,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.2
+     "score": 8.4
     },
     {
      "question": 100,
@@ -3739,7 +3757,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.4
+     "score": 8.5
     },
     {
      "question": 101,
@@ -3813,7 +3831,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.2
+     "score": 2.1
     },
     {
      "question": 105,
@@ -3845,13 +3863,15 @@
       "x-on-right",
       "x-one-side"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [
       "div"
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2
+     "score": 2.1
     },
     {
      "question": 107,
@@ -3870,8 +3890,8 @@
       "div"
      ],
      "steps": 1,
-     "diff": 2,
-     "score": 2.4
+     "diff": 3,
+     "score": 2.6
     },
     {
      "question": 108,
@@ -3891,7 +3911,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.8
+     "score": 2.7
     },
     {
      "question": 109,
@@ -3911,7 +3931,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.9
+     "score": 2.8
     },
     {
      "question": 110,
@@ -3931,7 +3951,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "question": 111,
@@ -3971,7 +3991,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.3
+     "score": 3.2
     },
     {
      "question": 113,
@@ -4076,7 +4096,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.7
+     "score": 3.9
     },
     {
      "question": 118,
@@ -4182,7 +4202,7 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 3,
      "score": 3.5
     },
@@ -4205,9 +4225,9 @@
      "ops": [
       "add"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 4,
-     "score": 3.5
+     "score": 3.7
     },
     {
      "question": 124,
@@ -4228,9 +4248,9 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 3.7
     },
     {
      "question": 125,
@@ -4251,9 +4271,9 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 3.6
     },
     {
      "question": 126,
@@ -4275,7 +4295,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 127,
@@ -4310,7 +4330,6 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -4318,31 +4337,11 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 6.1
     },
     {
      "question": 129,
      "name": "Flipped: x on both sides · hard",
-     "tags": [
-      "op-sub",
-      "x-both-sides",
-      "x-on-right"
-     ],
-     "sometimes": [
-      "big-numbers",
-      "op-div",
-      "steps-3"
-     ],
-     "ops": [
-      "sub"
-     ],
-     "steps": 3,
-     "diff": 6,
-     "score": 6.2
-    },
-    {
-     "question": 130,
-     "name": "Flipped: x on both sides · tough",
      "tags": [
       "op-sub",
       "x-both-sides",
@@ -4360,7 +4359,27 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.5
+     "score": 6.1
+    },
+    {
+     "question": 130,
+     "name": "Flipped: x on both sides · tough",
+     "tags": [
+      "op-sub",
+      "x-both-sides",
+      "x-on-right"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "op-div",
+      "steps-3"
+     ],
+     "ops": [
+      "sub"
+     ],
+     "steps": 3,
+     "diff": 6,
+     "score": 6.3
     },
     {
      "question": 131,
@@ -4374,9 +4393,7 @@
      ],
      "sometimes": [
       "big-numbers",
-      "neg-const",
       "only-mul",
-      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -4385,8 +4402,8 @@
       "mul"
      ],
      "steps": 1,
-     "diff": 5,
-     "score": 4.6
+     "diff": 4,
+     "score": 4.4
     },
     {
      "question": 132,
@@ -4403,13 +4420,14 @@
       "neg-const",
       "only-mul",
       "op-add",
+      "op-sub",
       "steps-1",
       "steps-2"
      ],
      "ops": [
       "mul"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 5,
      "score": 5.1
     },
@@ -4437,7 +4455,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "question": 134,
@@ -4463,7 +4481,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.4
     },
     {
      "question": 135,
@@ -4477,9 +4495,7 @@
      ],
      "sometimes": [
       "big-numbers",
-      "neg-const",
       "only-mul",
-      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -4514,7 +4530,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.1
+     "score": 7
     },
     {
      "question": 137,
@@ -4524,7 +4540,6 @@
       "op-mul"
      ],
      "sometimes": [
-      "big-numbers",
       "frac-nonunit",
       "frac-unit",
       "op-div",
@@ -4539,7 +4554,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.4
+     "score": 7.3
     },
     {
      "question": 138,
@@ -4565,7 +4580,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.1
+     "score": 7.4
     },
     {
      "question": 139,
@@ -4616,8 +4631,8 @@
       "mul"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 7.4
+     "diff": 8,
+     "score": 7.8
     },
     {
      "question": 141,
@@ -4635,7 +4650,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.9
+     "score": 2.8
     },
     {
      "question": 142,
@@ -4675,7 +4690,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.4
+     "score": 3.3
     },
     {
      "question": 144,
@@ -4695,7 +4710,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.7
+     "score": 3.5
     },
     {
      "question": 145,
@@ -4715,7 +4730,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "question": 146,
@@ -4755,7 +4770,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "question": 148,
@@ -4797,7 +4812,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "question": 150,
@@ -4818,7 +4833,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5
     },
     {
      "question": 151,
@@ -4898,7 +4913,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.1
+     "score": 7.2
     },
     {
      "question": 155,
@@ -4927,6 +4942,8 @@
      "tags": [],
      "sometimes": [
       "fractions",
+      "neg-const",
+      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -4940,7 +4957,7 @@
      "ops": [],
      "steps": 2,
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 157,
@@ -4951,6 +4968,7 @@
       "frac-unit",
       "fractions",
       "neg-const",
+      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -4963,8 +4981,8 @@
      ],
      "ops": [],
      "steps": 2,
-     "diff": 4,
-     "score": 4.4
+     "diff": 5,
+     "score": 4.6
     },
     {
      "question": 158,
@@ -4988,11 +5006,35 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 4.5
+     "score": 4.9
     },
     {
      "question": 159,
      "name": "Boss 2: all equation types · hard",
+     "tags": [],
+     "sometimes": [
+      "big-numbers",
+      "fractions",
+      "neg-const",
+      "op-add",
+      "op-div",
+      "op-mul",
+      "op-sub",
+      "steps-1",
+      "steps-2",
+      "steps-3",
+      "x-both-sides",
+      "x-on-right",
+      "x-one-side"
+     ],
+     "ops": [],
+     "steps": 2,
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 160,
+     "name": "Boss 2: all equation types · tough",
      "tags": [],
      "sometimes": [
       "big-numbers",
@@ -5012,28 +5054,6 @@
      "steps": 2,
      "diff": 5,
      "score": 4.9
-    },
-    {
-     "question": 160,
-     "name": "Boss 2: all equation types · tough",
-     "tags": [],
-     "sometimes": [
-      "big-numbers",
-      "neg-const",
-      "op-add",
-      "op-div",
-      "op-sub",
-      "steps-1",
-      "steps-2",
-      "steps-3",
-      "x-both-sides",
-      "x-on-right",
-      "x-one-side"
-     ],
-     "ops": [],
-     "steps": 2,
-     "diff": 5,
-     "score": 4.6
     }
    ]
   },
@@ -6593,7 +6613,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.7
+     "score": 2.6
     },
     {
      "question": 4,
@@ -6610,7 +6630,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "question": 5,
@@ -6644,7 +6664,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.5
+     "score": 3.6
     },
     {
      "question": 7,
@@ -6663,7 +6683,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 8,
@@ -6682,7 +6702,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 9,
@@ -6698,7 +6718,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "question": 10,
@@ -6715,7 +6735,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 11,
@@ -6733,7 +6753,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "question": 12,
@@ -6752,7 +6772,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.5
     },
     {
      "question": 13,
@@ -6770,7 +6790,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 14,
@@ -6850,7 +6870,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.4
     },
     {
      "question": 18,
@@ -6863,11 +6883,12 @@
       "bk-var-outside"
      ],
      "sometimes": [
+      "big-numbers",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "question": 19,
@@ -6887,17 +6908,17 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.5
     },
     {
      "question": 20,
      "name": "Boss: anything goes!",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-1"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-neg-inside",
       "bk-neg-outside",
@@ -6910,7 +6931,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.7
     },
     {
      "question": 21,
@@ -6953,7 +6974,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "question": 24,
@@ -6967,12 +6988,11 @@
      "sometimes": [
       "big-numbers",
       "bk-neg-inside",
-      "bk-neg-outside",
-      "bk-neg-times-neg"
+      "bk-neg-outside"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.6
+     "diff": 4,
+     "score": 4.3
     },
     {
      "question": 25,
@@ -6992,12 +7012,12 @@
      "question": 26,
      "name": "Letter outside: x(y ± b)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-2",
       "bk-terms-2",
       "bk-var-outside"
      ],
      "sometimes": [
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -7037,7 +7057,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.7
     },
     {
      "question": 29,
@@ -7071,7 +7091,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "question": 31,
@@ -7087,19 +7107,19 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 32,
      "name": "Three terms: a(bx ± cy ± d)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-2",
       "bk-num-outside",
       "bk-terms-3"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -7110,7 +7130,6 @@
      "question": 33,
      "name": "Two letters · three terms · negative outside",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-2",
       "bk-neg-outside",
       "bk-num-outside",
@@ -7118,12 +7137,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.3
+     "diff": 7,
+     "score": 6.6
     },
     {
      "question": 34,
@@ -7140,7 +7160,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 35,
@@ -7159,13 +7179,12 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 36,
      "name": "−x(bx − cy + d)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-neg-outside",
@@ -7173,18 +7192,18 @@
       "bk-var-outside"
      ],
      "sometimes": [
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 7.6
+     "diff": 7,
+     "score": 7.4
     },
     {
      "question": 37,
      "name": "ax(bx + cy + d)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-terms-3",
@@ -7192,11 +7211,12 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 38,
@@ -7215,20 +7235,20 @@
      "question": 39,
      "name": "Four terms: a(bx ± cy ± dz ± e)",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-3",
       "bk-num-outside",
       "bk-terms-4"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.4
     },
     {
      "question": 40,
@@ -7285,7 +7305,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "question": 43,
@@ -7303,7 +7323,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.5
+     "score": 5.6
     },
     {
      "question": 44,
@@ -7321,7 +7341,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "question": 45,
@@ -7399,7 +7419,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "question": 49,
@@ -7436,7 +7456,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 51,
@@ -7457,7 +7477,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.3
+     "score": 7.2
     },
     {
      "question": 52,
@@ -7514,7 +7534,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "question": 55,
@@ -7540,23 +7560,23 @@
      "question": 56,
      "name": "x(x² + bx + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-sq-inside",
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [
-      "bk-coef-inside"
-     ],
+     "sometimes": [],
      "ops": [],
-     "diff": 5,
+     "diff": 6,
      "score": 5.5
     },
     {
      "question": 57,
      "name": "x(x³ − bx² + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
@@ -7565,9 +7585,7 @@
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [
-      "bk-coef-inside"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 7,
      "score": 6.8
@@ -7576,6 +7594,7 @@
      "question": 58,
      "name": "−x(x² + bx − c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-neg-inside",
@@ -7585,9 +7604,7 @@
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [
-      "bk-coef-inside"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 8,
      "score": 7.8
@@ -7610,7 +7627,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.2
     },
     {
      "question": 60,
@@ -7631,7 +7648,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.9
     },
     {
      "question": 61,
@@ -7654,6 +7671,7 @@
      "question": 62,
      "name": "Four terms: x(x³ + bx² + cx + d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
@@ -7662,7 +7680,6 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -7731,7 +7748,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.7
+     "score": 8.6
     },
     {
      "question": 66,
@@ -7765,7 +7782,6 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
       "bk-coef-inside",
       "bk-neg-inside"
      ],
@@ -7793,7 +7809,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.1
+     "score": 8.2
     },
     {
      "question": 69,
@@ -7813,7 +7829,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.5
+     "score": 6.6
     },
     {
      "question": 70,
@@ -7849,7 +7865,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "question": 72,
@@ -7889,31 +7905,30 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.9
     },
     {
      "question": 74,
      "name": "Boss: powers of x",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
       "bk-var-outside"
      ],
      "sometimes": [
-      "bk-coef-inside",
       "bk-multi-outside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg",
       "bk-sq-inside",
       "bk-terms-2",
-      "bk-terms-3",
       "bk-terms-4"
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.1
+     "score": 7.8
     },
     {
      "question": 75,
@@ -8136,7 +8151,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 7.9
     },
     {
      "question": 88,
@@ -8154,7 +8169,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 89,
@@ -8192,7 +8207,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.4
     },
     {
      "question": 91,
@@ -8215,7 +8230,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.2
+     "score": 8
     },
     {
      "question": 92,
@@ -8429,13 +8444,12 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.1
+     "score": 7
     },
     {
      "question": 104,
      "name": "−ax(−bx² − cx − d)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-neg-inside",
@@ -8446,11 +8460,12 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers"
+      "big-numbers",
+      "bk-coef-inside"
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 7.9
     },
     {
      "question": 105,
@@ -8481,6 +8496,7 @@
       "bk-letters-2",
       "bk-multi-outside",
       "bk-neg-inside",
+      "bk-neg-outside",
       "bk-num-outside",
       "bk-sq-inside",
       "bk-terms-2",
@@ -8489,7 +8505,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.8
     }
    ]
   },
@@ -8520,7 +8536,7 @@
      ],
      "ops": [],
      "diff": 1,
-     "score": 1.4
+     "score": 1.3
     },
     {
      "question": 3,
@@ -8535,7 +8551,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.8
+     "score": 1.7
     },
     {
      "question": 4,
@@ -8632,6 +8648,7 @@
      ],
      "sometimes": [
       "fc-cubed",
+      "fc-letter-only",
       "fc-neg-terms",
       "fc-number-and-letter",
       "fc-two-letters"
@@ -8654,7 +8671,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.4
     },
     {
      "question": 12,
@@ -8702,7 +8719,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "question": 15,
@@ -8769,7 +8786,7 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 8,
+     "diff": 7,
      "score": 7.5
     },
     {
@@ -8787,7 +8804,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "question": 20,
@@ -8795,12 +8812,12 @@
      "tags": [
       "big-numbers",
       "fc-number-and-letter",
-      "fc-terms-3",
-      "fc-two-letters"
+      "fc-terms-3"
      ],
      "sometimes": [
       "fc-cubed",
-      "fc-neg-terms"
+      "fc-neg-terms",
+      "fc-two-letters"
      ],
      "ops": [],
      "diff": 6,
@@ -8810,12 +8827,12 @@
      "question": 21,
      "name": "Mostly minus signs · three terms",
      "tags": [
-      "fc-neg-terms",
       "fc-terms-3"
      ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-number-only",
       "fc-two-letters"
@@ -8828,18 +8845,18 @@
      "question": 22,
      "name": "Mostly minus signs · four terms",
      "tags": [
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-4",
       "fc-two-letters"
      ],
      "sometimes": [
       "big-numbers",
-      "fc-cubed",
-      "fc-neg-terms"
+      "fc-cubed"
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.5
+     "score": 7.6
     },
     {
      "question": 23,
@@ -8871,7 +8888,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "question": 25,
@@ -8887,7 +8904,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 26,
@@ -8903,7 +8920,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 7
     },
     {
      "question": 27,
@@ -8925,22 +8942,1185 @@
     {
      "question": 28,
      "name": "Boss 2: anything goes!",
-     "tags": [
-      "fc-two-letters"
-     ],
+     "tags": [],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
       "fc-neg-terms",
       "fc-number-and-letter",
-      "fc-number-only",
       "fc-terms-3",
       "fc-terms-4",
-      "fc-terms-5"
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.3
+    },
+    {
+     "question": 29,
+     "name": "Common number factor · easy",
+     "tags": [
+      "fc-number-only",
+      "fc-terms-2"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 30,
+     "name": "Common number factor · easy",
+     "tags": [
+      "fc-number-only",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 1,
+     "score": 1.5
+    },
+    {
+     "question": 31,
+     "name": "Common number factor · easy",
+     "tags": [
+      "big-numbers",
+      "fc-number-only",
+      "fc-terms-2"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 2,
+     "score": 1.5
+    },
+    {
+     "question": 32,
+     "name": "Common number factor · easy",
+     "tags": [
+      "big-numbers",
+      "fc-number-only",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 1.9
+    },
+    {
+     "question": 33,
+     "name": "Common letter factor · easy",
+     "tags": [
+      "fc-letter-only",
+      "fc-terms-2"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 34,
+     "name": "Common number factor · easy",
+     "tags": [
+      "fc-number-only",
+      "fc-terms-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 2,
+     "score": 2.2
+    },
+    {
+     "question": 35,
+     "name": "Common number factor · easy",
+     "tags": [
+      "fc-number-only",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 2.6
+    },
+    {
+     "question": 36,
+     "name": "Common number factor · easy",
+     "tags": [
+      "fc-number-only",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 2.8
+    },
+    {
+     "question": 37,
+     "name": "Common number factor · easy",
+     "tags": [
+      "fc-number-only",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.3
+    },
+    {
+     "question": 38,
+     "name": "Two-letter factor · easy",
+     "tags": [
+      "fc-letter-only",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3.2
+    },
+    {
+     "question": 39,
+     "name": "Common number factor · easy",
+     "tags": [
+      "big-numbers",
+      "fc-number-only",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.3
+    },
+    {
+     "question": 40,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-letter-only",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.7
+    },
+    {
+     "question": 41,
+     "name": "Common number factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-number-only",
+      "fc-terms-4"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.9
+    },
+    {
+     "question": 42,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.7
+    },
+    {
+     "question": 43,
+     "name": "Common number factor · medium",
+     "tags": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-number-only",
+      "fc-terms-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 3.9
+    },
+    {
+     "question": 44,
+     "name": "Common number factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-number-only",
+      "fc-terms-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 45,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4.2
+    },
+    {
+     "question": 46,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 47,
+     "name": "Common number factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-number-only",
+      "fc-terms-4"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 48,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-letter-only",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 49,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 50,
+     "name": "Cubes · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "question": 51,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 52,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "big-numbers",
+      "fc-number-and-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.7
+    },
+    {
+     "question": 53,
+     "name": "Number and letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.9
+    },
+    {
+     "question": 54,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.6
+    },
+    {
+     "question": 55,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-letter-only",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 56,
+     "name": "Three letters · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-three-letters",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.9
+    },
+    {
+     "question": 57,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "question": 58,
+     "name": "Cubes · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "question": 59,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "question": 60,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.5
+    },
+    {
+     "question": 61,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.4
+    },
+    {
+     "question": 62,
+     "name": "Cubes · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.4
+    },
+    {
+     "question": 63,
+     "name": "Number and letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "question": 64,
+     "name": "Cubes · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-2",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "question": 65,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-letter-only",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "question": 66,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-2"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "question": 67,
+     "name": "Cubes · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "question": 68,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "question": 69,
+     "name": "Two-letter factor · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "question": 70,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "question": 71,
+     "name": "Number and letter factor · medium",
+     "tags": [
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.1
+    },
+    {
+     "question": 72,
+     "name": "Common letter factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.2
+    },
+    {
+     "question": 73,
+     "name": "Common number factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-number-only",
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.3
+    },
+    {
+     "question": 74,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "big-numbers",
+      "fc-number-and-letter",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "question": 75,
+     "name": "Common number factor · medium",
+     "tags": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-number-only",
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6.3
+    },
+    {
+     "question": 76,
+     "name": "Common number factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-number-only",
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "question": 77,
+     "name": "Squared letter factor · medium",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "question": 78,
+     "name": "Three letters · medium",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-three-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "question": 79,
+     "name": "Either letter factor · medium",
+     "tags": [
+      "big-numbers",
+      "fc-number-and-letter",
+      "fc-terms-3"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-two-letters"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "question": 80,
+     "name": "Squared letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-squared-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.6
+    },
+    {
+     "question": 81,
+     "name": "Three letters · hard",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-three-letters"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.6
+    },
+    {
+     "question": 82,
+     "name": "Common letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "question": 83,
+     "name": "Cubes · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "question": 84,
+     "name": "Squared letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "question": 85,
+     "name": "Common number factor · hard",
+     "tags": [
+      "big-numbers",
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-number-only",
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.9
+    },
+    {
+     "question": 86,
+     "name": "Squared letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 87,
+     "name": "Two-letter factor · hard",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.1
+    },
+    {
+     "question": 88,
+     "name": "Either letter factor · hard",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.1
+    },
+    {
+     "question": 89,
+     "name": "Three letters · hard",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-3",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-neg-terms",
+      "fc-three-letters"
      ],
      "ops": [],
      "diff": 7,
      "score": 7.2
+    },
+    {
+     "question": 90,
+     "name": "Number and letter factor · hard",
+     "tags": [
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-cubed"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.2
+    },
+    {
+     "question": 91,
+     "name": "Number and letter factor · hard",
+     "tags": [
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-cubed"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.4
+    },
+    {
+     "question": 92,
+     "name": "Common letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-letter-only",
+      "fc-neg-terms",
+      "fc-terms-5",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7.4
+    },
+    {
+     "question": 93,
+     "name": "Two-letter factor · hard",
+     "tags": [
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.6
+    },
+    {
+     "question": 94,
+     "name": "Either letter factor · hard",
+     "tags": [
+      "big-numbers",
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "question": 95,
+     "name": "Either letter factor · hard",
+     "tags": [
+      "big-numbers",
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-cubed",
+      "fc-neg-terms"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "question": 96,
+     "name": "Three letters · hard",
+     "tags": [
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "fc-three-letters"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.8
+    },
+    {
+     "question": 97,
+     "name": "Squared letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 98,
+     "name": "Squared letter factor · hard",
+     "tags": [
+      "fc-cubed",
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-squared-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 8.2
+    },
+    {
+     "question": 99,
+     "name": "Three letters · hard",
+     "tags": [
+      "fc-neg-terms",
+      "fc-number-and-letter",
+      "fc-terms-4",
+      "fc-two-letters"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "fc-three-letters"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 8.5
+    },
+    {
+     "question": 100,
+     "name": "Factorising by grouping · medium",
+     "tags": [
+      "fc-grouping"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 101,
+     "name": "Factorising by grouping · hard",
+     "tags": [
+      "fc-grouping",
+      "fc-neg-terms"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 102,
+     "name": "Factorising by grouping · hard",
+     "tags": [
+      "fc-grouping",
+      "fc-neg-terms"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 103,
+     "name": "Factorising by grouping · hard",
+     "tags": [
+      "fc-grouping"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 104,
+     "name": "Factorising by grouping · hard",
+     "tags": [
+      "fc-grouping"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 105,
+     "name": "Factorising by grouping · hard",
+     "tags": [
+      "fc-grouping",
+      "fc-neg-terms"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 8
     }
    ]
   },
@@ -8968,11 +10148,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive"
+      "qd-all-positive",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 1.9
     },
     {
      "question": 3,
@@ -8985,7 +10166,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.1
+     "score": 2
     },
     {
      "question": 4,
@@ -8998,8 +10179,8 @@
       "qd-all-positive"
      ],
      "ops": [],
-     "diff": 2,
-     "score": 2.4
+     "diff": 3,
+     "score": 2.5
     },
     {
      "question": 5,
@@ -9008,11 +10189,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-neg-middle"
+      "qd-neg-middle",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "question": 6,
@@ -9034,11 +10216,12 @@
       "qd-monic"
      ],
      "sometimes": [
+      "big-numbers",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.3
     },
     {
      "question": 8,
@@ -9090,7 +10273,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "question": 12,
@@ -9118,7 +10301,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.7
+     "score": 2.8
     },
     {
      "question": 14,
@@ -9132,7 +10315,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.9
+     "score": 3.1
     },
     {
      "question": 15,
@@ -9147,8 +10330,8 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 3.5
+     "diff": 3,
+     "score": 3.4
     },
     {
      "question": 16,
@@ -9163,7 +10346,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.9
     },
     {
      "question": 17,
@@ -9189,7 +10372,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 19,
@@ -9202,7 +10385,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.2
     },
     {
      "question": 20,
@@ -9214,7 +10397,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 21,
@@ -9223,11 +10406,13 @@
       "qd-lead-coef"
      ],
      "sometimes": [
-      "qd-neg-last"
+      "qd-all-positive",
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.3
     },
     {
      "question": 22,
@@ -9239,7 +10424,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.6
     },
     {
      "question": 23,
@@ -9248,7 +10433,9 @@
       "qd-lead-coef"
      ],
      "sometimes": [
-      "qd-neg-last"
+      "big-numbers",
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 7,
@@ -9263,11 +10450,12 @@
      "sometimes": [
       "big-numbers",
       "qd-all-positive",
-      "qd-neg-last"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "question": 25,
@@ -9311,7 +10499,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 29,
@@ -9334,7 +10522,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 2,
-     "score": 1.8
+     "score": 1.9
     },
     {
      "question": 31,
@@ -9348,7 +10536,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "question": 32,
@@ -9360,7 +10548,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.4
     },
     {
      "question": 33,
@@ -9372,7 +10560,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "question": 34,
@@ -9386,7 +10574,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 35,
@@ -9395,13 +10583,12 @@
       "qd-dos"
      ],
      "sometimes": [
-      "big-numbers",
       "qd-lead-coef",
       "qd-monic"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4
+     "diff": 5,
+     "score": 4.5
     },
     {
      "question": 36,
@@ -9453,12 +10640,11 @@
      ],
      "sometimes": [
       "qd-all-positive",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "question": 40,
@@ -9482,11 +10668,12 @@
      ],
      "sometimes": [
       "qd-all-positive",
-      "qd-neg-last"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.6
     },
     {
      "question": 42,
@@ -9542,7 +10729,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "question": 46,
@@ -9554,7 +10741,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "question": 47,
@@ -9564,9 +10751,7 @@
       "qd-perfect-square",
       "qd-solve"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 4,
      "score": 3.6
@@ -9580,12 +10765,12 @@
      ],
      "sometimes": [
       "big-numbers",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-all-positive",
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 49,
@@ -9602,7 +10787,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 50,
@@ -9617,7 +10802,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "question": 51,
@@ -9633,21 +10818,20 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.6
     },
     {
      "question": 52,
      "name": "Boss: factorise anything",
      "tags": [],
      "sometimes": [
-      "qd-all-positive",
       "qd-lead-coef",
       "qd-monic",
       "qd-neg-last"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.1
     },
     {
      "question": 53,
@@ -9656,9 +10840,8 @@
       "qd-solve"
      ],
      "sometimes": [
-      "qd-all-positive",
       "qd-monic",
-      "qd-neg-last"
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 4,
@@ -9731,7 +10914,8 @@
      ],
      "sometimes": [
       "ln-neg-gradient",
-      "ln-neg-intercept"
+      "ln-neg-intercept",
+      "ln-steep"
      ],
      "ops": [],
      "diff": 3,
@@ -9764,7 +10948,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.5
     },
     {
      "question": 8,
@@ -9794,7 +10978,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.5
+     "score": 4.8
     },
     {
      "question": 10,
@@ -9809,7 +10993,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.5
     },
     {
      "question": 11,
@@ -9838,7 +11022,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 7.3
     },
     {
      "question": 13,
@@ -9852,7 +11036,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.5
     },
     {
      "question": 14,
@@ -9867,7 +11051,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 15,
@@ -9896,7 +11080,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 17,
@@ -9927,7 +11111,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.4
+     "score": 6.5
     },
     {
      "question": 19,
@@ -9960,7 +11144,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.5
     },
     {
      "question": 21,
@@ -9975,7 +11159,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 22,
@@ -9991,8 +11175,8 @@
       "ln-steep"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 8.4
+     "diff": 9,
+     "score": 8.5
     },
     {
      "question": 23,
@@ -10022,7 +11206,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "question": 25,
@@ -10038,7 +11222,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5
     },
     {
      "question": 26,
@@ -10054,7 +11238,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 27,
@@ -10085,7 +11269,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.1
     },
     {
      "question": 29,
@@ -10101,7 +11285,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 8
     },
     {
      "question": 30,
@@ -10132,8 +11316,8 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 9,
-     "score": 9.4
+     "diff": 10,
+     "score": 9.6
     },
     {
      "question": 32,
@@ -10165,7 +11349,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.8
     },
     {
      "question": 34,
@@ -10211,7 +11395,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.4
+     "score": 7.3
     },
     {
      "question": 37,
@@ -10227,7 +11411,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 7.1
     },
     {
      "question": 38,
@@ -10243,8 +11427,8 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 8.5
+     "diff": 9,
+     "score": 8.6
     },
     {
      "question": 39,
@@ -10261,7 +11445,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.1
+     "score": 8.2
     },
     {
      "question": 40,
@@ -10279,7 +11463,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.2
+     "score": 9.3
     },
     {
      "question": 41,
@@ -10310,7 +11494,6 @@
       "ln-fraction-rearrange",
       "ln-neg-gradient",
       "ln-neg-intercept",
-      "ln-standard-form",
       "ln-steep"
      ],
      "ops": [],
@@ -10330,7 +11513,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 4.8
     },
     {
      "question": 44,
@@ -10344,7 +11527,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.9
+     "score": 4
     },
     {
      "question": 45,
@@ -10359,7 +11542,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "question": 46,
@@ -10374,7 +11557,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.9
     },
     {
      "question": 47,
@@ -10382,15 +11565,15 @@
      "tags": [],
      "sometimes": [
       "ln-both",
+      "ln-frac-gradient",
       "ln-neg-gradient",
       "ln-neg-intercept",
       "ln-read-graph",
-      "ln-rearrange",
       "ln-steep"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.2
     }
    ]
   },
@@ -11692,560 +12875,1562 @@
    "levels": [
     {
      "question": 1,
-     "name": "Name the fraction",
+     "name": "Name the fraction · easy",
      "tags": [
       "fr-name-picture"
      ],
      "sometimes": [],
-     "types": [
-      "A1"
-     ],
+     "ops": [],
      "diff": 1,
      "score": 1
     },
     {
      "question": 2,
-     "name": "Equivalent fractions",
-     "tags": [],
-     "sometimes": [
-      "fr-equivalent",
-      "fr-name-picture"
+     "name": "Equivalent fractions · easy",
+     "tags": [
+      "fr-equivalent"
      ],
-     "types": [
-      "A1",
-      "A2"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 2,
-     "score": 1.5
+     "score": 2
     },
     {
      "question": 3,
-     "name": "Simplify",
-     "tags": [],
-     "sometimes": [
-      "fr-equivalent",
-      "fr-simplify"
+     "name": "Simplify · easy",
+     "tags": [
+      "fr-simplify",
+      "simplest-form"
      ],
-     "types": [
-      "A2",
-      "A3"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 2,
      "score": 2
     },
     {
      "question": 4,
-     "name": "Fraction of an amount",
-     "tags": [],
-     "sometimes": [
-      "fr-of-amount",
-      "fr-simplify"
-     ],
-     "types": [
-      "A3",
-      "A4"
-     ],
-     "diff": 3,
-     "score": 2.5
-    },
-    {
-     "question": 5,
-     "name": "Add · same denominator",
+     "name": "Add · same denominator · easy",
      "tags": [
       "fr-add",
       "fr-same-denom"
      ],
      "sometimes": [],
-     "types": [
-      "A5"
-     ],
+     "ops": [],
      "diff": 2,
      "score": 2
     },
     {
-     "question": 6,
-     "name": "Add · different denominators",
+     "question": 5,
+     "name": "Fraction of an amount · easy",
      "tags": [
-      "fr-add",
-      "fr-diff-denom"
+      "fr-of-amount"
      ],
      "sometimes": [],
-     "types": [
-      "A6"
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 6,
+     "name": "Mixed → improper · easy",
+     "tags": [
+      "fr-mixed",
+      "fr-mixed-improper"
      ],
-     "diff": 4,
-     "score": 4
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 7,
-     "name": "Add & subtract",
+     "name": "Equivalent fractions · easy",
      "tags": [
-      "fr-diff-denom"
+      "fr-equivalent"
      ],
-     "sometimes": [
-      "fr-add",
-      "fr-sub"
-     ],
-     "types": [
-      "A6",
-      "A7"
-     ],
-     "diff": 4,
-     "score": 4
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 8,
-     "name": "Mixed → improper",
-     "tags": [],
-     "sometimes": [
-      "fr-mixed",
-      "fr-mixed-improper",
-      "fr-of-amount"
+     "name": "Equivalent fractions · easy",
+     "tags": [
+      "fr-equivalent"
      ],
-     "types": [
-      "A8",
-      "A4"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 3,
      "score": 3
     },
     {
      "question": 9,
-     "name": "Multiply fractions",
-     "tags": [
-      "fr-mul"
-     ],
-     "sometimes": [],
-     "types": [
-      "A9"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 10,
-     "name": "Multiply & divide",
-     "tags": [],
-     "sometimes": [
-      "fr-div",
-      "fr-mul"
-     ],
-     "types": [
-      "A9",
-      "A10"
-     ],
-     "diff": 5,
-     "score": 4.5
-    },
-    {
-     "question": 11,
-     "name": "Reverse fractions",
-     "tags": [
-      "fr-of-amount"
-     ],
-     "sometimes": [
-      "fr-reverse"
-     ],
-     "types": [
-      "A11",
-      "A4"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 12,
-     "name": "Boss mix",
-     "tags": [],
-     "sometimes": [
-      "fr-add",
-      "fr-diff-denom",
-      "fr-div",
-      "fr-mixed",
-      "fr-mul",
-      "fr-of-amount",
-      "fr-reverse",
-      "fr-sub"
-     ],
-     "types": [
-      "A7",
-      "A10",
-      "A11",
-      "A12",
-      "A9"
-     ],
-     "diff": 5,
-     "score": 4.8
-    },
-    {
-     "question": 13,
-     "name": "Compare & order",
-     "tags": [
-      "fr-compare"
-     ],
-     "sometimes": [
-      "fr-add",
-      "fr-sub"
-     ],
-     "types": [
-      "B1"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 14,
-     "name": "Equivalent fractions",
+     "name": "Equivalent fractions · easy",
      "tags": [
       "fr-equivalent"
      ],
-     "sometimes": [
-      "fr-algebra"
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 10,
+     "name": "Equivalent fractions · easy",
+     "tags": [
+      "fr-equivalent"
      ],
-     "types": [
-      "B2"
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 11,
+     "name": "Equivalent fractions · easy",
+     "tags": [
+      "fr-equivalent"
      ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 12,
+     "name": "Equivalent fractions · easy",
+     "tags": [
+      "fr-algebra",
+      "fr-equivalent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 13,
+     "name": "Simplify & HCF · easy",
+     "tags": [
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 14,
+     "name": "Simplify & HCF · easy",
+     "tags": [
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 3,
      "score": 3
     },
     {
      "question": 15,
-     "name": "Simplify & HCF",
+     "name": "Simplify & HCF · easy",
      "tags": [
+      "fr-hcf",
       "fr-simplify"
      ],
-     "sometimes": [
-      "fr-hcf",
-      "fr-improper"
-     ],
-     "types": [
-      "B3"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 3,
      "score": 3
     },
     {
      "question": 16,
-     "name": "Fraction of an amount",
+     "name": "Simplify & HCF · easy",
      "tags": [
-      "fr-of-amount"
+      "fr-simplify"
      ],
-     "sometimes": [
-      "fr-add",
-      "fr-improper",
-      "fr-unit"
-     ],
-     "types": [
-      "B4"
-     ],
-     "diff": 4,
-     "score": 4
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 17,
-     "name": "Express as a fraction",
+     "name": "Simplify & HCF · easy",
      "tags": [
-      "fr-express",
       "fr-simplify"
      ],
-     "sometimes": [
-      "fr-unit"
-     ],
-     "types": [
-      "B5"
-     ],
-     "diff": 4,
-     "score": 4
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 18,
-     "name": "Fractions of fractions",
+     "name": "Simplify & HCF · easy",
      "tags": [
-      "fr-remaining"
+      "fr-improper",
+      "fr-simplify",
+      "simplest-form"
      ],
-     "sometimes": [
-      "fr-add",
-      "fr-mul",
-      "fr-of-amount"
-     ],
-     "types": [
-      "B6"
-     ],
-     "diff": 5,
-     "score": 5
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 19,
-     "name": "Mixed numbers + / −",
-     "tags": [
-      "fr-mixed"
-     ],
-     "sometimes": [
-      "fr-add",
-      "fr-diff-denom",
-      "fr-same-denom",
-      "fr-sub"
-     ],
-     "types": [
-      "B7"
-     ],
-     "diff": 6,
-     "score": 6
-    },
-    {
-     "question": 20,
-     "name": "Mixed & improper",
+     "name": "Mixed & improper · easy",
      "tags": [
       "fr-mixed",
       "fr-mixed-improper"
      ],
-     "sometimes": [
-      "fr-decimal",
-      "fr-improper"
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 20,
+     "name": "Mixed & improper · easy",
+     "tags": [
+      "fr-mixed",
+      "fr-mixed-improper"
      ],
-     "types": [
-      "B8"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 3,
      "score": 3
     },
     {
      "question": 21,
-     "name": "Multiply fractions",
+     "name": "Mixed & improper · easy",
      "tags": [
-      "fr-mul"
-     ],
-     "sometimes": [
       "fr-mixed",
-      "fr-power"
+      "fr-mixed-improper"
      ],
-     "types": [
-      "B9"
-     ],
-     "diff": 5,
-     "score": 5
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 22,
-     "name": "Divide fractions",
+     "name": "Mixed & improper · easy",
      "tags": [
-      "fr-div"
+      "fr-decimal",
+      "fr-mixed",
+      "fr-mixed-improper"
      ],
-     "sometimes": [
-      "fr-mixed"
-     ],
-     "types": [
-      "B10"
-     ],
-     "diff": 6,
-     "score": 6
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 23,
-     "name": "Brackets & BIDMAS",
+     "name": "Mixed & improper · easy",
      "tags": [
-      "fr-brackets"
+      "fr-decimal",
+      "fr-improper",
+      "fr-mixed",
+      "fr-mixed-improper"
      ],
-     "sometimes": [
-      "fr-add",
-      "fr-div",
-      "fr-mul",
-      "fr-sub"
-     ],
-     "types": [
-      "B11"
-     ],
-     "diff": 7,
-     "score": 7
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 24,
-     "name": "Reciprocals",
+     "name": "Mixed & improper · easy",
      "tags": [
-      "fr-reciprocal"
+      "fr-improper",
+      "fr-mixed",
+      "fr-mixed-improper"
      ],
-     "sometimes": [
-      "fr-decimal",
-      "fr-mixed"
-     ],
-     "types": [
-      "B12"
-     ],
-     "diff": 4,
-     "score": 4
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 25,
-     "name": "Fractions & decimals",
+     "name": "Add · different denominators · medium",
      "tags": [
-      "fr-decimal"
+      "fr-add",
+      "fr-diff-denom",
+      "simplest-form"
      ],
-     "sometimes": [
-      "fr-compare",
-      "fr-simplify"
-     ],
-     "types": [
-      "B13"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 4,
      "score": 4
     },
     {
      "question": 26,
-     "name": "Fractions & percentages",
+     "name": "Subtract · different denominators · medium",
      "tags": [
-      "fr-percent"
+      "fr-diff-denom",
+      "fr-sub",
+      "simplest-form"
      ],
-     "sometimes": [
-      "fr-decimal",
-      "fr-improper",
-      "fr-simplify"
-     ],
-     "types": [
-      "B14"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 4,
      "score": 4
     },
     {
      "question": 27,
-     "name": "Word problems",
+     "name": "Multiply fractions · medium",
      "tags": [
-      "fr-word"
+      "fr-mul",
+      "simplest-form"
      ],
-     "sometimes": [
-      "fr-div",
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 28,
+     "name": "Compare & order · medium",
+     "tags": [
+      "fr-compare"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 29,
+     "name": "Compare & order · medium",
+     "tags": [
+      "fr-compare"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 30,
+     "name": "Compare & order · medium",
+     "tags": [
+      "fr-add",
+      "fr-compare",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 31,
+     "name": "Compare & order · medium",
+     "tags": [
+      "fr-compare",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 32,
+     "name": "Compare & order · medium",
+     "tags": [
+      "fr-compare"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 33,
+     "name": "Compare & order · medium",
+     "tags": [
+      "fr-compare"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 34,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 35,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 36,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 37,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-of-amount",
+      "fr-unit"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 38,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-of-amount",
+      "fr-unit"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 39,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-add",
+      "fr-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 40,
+     "name": "Fraction of an amount · medium",
+     "tags": [
+      "fr-improper",
+      "fr-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 41,
+     "name": "Express as a fraction · medium",
+     "tags": [
+      "fr-express",
+      "fr-simplify",
+      "fr-unit",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 42,
+     "name": "Express as a fraction · medium",
+     "tags": [
+      "fr-express",
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 43,
+     "name": "Express as a fraction · medium",
+     "tags": [
+      "fr-express",
+      "fr-simplify",
+      "fr-unit",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 44,
+     "name": "Express as a fraction · medium",
+     "tags": [
+      "fr-express",
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 45,
+     "name": "Express as a fraction · medium",
+     "tags": [
+      "fr-express",
+      "fr-simplify",
+      "fr-unit",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 46,
+     "name": "Express as a fraction · medium",
+     "tags": [
+      "fr-express",
+      "fr-simplify",
+      "fr-unit",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 47,
+     "name": "Reciprocals · medium",
+     "tags": [
+      "fr-reciprocal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 48,
+     "name": "Reciprocals · medium",
+     "tags": [
+      "fr-reciprocal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 49,
+     "name": "Reciprocals · medium",
+     "tags": [
       "fr-mixed",
+      "fr-reciprocal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 50,
+     "name": "Reciprocals · medium",
+     "tags": [
+      "fr-reciprocal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 51,
+     "name": "Reciprocals · medium",
+     "tags": [
+      "fr-decimal",
+      "fr-reciprocal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 52,
+     "name": "Fractions & decimals · medium",
+     "tags": [
+      "fr-decimal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 53,
+     "name": "Fractions & decimals · medium",
+     "tags": [
+      "fr-decimal",
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 54,
+     "name": "Fractions & decimals · medium",
+     "tags": [
+      "fr-decimal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 55,
+     "name": "Fractions & decimals · medium",
+     "tags": [
+      "fr-decimal",
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 56,
+     "name": "Fractions & decimals · medium",
+     "tags": [
+      "fr-decimal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 57,
+     "name": "Fractions & decimals · medium",
+     "tags": [
+      "fr-compare",
+      "fr-decimal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 58,
+     "name": "Fractions & percentages · medium",
+     "tags": [
+      "fr-percent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 59,
+     "name": "Fractions & percentages · medium",
+     "tags": [
+      "fr-percent",
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 60,
+     "name": "Fractions & percentages · medium",
+     "tags": [
+      "fr-decimal",
+      "fr-percent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 61,
+     "name": "Fractions & percentages · medium",
+     "tags": [
+      "fr-percent",
+      "fr-simplify",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 62,
+     "name": "Fractions & percentages · medium",
+     "tags": [
+      "fr-percent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 63,
+     "name": "Fractions & percentages · medium",
+     "tags": [
+      "fr-improper",
+      "fr-percent",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 64,
+     "name": "Terminating and recurring decimals · medium",
+     "tags": [
+      "fr-decimal",
+      "fr-terminating"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 65,
+     "name": "Terminating and recurring decimals · medium",
+     "tags": [
+      "fr-decimal",
+      "fr-recurring"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 66,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 67,
+     "name": "Reverse fractions · medium",
+     "tags": [
+      "fr-of-amount",
+      "fr-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 68,
+     "name": "Fractions of fractions · medium",
+     "tags": [
+      "fr-add",
+      "fr-remaining",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 69,
+     "name": "Fractions of fractions · medium",
+     "tags": [
+      "fr-remaining",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 70,
+     "name": "Fractions of fractions · medium",
+     "tags": [
       "fr-mul",
       "fr-of-amount",
       "fr-remaining"
      ],
-     "types": [
-      "B15"
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 71,
+     "name": "Fractions of fractions · medium",
+     "tags": [
+      "fr-mul",
+      "fr-remaining",
+      "simplest-form"
      ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 72,
+     "name": "Fractions of fractions · medium",
+     "tags": [
+      "fr-mul",
+      "fr-remaining",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 73,
+     "name": "Fractions of fractions · medium",
+     "tags": [
+      "fr-remaining",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 74,
+     "name": "Multiply fractions · medium",
+     "tags": [
+      "fr-mixed",
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 75,
+     "name": "Multiply fractions · medium",
+     "tags": [
+      "fr-mixed",
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 76,
+     "name": "Multiply fractions · medium",
+     "tags": [
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 77,
+     "name": "Multiply fractions · medium",
+     "tags": [
+      "fr-mul",
+      "fr-power",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 78,
+     "name": "Multiply fractions · medium",
+     "tags": [
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 79,
+     "name": "Multiply fractions · medium",
+     "tags": [
+      "fr-mixed",
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 80,
+     "name": "Ratio & fractions · medium",
+     "tags": [
+      "fr-ratio",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 81,
+     "name": "Ratio & fractions · medium",
+     "tags": [
+      "fr-ratio",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 82,
+     "name": "Ratio & fractions · medium",
+     "tags": [
+      "fr-ratio",
+      "fr-remaining"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 83,
+     "name": "Ratio & fractions · medium",
+     "tags": [
+      "fr-of-amount",
+      "fr-ratio"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 84,
+     "name": "Ratio & fractions · medium",
+     "tags": [
+      "fr-ratio",
+      "fr-remaining"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 85,
+     "name": "Unit fractions · medium",
+     "tags": [
+      "fr-add",
+      "fr-unit-frac",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 86,
+     "name": "Unit fractions · medium",
+     "tags": [
+      "fr-add",
+      "fr-unit-frac",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 87,
+     "name": "Unit fractions · medium",
+     "tags": [
+      "fr-div",
+      "fr-unit-frac"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 88,
+     "name": "Unit fractions · medium",
+     "tags": [
+      "fr-add",
+      "fr-unit-frac",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 89,
+     "name": "Terminating or recurring? · medium",
+     "tags": [
+      "fr-recurring",
+      "fr-terminating"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 90,
+     "name": "Add mixed numbers · medium",
+     "tags": [
+      "fr-add",
+      "fr-diff-denom",
+      "fr-mixed",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 6,
      "score": 6
     },
     {
-     "question": 28,
-     "name": "Reverse problems",
+     "question": 91,
+     "name": "Mixed numbers + / − · medium",
      "tags": [
-      "fr-reverse"
+      "fr-add",
+      "fr-mixed",
+      "fr-same-denom",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 92,
+     "name": "Mixed numbers + / − · medium",
+     "tags": [
+      "fr-mixed",
+      "fr-same-denom",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 93,
+     "name": "Mixed numbers + / − · medium",
+     "tags": [
+      "fr-mixed",
+      "simplest-form"
      ],
      "sometimes": [
       "fr-add",
+      "fr-diff-denom"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 94,
+     "name": "Mixed numbers + / − · medium",
+     "tags": [
+      "fr-diff-denom",
+      "fr-mixed",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 95,
+     "name": "Mixed numbers + / − · medium",
+     "tags": [
+      "fr-mixed",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 96,
+     "name": "Mixed numbers + / − · medium",
+     "tags": [
+      "fr-diff-denom",
+      "fr-mixed",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 97,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 98,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 99,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div",
+      "fr-mixed",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 100,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 101,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 102,
+     "name": "Divide fractions · medium",
+     "tags": [
+      "fr-div",
+      "fr-mixed",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 103,
+     "name": "Word problems · medium",
+     "tags": [
+      "fr-mul",
+      "fr-word",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 104,
+     "name": "Word problems · medium",
+     "tags": [
+      "fr-mul",
+      "fr-word",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 105,
+     "name": "Word problems · medium",
+     "tags": [
+      "fr-div",
+      "fr-word"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 106,
+     "name": "Word problems · medium",
+     "tags": [
       "fr-of-amount",
-      "fr-remaining"
+      "fr-word"
      ],
-     "types": [
-      "B16"
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 107,
+     "name": "Word problems · medium",
+     "tags": [
+      "fr-remaining",
+      "fr-word"
      ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 108,
+     "name": "Word problems · medium",
+     "tags": [
+      "fr-mixed",
+      "fr-mul",
+      "fr-word",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 109,
+     "name": "Fractions in algebra · medium",
+     "tags": [
+      "fr-algebra"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 110,
+     "name": "Fractions in algebra · medium",
+     "tags": [
+      "fr-algebra"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 111,
+     "name": "Fractions in algebra · medium",
+     "tags": [
+      "fr-algebra"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 112,
+     "name": "Fractions in algebra · medium",
+     "tags": [
+      "fr-algebra",
+      "fr-equivalent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 113,
+     "name": "Fractions in algebra · medium",
+     "tags": [
+      "fr-algebra",
+      "fr-equivalent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 114,
+     "name": "Brackets & BIDMAS · hard",
+     "tags": [
+      "fr-add",
+      "fr-brackets",
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 7,
      "score": 7
     },
     {
-     "question": 29,
-     "name": "Ratio & fractions",
+     "question": 115,
+     "name": "Brackets & BIDMAS · hard",
      "tags": [
-      "fr-ratio"
+      "fr-add",
+      "fr-brackets",
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 116,
+     "name": "Brackets & BIDMAS · hard",
+     "tags": [
+      "fr-brackets",
+      "fr-div",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 117,
+     "name": "Brackets & BIDMAS · hard",
+     "tags": [
+      "fr-add",
+      "fr-brackets",
+      "fr-mul",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 118,
+     "name": "Brackets & BIDMAS · hard",
+     "tags": [
+      "fr-brackets",
+      "fr-div",
+      "fr-sub",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 119,
+     "name": "Reverse problems · hard",
+     "tags": [
+      "fr-reverse"
      ],
      "sometimes": [
-      "fr-of-amount",
       "fr-remaining"
      ],
-     "types": [
-      "B17"
-     ],
-     "diff": 5,
-     "score": 5
+     "ops": [],
+     "diff": 7,
+     "score": 7
     },
     {
-     "question": 30,
-     "name": "Unit fractions",
+     "question": 120,
+     "name": "Reverse problems · hard",
      "tags": [
-      "fr-unit-frac"
+      "fr-reverse"
      ],
-     "sometimes": [
-      "fr-add",
-      "fr-div"
-     ],
-     "types": [
-      "B18"
-     ],
-     "diff": 5,
-     "score": 5
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
     },
     {
-     "question": 31,
-     "name": "Fractions in algebra",
+     "question": 121,
+     "name": "Reverse problems · hard",
      "tags": [
-      "fr-algebra"
-     ],
-     "sometimes": [
-      "fr-equivalent"
-     ],
-     "types": [
-      "B19"
-     ],
-     "diff": 6,
-     "score": 6
-    },
-    {
-     "question": 32,
-     "name": "Grand boss",
-     "tags": [],
-     "sometimes": [
-      "fr-add",
-      "fr-algebra",
-      "fr-brackets",
-      "fr-compare",
-      "fr-decimal",
-      "fr-diff-denom",
-      "fr-div",
-      "fr-equivalent",
-      "fr-express",
-      "fr-hcf",
-      "fr-improper",
-      "fr-mixed",
-      "fr-mixed-improper",
-      "fr-mul",
       "fr-of-amount",
-      "fr-percent",
-      "fr-power",
-      "fr-ratio",
-      "fr-reciprocal",
+      "fr-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 122,
+     "name": "Reverse problems · hard",
+     "tags": [
       "fr-remaining",
-      "fr-reverse",
-      "fr-same-denom",
-      "fr-simplify",
-      "fr-sub",
-      "fr-unit",
-      "fr-unit-frac",
-      "fr-word"
+      "fr-reverse"
      ],
-     "types": [
-      "B1",
-      "B2",
-      "B3",
-      "B4",
-      "B5",
-      "B6",
-      "B7",
-      "B8",
-      "B9",
-      "B10",
-      "B11",
-      "B12",
-      "B13",
-      "B14",
-      "B15",
-      "B16",
-      "B17",
-      "B18",
-      "B19"
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 123,
+     "name": "Reverse problems · hard",
+     "tags": [
+      "fr-remaining",
+      "fr-reverse"
      ],
-     "diff": 5,
-     "score": 4.8
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 124,
+     "name": "Reverse problems · hard",
+     "tags": [
+      "fr-add",
+      "fr-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 125,
+     "name": "Recurring decimals → fractions · hard",
+     "tags": [
+      "fr-recurring",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 126,
+     "name": "Recurring decimals → fractions · hard",
+     "tags": [
+      "fr-recurring",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 127,
+     "name": "Recurring decimals → fractions · hard",
+     "tags": [
+      "fr-recurring",
+      "simplest-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
     }
    ]
   },
@@ -12254,168 +14439,1149 @@
    "levels": [
     {
      "question": 1,
-     "name": "Percent of a grid",
+     "name": "Percent of a grid · easy",
      "tags": [
       "pc-read-grid"
      ],
      "sometimes": [],
-     "types": [
-      "P1"
-     ],
+     "ops": [],
      "diff": 1,
      "score": 1
     },
     {
      "question": 2,
-     "name": "10%, 25%, 50%…",
-     "tags": [],
-     "sometimes": [
+     "name": "10%, 25%, 50%… · easy",
+     "tags": [
       "pc-easy",
-      "pc-of-amount",
-      "pc-read-grid"
+      "pc-of-amount"
      ],
-     "types": [
-      "P1",
-      "P2"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 2,
-     "score": 1.5
+     "score": 2
     },
     {
      "question": 3,
-     "name": "Convert fractions & decimals",
-     "tags": [],
+     "name": "Convert fractions & decimals · easy",
+     "tags": [
+      "pc-convert"
+     ],
      "sometimes": [
-      "pc-convert",
-      "pc-easy",
       "pc-from-decimal",
-      "pc-from-fraction",
-      "pc-of-amount"
+      "pc-from-fraction"
      ],
-     "types": [
-      "P2",
-      "P3"
-     ],
+     "ops": [],
      "diff": 3,
-     "score": 2.5
+     "score": 3
     },
     {
      "question": 4,
-     "name": "Any percentage of an amount",
-     "tags": [],
-     "sometimes": [
+     "name": "Any percentage of an amount · easy",
+     "tags": [
       "pc-any",
-      "pc-convert",
-      "pc-from-decimal",
-      "pc-from-fraction",
       "pc-of-amount"
      ],
-     "types": [
-      "P3",
-      "P4"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 3,
      "score": 3
     },
     {
      "question": 5,
-     "name": "Sale prices",
-     "tags": [],
-     "sometimes": [
-      "pc-any",
+     "name": "Sale prices · easy",
+     "tags": [
       "pc-decrease",
-      "pc-of-amount",
       "pc-sale"
      ],
-     "types": [
-      "P4",
-      "P5"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 3,
      "score": 3
     },
     {
      "question": 6,
-     "name": "Increase (VAT, pay rises)",
-     "tags": [],
-     "sometimes": [
-      "pc-decrease",
-      "pc-increase",
-      "pc-sale",
-      "pc-vat"
+     "name": "Test scores as % · easy",
+     "tags": [
+      "pc-as-percent"
      ],
-     "types": [
-      "P5",
-      "P6"
-     ],
-     "diff": 4,
-     "score": 3.5
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 7,
-     "name": "Test scores as %",
-     "tags": [],
-     "sometimes": [
-      "pc-as-percent",
-      "pc-increase",
-      "pc-vat"
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express",
+      "pc-unit"
      ],
-     "types": [
-      "P6",
-      "P7"
-     ],
-     "diff": 4,
-     "score": 3.5
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
     },
     {
      "question": 8,
-     "name": "Percentage change",
-     "tags": [],
-     "sometimes": [
-      "pc-as-percent",
-      "pc-change"
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express",
+      "pc-unit"
      ],
-     "types": [
-      "P7",
-      "P8"
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 9,
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express",
+      "pc-unit"
      ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 10,
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 11,
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 12,
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 13,
+     "name": "Express as a percentage · easy",
+     "tags": [
+      "pc-express",
+      "pc-unit"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 14,
+     "name": "Increase (VAT, pay rises) · medium",
+     "tags": [
+      "pc-increase"
+     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 4,
      "score": 4
     },
     {
-     "question": 9,
-     "name": "Reverse percentages",
+     "question": 15,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 16,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 17,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 18,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 19,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 20,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 21,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 22,
+     "name": "Mental percentages · medium",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 23,
+     "name": "Increase with a multiplier · medium",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 24,
+     "name": "Increase with a multiplier · medium",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 25,
+     "name": "Increase with a multiplier · medium",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 26,
+     "name": "Increase with a multiplier · medium",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 27,
+     "name": "Increase with a multiplier · medium",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 28,
+     "name": "Increase with a multiplier · medium",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 29,
+     "name": "Decrease with a multiplier · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 30,
+     "name": "Decrease with a multiplier · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 31,
+     "name": "Decrease with a multiplier · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 32,
+     "name": "Decrease with a multiplier · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 33,
+     "name": "Decrease with a multiplier · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 34,
+     "name": "Decrease with a multiplier · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 35,
+     "name": "Parts of a total · medium",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 36,
+     "name": "Parts of a total · medium",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 37,
+     "name": "Parts of a total · medium",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 38,
+     "name": "Parts of a total · medium",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 39,
+     "name": "Parts of a total · medium",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 40,
+     "name": "Parts of a total · medium",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 41,
+     "name": "Percentage points & marks · medium",
+     "tags": [
+      "pc-points"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 42,
+     "name": "Percentage points & marks · medium",
+     "tags": [
+      "pc-points"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 43,
+     "name": "Percentage points & marks · medium",
+     "tags": [
+      "pc-points"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 44,
+     "name": "Percentage points & marks · medium",
+     "tags": [
+      "pc-points"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 45,
+     "name": "Percentage points & marks · medium",
+     "tags": [
+      "pc-points"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 46,
+     "name": "Percentage change · medium",
+     "tags": [
+      "pc-change"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 47,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 48,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 49,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 50,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 51,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 52,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 53,
+     "name": "Multipliers · medium",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 54,
+     "name": "Find the whole · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 55,
+     "name": "Find the whole · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 56,
+     "name": "Find the whole · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 57,
+     "name": "Find the whole · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 58,
+     "name": "Find the whole · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 59,
+     "name": "Find the whole · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 60,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-fraction"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 61,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-fraction"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 62,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-decimal"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 63,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-percent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 64,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-percent"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 65,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-fraction"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 66,
+     "name": "Awkward conversions · medium",
+     "tags": [
+      "pc-convert",
+      "pc-from-fraction"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 67,
+     "name": "Profit & loss · medium",
+     "tags": [
+      "pc-profit-loss"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 68,
+     "name": "Profit & loss · medium",
+     "tags": [
+      "pc-profit-loss"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 69,
+     "name": "Profit & loss · medium",
+     "tags": [
+      "pc-profit-loss"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 70,
+     "name": "Profit & loss · medium",
+     "tags": [
+      "pc-profit-loss"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 71,
+     "name": "Profit & loss · medium",
+     "tags": [
+      "pc-profit-loss"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 72,
+     "name": "Profit & loss · medium",
+     "tags": [
+      "pc-profit-loss",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 73,
+     "name": "Simple interest (any unknown) · medium",
+     "tags": [
+      "pc-simple-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 74,
+     "name": "Simple interest (any unknown) · medium",
+     "tags": [
+      "pc-simple-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 75,
+     "name": "Simple interest (any unknown) · medium",
+     "tags": [
+      "pc-simple-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 76,
+     "name": "Simple interest (any unknown) · medium",
+     "tags": [
+      "pc-simple-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 77,
+     "name": "Simple interest (any unknown) · medium",
+     "tags": [
+      "pc-find-whole",
+      "pc-simple-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 78,
+     "name": "Simple interest (any unknown) · medium",
+     "tags": [
+      "pc-simple-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 79,
+     "name": "Comparing offers · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-offers"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 80,
+     "name": "Comparing offers · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-offers"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 81,
+     "name": "Comparing offers · medium",
+     "tags": [
+      "pc-offers"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 82,
+     "name": "Comparing offers · medium",
+     "tags": [
+      "pc-offers"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 83,
+     "name": "Comparing offers · medium",
+     "tags": [
+      "pc-decrease",
+      "pc-offers"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 84,
+     "name": "Comparing offers · medium",
+     "tags": [
+      "pc-offers"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 85,
+     "name": "Tax, tips & commission · medium",
+     "tags": [
+      "pc-tax"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 86,
+     "name": "Tax, tips & commission · medium",
+     "tags": [
+      "pc-tax"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 87,
+     "name": "Tax, tips & commission · medium",
+     "tags": [
+      "pc-tax"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 88,
+     "name": "Tax, tips & commission · medium",
+     "tags": [
+      "pc-tax"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 89,
+     "name": "Tax, tips & commission · medium",
+     "tags": [
+      "pc-tax",
+      "pc-vat"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 90,
+     "name": "Tax, tips & commission · medium",
+     "tags": [
+      "pc-tax"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 91,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 92,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 93,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 94,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 95,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie",
+      "pc-unit"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 96,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie",
+      "pc-unit"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 97,
+     "name": "Pie charts & units · medium",
+     "tags": [
+      "pc-pie"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 98,
+     "name": "Reverse percentages · medium",
      "tags": [
       "pc-increase",
       "pc-reverse"
      ],
      "sometimes": [],
-     "types": [
-      "P9"
-     ],
+     "ops": [],
      "diff": 6,
      "score": 6
     },
     {
-     "question": 10,
-     "name": "Reverse · sales",
+     "question": 99,
+     "name": "Reverse · sales · medium",
      "tags": [
+      "pc-decrease",
       "pc-reverse"
      ],
-     "sometimes": [
-      "pc-decrease",
-      "pc-increase"
-     ],
-     "types": [
-      "P9",
-      "P10"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 6,
      "score": 6
     },
     {
-     "question": 11,
-     "name": "Interest",
+     "question": 100,
+     "name": "Interest · medium",
      "tags": [
       "pc-interest"
      ],
@@ -12423,367 +15589,359 @@
       "pc-compound-interest",
       "pc-simple-interest"
      ],
-     "types": [
-      "P11"
-     ],
+     "ops": [],
      "diff": 6,
      "score": 6
     },
     {
-     "question": 12,
-     "name": "Boss mix",
-     "tags": [],
-     "sometimes": [
-      "pc-as-percent",
+     "question": 101,
+     "name": "Ratio & percentage · medium",
+     "tags": [
+      "pc-ratio"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 102,
+     "name": "Ratio & percentage · medium",
+     "tags": [
+      "pc-ratio"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 103,
+     "name": "Ratio & percentage · medium",
+     "tags": [
+      "pc-ratio"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 104,
+     "name": "Ratio & percentage · medium",
+     "tags": [
+      "pc-ratio"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 105,
+     "name": "Ratio & percentage · medium",
+     "tags": [
       "pc-change",
-      "pc-compound-interest",
-      "pc-decrease",
-      "pc-increase",
-      "pc-interest",
-      "pc-reverse",
-      "pc-simple-interest",
-      "pc-vat"
-     ],
-     "types": [
-      "P6",
-      "P8",
-      "P9",
-      "P10",
-      "P11",
-      "P7"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 13,
-     "name": "Mental percentages",
-     "tags": [
-      "pc-mental",
-      "pc-of-amount"
+      "pc-ratio"
      ],
      "sometimes": [],
-     "types": [
-      "P13"
-     ],
-     "diff": 4,
-     "score": 4
+     "ops": [],
+     "diff": 6,
+     "score": 6
     },
     {
-     "question": 14,
-     "name": "Multipliers",
-     "tags": [
-      "pc-multiplier"
-     ],
-     "sometimes": [],
-     "types": [
-      "P14"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 15,
-     "name": "Increase with a multiplier",
-     "tags": [
-      "pc-increase",
-      "pc-multiplier"
-     ],
-     "sometimes": [],
-     "types": [
-      "P15"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 16,
-     "name": "Decrease with a multiplier",
-     "tags": [
-      "pc-decrease",
-      "pc-multiplier"
-     ],
-     "sometimes": [],
-     "types": [
-      "P16"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 17,
-     "name": "Express as a percentage",
-     "tags": [
-      "pc-express"
-     ],
-     "sometimes": [
-      "pc-unit"
-     ],
-     "types": [
-      "P17"
-     ],
-     "diff": 3,
-     "score": 3
-    },
-    {
-     "question": 18,
-     "name": "Parts of a total",
-     "tags": [
-      "pc-part-total"
-     ],
-     "sometimes": [],
-     "types": [
-      "P18"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 19,
-     "name": "Find the whole",
-     "tags": [
-      "pc-find-whole",
-      "pc-reverse"
-     ],
-     "sometimes": [],
-     "types": [
-      "P19"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 20,
-     "name": "Awkward conversions",
-     "tags": [
-      "pc-convert"
-     ],
-     "sometimes": [
-      "pc-from-decimal",
-      "pc-from-fraction",
-      "pc-from-percent"
-     ],
-     "types": [
-      "P20"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 21,
-     "name": "Percentage points & marks",
-     "tags": [
-      "pc-points"
-     ],
-     "sometimes": [],
-     "types": [
-      "P21"
-     ],
-     "diff": 4,
-     "score": 4
-    },
-    {
-     "question": 22,
-     "name": "Profit & loss",
-     "tags": [
-      "pc-profit-loss"
-     ],
-     "sometimes": [
-      "pc-reverse"
-     ],
-     "types": [
-      "P22"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 23,
-     "name": "Successive changes",
+     "question": 106,
+     "name": "Successive changes · hard",
      "tags": [
       "pc-multiplier",
       "pc-successive"
      ],
      "sometimes": [],
-     "types": [
-      "P23"
-     ],
+     "ops": [],
      "diff": 7,
      "score": 7
     },
     {
-     "question": 24,
-     "name": "Compound growth",
+     "question": 107,
+     "name": "Successive changes · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-successive"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 108,
+     "name": "Successive changes · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-successive"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 109,
+     "name": "Successive changes · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-successive"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 110,
+     "name": "Successive changes · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-successive"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 111,
+     "name": "Successive changes · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-successive"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 112,
+     "name": "Compound growth · hard",
      "tags": [
       "pc-compound-interest"
      ],
      "sometimes": [],
-     "types": [
-      "P24"
-     ],
+     "ops": [],
      "diff": 7,
      "score": 7
     },
     {
-     "question": 25,
-     "name": "Depreciation",
+     "question": 113,
+     "name": "Compound growth · hard",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 114,
+     "name": "Compound growth · hard",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 115,
+     "name": "Compound growth · hard",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 116,
+     "name": "Compound growth · hard",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 117,
+     "name": "Compound growth · hard",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 118,
+     "name": "Compound growth · hard",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 119,
+     "name": "Depreciation · hard",
      "tags": [
       "pc-depreciation",
       "pc-multiplier"
      ],
      "sometimes": [],
-     "types": [
-      "P25"
-     ],
+     "ops": [],
      "diff": 7,
      "score": 7
     },
     {
-     "question": 26,
-     "name": "Simple interest (any unknown)",
+     "question": 120,
+     "name": "Depreciation · hard",
      "tags": [
-      "pc-simple-interest"
+      "pc-depreciation",
+      "pc-multiplier"
      ],
-     "sometimes": [
-      "pc-find-whole"
-     ],
-     "types": [
-      "P26"
-     ],
-     "diff": 5,
-     "score": 5
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
     },
     {
-     "question": 27,
-     "name": "Reverse with multipliers",
+     "question": 121,
+     "name": "Depreciation · hard",
+     "tags": [
+      "pc-depreciation",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 122,
+     "name": "Depreciation · hard",
+     "tags": [
+      "pc-depreciation",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 123,
+     "name": "Depreciation · hard",
+     "tags": [
+      "pc-depreciation",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 124,
+     "name": "Depreciation · hard",
+     "tags": [
+      "pc-depreciation",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 125,
+     "name": "Reverse with multipliers · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-reverse",
+      "pc-vat"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 126,
+     "name": "Reverse with multipliers · hard",
      "tags": [
       "pc-multiplier",
       "pc-reverse"
      ],
-     "sometimes": [
-      "pc-vat"
-     ],
-     "types": [
-      "P27"
-     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 7,
      "score": 7
     },
     {
-     "question": 28,
-     "name": "Ratio & percentage",
+     "question": 127,
+     "name": "Reverse with multipliers · hard",
      "tags": [
-      "pc-ratio"
-     ],
-     "sometimes": [
-      "pc-change"
-     ],
-     "types": [
-      "P28"
-     ],
-     "diff": 6,
-     "score": 6
-    },
-    {
-     "question": 29,
-     "name": "Comparing offers",
-     "tags": [
-      "pc-offers"
-     ],
-     "sometimes": [
-      "pc-decrease"
-     ],
-     "types": [
-      "P29"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 30,
-     "name": "Tax, tips & commission",
-     "tags": [
-      "pc-tax"
-     ],
-     "sometimes": [
-      "pc-vat"
-     ],
-     "types": [
-      "P30"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 31,
-     "name": "Pie charts & units",
-     "tags": [
-      "pc-pie"
-     ],
-     "sometimes": [
-      "pc-unit"
-     ],
-     "types": [
-      "P31"
-     ],
-     "diff": 5,
-     "score": 5
-    },
-    {
-     "question": 32,
-     "name": "Grand boss",
-     "tags": [],
-     "sometimes": [
-      "pc-change",
-      "pc-compound-interest",
-      "pc-convert",
-      "pc-decrease",
-      "pc-depreciation",
-      "pc-express",
-      "pc-find-whole",
-      "pc-from-decimal",
-      "pc-from-fraction",
-      "pc-from-percent",
-      "pc-increase",
-      "pc-mental",
       "pc-multiplier",
-      "pc-of-amount",
-      "pc-offers",
-      "pc-part-total",
-      "pc-pie",
-      "pc-points",
-      "pc-profit-loss",
-      "pc-ratio",
-      "pc-reverse",
-      "pc-simple-interest",
-      "pc-successive",
-      "pc-tax",
-      "pc-unit",
-      "pc-vat"
+      "pc-reverse"
      ],
-     "types": [
-      "P13",
-      "P14",
-      "P15",
-      "P16",
-      "P17",
-      "P18",
-      "P19",
-      "P20",
-      "P21",
-      "P22",
-      "P23",
-      "P24",
-      "P25",
-      "P26",
-      "P27",
-      "P28",
-      "P29",
-      "P30",
-      "P31"
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 128,
+     "name": "Reverse with multipliers · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-reverse"
      ],
-     "diff": 5,
-     "score": 5.1
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 129,
+     "name": "Reverse with multipliers · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 130,
+     "name": "Reverse with multipliers · hard",
+     "tags": [
+      "pc-multiplier",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
     }
    ]
   },
@@ -14905,7 +18063,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.2
+     "score": 2.3
     },
     {
      "question": 3,
@@ -15003,7 +18161,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 10,
@@ -15031,7 +18189,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 4.9
     },
     {
      "question": 12,
@@ -15040,6 +18198,7 @@
       "tf-shape-4"
      ],
      "sometimes": [
+      "tf-clockwise",
       "tf-reflect-diagonal",
       "tf-reflection",
       "tf-rot-90",
@@ -15047,7 +18206,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "question": 13,
@@ -15102,7 +18261,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 17,
@@ -15180,8 +18339,8 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.5
     },
     {
      "question": 22,
@@ -15352,7 +18511,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.5
+     "score": 6
     },
     {
      "question": 33,
@@ -15371,8 +18530,8 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.4
     },
     {
      "question": 34,
@@ -15406,7 +18565,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 36,
@@ -15433,6 +18592,7 @@
      "question": 37,
      "name": "Describe it · translations",
      "tags": [
+      "tf-describe",
       "tf-shape-3",
       "tf-translation"
      ],
@@ -15440,26 +18600,28 @@
       "tf-neg-vector"
      ],
      "ops": [],
-     "diff": 2,
-     "score": 2.3
+     "diff": 3,
+     "score": 3.3
     },
     {
      "question": 38,
      "name": "Describe it · reflections in the axes",
      "tags": [
+      "tf-describe",
       "tf-reflect-axis",
       "tf-reflection",
       "tf-shape-3"
      ],
      "sometimes": [],
      "ops": [],
-     "diff": 3,
-     "score": 3
+     "diff": 4,
+     "score": 4
     },
     {
      "question": 39,
      "name": "Describe it · reflections in any line",
      "tags": [
+      "tf-describe",
       "tf-reflection",
       "tf-shape-3"
      ],
@@ -15469,31 +18631,32 @@
       "tf-reflect-line"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.4
+     "diff": 6,
+     "score": 5.5
     },
     {
      "question": 40,
      "name": "Describe it · rotations about the origin",
      "tags": [
+      "tf-describe",
       "tf-rotation",
       "tf-shape-3"
      ],
      "sometimes": [
       "tf-anticlockwise",
       "tf-clockwise",
-      "tf-rot-180",
       "tf-rot-270",
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.7
+     "diff": 6,
+     "score": 6
     },
     {
      "question": 41,
      "name": "Describe it · rotations about any point",
      "tags": [
+      "tf-describe",
       "tf-rot-centre",
       "tf-rotation",
       "tf-shape-3"
@@ -15505,13 +18668,14 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6
+     "diff": 7,
+     "score": 7
     },
     {
      "question": 42,
      "name": "Describe it · enlargements",
      "tags": [
+      "tf-describe",
       "tf-enlargement",
       "tf-shape-3"
      ],
@@ -15520,13 +18684,14 @@
       "tf-sf-3"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.4
+     "diff": 6,
+     "score": 5.5
     },
     {
      "question": 43,
      "name": "Describe it · enlargements, any centre or ½",
      "tags": [
+      "tf-describe",
       "tf-enlargement",
       "tf-shape-3"
      ],
@@ -15536,13 +18701,14 @@
       "tf-sf-half"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 5.4
+     "diff": 6,
+     "score": 6.2
     },
     {
      "question": 44,
      "name": "Describe it · negative scale factors",
      "tags": [
+      "tf-describe",
       "tf-enlargement",
       "tf-sf-neg",
       "tf-shape-3"
@@ -15553,13 +18719,14 @@
       "tf-sf-2"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.1
+     "diff": 7,
+     "score": 7.2
     },
     {
      "question": 45,
      "name": "Describe it · any single transformation",
      "tags": [
+      "tf-describe",
       "tf-shape-3"
      ],
      "sometimes": [
@@ -15568,14 +18735,15 @@
       "tf-rotation"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.9
+     "diff": 6,
+     "score": 5.8
     },
     {
      "question": 46,
      "name": "Boss: describe it · two steps",
      "tags": [
       "tf-combined",
+      "tf-describe",
       "tf-shape-3",
       "tf-translation"
      ],
@@ -15589,13 +18757,14 @@
       "tf-rotation"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6
+     "diff": 7,
+     "score": 6.7
     },
     {
      "question": 47,
      "name": "Undo it · translations",
      "tags": [
+      "tf-inverse",
       "tf-shape-3",
       "tf-translation"
      ],
@@ -15603,13 +18772,14 @@
       "tf-neg-vector"
      ],
      "ops": [],
-     "diff": 2,
-     "score": 2.4
+     "diff": 4,
+     "score": 3.8
     },
     {
      "question": 48,
      "name": "Undo it · reflections",
      "tags": [
+      "tf-inverse",
       "tf-reflection",
       "tf-shape-3"
      ],
@@ -15619,13 +18789,14 @@
       "tf-reflect-line"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.1
+     "diff": 6,
+     "score": 5.9
     },
     {
      "question": 49,
      "name": "Undo it · rotations",
      "tags": [
+      "tf-inverse",
       "tf-rotation",
       "tf-shape-3"
      ],
@@ -15637,14 +18808,15 @@
       "tf-rot-centre"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 5.2
+     "diff": 7,
+     "score": 6.9
     },
     {
      "question": 50,
      "name": "Undo it · enlargements",
      "tags": [
       "tf-enlargement",
+      "tf-inverse",
       "tf-shape-3"
      ],
      "sometimes": [
@@ -15655,8 +18827,931 @@
       "tf-sf-neg"
      ],
      "ops": [],
+     "diff": 7,
+     "score": 7.3
+    },
+    {
+     "question": 51,
+     "name": "Translations · easy",
+     "tags": [
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 52,
+     "name": "Translations · easy",
+     "tags": [
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 53,
+     "name": "Translations · easy",
+     "tags": [
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 54,
+     "name": "Translations · easy",
+     "tags": [
+      "tf-neg-vector",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 2.5
+    },
+    {
+     "question": 55,
+     "name": "Reflections in x = k · medium",
+     "tags": [
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
      "diff": 5,
+     "score": 4.5
+    },
+    {
+     "question": 56,
+     "name": "Reflections in x = k · medium",
+     "tags": [
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "question": 57,
+     "name": "Reflections in y = k · medium",
+     "tags": [
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "question": 58,
+     "name": "Reflections in y = k · medium",
+     "tags": [
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "question": 59,
+     "name": "Reflections in y = ±x · medium",
+     "tags": [
+      "tf-reflect-diagonal",
+      "tf-reflection",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 60,
+     "name": "Reflections in y = ±x · medium",
+     "tags": [
+      "tf-reflect-diagonal",
+      "tf-reflection",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 61,
+     "name": "Rotations about the origin · medium",
+     "tags": [
+      "tf-clockwise",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
      "score": 5.5
+    },
+    {
+     "question": 62,
+     "name": "Rotations about the origin · medium",
+     "tags": [
+      "tf-anticlockwise",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "question": 63,
+     "name": "Rotations about the origin · medium",
+     "tags": [
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "question": 64,
+     "name": "Rotations about any point · hard",
+     "tags": [
+      "tf-clockwise",
+      "tf-rot-270",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 65,
+     "name": "Rotations about any point · hard",
+     "tags": [
+      "tf-anticlockwise",
+      "tf-rot-270",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 66,
+     "name": "Rotations about any point · hard",
+     "tags": [
+      "tf-anticlockwise",
+      "tf-rot-90",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 67,
+     "name": "Rotations about any point · medium",
+     "tags": [
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 68,
+     "name": "Enlargements · medium",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-3",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 69,
+     "name": "Enlargements · hard",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-3",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 70,
+     "name": "Enlargements · hard",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 71,
+     "name": "Negative and fractional enlargements · hard",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 72,
+     "name": "Negative and fractional enlargements · hard",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 73,
+     "name": "Negative and fractional enlargements · hard",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-3",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 74,
+     "name": "Negative and fractional enlargements · medium",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "question": 75,
+     "name": "Combining transformations · hard",
+     "tags": [
+      "tf-combined",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 76,
+     "name": "Combining transformations · hard",
+     "tags": [
+      "tf-combined",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 77,
+     "name": "Combining transformations · hard",
+     "tags": [
+      "tf-clockwise",
+      "tf-combined",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 78,
+     "name": "Combining transformations · medium",
+     "tags": [
+      "tf-combined",
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.5
+    },
+    {
+     "question": 79,
+     "name": "Combining transformations · medium",
+     "tags": [
+      "tf-combined",
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 80,
+     "name": "Combining transformations · hard",
+     "tags": [
+      "tf-combined",
+      "tf-enlargement",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector",
+      "tf-sf-2",
+      "tf-sf-3"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.5
+    },
+    {
+     "question": 81,
+     "name": "Combining transformations · hard",
+     "tags": [
+      "tf-combined",
+      "tf-enlargement",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-sf-2",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 82,
+     "name": "Combining transformations · hard",
+     "tags": [
+      "tf-combined",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 83,
+     "name": "Translations · describe it · easy",
+     "tags": [
+      "tf-describe",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.3
+    },
+    {
+     "question": 84,
+     "name": "Translations · describe it · easy",
+     "tags": [
+      "tf-describe",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.2
+    },
+    {
+     "question": 85,
+     "name": "Reflections in x = k · describe it · medium",
+     "tags": [
+      "tf-describe",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "question": 86,
+     "name": "Reflections in x = k · describe it · medium",
+     "tags": [
+      "tf-describe",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "question": 87,
+     "name": "Reflections in y = ±x · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-reflect-diagonal",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 88,
+     "name": "Rotations about the origin · describe it · medium",
+     "tags": [
+      "tf-describe",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 89,
+     "name": "Rotations about the origin · describe it · medium",
+     "tags": [
+      "tf-clockwise",
+      "tf-describe",
+      "tf-rot-180",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 90,
+     "name": "Rotations about the origin · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-rot-270",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 91,
+     "name": "Rotations about any point · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-rot-90",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.5
+    },
+    {
+     "question": 92,
+     "name": "Rotations about any point · describe it · hard",
+     "tags": [
+      "tf-clockwise",
+      "tf-describe",
+      "tf-rot-180",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 93,
+     "name": "Enlargements · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-enlargement",
+      "tf-sf-3",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.6
+    },
+    {
+     "question": 94,
+     "name": "Enlargements · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-2",
+      "tf-shape-4"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 95,
+     "name": "Negative and fractional enlargements · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8.3
+    },
+    {
+     "question": 96,
+     "name": "Negative and fractional enlargements · describe it · hard",
+     "tags": [
+      "tf-describe",
+      "tf-enlargement",
+      "tf-sf-2",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 97,
+     "name": "Combining transformations · describe it · hard",
+     "tags": [
+      "tf-combined",
+      "tf-describe",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 7.5
+    },
+    {
+     "question": 98,
+     "name": "Combining transformations · describe it · hard",
+     "tags": [
+      "tf-clockwise",
+      "tf-combined",
+      "tf-describe",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 99,
+     "name": "Translations · undo it · medium",
+     "tags": [
+      "tf-inverse",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.9
+    },
+    {
+     "question": 100,
+     "name": "Reflections in x = k · undo it · medium",
+     "tags": [
+      "tf-inverse",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 101,
+     "name": "Reflections in x = k · undo it · medium",
+     "tags": [
+      "tf-inverse",
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 102,
+     "name": "Reflections in y = ±x · undo it · hard",
+     "tags": [
+      "tf-inverse",
+      "tf-reflect-diagonal",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 103,
+     "name": "Rotations about the origin · undo it · hard",
+     "tags": [
+      "tf-inverse",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-270",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "question": 104,
+     "name": "Rotations about any point · undo it · hard",
+     "tags": [
+      "tf-inverse",
+      "tf-rot-90",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 105,
+     "name": "Rotations about any point · undo it · hard",
+     "tags": [
+      "tf-clockwise",
+      "tf-inverse",
+      "tf-rot-180",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 106,
+     "name": "Enlargements · undo it · hard",
+     "tags": [
+      "tf-enlargement",
+      "tf-inverse",
+      "tf-sf-3",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.2
+    },
+    {
+     "question": 107,
+     "name": "Enlargements · undo it · hard",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-inverse",
+      "tf-sf-half",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 108,
+     "name": "Negative and fractional enlargements · undo it · hard",
+     "tags": [
+      "tf-enlargement",
+      "tf-inverse",
+      "tf-sf-1",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "question": 109,
+     "name": "Negative and fractional enlargements · undo it · hard",
+     "tags": [
+      "tf-enlargement",
+      "tf-inverse",
+      "tf-sf-2",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 110,
+     "name": "Combining transformations · undo it · hard",
+     "tags": [
+      "tf-combined",
+      "tf-inverse",
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "question": 111,
+     "name": "Combining transformations · undo it · hard",
+     "tags": [
+      "tf-combined",
+      "tf-inverse",
+      "tf-rotation",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-neg-vector",
+      "tf-rot-180",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8.1
     }
    ]
   },

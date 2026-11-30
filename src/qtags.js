@@ -26,6 +26,7 @@ fc-terms-3|3 terms|3 項
 fc-terms-4|4 terms|4 項
 fc-terms-5|5 terms|5 項
 fc-three-letters|three letters|三個字母
+fc-grouping|factorising by grouping|分組分解
 fc-cubed|cubed letter|有立方
 fc-number-only|number only|只提數字
 fc-letter-only|letter only|只提字母
@@ -79,6 +80,8 @@ fr-mul|multiply|乘
 fr-div|divide|除
 fr-reverse|find the whole|倒推原數
 fr-compare|compare and order|比較大細
+fr-recurring|recurring decimals|循環小數
+fr-terminating|terminating decimals|有限小數
 fr-hcf|highest common factor|最大公因數
 fr-express|one quantity as a fraction of another|化為分數
 fr-remaining|what is left|剩下幾多
@@ -339,7 +342,8 @@ const QTAGS={
   B8:Q(['fr-mixed','fr-mixed-improper'],3,['fr-decimal','fr-improper']),B9:Q(['fr-mul'],5,['fr-mixed','fr-power']),B10:Q(['fr-div'],6,['fr-mixed']),B11:Q(['fr-brackets'],7,['fr-add','fr-sub','fr-mul','fr-div']),
   B12:Q(['fr-reciprocal'],4,['fr-mixed','fr-decimal']),B13:Q(['fr-decimal'],4,['fr-simplify','fr-compare']),B14:Q(['fr-percent'],4,['fr-decimal','fr-simplify','fr-improper']),
   B15:Q(['fr-word'],6,['fr-mul','fr-div','fr-of-amount','fr-remaining','fr-mixed']),B16:Q(['fr-reverse'],7,['fr-remaining','fr-add','fr-of-amount']),B17:Q(['fr-ratio'],5,['fr-remaining','fr-of-amount']),
-  B18:Q(['fr-unit-frac'],5,['fr-add','fr-div']),B19:Q(['fr-algebra'],6,['fr-equivalent'])},
+  B18:Q(['fr-unit-frac'],5,['fr-add','fr-div']),B19:Q(['fr-algebra'],6,['fr-equivalent']),
+  C1:Q(['fr-recurring'],7),C2:Q(['fr-decimal'],4,['fr-terminating','fr-recurring']),C3:Q(['fr-terminating','fr-recurring'],5)},
  percent:{P1:Q(['pc-read-grid'],1),P2:Q(['pc-of-amount','pc-easy'],2),P3:Q(['pc-convert'],3,['pc-from-fraction','pc-from-decimal']),P4:Q(['pc-of-amount','pc-any'],3),P5:Q(['pc-sale','pc-decrease'],3),
   P6:Q(['pc-increase'],4,['pc-vat']),P7:Q(['pc-as-percent'],3),P8:Q(['pc-change'],5),P9:Q(['pc-reverse','pc-increase'],6),P10:Q(['pc-reverse','pc-decrease'],6),P11:Q(['pc-interest'],6,['pc-simple-interest','pc-compound-interest']),
   P13:Q(['pc-of-amount','pc-mental'],4),P14:Q(['pc-multiplier'],5),P15:Q(['pc-increase','pc-multiplier'],4),P16:Q(['pc-decrease','pc-multiplier'],4),P17:Q(['pc-express'],3,['pc-unit']),
@@ -357,6 +361,7 @@ const QTAGS={
   M6:Q([],4,['pr-relative-freq','pr-estimate','pr-expected']),M7:Q(['pr-relative-freq','pr-frequency-table'],3),M8:Q(['pr-sample-space','pr-two-spinners'],4),
   M9:Q(['pr-overlap','pr-addition-rule'],6,['pr-or','pr-and']),M10:Q(['pr-frequency-tree'],5),M11:Q(['pr-tree','pr-dependent','pr-decimals'],7),
   M12:Q([],5,['pr-and','pr-independent','pr-at-least-one','pr-with-replacement']),M13:Q(['pr-forms'],2,['pr-not']),M14:Q(['pr-product-rule'],4,['pr-codes','pr-repeats','pr-no-repeats','pr-listing'])},
+ factorise:{G1:Q(['fc-grouping'],6),G2:Q(['fc-grouping','fc-neg-terms'],7),G3:Q(['fc-grouping','fc-neg-terms'],7),G4:Q(['fc-grouping'],7),G5:Q(['fc-grouping'],8),G6:Q(['fc-grouping','fc-neg-terms'],8)},
  angles:{A1:Q(['an-estimate'],2),A2:Q(['an-straight-line'],1),A3:Q(['an-around-point'],2),A4:Q(['an-triangle'],2),A5:Q(['an-triangle','an-isosceles'],3),
   A6:Q(['an-quadrilateral'],3),A7:Q(['an-crossing-lines'],3,['an-vertically-opposite','an-straight-line']),A8:Q(['an-parallel'],5,['an-corresponding','an-alternate','an-co-interior']),A9:Q(['an-triangle','an-exterior'],4),A10:Q([],5,['an-polygon-sum','an-polygon-exterior','an-polygon-interior']),
   A11:Q(['an-straight-line','an-algebra'],7),A12:Q(['an-triangle','an-algebra'],6),
@@ -407,11 +412,15 @@ const GM=id=>REG.find(g=>g.id===id);
 const samp=(f,n=60)=>levelFromSamples(f,n);
 window.tagExpand=tagExpand;window.tagFactorise=tagFactorise;window.tagQuad=tagQuad;window.tagLine=tagLine;window.tagFactors=tagFactors;window.tagTransform=tagTransform;
 GM('expand').qmeta=lv=>samp(()=>tagExpand(window.__ex.SPECS[lv-1].g()));
-GM('factorise').qmeta=lv=>samp(()=>{let q;do{q=window.__fx.gen(window.__fx.LV[lv-1]);}while(!q);return tagFactorise(q);});
+GM('factorise').qmeta=lv=>{const sp=window.__fx.LV[lv-1];if(sp.grp)return samp(()=>window.quizQ('factorise',sp.grp,window.__fx.GQT[sp.grp]()),20);return samp(()=>{let q;do{q=window.__fx.gen(sp);}while(!q);return tagFactorise(q);});};
 GM('quad').qmeta=lv=>samp(()=>tagQuad(window.__qd.gen(window.__qd.LV[lv-1])));
 GM('lines').qmeta=lv=>samp(()=>tagLine(window.__ln.gen(lv)));
 GM('factors').qmeta=lv=>samp(()=>tagFactors(window.__fac.NS[lv-1]),1);
-GM('transform').qmeta=lv=>{const L=window.__tf.LV[lv-1];return samp(()=>tagTransform(L.g(),L.shape));};
+GM('transform').qmeta=lv=>{const L=window.__tf.LV[lv-1];return samp(()=>{const t=L.g();t.tags=[...(t.tags||[])].concat(L.mode==='describe'?['tf-describe']:L.mode==='inverse'?['tf-inverse']:[]);return tagTransform(t,L.shape);});};
 GM('chance').qmeta=lv=>{const k=window.__ch.POOL[lv-1][0];return samp(()=>window.quizQ('chance',k,window.__ch.QT[k]()),40);};   /* one question per entry: tags and difficulty are sampled from the question itself */
-['fraction','percent','angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',angles:'an'})[g]].POOL[lv-1]);});
+['fraction','percent'].forEach(g=>{const W=window[({fraction:'__fr',percent:'__pc'})[g]];GM(g).qmeta=lv=>{const k=W.POOL[lv-1][0];return samp(()=>window.quizQ(g,k,W.QT[k]()),40);};});   /* one question per entry: tags and difficulty are sampled from the question */
+['angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',angles:'an'})[g]].POOL[lv-1]);});
+/* questions added later are named “skill · easy|medium|hard”, the word coming from their own tags (same bands as the player profile) */
+const BANDW=d=>d<=3?'easy':d<=6?'medium':'hard';
+[['factorise',window.__fx.LV],['transform',window.__tf.LV]].forEach(([id,LV])=>{const G=GM(id);G.levels=LV.map((l,i)=>l.s?l.s+' · '+BANDW(G.qmeta(i+1).diff):l.n);});
 })();

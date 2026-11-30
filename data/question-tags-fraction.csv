@@ -1,33 +1,128 @@
 question,name,difficulty,score,steps,ops,tags,sometimes
-1,"Name the fraction",1,1,,,fr-name-picture,
-2,"Equivalent fractions",2,1.5,,,,fr-equivalent fr-name-picture
-3,"Simplify",2,2,,,,fr-equivalent fr-simplify
-4,"Fraction of an amount",3,2.5,,,,fr-of-amount fr-simplify
-5,"Add · same denominator",2,2,,,fr-add fr-same-denom,
-6,"Add · different denominators",4,4,,,fr-add fr-diff-denom,
-7,"Add & subtract",4,4,,,fr-diff-denom,fr-add fr-sub
-8,"Mixed → improper",3,3,,,,fr-mixed fr-mixed-improper fr-of-amount
-9,"Multiply fractions",4,4,,,fr-mul,
-10,"Multiply & divide",5,4.5,,,,fr-div fr-mul
-11,"Reverse fractions",4,4,,,fr-of-amount,fr-reverse
-12,"Boss mix",5,4.8,,,,fr-add fr-diff-denom fr-div fr-mixed fr-mul fr-of-amount fr-reverse fr-sub
-13,"Compare & order",4,4,,,fr-compare,fr-add fr-sub
-14,"Equivalent fractions",3,3,,,fr-equivalent,fr-algebra
-15,"Simplify & HCF",3,3,,,fr-simplify,fr-hcf fr-improper
-16,"Fraction of an amount",4,4,,,fr-of-amount,fr-add fr-improper fr-unit
-17,"Express as a fraction",4,4,,,fr-express fr-simplify,fr-unit
-18,"Fractions of fractions",5,5,,,fr-remaining,fr-add fr-mul fr-of-amount
-19,"Mixed numbers + / −",6,6,,,fr-mixed,fr-add fr-diff-denom fr-same-denom fr-sub
-20,"Mixed & improper",3,3,,,fr-mixed fr-mixed-improper,fr-decimal fr-improper
-21,"Multiply fractions",5,5,,,fr-mul,fr-mixed fr-power
-22,"Divide fractions",6,6,,,fr-div,fr-mixed
-23,"Brackets & BIDMAS",7,7,,,fr-brackets,fr-add fr-div fr-mul fr-sub
-24,"Reciprocals",4,4,,,fr-reciprocal,fr-decimal fr-mixed
-25,"Fractions & decimals",4,4,,,fr-decimal,fr-compare fr-simplify
-26,"Fractions & percentages",4,4,,,fr-percent,fr-decimal fr-improper fr-simplify
-27,"Word problems",6,6,,,fr-word,fr-div fr-mixed fr-mul fr-of-amount fr-remaining
-28,"Reverse problems",7,7,,,fr-reverse,fr-add fr-of-amount fr-remaining
-29,"Ratio & fractions",5,5,,,fr-ratio,fr-of-amount fr-remaining
-30,"Unit fractions",5,5,,,fr-unit-frac,fr-add fr-div
-31,"Fractions in algebra",6,6,,,fr-algebra,fr-equivalent
-32,"Grand boss",5,4.8,,,,fr-add fr-algebra fr-brackets fr-compare fr-decimal fr-diff-denom fr-div fr-equivalent fr-express fr-hcf fr-improper fr-mixed fr-mixed-improper fr-mul fr-of-amount fr-percent fr-power fr-ratio fr-reciprocal fr-remaining fr-reverse fr-same-denom fr-simplify fr-sub fr-unit fr-unit-frac fr-word
+1,"Name the fraction · easy",1,1,,,fr-name-picture,
+2,"Equivalent fractions · easy",2,2,,,fr-equivalent,
+3,"Simplify · easy",2,2,,,fr-simplify simplest-form,
+4,"Add · same denominator · easy",2,2,,,fr-add fr-same-denom,
+5,"Fraction of an amount · easy",3,3,,,fr-of-amount,
+6,"Mixed → improper · easy",3,3,,,fr-mixed fr-mixed-improper,
+7,"Equivalent fractions · easy",3,3,,,fr-equivalent,
+8,"Equivalent fractions · easy",3,3,,,fr-equivalent,
+9,"Equivalent fractions · easy",3,3,,,fr-equivalent,
+10,"Equivalent fractions · easy",3,3,,,fr-equivalent,
+11,"Equivalent fractions · easy",3,3,,,fr-equivalent,
+12,"Equivalent fractions · easy",3,3,,,fr-algebra fr-equivalent,
+13,"Simplify & HCF · easy",3,3,,,fr-simplify simplest-form,
+14,"Simplify & HCF · easy",3,3,,,fr-simplify simplest-form,
+15,"Simplify & HCF · easy",3,3,,,fr-hcf fr-simplify,
+16,"Simplify & HCF · easy",3,3,,,fr-simplify,
+17,"Simplify & HCF · easy",3,3,,,fr-simplify,
+18,"Simplify & HCF · easy",3,3,,,fr-improper fr-simplify simplest-form,
+19,"Mixed & improper · easy",3,3,,,fr-mixed fr-mixed-improper,
+20,"Mixed & improper · easy",3,3,,,fr-mixed fr-mixed-improper,
+21,"Mixed & improper · easy",3,3,,,fr-mixed fr-mixed-improper,
+22,"Mixed & improper · easy",3,3,,,fr-decimal fr-mixed fr-mixed-improper,
+23,"Mixed & improper · easy",3,3,,,fr-decimal fr-improper fr-mixed fr-mixed-improper,
+24,"Mixed & improper · easy",3,3,,,fr-improper fr-mixed fr-mixed-improper,
+25,"Add · different denominators · medium",4,4,,,fr-add fr-diff-denom simplest-form,
+26,"Subtract · different denominators · medium",4,4,,,fr-diff-denom fr-sub simplest-form,
+27,"Multiply fractions · medium",4,4,,,fr-mul simplest-form,
+28,"Compare & order · medium",4,4,,,fr-compare,
+29,"Compare & order · medium",4,4,,,fr-compare,
+30,"Compare & order · medium",4,4,,,fr-add fr-compare simplest-form,
+31,"Compare & order · medium",4,4,,,fr-compare fr-sub simplest-form,
+32,"Compare & order · medium",4,4,,,fr-compare,
+33,"Compare & order · medium",4,4,,,fr-compare,
+34,"Fraction of an amount · medium",4,4,,,fr-of-amount,
+35,"Fraction of an amount · medium",4,4,,,fr-of-amount,
+36,"Fraction of an amount · medium",4,4,,,fr-of-amount,
+37,"Fraction of an amount · medium",4,4,,,fr-of-amount fr-unit,
+38,"Fraction of an amount · medium",4,4,,,fr-of-amount fr-unit,
+39,"Fraction of an amount · medium",4,4,,,fr-add fr-of-amount,
+40,"Fraction of an amount · medium",4,4,,,fr-improper fr-of-amount,
+41,"Express as a fraction · medium",4,4,,,fr-express fr-simplify fr-unit simplest-form,
+42,"Express as a fraction · medium",4,4,,,fr-express fr-simplify simplest-form,
+43,"Express as a fraction · medium",4,4,,,fr-express fr-simplify fr-unit simplest-form,
+44,"Express as a fraction · medium",4,4,,,fr-express fr-simplify simplest-form,
+45,"Express as a fraction · medium",4,4,,,fr-express fr-simplify fr-unit simplest-form,
+46,"Express as a fraction · medium",4,4,,,fr-express fr-simplify fr-unit simplest-form,
+47,"Reciprocals · medium",4,4,,,fr-reciprocal,
+48,"Reciprocals · medium",4,4,,,fr-reciprocal,
+49,"Reciprocals · medium",4,4,,,fr-mixed fr-reciprocal,
+50,"Reciprocals · medium",4,4,,,fr-reciprocal,
+51,"Reciprocals · medium",4,4,,,fr-decimal fr-reciprocal,
+52,"Fractions & decimals · medium",4,4,,,fr-decimal,
+53,"Fractions & decimals · medium",4,4,,,fr-decimal fr-simplify simplest-form,
+54,"Fractions & decimals · medium",4,4,,,fr-decimal,
+55,"Fractions & decimals · medium",4,4,,,fr-decimal fr-simplify simplest-form,
+56,"Fractions & decimals · medium",4,4,,,fr-decimal,
+57,"Fractions & decimals · medium",4,4,,,fr-compare fr-decimal,
+58,"Fractions & percentages · medium",4,4,,,fr-percent,
+59,"Fractions & percentages · medium",4,4,,,fr-percent fr-simplify simplest-form,
+60,"Fractions & percentages · medium",4,4,,,fr-decimal fr-percent,
+61,"Fractions & percentages · medium",4,4,,,fr-percent fr-simplify simplest-form,
+62,"Fractions & percentages · medium",4,4,,,fr-percent,
+63,"Fractions & percentages · medium",4,4,,,fr-improper fr-percent simplest-form,
+64,"Terminating and recurring decimals · medium",4,4,,,fr-decimal fr-terminating,
+65,"Terminating and recurring decimals · medium",4,4,,,fr-decimal fr-recurring,
+66,"Divide fractions · medium",5,5,,,fr-div simplest-form,
+67,"Reverse fractions · medium",5,5,,,fr-of-amount fr-reverse,
+68,"Fractions of fractions · medium",5,5,,,fr-add fr-remaining simplest-form,
+69,"Fractions of fractions · medium",5,5,,,fr-remaining simplest-form,
+70,"Fractions of fractions · medium",5,5,,,fr-mul fr-of-amount fr-remaining,
+71,"Fractions of fractions · medium",5,5,,,fr-mul fr-remaining simplest-form,
+72,"Fractions of fractions · medium",5,5,,,fr-mul fr-remaining simplest-form,
+73,"Fractions of fractions · medium",5,5,,,fr-remaining simplest-form,
+74,"Multiply fractions · medium",5,5,,,fr-mixed fr-mul simplest-form,
+75,"Multiply fractions · medium",5,5,,,fr-mixed fr-mul simplest-form,
+76,"Multiply fractions · medium",5,5,,,fr-mul simplest-form,
+77,"Multiply fractions · medium",5,5,,,fr-mul fr-power simplest-form,
+78,"Multiply fractions · medium",5,5,,,fr-mul simplest-form,
+79,"Multiply fractions · medium",5,5,,,fr-mixed fr-mul simplest-form,
+80,"Ratio & fractions · medium",5,5,,,fr-ratio simplest-form,
+81,"Ratio & fractions · medium",5,5,,,fr-ratio simplest-form,
+82,"Ratio & fractions · medium",5,5,,,fr-ratio fr-remaining,
+83,"Ratio & fractions · medium",5,5,,,fr-of-amount fr-ratio,
+84,"Ratio & fractions · medium",5,5,,,fr-ratio fr-remaining,
+85,"Unit fractions · medium",5,5,,,fr-add fr-unit-frac simplest-form,
+86,"Unit fractions · medium",5,5,,,fr-add fr-unit-frac simplest-form,
+87,"Unit fractions · medium",5,5,,,fr-div fr-unit-frac,
+88,"Unit fractions · medium",5,5,,,fr-add fr-unit-frac simplest-form,
+89,"Terminating or recurring? · medium",5,5,,,fr-recurring fr-terminating,
+90,"Add mixed numbers · medium",6,6,,,fr-add fr-diff-denom fr-mixed simplest-form,
+91,"Mixed numbers + / − · medium",6,6,,,fr-add fr-mixed fr-same-denom simplest-form,
+92,"Mixed numbers + / − · medium",6,6,,,fr-mixed fr-same-denom fr-sub simplest-form,
+93,"Mixed numbers + / − · medium",6,6,,,fr-mixed simplest-form,fr-add fr-diff-denom
+94,"Mixed numbers + / − · medium",6,6,,,fr-diff-denom fr-mixed fr-sub simplest-form,
+95,"Mixed numbers + / − · medium",6,6,,,fr-mixed fr-sub simplest-form,
+96,"Mixed numbers + / − · medium",6,6,,,fr-diff-denom fr-mixed fr-sub simplest-form,
+97,"Divide fractions · medium",6,6,,,fr-div simplest-form,
+98,"Divide fractions · medium",6,6,,,fr-div,
+99,"Divide fractions · medium",6,6,,,fr-div fr-mixed simplest-form,
+100,"Divide fractions · medium",6,6,,,fr-div simplest-form,
+101,"Divide fractions · medium",6,6,,,fr-div,
+102,"Divide fractions · medium",6,6,,,fr-div fr-mixed simplest-form,
+103,"Word problems · medium",6,6,,,fr-mul fr-word simplest-form,
+104,"Word problems · medium",6,6,,,fr-mul fr-word simplest-form,
+105,"Word problems · medium",6,6,,,fr-div fr-word,
+106,"Word problems · medium",6,6,,,fr-of-amount fr-word,
+107,"Word problems · medium",6,6,,,fr-remaining fr-word,
+108,"Word problems · medium",6,6,,,fr-mixed fr-mul fr-word simplest-form,
+109,"Fractions in algebra · medium",6,6,,,fr-algebra,
+110,"Fractions in algebra · medium",6,6,,,fr-algebra,
+111,"Fractions in algebra · medium",6,6,,,fr-algebra,
+112,"Fractions in algebra · medium",6,6,,,fr-algebra fr-equivalent,
+113,"Fractions in algebra · medium",6,6,,,fr-algebra fr-equivalent,
+114,"Brackets & BIDMAS · hard",7,7,,,fr-add fr-brackets fr-mul simplest-form,
+115,"Brackets & BIDMAS · hard",7,7,,,fr-add fr-brackets fr-mul simplest-form,
+116,"Brackets & BIDMAS · hard",7,7,,,fr-brackets fr-div fr-sub simplest-form,
+117,"Brackets & BIDMAS · hard",7,7,,,fr-add fr-brackets fr-mul simplest-form,
+118,"Brackets & BIDMAS · hard",7,7,,,fr-brackets fr-div fr-sub simplest-form,
+119,"Reverse problems · hard",7,7,,,fr-reverse,fr-remaining
+120,"Reverse problems · hard",7,7,,,fr-reverse,
+121,"Reverse problems · hard",7,7,,,fr-of-amount fr-reverse,
+122,"Reverse problems · hard",7,7,,,fr-remaining fr-reverse,
+123,"Reverse problems · hard",7,7,,,fr-remaining fr-reverse,
+124,"Reverse problems · hard",7,7,,,fr-add fr-reverse,
+125,"Recurring decimals → fractions · hard",7,7,,,fr-recurring simplest-form,
+126,"Recurring decimals → fractions · hard",7,7,,,fr-recurring simplest-form,
+127,"Recurring decimals → fractions · hard",7,7,,,fr-recurring simplest-form,

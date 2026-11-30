@@ -12,7 +12,7 @@ Progress is stored in each browser (localStorage). Students can tap *Share my pr
 - **Question** = one entry in a game's list (“Question 17/126”). Each question has its own URL (`/chance/#17`), is cleared once, and generates fresh numbers every time you play it. Never call a question a “level”.
 - **Level** = how hard it is for the student: Easy / Medium / Hard (difficulty 1–10 in the tags; the profile shows the level a student has reached for each knowledge point).
 - Question names are written “skill · easy|medium|hard”; the profile groups questions with the same skill. In the code a game's list of questions is still called `levels` (and `lv` is the question number): internal names stay so saved progress and links keep working.
-- Every GCSE game needs **at least 100 questions**. Done so far: Break Bracket, Balance Scale, Ball Factory, Power Balance, Chance Lab. A template that can ask several kinds of question is split so each kind is its own question (see `ENT` in `src/chance.js`).
+- Every GCSE game needs **at least 100 questions**. Done so far: Break Bracket, Balance Scale, Ball Factory, Power Balance, Chance Lab (126), Fraction Factory (127), Percent Shop (130), Factorise It! (105), Transform Quest (111). Not part of the rollout: Angle Hunter, Line Hunter, Quadratic Factoriser. A template that can ask several kinds of question is split so each kind is its own question (see `ENT` in `src/chance.js`, `makeEntries` in `src/quiz.js`).
 
 ## Rebuild
 `index.html` is generated from `src/` (JS modules + `style.css`):

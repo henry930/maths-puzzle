@@ -63,11 +63,11 @@ n-frac-order ~ Order and compare fractions ~ F
 n-frac-mixed ~ Convert between mixed numbers and improper fractions ~ F ~ fraction:^Mixed
 # N-frac-addsub ~ Adding and subtracting fractions
 n-frac-add-same ~ Add and subtract fractions with the same denominator ~ F ~ fraction:^Add · same
-n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Add & subtract
+n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Subtract · different
 n-frac-mixed-addsub ~ Add and subtract mixed numbers ~ F
 # N-frac-muldiv ~ Multiplying and dividing fractions
 n-frac-mul ~ Multiply fractions ~ F ~ fraction:^Multiply fractions
-n-frac-div ~ Divide fractions ~ F ~ fraction:^Multiply & divide
+n-frac-div ~ Divide fractions ~ F ~ fraction:^Divide fractions
 n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F
 # N-frac-of ~ Fractions of amounts and worded fraction problems
 n-frac-of ~ Find a fraction of an amount ~ F ~ fraction:^Fraction of an amount
@@ -76,8 +76,8 @@ n-frac-reverse ~ Find the whole from a fraction of it ~ F ~ fraction:^Reverse
 n-frac-problems ~ Solve worded fraction problems ~ F
 # N-frd ~ Fractions, decimals and recurring decimals
 n-frac-dec ~ Convert between fractions and decimals ~ F ~ percent:^Convert
-n-dec-recurring ~ Terminating and recurring decimals ~ F
-n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H
+n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating
+n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H ~ fraction:^Recurring decimals
 # N-pct-basic ~ Percentages of amounts
 n-pct-meaning ~ Percentages as parts of 100 (grids and diagrams) ~ F ~ percent:^Percent of a grid
 n-pct-easy ~ Find 10%, 25%, 50% and 1% of an amount ~ F ~ percent:^10%
