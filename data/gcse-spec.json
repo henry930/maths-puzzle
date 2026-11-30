@@ -3557,7 +3557,14 @@
        "id": "g-vocab",
        "name": "Vocabulary of points, lines, angles and shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Geometry words"
+         ]
+        }
+       ]
       },
       {
        "id": "g-measure-angle",
@@ -3618,9 +3625,10 @@
        ]
       }
      ],
-     "covered": 4,
+     "covered": 5,
      "total": 6,
      "games": [
+      "shapes",
       "angles"
      ],
      "status": "partial"
@@ -3817,31 +3825,62 @@
        "id": "g-shape-names",
        "name": "Name and describe polygons",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Shapes, symmetry and angles"
+         ]
+        }
+       ]
       },
       {
        "id": "g-tri-types",
        "name": "Properties of triangles",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Shapes, symmetry and angles"
+         ]
+        }
+       ]
       },
       {
        "id": "g-quad-types",
        "name": "Properties of quadrilaterals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Shapes, symmetry and angles",
+          "Rhombus and kite with Pythagoras"
+         ]
+        }
+       ]
       },
       {
        "id": "g-symmetry",
        "name": "Line and rotational symmetry",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Shapes, symmetry and angles"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "shapes"
+     ],
+     "status": "full"
     },
     {
      "id": "G-3d",
@@ -3851,25 +3890,48 @@
        "id": "g-3d-names",
        "name": "Names and properties of 3D shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "3D shapes, nets and plans"
+         ]
+        }
+       ]
       },
       {
        "id": "g-plans",
        "name": "Plans and elevations",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "3D shapes, nets and plans"
+         ]
+        }
+       ]
       },
       {
        "id": "g-nets",
        "name": "Nets of 3D shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "3D shapes, nets and plans"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "shapes"
+     ],
+     "status": "full"
     },
     {
      "id": "G-congr",
@@ -3879,31 +3941,61 @@
        "id": "g-congruent",
        "name": "Congruent shapes and congruent triangles",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Congruence"
+         ]
+        }
+       ]
       },
       {
        "id": "g-congruent-proof",
        "name": "Prove triangles are congruent",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Congruence"
+         ]
+        }
+       ]
       },
       {
        "id": "g-similar",
        "name": "Similar shapes and similar triangles",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Similar shapes"
+         ]
+        }
+       ]
       },
       {
        "id": "g-similar-ratio",
        "name": "Area and volume of similar shapes",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Similar shapes"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "shapes"
+     ],
+     "status": "full"
     },
     {
      "id": "G-constr",
@@ -3931,19 +4023,35 @@
        "id": "g-loci",
        "name": "Loci",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Loci"
+         ]
+        }
+       ]
       },
       {
        "id": "g-scale-draw",
        "name": "Scale drawings",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Scale drawings"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "shapes"
+     ],
+     "status": "partial"
     },
     {
      "id": "G-area",
@@ -4299,15 +4407,23 @@
        "id": "g-trans-enlarge-frac",
        "name": "Enlarge by a fractional or negative scale factor",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Fractional and negative enlargements"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "transform"
+      "transform",
+      "shapes"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "G-trans-c",
@@ -4350,25 +4466,48 @@
        "id": "g-vec-column",
        "name": "Column vectors",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Vectors"
+         ]
+        }
+       ]
       },
       {
        "id": "g-vec-arith",
        "name": "Add, subtract and multiply vectors by a number",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Vectors"
+         ]
+        }
+       ]
       },
       {
        "id": "g-vec-geom",
        "name": "Vector geometry and proofs",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Vectors"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "shapes"
+     ],
+     "status": "full"
     },
     {
      "id": "G-pyth",
@@ -4378,25 +4517,51 @@
        "id": "g-pyth-hyp",
        "name": "Pythagoras: find the hypotenuse",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Pythagoras: the hypotenuse",
+          "Pythagorean triples"
+         ]
+        }
+       ]
       },
       {
        "id": "g-pyth-side",
        "name": "Pythagoras: find a shorter side",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Pythagoras: a shorter side",
+          "Pythagoras and area"
+         ]
+        }
+       ]
       },
       {
        "id": "g-pyth-problems",
        "name": "Pythagoras in context and on coordinates",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Pythagoras: problems and coordinates",
+          "Rhombus and kite with Pythagoras"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "shapes"
+     ],
+     "status": "full"
     },
     {
      "id": "G-trig",
@@ -4674,7 +4839,14 @@
        "id": "g-circ-tangent",
        "name": "Tangents and radii",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Circle theorems"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circ-alt",
@@ -4686,7 +4858,14 @@
        "id": "g-circ-chord",
        "name": "Chords and perpendicular bisectors",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "shapes",
+         "skills": [
+          "Circle theorems"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circ-proof",
@@ -4695,10 +4874,11 @@
        "games": []
       }
      ],
-     "covered": 4,
+     "covered": 6,
      "total": 8,
      "games": [
-      "angles"
+      "angles",
+      "shapes"
      ],
      "status": "partial"
     }

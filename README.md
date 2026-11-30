@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, 100+ separate questions 
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills) · Sequence Sprint (GCSE sequences and nth term) · Algebra Arena (GCSE algebra skills) · Equation Engine (equations, functions and graphs).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills) · Sequence Sprint (GCSE sequences and nth term) · Algebra Arena (GCSE algebra skills) · Equation Engine (equations, functions and graphs) · Shape Sleuth (Pythagoras, shapes, similarity, vectors, circle theorems).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -82,3 +82,7 @@ Every generated question can carry tags, so later we can match questions to what
 ## Equation Engine (simultaneous and quadratic equations, functions, graphs)
 - Source: `src/solving.js` (102 entries, easy/medium/hard). Simultaneous equations, quadratics by factorising, formula and completing the square, quadratic graphs, function notation, composite and inverse functions, lines (midpoint, length, gradient), real-life graphs, circle equations, transforming graphs.
 - `node tools/test-solving.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `solving`.
+
+## Shape Sleuth (Pythagoras, shapes, 3D, similarity, vectors, circle theorems)
+- Source: `src/shapes.js` (100 entries, easy/medium/hard). Pythagoras (hypotenuse, shorter side, coordinates, triples, rhombus and isosceles problems), properties and symmetry of shapes, 3D solids and nets, congruence, similar shapes (length, area and volume scale factors), vectors, circle theorems, fractional and negative enlargements, loci, scale drawings.
+- `node tools/test-shapes.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `shapes`. Constructions with ruler and compasses are not covered (they need drawing tools).
