@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, ~12–20 levels each, pl
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, released one knowledge point at a time).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -39,7 +39,7 @@ Every generated question can carry tags, so later we can match questions to what
 
 ## Trig Trail (GCSE trigonometry)
 - Question bank: `data/trig-questions.json` (174 questions, 9 knowledge points). Build with `node tools/build-trig-bank.js`, check every answer independently with `python3 -I tools/verify_trig_bank.py data/trig-questions.json`.
-- Only knowledge points listed in `RELEASED` in `tools/make-trig-src.js` are in the game; run `node tools/make-trig-src.js` to regenerate `src/trigdata.js` (do not edit by hand). Released so far: `g-trig-ratio` (52 levels).
+- Only knowledge points listed in `RELEASED` in `tools/make-trig-src.js` are in the game; run `node tools/make-trig-src.js` to regenerate `src/trigdata.js` (do not edit by hand). All 9 knowledge points are released (174 questions); 65 numeric questions also give fresh numbers on "Try another" (solvers in `src/trig.js`, checked by a coordinate-based second method in `tools/test-trig.js`).
 - `node tools/test-trig.js` re-derives answers for every level and 11,200 replay variants.
 - Intro clips: `audio/trig/<n>.mp3` (Kokoro af_heart).
 

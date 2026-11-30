@@ -84,13 +84,90 @@ for (let lv = 1; lv <= TRIGQ.length; lv++) {
     } else checkBearingPrompt(v.prompt, v.ans, lv, 'variant');
   }
 }
+/* 2b. every other numeric question (angles, elevation, sine/cosine rule, area, 3D): canonical AND random variants are re-derived by a
+   DIFFERENT method: the triangle is rebuilt from coordinates and the unknown values are found by numeric least squares (angles from dot
+   products, areas from cross products), never from sin/cos formulas. */
+const dist = (P, Q) => Math.hypot(...P.map((v, i) => v - Q[i]));
+const angAt = (V, P, Q) => { const v1 = P.map((x, i) => x - V[i]), v2 = Q.map((x, i) => x - V[i]); const d = v1.reduce((s, x, i) => s + x * v2[i], 0) / (Math.hypot(...v1) * Math.hypot(...v2)); return Math.acos(Math.max(-1, Math.min(1, d))) * 180 / Math.PI; };
+function geom(u) { const [c, x, y] = u, A = [0, 0], B = [c, 0], C = [x, y];
+  return { a: dist(B, C), b: dist(A, C), c: c, A: angAt(A, B, C), B: angAt(B, A, C), C: angAt(C, A, B), area: Math.abs(c * y) / 2 }; }
+function solve3(M, r) {                                   /* 3x3 Gaussian elimination */
+  const a = M.map((row, i) => [...row, r[i]]);
+  for (let i = 0; i < 3; i++) { let p = i; for (let j = i + 1; j < 3; j++) if (Math.abs(a[j][i]) > Math.abs(a[p][i])) p = j; [a[i], a[p]] = [a[p], a[i]];
+    if (Math.abs(a[i][i]) < 1e-14) return null; for (let j = i + 1; j < 3; j++) { const f = a[j][i] / a[i][i]; for (let k = i; k < 4; k++) a[j][k] -= f * a[i][k]; } }
+  const x = [0, 0, 0]; for (let i = 2; i >= 0; i--) { x[i] = (a[i][3] - [0, 1, 2].slice(i + 1).reduce((s, k) => s + a[i][k] * x[k], 0)) / a[i][i]; } return x; }
+function triByVectors(given) {                            /* all triangles (3 unknowns: base c and apex x,y) matching the given values */
+  const keys = Object.keys(given), res = u => { const g = geom(u); return keys.map(k => g[k] - given[k]); }, sols = [];
+  for (let st = 0; st < 60 && sols.length < 3; st++) {
+    let u = [3 + Math.random() * 17, -5 + Math.random() * 20, 1 + Math.random() * 15], lam = 1e-3, ok = false;
+    for (let it = 0; it < 300; it++) {
+      const r = res(u), e = Math.max(...r.map(Math.abs)); if (e < 1e-9) { ok = true; break; }
+      const J = u.map((_, j) => { const v = [...u]; v[j] += 1e-6; return res(v).map((x, i) => (x - r[i]) / 1e-6); });   /* J[j][i] */
+      const M = [0, 1, 2].map(a => [0, 1, 2].map(b => J[a].reduce((s, x, i) => s + x * J[b][i], 0) + (a === b ? lam : 0))), g = [0, 1, 2].map(a => -J[a].reduce((s, x, i) => s + x * r[i], 0));
+      const d = solve3(M, g); if (!d) break; const nu = u.map((x, i) => x + d[i]); if (!(nu[2] > 0.05) || !(nu[0] > 0.05) || !nu.every(isFinite)) { lam *= 10; if (lam > 1e8) break; continue; }
+      const ne = Math.max(...res(nu).map(Math.abs)); if (ne < e) { u = nu; lam = Math.max(1e-9, lam / 3); } else lam *= 4;
+    }
+    if (ok && u[2] > 0 && u[0] > 0 && !sols.some(s => Math.abs(s[0] - u[0]) < 1e-5 && Math.abs(s[1] - u[1]) < 1e-5 && Math.abs(s[2] - u[2]) < 1e-5)) sols.push(u);
+  }
+  return sols.map(geom);
+}
+const numTok = t => (t.match(/(?<![\d.])\d+(?:\.\d+)?(?![\d]|\.\d)/g) || []);
+function newVals(q, prompt) {                              /* read the new numbers back out of the prompt text shown to the student */
+  const o = numTok(q.prompt), n = numTok(prompt), out = {};
+  if (o.length !== n.length) return null;
+  for (const k of Object.keys(q.vals)) { const i = o.indexOf(String(q.vals[k])); out[k] = +n[i]; }
+  return out;
+}
+function solid3d(q, nv, ask) {
+  const sd = q.solid;
+  if (sd.type === 'cuboid') { const P = [nv.l, nv.w, nv.h], Bd = [nv.l, nv.w, 0], O = [0, 0, 0]; return ask === 'space-diagonal' ? dist(O, P) : angAt(O, Bd, P); }
+  const s = nv.s, apex = [s / 2, s / 2, nv.h], cen = [s / 2, s / 2, 0], O = [0, 0, 0]; return ask === 'edge' ? dist(O, apex) : angAt(O, cen, apex);
+}
+const CONSTS = new Set(['1', '2', '90', '180', '360', '0.5']);
+let vtChecked = 0, vtVariants = 0;
+function checkVt(q, prompt, ans, lv, tag, expl, fig) {
+  const nv = newVals(q, prompt); if (!nv) return fail(`${tag} ${q.id}: numbers cannot be read back from the prompt`);
+  const dp = +((/(\d+) decimal place/.exec(prompt) || [])[1] || 1), rd = x => Math.floor(x * Math.pow(10, dp) + 0.5) / Math.pow(10, dp);
+  let want = null, tri = null;
+  if (q.vt === 'eq') want = nv.ang;
+  else if (q.vt === '3d') want = solid3d(q, nv, q.ask);
+  else {
+    const given = Object.assign({}, nv); if (q.vt === 'rt') given.C = 90;
+    const sols = triByVectors(given); if (!sols.length) return fail(`${tag} ${q.id}: no triangle fits ${JSON.stringify(given)} (${prompt})`);
+    const key = q.ask, vals = sols.map(g => rd(g[key] + (q.extra || 0)));
+    if (!vals.includes(ans)) return fail(`${tag} ${q.id}: ${prompt} → game says ${ans}, independent solver says ${vals.join(' or ')}`);
+    tri = sols[vals.indexOf(ans)];
+    if (tieClose2(tri[key] + (q.extra || 0), dp)) fail(`${tag} ${q.id}: answer on a rounding boundary`);
+  }
+  if (want != null) { if (Math.abs(rd(want) - ans) > 1e-9) return fail(`${tag} ${q.id}: ${prompt} → game says ${ans}, independent solver says ${rd(want)}`); }
+  vtChecked++;
+  if (tag === 'variant') {
+    const allowed = new Set([...CONSTS, ...Object.values(nv).map(String), ...(q.extra ? [String(q.extra)] : [])]);
+    expl.forEach(l => numTok(l).forEach(t => { if (!allowed.has(t)) fail(`variant ${q.id}: explanation mentions ${t} which is not in the question: ${l}`); }));
+    if (fig && fig.show) for (const k in fig.show) if (typeof fig.show[k] === 'number' && nv[k] != null && fig.show[k] !== nv[k]) fail(`variant ${q.id}: figure shows ${k}=${fig.show[k]} but the question says ${nv[k]}`);
+    if (fig && fig.tri && tri) for (const k of ['a', 'b', 'c', 'A', 'B', 'C']) if (Math.abs(fig.tri[k] - tri[k]) > 0.02) fail(`variant ${q.id}: figure triangle ${k}=${fig.tri[k]} but the triangle really has ${tri[k].toFixed(3)}`);
+    if (fig && (fig.type === 'cuboid' || fig.type === 'pyramid')) for (const k of ['l', 'w', 'h', 's']) if (nv[k] != null && fig[k] !== nv[k]) fail(`variant ${q.id}: solid ${k} differs from the question`);
+    if (fig) { const sv = T.figSvg(fig); if (!/<svg/.test(sv) || /NaN|undefined|Infinity/.test(sv)) fail(`variant ${q.id}: bad svg`); }
+    if (prompt === q.prompt) fail(`variant ${q.id}: identical prompt`);
+  }
+}
+const tieClose2 = (x, dp) => { const t = x * Math.pow(10, dp), f = t - Math.floor(t); return Math.abs(f - .5) < .04; };
+let vtQs = 0;
+for (const q of TRIGQ) {
+  if (!q.vt) continue; vtQs++;
+  checkVt(q, q.prompt, q.answer.value, 0, 'canonical', q.vexplain, q.figure);
+  for (let i = 0; i < 25; i++) { const v = T.variantOf(q); if (!v) { fail(`${q.id}: no variant produced`); break; } vtVariants++; checkVt(q, v.prompt, v.ans, 0, 'variant', v.explain, v.figure); }
+}
+console.log(`  fresh-number questions: ${vtQs} · independent re-derivations: ${vtChecked} (variants: ${vtVariants})`);
+
 /* 3. a replay really goes through build(): second call of a replayable level differs from the checked question */
 {
   const lv = TRIGQ.findIndex(q => q.variant && q.variant.t === 'side') + 1, a = T.QT['L' + lv](), b = T.QT['L' + lv]();
   if (a.q === b.q && a.ans === b.ans) fail('replay produced the identical question twice');
 }
 /* 4. the picture function draws something sensible for every figure */
-for (const q of TRIGQ) if (q.figure) { const s = T.figSvg(q.figure); if (!/<svg/.test(s) || /NaN|undefined/.test(s)) fail(`${q.id}: bad svg`); }
+for (const q of TRIGQ) if (q.figure) { const s = T.figSvg(q.figure); if (!/<svg/.test(s) || /NaN|undefined|Infinity/.test(s)) fail(`${q.id}: bad svg`); }
+for (const q of TRIGQ) { if (q.kind === 'choice' && q.options.some(o => !o || /undefined|NaN/.test(o))) fail(`${q.id}: bad option`); }
 
 console.log(`levels: ${G.levels.length} · canonical questions built: ${n} · random variants checked: ${variants} · problems: ${bad}`);
 process.exit(bad ? 1 : 0);

@@ -615,3 +615,11 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .ch.padopen.cc{padding-bottom:300px}
 .padsheet .ch-in.cxs{margin:0 4px 5px;min-height:48px;background:#fff;border:2px solid #d8d3f5;border-radius:10px}.padsheet .ch-in.cxs .cx-b{font-size:28px}
 .padsheet .npad.cc .key{padding:6px 0;font-size:19px}.padsheet .npad.cc .key.fn{font-size:15px}
+
+/* Trig Trail: scenes, solids, graphs */
+.tg-gr{stroke:#8d6e63;stroke-width:4;stroke-linecap:round}.tg-dash{stroke:#868e96;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.tg-em{font-size:20px}.tg-cap{font-size:12px;font-weight:800;fill:#7048e8}
+.tg-ed{stroke:#364fc7;stroke-width:3;stroke-linecap:round}.tg-hid{stroke:#868e96;stroke-width:2;stroke-dasharray:5 4}
+.tg-dg{stroke:#e8590c;stroke-width:3.5;stroke-linecap:round}.an-poly.tg-top{fill:#e7f5ff}.an-poly.tg-side{fill:#d0ebff}
+.tg-ax{stroke:#495057;stroke-width:1.6}.tg-tk{font-size:11px;font-weight:700;fill:#495057}.tg-cv{fill:none;stroke:#364fc7;stroke-width:3;stroke-linejoin:round}
+.tg-pt{fill:#e8590c;stroke:#fff;stroke-width:2}
