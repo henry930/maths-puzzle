@@ -141,7 +141,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
 - Power Balance: 45/63 skills mapped to a knowledge point
-- Log Lab: 19/25 skills mapped to a knowledge point
+- Log Lab: 103/109 skills mapped to a knowledge point
 - Quick Sums: 85/105 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
 - Measure Master: 29/32 skills mapped to a knowledge point
