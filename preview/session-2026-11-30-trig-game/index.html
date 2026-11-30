@@ -626,6 +626,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tg-ax{stroke:#495057;stroke-width:1.6}.tg-tk{font-size:11px;font-weight:700;fill:#495057}.tg-cv{fill:none;stroke:#364fc7;stroke-width:3;stroke-linejoin:round}
 .tg-pt{fill:#e8590c;stroke:#fff;stroke-width:2}
 .tg-hint{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#5f3dc4;text-align:left}
+
+@media(max-height:720px){.padsheet .npad.cc{gap:4px}.padsheet .npad.cc .key{padding:0;height:31px;font-size:17px;border-radius:8px}.padsheet .npad.cc .key.fn{font-size:14px}.padsheet .ch-in.cxs{min-height:38px;margin-bottom:3px}.padsheet .ch-in.cxs .cx-b{font-size:24px}.padsheet .ch-in.cxs .cx-h{display:none}.padbar{padding-top:4px;padding-bottom:2px}}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Levels ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
@@ -1391,7 +1393,11 @@ function mountQuiz(root,ctx,o){
      <div class="toolrow">${answered?`<button class="btn" id="nx">${o.single?(ok?'Next ▶':'Try another ▶'):qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
     if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>'+(isCalc()?'🧮 Calculator · type a sum, press =':'Type your answer')+'</span><button class="padx" id="padx">✕ Close</button></div>';}if(pop&&isCalc()){const mr=el('div','ch-in cx cxs',calcLine(false));pd.appendChild(mr);}   /* the calculator line also sits just above the keys, so it is never hidden */
       pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot,calc:isCalc()}));if(pop)$('#padx').onclick=()=>{padOpen=false;scrolled=false;draw(msg,ok);};
-      if(pop&&isCalc()&&!scrolled){scrolled=true;const v=root.querySelector('.ch-vis');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});}}
+      if(pop&&isCalc()&&!scrolled){scrolled=true;const v=root.querySelector('.ch-vis');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});
+        /* short phones: the keypad sheet is tall, so make room for it and keep the question text above it (the figure may scroll off the top) */
+        const ch=root.querySelector('.ch'),sh=root.querySelector('.padsheet'),qe=root.querySelector('.ch-q');
+        if(ch&&sh&&qe){ch.style.paddingBottom=(sh.offsetHeight+12)+'px';const over=qe.getBoundingClientRect().bottom-(innerHeight-sh.offsetHeight-8);   /* offsetHeight, not the rect: the sheet is still sliding up */
+          if(over>0)window.scrollBy(0,over);}}}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
     if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
