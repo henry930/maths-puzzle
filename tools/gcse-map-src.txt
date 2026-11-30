@@ -161,9 +161,9 @@ a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equ
 a-eq-trial ~ Solve equations by trial and improvement ~ F ~ gaps:^Trial and improvement
 a-iterate ~ Iteration to find approximate solutions ~ H ~ gaps:^Iteration
 # A-sim ~ Simultaneous equations
-a-sim-graph ~ Solve simultaneous equations from graphs ~ F ~ gaps:^Simultaneous equations from graphs
-a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations
-a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H ~ gaps:^Linear and quadratic
+a-sim-graph ~ Solve simultaneous equations from graphs ~ F ~ gaps:^Simultaneous equations from graphs;simult:^Solving from graphs
+a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations;simult:^(Elimination|Substitution|Forming from words|Finding unknown|Symmetric|Checking solutions)
+a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H ~ gaps:^Linear and quadratic;simult:^Linear and quadratic
 # A-quadeq ~ Solving quadratic equations
 a-quad-factorise ~ Solve quadratic equations by factorising ~ F ~ solving:^Solving quadratics by factorising;quadratics:^Solving by factorising
 a-quad-square ~ Solve quadratic equations by completing the square ~ H ~ solving:^Completing the square;quadratics:^Completing the square

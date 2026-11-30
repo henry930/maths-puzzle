@@ -83,6 +83,8 @@ A.algebra={bg:'linear-gradient(160deg,#d0ebff,#1971c2)',ink:'#0b3d6e',svg:S(
  T(60,70,'3x',34,'#fff')+T(110,70,'+',30,'#0b3d6e')+T(150,70,'2',34,'#fff')+T(100,122,'x &lt; 5',26,'#0b3d6e'))};
 A.quadratics={bg:'linear-gradient(160deg,#e5dbff,#5f3dc4)',ink:'#2b1a6b',svg:S(
  T(100,60,'y = x² − 4',24,'#fff')+T(100,110,'x = ±2',28,'#2b1a6b'))};
+A.simult={bg:'linear-gradient(160deg,#c5f6fa,#0b7285)',ink:'#053b46',svg:S(
+ T(100,60,'x + y = 7',24,'#fff')+T(100,110,'x − y = 1',24,'#fff')+T(100,160,'(4, 3)',28,'#053b46'))};
 A.solving={bg:'linear-gradient(160deg,#ffdeeb,#c2255c)',ink:'#6b0f2f',svg:S(
  T(55,66,'x² = 9',26,'#fff')+T(145,66,'f(x)',26,'#6b0f2f')+T(100,118,'x = ±3',28,'#fff'))};
 A.shapes={bg:'linear-gradient(160deg,#d3f9d8,#2b8a3e)',ink:'#0b4a1c',svg:S(
