@@ -390,32 +390,32 @@ p-conditional ~ Conditional probability ~ H
 # S-data ~ Types of data and collecting it
 s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F
 s-collect ~ Data collection methods and questionnaires ~ F
-s-tally ~ Tally charts and frequency tables ~ F
+s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts
 # S-sample ~ Sampling
-s-sampling ~ Sampling methods and bias ~ F
-s-stratified ~ Stratified sampling ~ H
-s-capture ~ Capture–recapture estimates ~ H
+s-sampling ~ Sampling methods and bias ~ F ~ stats:^Sampling
+s-stratified ~ Stratified sampling ~ H ~ stats:^Sampling
+s-capture ~ Capture–recapture estimates ~ H ~ stats:^Sampling
 # S-charts ~ Pictograms, bar charts, pie charts and misleading graphs
-s-pictogram ~ Pictograms ~ F
-s-bar ~ Bar charts, dual and composite bar charts ~ F
-s-pie ~ Pie charts ~ F
+s-pictogram ~ Pictograms ~ F ~ stats:^Pictograms
+s-bar ~ Bar charts, dual and composite bar charts ~ F ~ stats:^Bar charts
+s-pie ~ Pie charts ~ F ~ stats:^Pie charts
 s-misleading ~ Spot misleading graphs and statistics ~ F
 # S-line ~ Line graphs, time series and stem-and-leaf diagrams
-s-line ~ Line graphs and time series ~ F
-s-stem ~ Stem-and-leaf diagrams ~ F
+s-line ~ Line graphs and time series ~ F ~ stats:^Line graphs
+s-stem ~ Stem-and-leaf diagrams ~ F ~ stats:^Stem-and-leaf
 # S-scatter ~ Scatter graphs and lines of best fit
-s-scatter ~ Scatter graphs and correlation ~ F
-s-lobf ~ Lines of best fit ~ F
+s-scatter ~ Scatter graphs and correlation ~ F ~ stats:^Scatter graphs
+s-lobf ~ Lines of best fit ~ F ~ stats:^Scatter graphs
 # S-avg ~ Averages and spread
-s-mean ~ Mean, median, mode and range of a list ~ F
-s-freq-table ~ Averages from a frequency table ~ F
-s-grouped ~ Estimate the mean from a grouped frequency table ~ F
-s-compare ~ Compare two distributions using averages and spread ~ F
+s-mean ~ Mean, median, mode and range of a list ~ F ~ stats:^Mean, median, mode and range
+s-freq-table ~ Averages from a frequency table ~ F ~ stats:^Frequency tables
+s-grouped ~ Estimate the mean from a grouped frequency table ~ F ~ stats:^Grouped frequency
+s-compare ~ Compare two distributions using averages and spread ~ F ~ stats:^Comparing distributions
 # S-hist ~ Frequency polygons and histograms
-s-freq-poly ~ Frequency polygons ~ F
-s-hist-equal ~ Histograms with equal class widths ~ F
-s-hist-unequal ~ Histograms with unequal class widths ~ H
+s-freq-poly ~ Frequency polygons ~ F ~ stats:^Frequency polygons
+s-hist-equal ~ Histograms with equal class widths ~ F ~ stats:^Histograms
+s-hist-unequal ~ Histograms with unequal class widths ~ H ~ stats:^Histograms
 # S-cf ~ Cumulative frequency, quartiles and box plots
-s-cf ~ Cumulative frequency graphs ~ H
-s-quartiles ~ Quartiles and the interquartile range ~ H
-s-box ~ Box plots ~ H
+s-cf ~ Cumulative frequency graphs ~ H ~ stats:^Cumulative frequency
+s-quartiles ~ Quartiles and the interquartile range ~ H ~ stats:^Quartiles and IQR
+s-box ~ Box plots ~ H ~ stats:^Box plots

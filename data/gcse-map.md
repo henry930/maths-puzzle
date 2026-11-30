@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **95 covered** by a game, **215 gaps**.
+310 knowledge points in 82 topics. **116 covered** by a game, **194 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **12 fully covered**, **20 partly covered** (a game exists but more can be added), **50 with no game yet**.
+82 game-sized topics: **18 fully covered**, **22 partly covered** (a game exists but more can be added), **42 with no game yet**.
 
 ## Topics and games
 
@@ -115,14 +115,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ⬜ | Types of data and collecting it | 0/3 | — |
-| ⬜ | Sampling | 0/3 | — |
-| ⬜ | Pictograms, bar charts, pie charts and misleading graphs | 0/4 | — |
-| ⬜ | Line graphs, time series and stem-and-leaf diagrams | 0/2 | — |
-| ⬜ | Scatter graphs and lines of best fit | 0/2 | — |
-| ⬜ | Averages and spread | 0/4 | — |
-| ⬜ | Frequency polygons and histograms | 0/3 | — |
-| ⬜ | Cumulative frequency, quartiles and box plots | 0/3 | — |
+| 🟡 | Types of data and collecting it | 1/3 | Data Detective |
+| ✅ | Sampling | 3/3 | Data Detective |
+| 🟡 | Pictograms, bar charts, pie charts and misleading graphs | 3/4 | Data Detective |
+| ✅ | Line graphs, time series and stem-and-leaf diagrams | 2/2 | Data Detective |
+| ✅ | Scatter graphs and lines of best fit | 2/2 | Data Detective |
+| ✅ | Averages and spread | 4/4 | Data Detective |
+| ✅ | Frequency polygons and histograms | 3/3 | Data Detective |
+| ✅ | Cumulative frequency, quartiles and box plots | 3/3 | Data Detective |
 
 
 ## Games
@@ -141,6 +141,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
+- Data Detective: 17/20 skills mapped to a knowledge point
 
 ## Number
 
@@ -662,53 +663,53 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Statistics
 
-### Types of data and collecting it (0/3 covered)
+### Types of data and collecting it (1/3 covered)
 
 - ⬜ Types of data (qualitative, quantitative, discrete, continuous)
 - ⬜ Data collection methods and questionnaires
-- ⬜ Tally charts and frequency tables
+- ✅ Tally charts and frequency tables — Data Detective
 
-### Sampling (0/3 covered)
+### Sampling (3/3 covered)
 
-- ⬜ Sampling methods and bias
-- ⬜ Stratified sampling (H)
-- ⬜ Capture–recapture estimates (H)
+- ✅ Sampling methods and bias — Data Detective
+- ✅ Stratified sampling (H) — Data Detective
+- ✅ Capture–recapture estimates (H) — Data Detective
 
-### Pictograms, bar charts, pie charts and misleading graphs (0/4 covered)
+### Pictograms, bar charts, pie charts and misleading graphs (3/4 covered)
 
-- ⬜ Pictograms
-- ⬜ Bar charts, dual and composite bar charts
-- ⬜ Pie charts
+- ✅ Pictograms — Data Detective
+- ✅ Bar charts, dual and composite bar charts — Data Detective
+- ✅ Pie charts — Data Detective
 - ⬜ Spot misleading graphs and statistics
 
-### Line graphs, time series and stem-and-leaf diagrams (0/2 covered)
+### Line graphs, time series and stem-and-leaf diagrams (2/2 covered)
 
-- ⬜ Line graphs and time series
-- ⬜ Stem-and-leaf diagrams
+- ✅ Line graphs and time series — Data Detective
+- ✅ Stem-and-leaf diagrams — Data Detective
 
-### Scatter graphs and lines of best fit (0/2 covered)
+### Scatter graphs and lines of best fit (2/2 covered)
 
-- ⬜ Scatter graphs and correlation
-- ⬜ Lines of best fit
+- ✅ Scatter graphs and correlation — Data Detective
+- ✅ Lines of best fit — Data Detective
 
-### Averages and spread (0/4 covered)
+### Averages and spread (4/4 covered)
 
-- ⬜ Mean, median, mode and range of a list
-- ⬜ Averages from a frequency table
-- ⬜ Estimate the mean from a grouped frequency table
-- ⬜ Compare two distributions using averages and spread
+- ✅ Mean, median, mode and range of a list — Data Detective
+- ✅ Averages from a frequency table — Data Detective
+- ✅ Estimate the mean from a grouped frequency table — Data Detective
+- ✅ Compare two distributions using averages and spread — Data Detective
 
-### Frequency polygons and histograms (0/3 covered)
+### Frequency polygons and histograms (3/3 covered)
 
-- ⬜ Frequency polygons
-- ⬜ Histograms with equal class widths
-- ⬜ Histograms with unequal class widths (H)
+- ✅ Frequency polygons — Data Detective
+- ✅ Histograms with equal class widths — Data Detective
+- ✅ Histograms with unequal class widths (H) — Data Detective
 
-### Cumulative frequency, quartiles and box plots (0/3 covered)
+### Cumulative frequency, quartiles and box plots (3/3 covered)
 
-- ⬜ Cumulative frequency graphs (H)
-- ⬜ Quartiles and the interquartile range (H)
-- ⬜ Box plots (H)
+- ✅ Cumulative frequency graphs (H) — Data Detective
+- ✅ Quartiles and the interquartile range (H) — Data Detective
+- ✅ Box plots (H) — Data Detective
 
 ## Game skills not linked to any knowledge point
 
@@ -830,3 +831,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Transform Quest: Rotations about any point · undo it
 - Transform Quest: Negative and fractional enlargements · undo it
 - Transform Quest: Combining transformations · undo it
+- Data Detective: Foundation boss mix
+- Data Detective: Averages and spread boss mix
+- Data Detective: Higher boss mix
