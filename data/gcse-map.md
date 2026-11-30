@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **176 covered** by a game, **134 gaps**.
+310 knowledge points in 82 topics. **203 covered** by a game, **107 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **34 fully covered**, **22 partly covered** (a game exists but more can be added), **26 with no game yet**.
+82 game-sized topics: **40 fully covered**, **23 partly covered** (a game exists but more can be added), **19 with no game yet**.
 
 ## Topics and games
 
@@ -16,13 +16,13 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ⬜ | Place value and decimals | 0/5 | — |
+| ✅ | Place value and decimals | 5/5 | Number Ninja |
 | ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Times Table Tricks, Quick Sums |
-| ⬜ | Negative numbers | 0/3 | — |
-| ⬜ | Order of operations and calculator skills | 0/3 | — |
-| 🟡 | Powers and roots | 6/7 | Power Balance |
-| 🟡 | Factors, multiples and primes | 3/5 | Ball Factory |
-| ⬜ | Prime factors, HCF and LCM | 0/5 | — |
+| ✅ | Negative numbers | 3/3 | Number Ninja |
+| 🟡 | Order of operations and calculator skills | 2/3 | Number Ninja |
+| ✅ | Powers and roots | 7/7 | Power Balance, Number Ninja |
+| ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Ball Factory |
+| 🟡 | Prime factors, HCF and LCM | 4/5 | Number Ninja |
 | 🟡 | Fraction basics: naming, equivalent, simplifying, ordering | 4/5 | Fraction Factory |
 | 🟡 | Adding and subtracting fractions | 2/3 | Fraction Factory |
 | 🟡 | Multiplying and dividing fractions | 2/3 | Fraction Factory |
@@ -33,9 +33,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop, Power Balance |
 | ✅ | Standard form | 3/3 | Power Balance |
 | ✅ | Indices | 3/3 | Power Balance |
-| ⬜ | Surds and exact values | 0/4 | — |
-| ⬜ | Rounding and estimating | 0/4 | — |
-| ⬜ | Error intervals and bounds | 0/3 | — |
+| 🟡 | Surds and exact values | 3/4 | Number Ninja |
+| ✅ | Rounding and estimating | 4/4 | Number Ninja |
+| ✅ | Error intervals and bounds | 3/3 | Number Ninja |
 
 ### Algebra
 
@@ -146,16 +146,17 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Measure Master: 29/32 skills mapped to a knowledge point
 - Data Detective: 17/20 skills mapped to a knowledge point
 - Ratio Rally: 25/28 skills mapped to a knowledge point
+- Number Ninja: 28/30 skills mapped to a knowledge point
 
 ## Number
 
-### Place value and decimals (0/5 covered)
+### Place value and decimals (5/5 covered)
 
-- ⬜ Place value and ordering of integers
-- ⬜ Place value and ordering of decimals
-- ⬜ Add and subtract decimals
-- ⬜ Multiply decimals
-- ⬜ Divide by decimals
+- ✅ Place value and ordering of integers — Number Ninja
+- ✅ Place value and ordering of decimals — Number Ninja
+- ✅ Add and subtract decimals — Number Ninja
+- ✅ Multiply decimals — Number Ninja
+- ✅ Divide by decimals — Number Ninja
 
 ### Mental arithmetic and times tables (4/4 covered)
 
@@ -164,19 +165,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Add and subtract integers (mental and written) — Quick Sums
 - ✅ Multiply and divide integers (written methods) — Quick Sums
 
-### Negative numbers (0/3 covered)
+### Negative numbers (3/3 covered)
 
-- ⬜ Order and compare negative numbers
-- ⬜ Add and subtract negative numbers
-- ⬜ Multiply and divide negative numbers
+- ✅ Order and compare negative numbers — Number Ninja
+- ✅ Add and subtract negative numbers — Number Ninja
+- ✅ Multiply and divide negative numbers — Number Ninja
 
-### Order of operations and calculator skills (0/3 covered)
+### Order of operations and calculator skills (2/3 covered)
 
-- ⬜ Order of operations (BIDMAS)
+- ✅ Order of operations (BIDMAS) — Number Ninja
 - ⬜ Use a calculator efficiently (brackets, memory, fraction keys)
-- ⬜ Use inverse operations to check an answer
+- ✅ Use inverse operations to check an answer — Number Ninja
 
-### Powers and roots (6/7 covered)
+### Powers and roots (7/7 covered)
 
 - ✅ Square numbers and square roots — Power Balance
 - ✅ Cube numbers and cube roots — Power Balance
@@ -184,23 +185,23 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Laws of indices (multiply, divide, power of a power) — Power Balance
 - ✅ Zero and negative indices (H) — Power Balance
 - ✅ Fractional indices (roots and p/q) (H) — Power Balance
-- ⬜ Reciprocals
+- ✅ Reciprocals — Number Ninja
 
-### Factors, multiples and primes (3/5 covered)
+### Factors, multiples and primes (5/5 covered)
 
-- ⬜ Multiples of a number
-- ⬜ Tests of divisibility
+- ✅ Multiples of a number — Number Ninja
+- ✅ Tests of divisibility — Number Ninja
 - ✅ List all factors of a number — Ball Factory
 - ✅ Recognise prime numbers — Ball Factory
 - ✅ Factor pairs and composite numbers — Ball Factory
 
-### Prime factors, HCF and LCM (0/5 covered)
+### Prime factors, HCF and LCM (4/5 covered)
 
-- ⬜ Write a number as a product of prime factors
-- ⬜ Highest common factor (HCF)
-- ⬜ Lowest common multiple (LCM)
+- ✅ Write a number as a product of prime factors — Number Ninja
+- ✅ Highest common factor (HCF) — Number Ninja
+- ✅ Lowest common multiple (LCM) — Number Ninja
 - ⬜ HCF and LCM using prime factors and Venn diagrams
-- ⬜ Solve problems using HCF and LCM
+- ✅ Solve problems using HCF and LCM — Number Ninja
 
 ### Fraction basics: naming, equivalent, simplifying, ordering (4/5 covered)
 
@@ -268,25 +269,25 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Negative indices — Power Balance
 - ✅ Fractional indices (H) — Power Balance
 
-### Surds and exact values (0/4 covered)
+### Surds and exact values (3/4 covered)
 
-- ⬜ Simplify surds (H)
-- ⬜ Add, subtract and multiply surds (H)
-- ⬜ Rationalise a denominator (H)
+- ✅ Simplify surds (H) — Number Ninja
+- ✅ Add, subtract and multiply surds (H) — Number Ninja
+- ✅ Rationalise a denominator (H) — Number Ninja
 - ⬜ Leave answers exactly in terms of π
 
-### Rounding and estimating (0/4 covered)
+### Rounding and estimating (4/4 covered)
 
-- ⬜ Round to decimal places
-- ⬜ Round to significant figures
-- ⬜ Estimate answers by rounding to 1 significant figure
-- ⬜ Truncation
+- ✅ Round to decimal places — Number Ninja
+- ✅ Round to significant figures — Number Ninja
+- ✅ Estimate answers by rounding to 1 significant figure — Number Ninja
+- ✅ Truncation — Number Ninja
 
-### Error intervals and bounds (0/3 covered)
+### Error intervals and bounds (3/3 covered)
 
-- ⬜ Error intervals
-- ⬜ Upper and lower bounds (H)
-- ⬜ Calculate with bounds (H)
+- ✅ Error intervals — Number Ninja
+- ✅ Upper and lower bounds (H) — Number Ninja
+- ✅ Calculate with bounds (H) — Number Ninja
 
 ## Algebra
 
@@ -889,3 +890,5 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Ratio Rally: Ratio boss mix
 - Ratio Rally: Proportion and units boss mix
 - Ratio Rally: Higher boss mix
+- Number Ninja: Number basics boss mix
+- Number Ninja: Higher number boss mix

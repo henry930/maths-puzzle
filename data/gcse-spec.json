@@ -15,37 +15,74 @@
        "id": "n-place-int",
        "name": "Place value and ordering of integers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Place value"
+         ]
+        }
+       ]
       },
       {
        "id": "n-place-dec",
        "name": "Place value and ordering of decimals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Place value"
+         ]
+        }
+       ]
       },
       {
        "id": "n-dec-addsub",
        "name": "Add and subtract decimals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Adding and subtracting decimals"
+         ]
+        }
+       ]
       },
       {
        "id": "n-dec-mul",
        "name": "Multiply decimals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Multiplying decimals"
+         ]
+        }
+       ]
       },
       {
        "id": "n-dec-div",
        "name": "Divide by decimals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Dividing by decimals"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 5,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "full"
     },
     {
      "id": "N-mental",
@@ -223,25 +260,48 @@
        "id": "n-neg-order",
        "name": "Order and compare negative numbers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Ordering negative numbers"
+         ]
+        }
+       ]
       },
       {
        "id": "n-neg-addsub",
        "name": "Add and subtract negative numbers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Adding and subtracting negatives"
+         ]
+        }
+       ]
       },
       {
        "id": "n-neg-muldiv",
        "name": "Multiply and divide negative numbers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Multiplying and dividing negatives"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "full"
     },
     {
      "id": "N-bidmas",
@@ -251,7 +311,14 @@
        "id": "n-bidmas",
        "name": "Order of operations (BIDMAS)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Order of operations"
+         ]
+        }
+       ]
       },
       {
        "id": "n-calc-use",
@@ -263,13 +330,22 @@
        "id": "n-inverse",
        "name": "Use inverse operations to check an answer",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Inverse operations"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "partial"
     },
     {
      "id": "N-pow",
@@ -387,15 +463,23 @@
        "id": "n-recip",
        "name": "Reciprocals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Reciprocals"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 6,
+     "covered": 7,
      "total": 7,
      "games": [
-      "indices"
+      "indices",
+      "numbers"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-fm",
@@ -405,13 +489,27 @@
        "id": "n-multiples",
        "name": "Multiples of a number",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Multiples"
+         ]
+        }
+       ]
       },
       {
        "id": "n-divisibility",
        "name": "Tests of divisibility",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Tests of divisibility"
+         ]
+        }
+       ]
       },
       {
        "id": "n-factors",
@@ -656,12 +754,13 @@
        ]
       }
      ],
-     "covered": 3,
+     "covered": 5,
      "total": 5,
      "games": [
+      "numbers",
       "factors"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-pf",
@@ -671,19 +770,40 @@
        "id": "n-prime-factors",
        "name": "Write a number as a product of prime factors",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Prime factors"
+         ]
+        }
+       ]
       },
       {
        "id": "n-hcf",
        "name": "Highest common factor (HCF)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Highest common factor"
+         ]
+        }
+       ]
       },
       {
        "id": "n-lcm",
        "name": "Lowest common multiple (LCM)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Lowest common multiple"
+         ]
+        }
+       ]
       },
       {
        "id": "n-hcf-lcm-venn",
@@ -695,13 +815,22 @@
        "id": "n-hcf-lcm-problems",
        "name": "Solve problems using HCF and LCM",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "HCF and LCM problems"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "partial"
     },
     {
      "id": "N-frac-basic",
@@ -1281,19 +1410,41 @@
        "id": "n-surd-simplify",
        "name": "Simplify surds",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Simplifying surds"
+         ]
+        }
+       ]
       },
       {
        "id": "n-surd-calc",
        "name": "Add, subtract and multiply surds",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Multiplying surds",
+          "Adding and subtracting surds"
+         ]
+        }
+       ]
       },
       {
        "id": "n-surd-rat",
        "name": "Rationalise a denominator",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Rationalising the denominator"
+         ]
+        }
+       ]
       },
       {
        "id": "n-exact-pi",
@@ -1302,10 +1453,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "partial"
     },
     {
      "id": "N-round",
@@ -1315,31 +1468,62 @@
        "id": "n-round-dp",
        "name": "Round to decimal places",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Rounding",
+          "Rounding, factors and primes boss mix"
+         ]
+        }
+       ]
       },
       {
        "id": "n-round-sf",
        "name": "Round to significant figures",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Significant figures"
+         ]
+        }
+       ]
       },
       {
        "id": "n-estimate",
        "name": "Estimate answers by rounding to 1 significant figure",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Estimating"
+         ]
+        }
+       ]
       },
       {
        "id": "n-trunc",
        "name": "Truncation",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Truncation"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "full"
     },
     {
      "id": "N-bounds",
@@ -1349,25 +1533,48 @@
        "id": "n-err-int",
        "name": "Error intervals",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Error intervals"
+         ]
+        }
+       ]
       },
       {
        "id": "n-bounds",
        "name": "Upper and lower bounds",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Upper and lower bounds"
+         ]
+        }
+       ]
       },
       {
        "id": "n-bounds-calc",
        "name": "Calculate with bounds",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "numbers",
+         "skills": [
+          "Calculating with bounds"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "numbers"
+     ],
+     "status": "full"
     }
    ]
   },
