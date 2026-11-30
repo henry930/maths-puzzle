@@ -1013,7 +1013,9 @@ const Calc=(()=>{
       else if(st.buf===''&&op!=='−'){st.buf='Ans';}
       if(endsOp(st.buf)&&op!=='−')st.buf=st.buf.slice(0,-1);
       st.buf+=op;return;}
-    if(KEYFN[k]){startNew();st.buf+=KEYFN[k];return;}
+    if(KEYFN[k]){                                                   /* a number already on the screen (a result, or one you typed) becomes the function's input */
+      if(st.fresh||plain(st.buf)){st.buf=KEYFN[k]+st.buf.replace(/^-/,'−');st.hist='';st.fresh=false;return;}
+      st.buf+=KEYFN[k];return;}
     if(k==='('){startNew();st.buf+='(';return;}
     if(k===')'){if(open(st.buf)>0&&!/([(+−×÷^√]|sin|cos|tan|⁻¹)$/.test(st.buf))st.buf+=')';return;}
     if(k==='sq'){if(st.fresh){st.fresh=false;st.hist='';}if(/[\d)π²s]$/.test(st.buf))st.buf+='²';return;}
