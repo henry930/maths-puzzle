@@ -46,5 +46,13 @@ let [st,r]=press(['1','2','×','sin','3','5','=']);eq(+st.buf,12*Math.sin(35*D),
 [st,r]=press(['3','+','×','4']);n++;if(st.buf!=='3×4'){bad++;console.log('FAIL operator replace',st.buf);}
 [st,r]=press(['3','−','−','4']);n++;if(st.buf!=='3−−4'){bad++;console.log('FAIL minus after minus kept as unary',st.buf);}
 [st,r]=press(['2','+','3','ok']);n++;if(r!=='eval'||st.buf!=='5'||!st.fresh){bad++;console.log('FAIL ok on expression evaluates',st,r);}
+[st,r]=press(['1','2','×','sin','3','5','=','asin']);n++;if(st.buf!=='sin⁻¹'+Calc.fmt(12*Math.sin(35*D))||st.fresh||st.hist!==''){bad++;console.log('FAIL function takes the result as input',st);}
+[st,r]=press(['1','÷','2','=','asin','=']);eq(+st.buf,30,'result 0.5 into sin⁻¹ then =');
+[st,r]=press(['1','2','×','sin','3','5','=','asin','=']);n++;if(!st.err){bad++;console.log('FAIL asin of 6.88 should be a math error',st);}
+[st,r]=press(['0','.','5','asin','=']);eq(+st.buf,30,'typed number becomes the input of sin⁻¹');
+[st,r]=press(['0','.','5','asin']);n++;if(st.buf!=='sin⁻¹0.5'){bad++;console.log('FAIL wrap typed number',st.buf);}
+[st,r]=press(['2','+','3','sin']);n++;if(st.buf!=='2+3sin'){bad++;console.log('FAIL function after an expression just appends',st.buf);}
+[st,r]=press(['3','−','5','=','sin']);n++;if(st.buf!=='sin−2'){bad++;console.log('FAIL negative result into function',st.buf);}
+[st,r]=press(['3','0','sin','=']);eq(+st.buf,0.5,'30 then sin');
 n++;if(!Calc.plain('−3.5')||Calc.plain('3+4')||Calc.canon('−3.5')!=='-3.5'){bad++;console.log('FAIL plain/canon');}
 console.log(`calculator checks: ${n} · random expressions compared: ${fz} · problems: ${bad}`);process.exit(bad?1:0);
