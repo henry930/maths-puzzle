@@ -29,6 +29,7 @@ const pr=(f,n)=>Array.from({length:n},(_,i)=>f(i+1));
 
 
 
+const FGc=FG.C;const {lns,para,twoP}=FG;const dg=x=>x+'°';
 const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
 const mk=arr=>arr.map(g=>()=>int(g));
 const frac=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
@@ -115,56 +116,56 @@ V('IT',mk([
  ()=>{const x0=R(1,3);const x1=r6((x0*x0+6)/2);return O(ex(`x<sub>n+1</sub> = (x<sub>n</sub>² + 6)/2, x<sub>0</sub> = ${x0}`),`<b>x<sub>n+1</sub> = (x<sub>n</sub>² + 6) ÷ 2</b> and <b>x<sub>0</sub> = ${x0}</b>. Find <b>x<sub>1</sub></b>.`,x1,[`(${x0*x0} + 6) ÷ 2`],String(x1),['gp-iter']);}
 ]));
 V('SG',mk([
- ()=>{const m=R(1,3),c=R(1,3),n=R(1,3);const x=(n-c)/(m-1);if(m===1)return 0;return O(ex(`y = ${m}x + ${c}<br>y = x + ${n}`),`The graphs of <b>y = ${m}x + ${c}</b> and <b>y = x + ${n}</b> cross. Find the <b>x-coordinate</b> of the crossing point.`,x,[`${m}x + ${c} = x + ${n}`],String(x),['gp-simgraph']);},
- ()=>{const x=R(1,5),y=R(2,9);return O(ex(`x = ${x}<br>y = ${y}`),`Two lines <b>x = ${x}</b> and <b>y = ${y}</b> cross. What is <b>x + y</b> at the crossing point?`,x+y,[`The point is (${x}, ${y})`],String(x+y),['gp-simgraph']);},
- ()=>{const x=R(2,5),m=R(2,3);return O(ex(`y = ${m}x<br>y = ${m*x}`),`The lines <b>y = ${m}x</b> and <b>y = ${m*x}</b> cross. Find the <b>x-coordinate</b>.`,x,[`${m}x = ${m*x}`],String(x),['gp-simgraph']);},
- ()=>{const x=R(2,5);return O(ex(`y = x + 1<br>y = 11 − x`),`The lines <b>y = x + 1</b> and <b>y = ${2*x+1} − x</b> cross at x = ?`,x,[`x + 1 = ${2*x+1} − x`],String(x),['gp-simgraph']);}
+ ()=>{const m=R(1,3),c=R(1,3),n=R(1,3);const x=(n-c)/(m-1);if(m===1)return 0;return O(FG.plane({x0:-2,x1:6,y0:-1,y1:10}).line(m,c,FGc.a).line(1,n,FGc.b).svg(),`The graphs of <b>y = ${m}x + ${c}</b> and <b>y = x + ${n}</b> cross. Find the <b>x-coordinate</b> of the crossing point.`,x,[`${m}x + ${c} = x + ${n}`],String(x),['gp-simgraph']);},
+ ()=>{const x=R(1,5),y=R(2,9);return O(FG.plane({x0:-1,x1:x+3,y0:-1,y1:y+3}).vline(x,FGc.a).hline(y,FGc.b).svg(),`Two lines <b>x = ${x}</b> and <b>y = ${y}</b> cross. What is <b>x + y</b> at the crossing point?`,x+y,[`The point is (${x}, ${y})`],String(x+y),['gp-simgraph']);},
+ ()=>{const x=R(2,5),m=R(2,3);return O(FG.plane({x0:-1,x1:x+3,y0:-1,y1:m*x+3}).line(m,0,FGc.a).hline(m*x,FGc.b).svg(),`The lines <b>y = ${m}x</b> and <b>y = ${m*x}</b> cross. Find the <b>x-coordinate</b>.`,x,[`${m}x = ${m*x}`],String(x),['gp-simgraph']);},
+ ()=>{const x=R(2,5);return O(FG.plane({x0:-1,x1:2*x+2,y0:-1,y1:2*x+3}).line(1,1,FGc.a).line(-1,2*x+1,FGc.b).svg(),`The lines <b>y = x + 1</b> and <b>y = ${2*x+1} − x</b> cross at x = ?`,x,[`x + 1 = ${2*x+1} − x`],String(x),['gp-simgraph']);}
 ]));
 V('SQ',mk([
- ()=>{const x=R(2,5);return O(ex(`y = x²<br>y = ${x}x`),`Solve <b>y = x²</b> and <b>y = ${x}x</b>. What is the <b>non-zero</b> x?`,x,[`x² = ${x}x`,`x = ${x}`],String(x),['gp-simquad']);},
- ()=>{const k=R(2,5),c=R(1,6);const x=k+c;return O(ex(`y = x²<br>y = ${2*x}x − ${x*x}`),`The line <b>y = ${2*x}x − ${x*x}</b> touches <b>y = x²</b>. Find the <b>x-coordinate</b> of the touching point.`,x,[`x² − ${2*x}x + ${x*x} = 0`,`(x − ${x})² = 0`],String(x),['gp-simquad']);},
- ()=>{const p=R(1,3),q=R(p+1,5);return O(ex(`y = x²<br>y = ${p+q}x − ${p*q}`),`The line <b>y = ${p+q}x − ${p*q}</b> crosses <b>y = x²</b> twice. What is the <b>larger x</b>?`,q,[`x² − ${p+q}x + ${p*q} = 0`],String(q),['gp-simquad']);},
+ ()=>{const x=R(2,5);return O(FG.plane({x0:-2,x1:x+2,y0:-2,y1:x*x+3}).curve(X=>X*X).line(x,0,FGc.b).svg(),`Solve <b>y = x²</b> and <b>y = ${x}x</b>. What is the <b>non-zero</b> x?`,x,[`x² = ${x}x`,`x = ${x}`],String(x),['gp-simquad']);},
+ ()=>{const k=R(2,5),c=R(1,6);const x=k+c;return O(FG.plane({x0:-1,x1:2*x+1,y0:-2,y1:x*x+6}).curve(X=>X*X).line(2*x,-x*x,FGc.b).svg(),`The line <b>y = ${2*x}x − ${x*x}</b> touches <b>y = x²</b>. Find the <b>x-coordinate</b> of the touching point.`,x,[`x² − ${2*x}x + ${x*x} = 0`,`(x − ${x})² = 0`],String(x),['gp-simquad']);},
+ ()=>{const p=R(1,3),q=R(p+1,5);return O(FG.plane({x0:-2,x1:q+2,y0:-2,y1:q*q+3}).curve(X=>X*X).line(p+q,-p*q,FGc.b).svg(),`The line <b>y = ${p+q}x − ${p*q}</b> crosses <b>y = x²</b> twice. What is the <b>larger x</b>?`,q,[`x² − ${p+q}x + ${p*q} = 0`],String(q),['gp-simquad']);},
  ()=>{const x=R(2,5);return O(ex(`x² + y² = ${2*x*x}<br>y = x`),`Solve <b>x² + y² = ${2*x*x}</b> and <b>y = x</b>. What is the <b>positive</b> x?`,x,[`2x² = ${2*x*x}`],String(x),['gp-simquad']);}
 ]));
 V('GQ',mk([
- ()=>{const x=R(2,5);return O(ex(`y = x²`),`From the graph of <b>y = x²</b>, solve <b>x² = ${x*x}</b>. Give the <b>positive</b> solution.`,x,['Read across at y = '+x*x+' and down'],String(x),['gp-quadgraph']);},
- ()=>{const p=R(1,4),q=R(p+1,7);return O(ex(`y = ${'x² − '+(p+q)+'x + '+p*q}`),`The graph of <b>y = x² − ${p+q}x + ${p*q}</b> crosses the x-axis at <b>${p}</b> and <b>${q}</b>. What is the <b>larger solution</b> of <b>x² − ${p+q}x + ${p*q} = 0</b>?`,q,['Solutions are where the graph meets y = 0'],String(q),['gp-quadgraph']);},
- ()=>{const x=R(2,4),c=R(1,5);return O(ex(`y = x² − ${c}`),`From the graph of <b>y = x² − ${c}</b>, solve <b>x² − ${c} = ${x*x-c}</b>. Give the <b>positive</b> x.`,x,[`Read where y = ${x*x-c}`],String(x),['gp-quadgraph']);},
- ()=>{const p=R(2,5);return O(ex(`y = x² − ${p*p}`),`The graph of <b>y = x² − ${p*p}</b> crosses the x-axis at two points. How far apart are they?`,2*p,[`x = ±${p}`],String(2*p),['gp-quadgraph']);}
+ ()=>{const x=R(2,5);return O(para(X=>X*X,-x-1,x+1,-1,x*x+3,{}),`From the graph of <b>y = x²</b>, solve <b>x² = ${x*x}</b>. Give the <b>positive</b> solution.`,x,['Read across at y = '+x*x+' and down'],String(x),['gp-quadgraph']);},
+ ()=>{const p=R(1,4),q=R(p+1,7);return O(para(X=>X*X-(p+q)*X+p*q,-1,q+2,-Math.ceil(((q-p)/2)**2)-1,Math.min(p*q+1,10),{roots:[p,q]}),`The graph of <b>y = x² − ${p+q}x + ${p*q}</b> crosses the x-axis at <b>${p}</b> and <b>${q}</b>. What is the <b>larger solution</b> of <b>x² − ${p+q}x + ${p*q} = 0</b>?`,q,['Solutions are where the graph meets y = 0'],String(q),['gp-quadgraph']);},
+ ()=>{const x=R(2,4),c=R(1,5);return O(para(X=>X*X-c,-x-1,x+1,-c-1,x*x+1,{}),`From the graph of <b>y = x² − ${c}</b>, solve <b>x² − ${c} = ${x*x-c}</b>. Give the <b>positive</b> x.`,x,[`Read where y = ${x*x-c}`],String(x),['gp-quadgraph']);},
+ ()=>{const p=R(2,5);return O(para(X=>X*X-p*p,-p-2,p+2,-p*p-2,6,{roots:[-p,p]}),`The graph of <b>y = x² − ${p*p}</b> crosses the x-axis at two points. How far apart are they?`,2*p,[`x = ±${p}`],String(2*p),['gp-quadgraph']);}
 ]));
 V('RG',mk([
- ()=>{const a=R(1,4),b=R(1,4);return O(ex(`y &gt; x + ${a}`),`Is the point <b>(1, ${a+1+b})</b> in the region <b>y &gt; x + ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a+1+b} &gt; 1 + ${a}`],'yes (1)',['gp-region']);},
- ()=>{const a=R(2,5);return O(ex(`y &lt; ${a}`),`Is the point <b>(3, ${a+1})</b> in the region <b>y &lt; ${a}</b>? Type 1 for yes, 0 for no.`,0,[`${a+1} is not less than ${a}`],'no (0)',['gp-region']);},
- ()=>{const a=R(3,6);return O(ex(`x + y ≤ ${a}`),`Is the point <b>(${a-1}, 1)</b> in the region <b>x + y ≤ ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a-1} + 1 = ${a}`],'yes (1)',['gp-region']);},
- ()=>{const a=R(2,4);return O(ex(`x &gt; ${a}`),`How many <b>whole-number</b> x-values from 1 to 10 satisfy <b>x &gt; ${a}</b>?`,10-a,[`x = ${a+1}, …, 10`],String(10-a),['gp-region']);}
+ ()=>{const a=R(1,4),b=R(1,4);return O(FG.plane({x0:-1,x1:6,y0:-1,y1:9}).region([[1,-1,-a]],'#74c0fc').line(1,a,FGc.a,true).pt(1,a+1+b,'P',FGc.r).svg(),`Is the point <b>(1, ${a+1+b})</b> in the region <b>y &gt; x + ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a+1+b} &gt; 1 + ${a}`],'yes (1)',['gp-region']);},
+ ()=>{const a=R(2,5);return O(FG.plane({x0:-1,x1:6,y0:-1,y1:8}).region([[0,1,a]],'#74c0fc').hline(a,FGc.a,true).pt(3,a+1,'P',FGc.r).svg(),`Is the point <b>(3, ${a+1})</b> in the region <b>y &lt; ${a}</b>? Type 1 for yes, 0 for no.`,0,[`${a+1} is not less than ${a}`],'no (0)',['gp-region']);},
+ ()=>{const a=R(3,6);return O(FG.plane({x0:-1,x1:a+3,y0:-1,y1:a+3}).region([[1,1,a]],'#74c0fc').line(-1,a,FGc.a).pt(a-1,1,'P',FGc.r).svg(),`Is the point <b>(${a-1}, 1)</b> in the region <b>x + y ≤ ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a-1} + 1 = ${a}`],'yes (1)',['gp-region']);},
+ ()=>{const a=R(2,4);return O(FG.plane({x0:-1,x1:11,y0:-1,y1:3}).region([[-1,0,-a]],'#74c0fc').vline(a,FGc.a,true).svg(),`How many <b>whole-number</b> x-values from 1 to 10 satisfy <b>x &gt; ${a}</b>?`,10-a,[`x = ${a+1}, …, 10`],String(10-a),['gp-region']);}
 ]));
 V('CO',mk([
- ()=>{const x=R(1,6),y=-R(1,6);return O(ex(`(${x}, −${-y})`),`Reflect <b>(${x}, −${-y})</b> in the <b>x-axis</b>. What is the new <b>y</b>-coordinate?`,-y,['The y-coordinate changes sign'],String(-y),['gp-coord']);},
- ()=>{const x=-R(1,6),y=R(1,6);return O(ex(`(−${-x}, ${y})`),`Reflect <b>(−${-x}, ${y})</b> in the <b>y-axis</b>. What is the new <b>x</b>-coordinate?`,-x,['The x-coordinate changes sign'],String(-x),['gp-coord']);},
- ()=>{const a=R(1,4)*2,b=R(1,4)*2;return O(ex(`(−${a}, −${b}) and (${a}, ${b})`),`Find the <b>x-coordinate of the midpoint</b> of <b>(−${a}, −${b})</b> and <b>(${a}, ${b})</b>.`,0,[`(−${a} + ${a}) ÷ 2`],'0',['gp-coord']);},
- ()=>{const a=R(1,5),b=R(1,5);return O(ex(`(−${a}, ${b})`),`Which quadrant is <b>(−${a}, ${b})</b> in? Type 1, 2, 3 or 4 (1 = top right, going anticlockwise).`,2,['Negative x, positive y: top left'],'2',['gp-coord']);}
+ ()=>{const x=R(1,6),y=-R(1,6);return O(FG.plane({x0:-1,x1:7,y0:-7,y1:7,sq:1}).pt(x,y,'P',FGc.a,'ur').pt(x,-y,'?',FGc.r,'dr').seg(x,y,x,-y,'#adb5bd',true).svg(),`Reflect <b>(${x}, −${-y})</b> in the <b>x-axis</b>. What is the new <b>y</b>-coordinate?`,-y,['The y-coordinate changes sign'],String(-y),['gp-coord']);},
+ ()=>{const x=-R(1,6),y=R(1,6);return O(FG.plane({x0:-7,x1:7,y0:-1,y1:7,sq:1}).pt(x,y,'P',FGc.a,'ul').pt(-x,y,'?',FGc.r,'ur').seg(x,y,-x,y,'#adb5bd',true).svg(),`Reflect <b>(−${-x}, ${y})</b> in the <b>y-axis</b>. What is the new <b>x</b>-coordinate?`,-x,['The x-coordinate changes sign'],String(-x),['gp-coord']);},
+ ()=>{const a=R(1,4)*2,b=R(1,4)*2;return O(FG.plane({x0:-a-1,x1:a+1,y0:-b-1,y1:b+1,tick:2}).pt(-a,-b,'',FGc.a).pt(a,b,'',FGc.a).seg(-a,-b,a,b,'#adb5bd',true).pt(0,0,'M',FGc.g,'ur').svg(),`Find the <b>x-coordinate of the midpoint</b> of <b>(−${a}, −${b})</b> and <b>(${a}, ${b})</b>.`,0,[`(−${a} + ${a}) ÷ 2`],'0',['gp-coord']);},
+ ()=>{const a=R(1,5),b=R(1,5);return O(FG.plane({x0:-6,x1:6,y0:-6,y1:6}).pt(-a,b,'P',FGc.r).text(4,5,'1','#adb5bd','middle',18).text(-4,5,'2','#adb5bd','middle',18).text(-4,-5,'3','#adb5bd','middle',18).text(4,-5,'4','#adb5bd','middle',18).svg(),`Which quadrant is <b>(−${a}, ${b})</b> in? Type 1, 2, 3 or 4 (1 = top right, going anticlockwise).`,2,['Negative x, positive y: top left'],'2',['gp-coord']);}
 ]));
 V('CV',mk([
- ()=>{const x=R(2,4);return O(ex(`y = 2<sup>x</sup>`),`Work out <b>y</b> on the graph of <b>y = 2<sup>x</sup></b> when <b>x = ${x+2}</b>.`,2**(x+2),[`2<sup>${x+2}</sup>`],String(2**(x+2)),['gp-curves']);},
- ()=>{const k=pick([2,4,5,10]);return O(ex(`y = 1/x`),`Work out <b>y</b> on the graph of <b>y = 1/x</b> when <b>x = ${k}</b>.`,1/k,[`1 ÷ ${k}`],String(r6(1/k)),['gp-curves']);},
- ()=>{const x=-R(1,3);return O(ex(`y = x³`),`Work out <b>y</b> on the graph of <b>y = x³</b> when <b>x = −${-x}</b>.`,x**3,[`(−${-x})³`],sg(x**3),['gp-curves']);},
- ()=>{const x=R(2,4);return O(ex(`y = 3<sup>x</sup>`),`Work out <b>y</b> on the graph of <b>y = 3<sup>x</sup></b> when <b>x = ${x}</b>.`,3**x,[`3<sup>${x}</sup>`],String(3**x),['gp-curves']);}
+ ()=>{const x=R(2,4);return O(para(X=>2**X,-2,x+3,-1,2**(x+2)+4,{x:x+2}),`Work out <b>y</b> on the graph of <b>y = 2<sup>x</sup></b> when <b>x = ${x+2}</b>.`,2**(x+2),[`2<sup>${x+2}</sup>`],String(2**(x+2)),['gp-curves']);},
+ ()=>{const k=pick([2,4,5,10]);return O(para(X=>1/X,-k-1,k+1,-1.5,1.5,{x:k}),`Work out <b>y</b> on the graph of <b>y = 1/x</b> when <b>x = ${k}</b>.`,1/k,[`1 ÷ ${k}`],String(r6(1/k)),['gp-curves']);},
+ ()=>{const x=-R(1,3);return O(para(X=>X**3,-4,4,-30,30,{x}),`Work out <b>y</b> on the graph of <b>y = x³</b> when <b>x = −${-x}</b>.`,x**3,[`(−${-x})³`],sg(x**3),['gp-curves']);},
+ ()=>{const x=R(2,4);return O(para(X=>3**X,-2,x+1,-1,3**x+4,{x}),`Work out <b>y</b> on the graph of <b>y = 3<sup>x</sup></b> when <b>x = ${x}</b>.`,3**x,[`3<sup>${x}</sup>`],String(3**x),['gp-curves']);}
 ]));
 V('TC',mk([
- ()=>{const t=pick([[3,4],[6,8],[9,12]]);return O(ex(`x² + y² = ${t[0]**2+t[1]**2}`),`The point <b>(${t[0]}, ${t[1]})</b> is on <b>x² + y² = ${t[0]**2+t[1]**2}</b>. The gradient of the radius to this point is ${t[1]}/${t[0]}. The tangent is perpendicular. Find its gradient as a decimal.`,r6(-t[0]/t[1]),[`−${t[0]}/${t[1]}`],String(r6(-t[0]/t[1])),['gp-tangent']);},
- ()=>{const t=pick([[3,4],[6,8]]);return O(ex(`x² + y² = ${t[0]**2+t[1]**2}`),`The point <b>(${t[0]}, ${t[1]})</b> is on a circle with centre the origin. The gradient of the <b>radius</b> is ${t[1]}/${t[0]}. What is the <b>product</b> of the radius gradient and the tangent gradient?`,-1,['Perpendicular gradients multiply to −1'],'−1',['gp-tangent']);}
+ ()=>{const t=pick([[3,4],[6,8],[9,12]]);return O((()=>{const R_=Math.hypot(t[0],t[1]),q=FG.plane({x0:-R_-2,x1:R_+2,y0:-R_-2,y1:R_+2,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a).seg(0,0,t[0],t[1],FGc.b).line(-t[0]/t[1],R_*R_/t[1],FGc.g).pt(t[0],t[1],'P',FGc.r);return q.svg();})(),`The point <b>(${t[0]}, ${t[1]})</b> is on <b>x² + y² = ${t[0]**2+t[1]**2}</b>. The gradient of the radius to this point is ${t[1]}/${t[0]}. The tangent is perpendicular. Find its gradient as a decimal.`,r6(-t[0]/t[1]),[`−${t[0]}/${t[1]}`],String(r6(-t[0]/t[1])),['gp-tangent']);},
+ ()=>{const t=pick([[3,4],[6,8]]);return O((()=>{const R_=Math.hypot(t[0],t[1]),q=FG.plane({x0:-R_-2,x1:R_+2,y0:-R_-2,y1:R_+2,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a).seg(0,0,t[0],t[1],FGc.b).line(-t[0]/t[1],R_*R_/t[1],FGc.g).pt(t[0],t[1],'P',FGc.r);return q.svg();})(),`The point <b>(${t[0]}, ${t[1]})</b> is on a circle with centre the origin. The gradient of the <b>radius</b> is ${t[1]}/${t[0]}. What is the <b>product</b> of the radius gradient and the tangent gradient?`,-1,['Perpendicular gradients multiply to −1'],'−1',['gp-tangent']);}
 ]));
 V('PT',mk([
- ()=>{const a=R(2,6)*10;return O(big('📐'),`An angle reads <b>${a}°</b> on the <b>inner scale</b> of a protractor. What does the <b>outer scale</b> read?`,180-a,['The scales add up to 180°'],`${180-a}°`,['gp-protractor']);},
- ()=>{const a=R(3,8)*10;return O(big('📐'),`A line sits at <b>${a}°</b> and another at <b>${a+40}°</b> on the same scale. What is the <b>angle between</b> them?`,40,[`${a+40} − ${a}`],'40°',['gp-protractor']);},
- ()=>{const a=R(2,8)*10;return O(big('📐'),`A line is at <b>${a}°</b> from the <b>left</b> end of a protractor baseline. How many degrees is it from the <b>right</b> end?`,180-a,['The two readings add up to 180°'],`${180-a}°`,['gp-protractor']);},
- ()=>{const a=R(1,3)*10;return O(big('📐'),`Using a protractor, an angle starting at 0° ends at <b>${a+90}°</b>. How many degrees <b>more than a right angle</b> is it?`,a,[`${a+90} − 90`],`${a}°`,['gp-protractor']);}
+ ()=>{const a=R(2,6)*10;return O(FG.protractor([180-a]),`An angle reads <b>${a}°</b> on the <b>inner scale</b> of a protractor. What does the <b>outer scale</b> read?`,180-a,['The scales add up to 180°'],`${180-a}°`,['gp-protractor']);},
+ ()=>{const a=R(3,8)*10;return O(FG.protractor([a,a+40]),`A line sits at <b>${a}°</b> and another at <b>${a+40}°</b> on the same scale. What is the <b>angle between</b> them?`,40,[`${a+40} − ${a}`],'40°',['gp-protractor']);},
+ ()=>{const a=R(2,8)*10;return O(FG.protractor([180-a]),`A line is at <b>${a}°</b> from the <b>left</b> end of a protractor baseline. How many degrees is it from the <b>right</b> end?`,180-a,['The two readings add up to 180°'],`${180-a}°`,['gp-protractor']);},
+ ()=>{const a=R(1,3)*10;return O(FG.protractor([a+90]),`Using a protractor, an angle starting at 0° ends at <b>${a+90}°</b>. How many degrees <b>more than a right angle</b> is it?`,a,[`${a+90} − 90`],`${a}°`,['gp-protractor']);}
 ]));
 V('CB',mk([
- ()=>{const a=R(1,4),b=a+R(1,4);return O(ex(`x = ${a}, x = ${b}`),`Reflect a shape in the line <b>x = ${a}</b> and then in the line <b>x = ${b}</b>. This is the same as a translation. How far does it move?`,2*(b-a),['Distance = 2 × the gap between the mirror lines'],String(2*(b-a)),['gp-combine']);},
- ()=>{const a=R(10,40),b=R(10,40);return O(ex(`rotate ${a}° then ${b}°`),`Rotate a shape <b>${a}°</b> anticlockwise about a point, then <b>${b}°</b> anticlockwise about the <b>same</b> point. What single rotation (degrees) is this?`,a+b,[`${a} + ${b}`],`${a+b}°`,['gp-combine']);},
- ()=>{const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5);return O(ex(`translate (${a}, ${b}) then (${c}, ${d})`),`Translate a shape by <b>(${a}, ${b})</b> then by <b>(${c}, ${d})</b>. What is the <b>top number</b> of the single translation?`,a+c,[`${a} + ${c}`],String(a+c),['gp-combine']);},
- ()=>{const k=R(2,3),m=R(2,3);return O(ex(`enlarge ×${k} then ×${m}`),`Enlarge a shape by scale factor <b>${k}</b>, then enlarge the result by scale factor <b>${m}</b> (same centre). What is the single scale factor?`,k*m,[`${k} × ${m}`],String(k*m),['gp-combine']);}
+ ()=>{const a=R(1,4),b=a+R(1,4);return O(FG.plane({x0:-1,x1:b+a+3,y0:-1,y1:5}).poly([[a-1.5,1],[a-.5,1],[a-1.5,3]],'#d3f9d8','#2f9e44').vline(a,FGc.a,true).vline(b,FGc.b,true).svg(),`Reflect a shape in the line <b>x = ${a}</b> and then in the line <b>x = ${b}</b>. This is the same as a translation. How far does it move?`,2*(b-a),['Distance = 2 × the gap between the mirror lines'],String(2*(b-a)),['gp-combine']);},
+ ()=>{const a=R(10,40),b=R(10,40);return O(FG.rays([0,a,a+b],[dg(a),dg(b)],{dash:[1]}),`Rotate a shape <b>${a}°</b> anticlockwise about a point, then <b>${b}°</b> anticlockwise about the <b>same</b> point. What single rotation (degrees) is this?`,a+b,[`${a} + ${b}`],`${a+b}°`,['gp-combine']);},
+ ()=>{const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5);return O(FG.plane({x0:-1,x1:a+c+1,y0:-1,y1:b+d+1}).arrow(0,0,a,b,FGc.a).arrow(a,b,a+c,b+d,FGc.g).svg(),`Translate a shape by <b>(${a}, ${b})</b> then by <b>(${c}, ${d})</b>. What is the <b>top number</b> of the single translation?`,a+c,[`${a} + ${c}`],String(a+c),['gp-combine']);},
+ ()=>{const k=R(2,3),m=R(2,3);return O((()=>{const f=FG.free(220,200),q=(n,fill,st)=>f.poly([[15,15],[15+n,15],[15+n,15+n],[15,15+n]],fill,st);q(20*k*m,'#fff3bf','#f59f00');q(20*k,'#e7f5ff',FGc.a);q(20,'#d3f9d8','#2f9e44');f.text(15+20*k*m-6,15+20*k*m+14,'?',FGc.k,'end',12);return f.svg();})(),`Enlarge a shape by scale factor <b>${k}</b>, then enlarge the result by scale factor <b>${m}</b> (same centre). What is the single scale factor?`,k*m,[`${k} × ${m}`],String(k*m),['gp-combine']);}
 ]));
 V('RF',mk([
  ()=>{const n=R(2,6)*100,s=R(1,4)*10+n/6|0;const six=n/5;return O(big('🎲'),`A dice is rolled <b>${n}</b> times and lands on a six <b>${six}</b> times. What is the <b>relative frequency</b> of a six (decimal)?`,r6(six/n),[`${six} ÷ ${n}`],String(r6(six/n)),['gp-freq']);},

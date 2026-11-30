@@ -3,7 +3,7 @@
 // text or pictures, every tag is a known tag, every entry yields tags. With --show it prints a few worked samples to read by eye.
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const root=path.join(__dirname,'..');
-const src=['tags.js','quiz.js','ratio.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
+const src=['tags.js','quiz.js','figs.js','ratio.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const pre=`const window={};const REG=[];const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[R(0,a.length-1)];const shuffle=a=>a;const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const esc=String;`;
 const {REG,TAXO,st}=vm.runInNewContext(pre+src+";({REG,TAXO,st:window.__rt})",{Math,String,Array,Object,Set,Map,Number,JSON});
 const G=REG.find(g=>g.id==='ratio'),{QT,ENT}=st;

@@ -111,12 +111,12 @@ V('PF',mk([
  ()=>{const n=R(5,15);return O(ex('(n + 1)² − n²'),`<b>(n + 1)² − n² = 2n + 1</b>. Use this to work out <b>${n+1}² − ${n}²</b>.`,2*n+1,[`2 × ${n} + 1`],String(2*n+1),['al-proof','al-ident']);}
 ]));
 V('IN',mk([
- ()=>{const k=R(-3,8);return O(ex(`x &gt; ${k}`),`<b>x</b> is an integer and <b>x &gt; ${k}</b>. What is the <b>smallest</b> value of x?`,k+1,['x cannot equal '+sg(k)],sg(k+1),['al-ineq','al-int']);},
- ()=>{const k=R(2,9);return O(ex(`x ≤ ${k}`),`<b>x</b> is an integer and <b>x ≤ ${k}</b>. What is the <b>largest</b> value of x?`,k,['x can equal '+k],String(k),['al-ineq','al-int']);},
- ()=>{const a=-R(1,4),b=R(2,6);return O(ex(`−${-a} &lt; x ≤ ${b}`),`<b>x</b> is an integer and <b>−${-a} &lt; x ≤ ${b}</b>. How many values can x take?`,b-a,[`x = ${a+1}, … , ${b}`],String(b-a),['al-ineq','al-int']);},
- ()=>{const a=R(1,4),b=R(a+3,a+7);let sum=0;for(let x=a;x<b;x++)sum+=x;return O(ex(`${a} ≤ x &lt; ${b}`),`<b>x</b> is an integer and <b>${a} ≤ x &lt; ${b}</b>. Find the <b>sum</b> of all the possible values of x.`,sum,[`x = ${Array.from({length:b-a},(_,i)=>a+i).join(', ')}`],String(sum),['al-ineq','al-int']);},
- ()=>{const a=-R(2,5),b=R(2,5);let c=0;for(let x=a;x<=b;x++)c++;return O(ex(`−${-a} ≤ x ≤ ${b}`),`<b>x</b> is an integer and <b>−${-a} ≤ x ≤ ${b}</b>. How many values can x take?`,c,['Include both ends and 0'],String(c),['al-ineq','al-int']);},
- ()=>{const k=R(2,9);return O(ex(`x &lt; ${k}`),`<b>x</b> is a <b>positive integer</b> and <b>x &lt; ${k}</b>. How many values can x take?`,k-1,[`x = 1, 2, …, ${k-1}`],String(k-1),['al-ineq','al-int']);}
+ ()=>{const k=R(-3,8);return O(FG.nline(k-4,k+5,{shade:[[k,null]],pts:[{v:k,open:1}]}),`<b>x</b> is an integer and <b>x &gt; ${k}</b>. What is the <b>smallest</b> value of x?`,k+1,['x cannot equal '+sg(k)],sg(k+1),['al-ineq','al-int']);},
+ ()=>{const k=R(2,9);return O(FG.nline(k-6,k+3,{shade:[[null,k]],pts:[{v:k}]}),`<b>x</b> is an integer and <b>x ≤ ${k}</b>. What is the <b>largest</b> value of x?`,k,['x can equal '+k],String(k),['al-ineq','al-int']);},
+ ()=>{const a=-R(1,4),b=R(2,6);return O(FG.nline(a-2,b+2,{shade:[[a,b]],pts:[{v:a,open:1},{v:b}]}),`<b>x</b> is an integer and <b>−${-a} &lt; x ≤ ${b}</b>. How many values can x take?`,b-a,[`x = ${a+1}, … , ${b}`],String(b-a),['al-ineq','al-int']);},
+ ()=>{const a=R(1,4),b=R(a+3,a+7);let sum=0;for(let x=a;x<b;x++)sum+=x;return O(FG.nline(a-2,b+2,{shade:[[a,b]],pts:[{v:a},{v:b,open:1}]}),`<b>x</b> is an integer and <b>${a} ≤ x &lt; ${b}</b>. Find the <b>sum</b> of all the possible values of x.`,sum,[`x = ${Array.from({length:b-a},(_,i)=>a+i).join(', ')}`],String(sum),['al-ineq','al-int']);},
+ ()=>{const a=-R(2,5),b=R(2,5);let c=0;for(let x=a;x<=b;x++)c++;return O(FG.nline(a-2,b+2,{shade:[[a,b]],pts:[{v:a},{v:b}]}),`<b>x</b> is an integer and <b>−${-a} ≤ x ≤ ${b}</b>. How many values can x take?`,c,['Include both ends and 0'],String(c),['al-ineq','al-int']);},
+ ()=>{const k=R(2,9);return O(FG.nline(-2,k+2,{shade:[[null,k]],pts:[{v:k,open:1}]}),`<b>x</b> is a <b>positive integer</b> and <b>x &lt; ${k}</b>. How many values can x take?`,k-1,[`x = 1, 2, …, ${k-1}`],String(k-1),['al-ineq','al-int']);}
 ]));
 V('IS',mk([
  ()=>{const a=R(2,5),x=R(3,8),b=R(1,6);const t=a*x+b;return O(ex(`${a}x + ${b} &lt; ${t}`),`<b>x</b> is an integer and <b>${a}x + ${b} &lt; ${t}</b>. What is the <b>largest</b> value of x?`,x-1,[`${a}x &lt; ${t-b}`,`x &lt; ${x}`],String(x-1),['al-ineq','al-int']);},
