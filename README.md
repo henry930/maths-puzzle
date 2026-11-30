@@ -103,3 +103,6 @@ Geometry, graph and coordinate questions now show a drawn figure instead of only
 
 ## Simultaneous Showdown (`simult`)
 102 questions on simultaneous equations: solving from graphs, checking solutions, elimination, substitution, forming from words, unknown coefficients, symmetric tricks, number of solutions, lines and shapes on a graph, parallel/identical lines, and a line meeting a curve. Tags `si-*`; test with `node tools/test-simult.js 300`.
+
+## Power Balance split: Power Balance, Log Lab, Standard Form Sprint
+Power Balance (`indices`, src/indices.js) now keeps powers, roots, indices and index equations. Its log levels became **Log Lab** (`logs`, same file, picked by level name via `IS_LOG`). Its standard-form levels became **Standard Form Sprint** (`standform`, src/standform.js, 106 questions, tags `sf-*`, test with `node tools/test-standform.js 300`). Growth and decay levels were removed because Percent Shop already has compound growth and depreciation. Level numbers changed, so saved progress for Power Balance restarts at the matching levels.

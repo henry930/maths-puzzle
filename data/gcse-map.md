@@ -30,8 +30,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Fractions, decimals and recurring decimals | 3/3 | Percent Shop, Fraction Factory |
 | ✅ | Percentages of amounts | 5/5 | Percent Shop |
 | ✅ | Percentage change and reverse percentages | 4/4 | Percent Shop, Gap Closer |
-| ✅ | Interest, growth and decay | 3/3 | Percent Shop, Power Balance |
-| ✅ | Standard form | 3/3 | Power Balance |
+| ✅ | Interest, growth and decay | 3/3 | Percent Shop |
+| ✅ | Standard form | 3/3 | Standard Form Sprint |
 | ✅ | Indices | 3/3 | Power Balance |
 | ✅ | Surds and exact values | 4/4 | Number Ninja, Gap Closer |
 | ✅ | Rounding and estimating | 4/4 | Number Ninja |
@@ -61,7 +61,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Quadratic Quest, Gap Closer |
 | ✅ | Real-life graphs and rates of change | 5/5 | Equation Engine |
 | ✅ | Functions | 3/3 | Equation Engine |
-| ✅ | Logarithms (extension beyond GCSE) | 3/3 | Power Balance |
+| ✅ | Logarithms (extension beyond GCSE) | 3/3 | Log Lab |
 
 ### Ratio, proportion and rates of change
 
@@ -134,13 +134,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Line Hunter: 18/47 skills mapped to a knowledge point
 - Ball Factory: 100/100 skills mapped to a knowledge point
 - Fraction Factory: 18/30 skills mapped to a knowledge point
-- Percent Shop: 13/30 skills mapped to a knowledge point
+- Percent Shop: 16/30 skills mapped to a knowledge point
 - Chance Lab: 38/38 skills mapped to a knowledge point
 - Angle Hunter: 28/28 skills mapped to a knowledge point
 - Transform Quest: 46/75 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
-- Power Balance: 70/95 skills mapped to a knowledge point
+- Power Balance: 45/63 skills mapped to a knowledge point
+- Log Lab: 19/25 skills mapped to a knowledge point
 - Quick Sums: 85/105 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
 - Measure Master: 29/32 skills mapped to a knowledge point
@@ -155,6 +156,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Why Wizard: 10/17 skills mapped to a knowledge point
 - Quadratic Quest: 11/19 skills mapped to a knowledge point
 - Simultaneous Showdown: 8/14 skills mapped to a knowledge point
+- Standard Form Sprint: 12/15 skills mapped to a knowledge point
 
 ## Number
 
@@ -262,14 +264,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Interest, growth and decay (3/3 covered)
 
 - ✅ Simple interest — Percent Shop
-- ✅ Compound interest and repeated percentage change (H) — Power Balance
-- ✅ Growth and decay problems (H) — Power Balance
+- ✅ Compound interest and repeated percentage change (H) — Percent Shop
+- ✅ Growth and decay problems (H) — Percent Shop
 
 ### Standard form (3/3 covered)
 
-- ✅ Write large numbers in standard form — Power Balance
-- ✅ Write small numbers in standard form — Power Balance
-- ✅ Calculate with numbers in standard form — Power Balance
+- ✅ Write large numbers in standard form — Standard Form Sprint
+- ✅ Write small numbers in standard form — Standard Form Sprint
+- ✅ Calculate with numbers in standard form — Standard Form Sprint
 
 ### Indices (3/3 covered)
 
@@ -441,9 +443,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Logarithms (extension beyond GCSE) (3/3 covered)
 
-- ✅ Index form and log form, log values (extension) — Power Balance
-- ✅ Laws of logarithms (extension) — Power Balance
-- ✅ Solve index equations using logs (extension) — Power Balance
+- ✅ Index form and log form, log values (extension) — Log Lab
+- ✅ Laws of logarithms (extension) — Log Lab
+- ✅ Solve index equations using logs (extension) — Log Lab
 
 ## Ratio, proportion and rates of change
 
@@ -812,9 +814,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Percent Shop: Tax, tips & commission
 - Percent Shop: Pie charts & units
 - Percent Shop: Ratio & percentage
-- Percent Shop: Successive changes
-- Percent Shop: Compound growth
-- Percent Shop: Depreciation
 - Transform Quest: Two steps: reflect then translate
 - Transform Quest: Two steps: rotate then translate
 - Transform Quest: Two steps: reflect in both axes
@@ -850,18 +849,11 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Power Balance: Index equations: different bases
 - Power Balance: Index equations: negative answers
 - Power Balance: Review index equations
-- Power Balance: Review logs
-- Power Balance: Review real-life powers
 - Power Balance: Mixed indices
-- Power Balance: Mixed logs and laws
 - Power Balance: Mixed index equations
-- Power Balance: Mixed log equations
 - Power Balance: Challenge: indices
-- Power Balance: Final challenge
 - Power Balance: Operate: same base, spot it
 - Power Balance: Operate: same base, rewrite a power
-- Power Balance: Operate: log ⇄ power, translate
-- Power Balance: Operate: log ⇄ power, find the value
 - Power Balance: Operate: index laws, choose the law
 - Power Balance: Operate: index laws, in a chain
 - Power Balance: Operate: different bases, then laws
@@ -869,6 +861,12 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Power Balance: Operate: + − × ÷ on both sides
 - Power Balance: Operate: two-step + − × ÷
 - Power Balance: Solve with operations
+- Log Lab: Operate: log ⇄ power, translate
+- Log Lab: Review logs
+- Log Lab: Mixed log equations
+- Log Lab: Operate: log ⇄ power, find the value
+- Log Lab: Mixed logs and laws
+- Log Lab: Final challenge
 - Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the answer digits to fill
 - Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the products to fill
 - Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the remainders to fill
@@ -937,3 +935,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Simultaneous Showdown: Parallel and identical lines
 - Simultaneous Showdown: Graphs and words boss mix
 - Simultaneous Showdown: Higher simultaneous boss mix
+- Standard Form Sprint: Basics boss mix
+- Standard Form Sprint: Calculations boss mix
+- Standard Form Sprint: Higher standard form boss mix

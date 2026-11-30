@@ -91,12 +91,12 @@ n-pct-change ~ Percentage change (profit, loss, increase, decrease) ~ F ~ percen
 n-pct-reverse ~ Reverse percentages (find the original) ~ F ~ percent:^Reverse
 # N-pct-interest ~ Interest, growth and decay
 n-pct-simple-int ~ Simple interest ~ F ~ percent:^Interest
-n-pct-compound ~ Compound interest and repeated percentage change ~ H ~ indices:^Compound interest
-n-pct-growth ~ Growth and decay problems ~ H ~ indices:^(Doubling and tripling|Halving)
+n-pct-compound ~ Compound interest and repeated percentage change ~ H ~ percent:^(Successive changes|Compound growth)
+n-pct-growth ~ Growth and decay problems ~ H ~ percent:^(Compound growth|Depreciation)
 # N-std ~ Standard form
-n-std-big ~ Write large numbers in standard form ~ F ~ indices:^(Powers of 10 and ordinary numbers|Into standard form)
-n-std-small ~ Write small numbers in standard form ~ F ~ indices:^(Powers of 10 and ordinary numbers|Into standard form)
-n-std-calc ~ Calculate with numbers in standard form ~ F ~ indices:^Multiplying in standard form
+n-std-big ~ Write large numbers in standard form ~ F ~ standform:^(Into standard form|Standard form to ordinary|Is it standard form|Significant figures)
+n-std-small ~ Write small numbers in standard form ~ F ~ standform:^(Into standard form|Standard form to ordinary|Is it standard form|Significant figures)
+n-std-calc ~ Calculate with numbers in standard form ~ F ~ standform:^(Multiplying|Dividing|Adding and subtracting|Powers and roots|Comparing|In real life|Missing values|Calculator questions)
 # N-idx ~ Indices
 n-idx-laws ~ Laws of indices for numbers ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Index laws with a missing index)
 n-idx-neg ~ Negative indices ~ F ~ indices:^(Index laws with negative indices|Negative index|Build negative index)
@@ -219,9 +219,9 @@ a-func-compose ~ Composite functions ~ H ~ solving:^Composite functions
 a-func-inverse ~ Inverse functions ~ H ~ solving:^Inverse functions
 
 # X-log ~ Logarithms (extension beyond GCSE)
-x-log-def ~ Index form and log form, log values ~ X ~ indices:^(Index form and log form|Log values|Special logs|Negative and fractional logs|Fractional log values|Find the base)
-x-log-laws ~ Laws of logarithms ~ X ~ indices:^(Log law|Log laws|Change of base)
-x-log-eq ~ Solve index equations using logs ~ X ~ indices:^(Solve index equations with logs|Solve log equations|Log equations|Hard log equations)
+x-log-def ~ Index form and log form, log values ~ X ~ logs:^(Index form and log form|Log values|Special logs|Negative and fractional logs|Fractional log values|Find the base)
+x-log-laws ~ Laws of logarithms ~ X ~ logs:^(Log law|Log laws|Change of base)
+x-log-eq ~ Solve index equations using logs ~ X ~ logs:^(Solve index equations with logs|Solve log equations|Log equations|Hard log equations)
 
 @ R ~ Ratio, proportion and rates of change
 # R-ratio ~ Simplifying and comparing ratios
