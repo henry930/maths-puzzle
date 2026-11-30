@@ -13,7 +13,11 @@ function mountQuiz(root,ctx,o){
      <div class="toolrow">${answered?`<button class="btn" id="nx">${o.single?(ok?'Next ▶':'Try another ▶'):qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
     if(!answered&&!cur.nopad&&(!pop||padOpen)){const pd=$('#chp');if(pop){pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>'+(isCalc()?'🧮 Calculator · type a sum, press =':'Type your answer')+'</span><button class="padx" id="padx">✕ Close</button></div>';}if(pop&&isCalc()){const mr=el('div','ch-in cx cxs',calcLine(false));pd.appendChild(mr);}   /* the calculator line also sits just above the keys, so it is never hidden */
       pd.appendChild(numpad(press,{slash:!!o.slash,minus:!!o.minus,compact:!!o.compact,dot:!!o.dot,calc:isCalc()}));if(pop)$('#padx').onclick=()=>{padOpen=false;scrolled=false;draw(msg,ok);};
-      if(pop&&isCalc()&&!scrolled){scrolled=true;const v=root.querySelector('.ch-vis');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});}}
+      if(pop&&isCalc()&&!scrolled){scrolled=true;const v=root.querySelector('.ch-vis');if(v&&v.scrollIntoView)v.scrollIntoView({block:'start'});
+        /* short phones: the keypad sheet is tall, so make room for it and keep the question text above it (the figure may scroll off the top) */
+        const ch=root.querySelector('.ch'),sh=root.querySelector('.padsheet'),qe=root.querySelector('.ch-q');
+        if(ch&&sh&&qe){ch.style.paddingBottom=(sh.offsetHeight+12)+'px';const over=qe.getBoundingClientRect().bottom-(innerHeight-sh.offsetHeight-8);   /* offsetHeight, not the rect: the sheet is still sliding up */
+          if(over>0)window.scrollBy(0,over);}}}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
     if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */

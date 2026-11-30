@@ -624,3 +624,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tg-ax{stroke:#495057;stroke-width:1.6}.tg-tk{font-size:11px;font-weight:700;fill:#495057}.tg-cv{fill:none;stroke:#364fc7;stroke-width:3;stroke-linejoin:round}
 .tg-pt{fill:#e8590c;stroke:#fff;stroke-width:2}
 .tg-hint{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#5f3dc4;text-align:left}
+
+@media(max-height:720px){.padsheet .npad.cc{gap:4px}.padsheet .npad.cc .key{padding:0;height:31px;font-size:17px;border-radius:8px}.padsheet .npad.cc .key.fn{font-size:14px}.padsheet .ch-in.cxs{min-height:38px;margin-bottom:3px}.padsheet .ch-in.cxs .cx-b{font-size:24px}.padsheet .ch-in.cxs .cx-h{display:none}.padbar{padding-top:4px;padding-bottom:2px}}
