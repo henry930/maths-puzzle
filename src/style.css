@@ -614,3 +614,40 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .card.game.pic h3 i{display:block;width:46%;height:4px;border-radius:3px;background:var(--ink);margin-top:7px;opacity:.9}
 .card.game.pic .gpic{flex:1;min-height:0;display:flex;align-items:flex-end;justify-content:center;padding:4px 6px 8px}.card.game.pic .gpic svg{width:100%;height:100%}
 .card.game.pic .tag{top:auto;bottom:8px;right:8px;font-size:11px}
+/* ---------- Trig Trail ---------- */
+.an-a.mk{stroke:#e03131;stroke-width:3}
+.tg-svg{max-width:300px}
+.tg-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 4px}
+.tg-opt{border:3px solid #e6e2fa;background:#fff;color:var(--ink);border-radius:14px;padding:14px 10px;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #d8d3f5;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.tg-opt:active{transform:translateY(2px)}.tg-opt:disabled{cursor:default}
+.tg-opt.good{background:#ebfbee;border-color:#2eaa5e;color:#1b6e3a}.tg-opt.bad{background:#fff5f5;border-color:#e5484d;color:#a61e2d}.tg-opt.dim{opacity:.5}
+.tg-opt .fr{font-size:.9em}
+
+/* shared calculator pad (calc.js) */
+.npad.cc{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;max-width:380px;margin:2px auto}
+.npad.cc .key{border:0;border-radius:10px;background:#fff;font-size:20px;font-weight:800;padding:9px 0;cursor:pointer;color:#2b2160;box-shadow:0 2px 0 #d8d3f5;touch-action:manipulation}
+.npad.cc .key:active{transform:translateY(2px);box-shadow:none}
+.npad.cc .key.fn{background:#edf2ff;color:#364fc7;font-size:16px;box-shadow:0 2px 0 #bac8ff}
+.npad.cc .key.op{background:#fff4e6;color:#d9480f;box-shadow:0 2px 0 #ffd8a8}
+.npad.cc .key.del{background:#ffe3e3;color:#c92a2a;box-shadow:0 2px 0 #f2bcbc;font-size:17px}
+.npad.cc .key.eq{background:#fff9db;color:#e67700;box-shadow:0 2px 0 #ffe066;grid-column:span 2}
+.npad.cc .key.ok{background:#2eaa5e;color:#fff;box-shadow:0 2px 0 #1f7d42;grid-column:span 3;font-size:19px}
+.ch-in.cx{display:flex;flex-direction:column;align-items:flex-end;justify-content:center;text-align:right;padding:4px 10px;margin-left:16px;margin-right:16px;min-height:62px;overflow:hidden}
+.ch-in.cx .cx-h{font-size:14px;font-weight:700;color:#868e96;white-space:nowrap}
+.ch-in.cx .cx-b{font-size:34px;font-weight:900;color:#c2255c;white-space:nowrap}.ch-in.cx .cx-b.sm{font-size:22px}
+.ch-in.cx .cx-e{font-size:14px;font-weight:800;color:#e5484d}
+.ch-in.cx .ph{align-self:center}
+.ch.padopen.cc{padding-bottom:300px}
+.padsheet .ch-in.cxs{margin:0 4px 5px;min-height:48px;background:#fff;border:2px solid #d8d3f5;border-radius:10px}.padsheet .ch-in.cxs .cx-b{font-size:28px}
+.padsheet .npad.cc .key{padding:6px 0;font-size:19px}.padsheet .npad.cc .key.fn{font-size:15px}
+
+/* Trig Trail: scenes, solids, graphs */
+.tg-gr{stroke:#8d6e63;stroke-width:4;stroke-linecap:round}.tg-dash{stroke:#868e96;stroke-width:2;stroke-dasharray:5 4;fill:none}
+.tg-em{font-size:20px}.tg-cap{font-size:12px;font-weight:800;fill:#7048e8}
+.tg-ed{stroke:#364fc7;stroke-width:3;stroke-linecap:round}.tg-hid{stroke:#868e96;stroke-width:2;stroke-dasharray:5 4}
+.tg-dg{stroke:#e8590c;stroke-width:3.5;stroke-linecap:round}.an-poly.tg-top{fill:#e7f5ff}.an-poly.tg-side{fill:#d0ebff}
+.tg-ax{stroke:#495057;stroke-width:1.6}.tg-tk{font-size:11px;font-weight:700;fill:#495057}.tg-cv{fill:none;stroke:#364fc7;stroke-width:3;stroke-linejoin:round}
+.tg-pt{fill:#e8590c;stroke:#fff;stroke-width:2}
+.tg-hint{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#5f3dc4;text-align:left}
+
+@media(max-height:720px){.padsheet .npad.cc{gap:4px}.padsheet .npad.cc .key{padding:0;height:31px;font-size:17px;border-radius:8px}.padsheet .npad.cc .key.fn{font-size:14px}.padsheet .ch-in.cxs{min-height:38px;margin-bottom:3px}.padsheet .ch-in.cxs .cx-b{font-size:24px}.padsheet .ch-in.cxs .cx-h{display:none}.padbar{padding-top:4px;padding-bottom:2px}}

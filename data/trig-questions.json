@@ -1,0 +1,6637 @@
+{
+ "version": 1,
+ "topic": "trigonometry",
+ "questions": [
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Label the sides · opposite (angle at A)",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C. Looking from angle A, which side is the opposite?",
+   "kind": "choice",
+   "options": [
+    "BC",
+    "AB",
+    "AC"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "label",
+    "at": "A",
+    "role": "opposite",
+    "answer": "BC"
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "markAngle": "A"
+   },
+   "explain": [
+    "The opposite side is across the triangle from angle A; it does not touch it.",
+    "Answer: BC."
+   ],
+   "id": "trig-001",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Label the sides · adjacent (angle at A)",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C. Looking from angle A, which side is the adjacent?",
+   "kind": "choice",
+   "options": [
+    "AB",
+    "AC",
+    "BC"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "label",
+    "at": "A",
+    "role": "adjacent",
+    "answer": "AC"
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "markAngle": "A"
+   },
+   "explain": [
+    "The adjacent side touches angle A and is not the hypotenuse.",
+    "Answer: AC."
+   ],
+   "id": "trig-002",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Label the sides · hypotenuse (angle at A)",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C. Looking from angle A, which side is the hypotenuse?",
+   "kind": "choice",
+   "options": [
+    "BC",
+    "AC",
+    "AB"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "label",
+    "at": "A",
+    "role": "hypotenuse",
+    "answer": "AB"
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "markAngle": "A"
+   },
+   "explain": [
+    "The hypotenuse is always opposite the right angle (the longest side).",
+    "Answer: AB."
+   ],
+   "id": "trig-003",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Label the sides · opposite (angle at B)",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a right angle at C. Looking from angle B, which side is the opposite?",
+   "kind": "choice",
+   "options": [
+    "AC",
+    "AB",
+    "BC"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "label",
+    "at": "B",
+    "role": "opposite",
+    "answer": "AC"
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "markAngle": "B"
+   },
+   "explain": [
+    "The opposite side is across the triangle from angle B; it does not touch it.",
+    "Answer: AC."
+   ],
+   "id": "trig-004",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Label the sides · adjacent (angle at B)",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a right angle at C. Looking from angle B, which side is the adjacent?",
+   "kind": "choice",
+   "options": [
+    "AB",
+    "BC",
+    "AC"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "label",
+    "at": "B",
+    "role": "adjacent",
+    "answer": "BC"
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "markAngle": "B"
+   },
+   "explain": [
+    "The adjacent side touches angle B and is not the hypotenuse.",
+    "Answer: BC."
+   ],
+   "id": "trig-005",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Label the sides · hypotenuse (angle at B)",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C. Looking from angle B, which side is the hypotenuse?",
+   "kind": "choice",
+   "options": [
+    "BC",
+    "AC",
+    "AB"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "label",
+    "at": "B",
+    "role": "hypotenuse",
+    "answer": "AB"
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "markAngle": "B"
+   },
+   "explain": [
+    "The hypotenuse is always opposite the right angle (the longest side).",
+    "Answer: AB."
+   ],
+   "id": "trig-006",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know hypotenuse, want opposite",
+   "difficulty": "easy",
+   "prompt": "A right-angled triangle has an angle θ. You know the hypotenuse and want to find the opposite. Which ratio should you use?",
+   "kind": "choice",
+   "options": [
+    "cos θ",
+    "sin θ",
+    "tan θ"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ratioChoice",
+    "known": "hyp",
+    "wanted": "opp",
+    "answer": "sin"
+   },
+   "explain": [
+    "sin θ links the opposite and the hypotenuse (SOH)."
+   ],
+   "id": "trig-007",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know opposite, want hypotenuse",
+   "difficulty": "easy",
+   "prompt": "A right-angled triangle has an angle θ. You know the opposite and want to find the hypotenuse. Which ratio should you use?",
+   "kind": "choice",
+   "options": [
+    "cos θ",
+    "tan θ",
+    "sin θ"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "ratioChoice",
+    "known": "opp",
+    "wanted": "hyp",
+    "answer": "sin"
+   },
+   "explain": [
+    "sin θ links the opposite and the hypotenuse (SOH)."
+   ],
+   "id": "trig-008",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know hypotenuse, want adjacent",
+   "difficulty": "medium",
+   "prompt": "A right-angled triangle has an angle θ. You know the hypotenuse and want to find the adjacent. Which ratio should you use?",
+   "kind": "choice",
+   "options": [
+    "cos θ",
+    "sin θ",
+    "tan θ"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "ratioChoice",
+    "known": "hyp",
+    "wanted": "adj",
+    "answer": "cos"
+   },
+   "explain": [
+    "cos θ links the adjacent and the hypotenuse (CAH)."
+   ],
+   "id": "trig-009",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know adjacent, want hypotenuse",
+   "difficulty": "medium",
+   "prompt": "A right-angled triangle has an angle θ. You know the adjacent and want to find the hypotenuse. Which ratio should you use?",
+   "kind": "choice",
+   "options": [
+    "sin θ",
+    "cos θ",
+    "tan θ"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ratioChoice",
+    "known": "adj",
+    "wanted": "hyp",
+    "answer": "cos"
+   },
+   "explain": [
+    "cos θ links the adjacent and the hypotenuse (CAH)."
+   ],
+   "id": "trig-010",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know opposite, want adjacent",
+   "difficulty": "medium",
+   "prompt": "A right-angled triangle has an angle θ. You know the opposite and want to find the adjacent. Which ratio should you use?",
+   "kind": "choice",
+   "options": [
+    "sin θ",
+    "cos θ",
+    "tan θ"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "ratioChoice",
+    "known": "opp",
+    "wanted": "adj",
+    "answer": "tan"
+   },
+   "explain": [
+    "tan θ links the opposite and the adjacent (TOA)."
+   ],
+   "id": "trig-011",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know adjacent, want opposite",
+   "difficulty": "medium",
+   "prompt": "A right-angled triangle has an angle θ. You know the adjacent and want to find the opposite. Which ratio should you use?",
+   "kind": "choice",
+   "options": [
+    "tan θ",
+    "sin θ",
+    "cos θ"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "ratioChoice",
+    "known": "adj",
+    "wanted": "opp",
+    "answer": "tan"
+   },
+   "explain": [
+    "tan θ links the opposite and the adjacent (TOA)."
+   ],
+   "id": "trig-012",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know two sides, want the angle (opp, hyp)",
+   "difficulty": "medium",
+   "prompt": "You know the opposite and the hypotenuse of a right-angled triangle and want to find the angle θ. Which ratio gives you θ?",
+   "kind": "choice",
+   "options": [
+    "cos θ",
+    "tan θ",
+    "sin θ"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "ratioChoice",
+    "known": "opp",
+    "wanted": "hyp",
+    "answer": "sin"
+   },
+   "explain": [
+    "The opposite and hypotenuse are linked by sin (SOH).",
+    "Then use sin⁻¹ to get the angle."
+   ],
+   "id": "trig-013",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know two sides, want the angle (adj, hyp)",
+   "difficulty": "medium",
+   "prompt": "You know the adjacent and the hypotenuse of a right-angled triangle and want to find the angle θ. Which ratio gives you θ?",
+   "kind": "choice",
+   "options": [
+    "cos θ",
+    "sin θ",
+    "tan θ"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "ratioChoice",
+    "known": "adj",
+    "wanted": "hyp",
+    "answer": "cos"
+   },
+   "explain": [
+    "The adjacent and hypotenuse are linked by cos (CAH).",
+    "Then use cos⁻¹ to get the angle."
+   ],
+   "id": "trig-014",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Choose the ratio · know two sides, want the angle (opp, adj)",
+   "difficulty": "medium",
+   "prompt": "You know the opposite and the adjacent of a right-angled triangle and want to find the angle θ. Which ratio gives you θ?",
+   "kind": "choice",
+   "options": [
+    "sin θ",
+    "tan θ",
+    "cos θ"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ratioChoice",
+    "known": "opp",
+    "wanted": "adj",
+    "answer": "tan"
+   },
+   "explain": [
+    "The opposite and adjacent are linked by tan (TOA).",
+    "Then use tan⁻¹ to get the angle."
+   ],
+   "id": "trig-015",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "SOH CAH TOA · SOH",
+   "difficulty": "easy",
+   "prompt": "In SOH CAH TOA, what does SOH stand for?",
+   "kind": "choice",
+   "options": [
+    "sin θ = adjacent ÷ hypotenuse",
+    "sin θ = opposite ÷ hypotenuse",
+    "sin θ = opposite ÷ adjacent",
+    "sin θ = hypotenuse ÷ opposite"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "mnemonic",
+    "fn": "sin",
+    "text": "sin θ = opposite ÷ hypotenuse"
+   },
+   "explain": [
+    "SOH: sin θ = opposite ÷ hypotenuse."
+   ],
+   "id": "trig-016",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "SOH CAH TOA · CAH",
+   "difficulty": "easy",
+   "prompt": "In SOH CAH TOA, what does CAH stand for?",
+   "kind": "choice",
+   "options": [
+    "cos θ = opposite ÷ hypotenuse",
+    "cos θ = adjacent ÷ opposite",
+    "cos θ = adjacent ÷ hypotenuse",
+    "cos θ = hypotenuse ÷ adjacent"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "mnemonic",
+    "fn": "cos",
+    "text": "cos θ = adjacent ÷ hypotenuse"
+   },
+   "explain": [
+    "CAH: cos θ = adjacent ÷ hypotenuse."
+   ],
+   "id": "trig-017",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "SOH CAH TOA · TOA",
+   "difficulty": "easy",
+   "prompt": "In SOH CAH TOA, what does TOA stand for?",
+   "kind": "choice",
+   "options": [
+    "tan θ = adjacent ÷ opposite",
+    "tan θ = opposite ÷ hypotenuse",
+    "tan θ = hypotenuse ÷ opposite",
+    "tan θ = opposite ÷ adjacent"
+   ],
+   "correct": 3,
+   "check": {
+    "type": "mnemonic",
+    "fn": "tan",
+    "text": "tan θ = opposite ÷ adjacent"
+   },
+   "explain": [
+    "TOA: tan θ = opposite ÷ adjacent."
+   ],
+   "id": "trig-018",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Write sin as a fraction",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C, BC = 3, AC = 4 and AB = 5. What is sin A?",
+   "kind": "choice",
+   "options": [
+    "3/5",
+    "4/3",
+    "5/3",
+    "5/4"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "ratioFraction",
+    "sides": [
+     3,
+     4,
+     5
+    ],
+    "angle": "A",
+    "fn": "sin",
+    "answer": [
+     3,
+     5
+    ]
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "a": 3,
+     "b": 4,
+     "c": 5
+    },
+    "markAngle": "A",
+    "aspect": 0.75
+   },
+   "explain": [
+    "From angle A: label opposite, adjacent and hypotenuse.",
+    "sin A = SOH → 3/5."
+   ],
+   "id": "trig-019",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Write cos as a fraction",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C, BC = 5, AC = 12 and AB = 13. What is cos A?",
+   "kind": "choice",
+   "options": [
+    "5/13",
+    "12/13",
+    "13/12",
+    "5/12"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ratioFraction",
+    "sides": [
+     5,
+     12,
+     13
+    ],
+    "angle": "A",
+    "fn": "cos",
+    "answer": [
+     12,
+     13
+    ]
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "a": 5,
+     "b": 12,
+     "c": 13
+    },
+    "markAngle": "A",
+    "aspect": 0.42
+   },
+   "explain": [
+    "From angle A: label opposite, adjacent and hypotenuse.",
+    "cos A = CAH → 12/13."
+   ],
+   "id": "trig-020",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Write tan as a fraction",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a right angle at C, BC = 8, AC = 15 and AB = 17. What is tan A?",
+   "kind": "choice",
+   "options": [
+    "17/8",
+    "15/8",
+    "8/15",
+    "8/17"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "ratioFraction",
+    "sides": [
+     8,
+     15,
+     17
+    ],
+    "angle": "A",
+    "fn": "tan",
+    "answer": [
+     8,
+     15
+    ]
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "a": 8,
+     "b": 15,
+     "c": 17
+    },
+    "markAngle": "A",
+    "aspect": 0.53
+   },
+   "explain": [
+    "From angle A: label opposite, adjacent and hypotenuse.",
+    "tan A = TOA → 8/15."
+   ],
+   "id": "trig-021",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Write sin as a fraction",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a right angle at C, BC = 7, AC = 24 and AB = 25. What is sin B?",
+   "kind": "choice",
+   "options": [
+    "25/24",
+    "24/7",
+    "7/25",
+    "24/25"
+   ],
+   "correct": 3,
+   "check": {
+    "type": "ratioFraction",
+    "sides": [
+     7,
+     24,
+     25
+    ],
+    "angle": "B",
+    "fn": "sin",
+    "answer": [
+     24,
+     25
+    ]
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "a": 7,
+     "b": 24,
+     "c": 25
+    },
+    "markAngle": "B",
+    "aspect": 0.29
+   },
+   "explain": [
+    "From angle B: label opposite, adjacent and hypotenuse.",
+    "sin B = SOH → 24/25."
+   ],
+   "id": "trig-022",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Write cos as a fraction",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a right angle at C, BC = 20, AC = 21 and AB = 29. What is cos B?",
+   "kind": "choice",
+   "options": [
+    "20/29",
+    "20/21",
+    "21/29",
+    "29/20"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "ratioFraction",
+    "sides": [
+     20,
+     21,
+     29
+    ],
+    "angle": "B",
+    "fn": "cos",
+    "answer": [
+     20,
+     29
+    ]
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "a": 20,
+     "b": 21,
+     "c": 29
+    },
+    "markAngle": "B",
+    "aspect": 0.95
+   },
+   "explain": [
+    "From angle B: label opposite, adjacent and hypotenuse.",
+    "cos B = CAH → 20/29."
+   ],
+   "id": "trig-023",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Write tan as a fraction",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a right angle at C, BC = 9, AC = 40 and AB = 41. What is tan B?",
+   "kind": "choice",
+   "options": [
+    "9/41",
+    "40/9",
+    "41/9",
+    "41/40"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ratioFraction",
+    "sides": [
+     9,
+     40,
+     41
+    ],
+    "angle": "B",
+    "fn": "tan",
+    "answer": [
+     40,
+     9
+    ]
+   },
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "a": 9,
+     "b": 40,
+     "c": 41
+    },
+    "markAngle": "B",
+    "aspect": 0.23
+   },
+   "explain": [
+    "From angle B: label opposite, adjacent and hypotenuse.",
+    "tan B = TOA → 40/9."
+   ],
+   "id": "trig-024",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the opposite",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 32° and AB = 12 cm. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 6.4,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 6.359031170798459,
+    "b": 10.176577153877112,
+    "c": 12,
+    "A": 32,
+    "B": 58,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 32,
+    "c": 12
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 32,
+     "c": 12,
+     "a": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.62
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "hyp",
+    "find": "opp",
+    "unit": "cm",
+    "theta": 32,
+    "kv": 12
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, BC is the opposite.",
+    "You know the hypotenuse and want the opposite → sin (SOH).",
+    "sin 32° = BC / 12",
+    "BC = 12 × sin 32°"
+   ],
+   "id": "trig-025",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the opposite",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 25° and AB = 9.5 m. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 4,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 4.014873486536644,
+    "b": 8.609923976848174,
+    "c": 9.5,
+    "A": 25,
+    "B": 65,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 25,
+    "c": 9.5
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 25,
+     "c": 9.5,
+     "a": "?"
+    },
+    "unit": "m",
+    "aspect": 0.47
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "hyp",
+    "find": "opp",
+    "unit": "m",
+    "theta": 25,
+    "kv": 9.5
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, BC is the opposite.",
+    "You know the hypotenuse and want the opposite → sin (SOH).",
+    "sin 25° = BC / 9.5",
+    "BC = 9.5 × sin 25°"
+   ],
+   "id": "trig-026",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the opposite",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 48° and AB = 15.5 cm. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 11.5,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 11.518744794899611,
+    "b": 10.371524398562302,
+    "c": 15.5,
+    "A": 48,
+    "B": 42,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 48,
+    "c": 15.5
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 48,
+     "c": 15.5,
+     "a": "?"
+    },
+    "unit": "cm",
+    "aspect": 1.11
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "hyp",
+    "find": "opp",
+    "unit": "cm",
+    "theta": 48,
+    "kv": 15.5
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, BC is the opposite.",
+    "You know the hypotenuse and want the opposite → sin (SOH).",
+    "sin 48° = BC / 15.5",
+    "BC = 15.5 × sin 48°"
+   ],
+   "id": "trig-027",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the opposite",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 63° and AB = 7.6 m. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 6.8,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 6.771649583831595,
+    "b": 3.450327798020556,
+    "c": 7.6,
+    "A": 63,
+    "B": 27,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 63,
+    "c": 7.6
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 63,
+     "c": 7.6,
+     "a": "?"
+    },
+    "unit": "m",
+    "aspect": 1.96
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "hyp",
+    "find": "opp",
+    "unit": "m",
+    "theta": 63,
+    "kv": 7.6
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, BC is the opposite.",
+    "You know the hypotenuse and want the opposite → sin (SOH).",
+    "sin 63° = BC / 7.6",
+    "BC = 7.6 × sin 63°"
+   ],
+   "id": "trig-028",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the hypotenuse (unknown underneath)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 35° and BC = 8.5 cm. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 14.8,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 8.5,
+    "b": 12.139258057307975,
+    "c": 14.819297762779334,
+    "A": 35,
+    "B": 55,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 35,
+    "a": 8.5
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 35,
+     "a": 8.5,
+     "c": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.7
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "opp",
+    "find": "hyp",
+    "unit": "cm",
+    "theta": 35,
+    "kv": 8.5
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "You know the opposite and want the hypotenuse → sin (SOH).",
+    "sin 35° = 8.5 / AB",
+    "AB = 8.5 ÷ sin 35°"
+   ],
+   "id": "trig-029",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the hypotenuse (unknown underneath)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 28° and BC = 6.5 m. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 13.8,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 6.5,
+    "b": 12.224722024751157,
+    "c": 13.845354043231831,
+    "A": 28,
+    "B": 62,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 28,
+    "a": 6.5
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 28,
+     "a": 6.5,
+     "c": "?"
+    },
+    "unit": "m",
+    "aspect": 0.53
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "opp",
+    "find": "hyp",
+    "unit": "m",
+    "theta": 28,
+    "kv": 6.5
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "You know the opposite and want the hypotenuse → sin (SOH).",
+    "sin 28° = 6.5 / AB",
+    "AB = 6.5 ÷ sin 28°"
+   ],
+   "id": "trig-030",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the hypotenuse (unknown underneath)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 54° and BC = 11.2 cm. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 13.8,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 11.2,
+    "b": 8.137276313660042,
+    "c": 13.843961347997643,
+    "A": 54,
+    "B": 36,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 54,
+    "a": 11.2
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 54,
+     "a": 11.2,
+     "c": "?"
+    },
+    "unit": "cm",
+    "aspect": 1.38
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "opp",
+    "find": "hyp",
+    "unit": "cm",
+    "theta": 54,
+    "kv": 11.2
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "You know the opposite and want the hypotenuse → sin (SOH).",
+    "sin 54° = 11.2 / AB",
+    "AB = 11.2 ÷ sin 54°"
+   ],
+   "id": "trig-031",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "sin · find the hypotenuse (unknown underneath)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 41° and BC = 14.5 m. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 22.1,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 14.5,
+    "b": 16.680341904704644,
+    "c": 22.101669757234312,
+    "A": 41,
+    "B": 49,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 41,
+    "a": 14.5
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 41,
+     "a": 14.5,
+     "c": "?"
+    },
+    "unit": "m",
+    "aspect": 0.87
+   },
+   "variant": {
+    "t": "side",
+    "fn": "sin",
+    "known": "opp",
+    "find": "hyp",
+    "unit": "m",
+    "theta": 41,
+    "kv": 14.5
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "You know the opposite and want the hypotenuse → sin (SOH).",
+    "sin 41° = 14.5 / AB",
+    "AB = 14.5 ÷ sin 41°"
+   ],
+   "id": "trig-032",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the adjacent",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 40° and AB = 10 cm. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 7.7,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 6.4278760968653925,
+    "b": 7.66044443118978,
+    "c": 10,
+    "A": 40,
+    "B": 50,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 40,
+    "c": 10
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 40,
+     "c": 10,
+     "b": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.84
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "hyp",
+    "find": "adj",
+    "unit": "cm",
+    "theta": 40,
+    "kv": 10
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, AC is the adjacent.",
+    "You know the hypotenuse and want the adjacent → cos (CAH).",
+    "cos 40° = AC / 10",
+    "AC = 10 × cos 40°"
+   ],
+   "id": "trig-033",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the adjacent",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 56° and AB = 13.2 m. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 7.4,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 10.94329595772655,
+    "b": 7.381346325813857,
+    "c": 13.2,
+    "A": 56,
+    "B": 34,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 56,
+    "c": 13.2
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 56,
+     "c": 13.2,
+     "b": "?"
+    },
+    "unit": "m",
+    "aspect": 1.48
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "hyp",
+    "find": "adj",
+    "unit": "m",
+    "theta": 56,
+    "kv": 13.2
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, AC is the adjacent.",
+    "You know the hypotenuse and want the adjacent → cos (CAH).",
+    "cos 56° = AC / 13.2",
+    "AC = 13.2 × cos 56°"
+   ],
+   "id": "trig-034",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the adjacent",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 22° and AB = 7.2 cm. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 6.7,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 2.6971674725945665,
+    "b": 6.675723752880869,
+    "c": 7.2,
+    "A": 22,
+    "B": 68,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 22,
+    "c": 7.2
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 22,
+     "c": 7.2,
+     "b": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.4
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "hyp",
+    "find": "adj",
+    "unit": "cm",
+    "theta": 22,
+    "kv": 7.2
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, AC is the adjacent.",
+    "You know the hypotenuse and want the adjacent → cos (CAH).",
+    "cos 22° = AC / 7.2",
+    "AC = 7.2 × cos 22°"
+   ],
+   "id": "trig-035",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the adjacent",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 67° and AB = 18 m. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 7,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 16.569087362143925,
+    "b": 7.033160312806931,
+    "c": 18,
+    "A": 67,
+    "B": 23,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 67,
+    "c": 18
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 67,
+     "c": 18,
+     "b": "?"
+    },
+    "unit": "m",
+    "aspect": 2.36
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "hyp",
+    "find": "adj",
+    "unit": "m",
+    "theta": 67,
+    "kv": 18
+   },
+   "explain": [
+    "From angle A: AB is the hypotenuse, AC is the adjacent.",
+    "You know the hypotenuse and want the adjacent → cos (CAH).",
+    "cos 67° = AC / 18",
+    "AC = 18 × cos 67°"
+   ],
+   "id": "trig-036",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the hypotenuse (unknown underneath)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 30° and AC = 9 cm. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 10.4,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 5.196152422706632,
+    "b": 9,
+    "c": 10.392304845413262,
+    "A": 30,
+    "B": 60,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 30,
+    "b": 9
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 30,
+     "b": 9,
+     "c": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.58
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "adj",
+    "find": "hyp",
+    "unit": "cm",
+    "theta": 30,
+    "kv": 9
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "You know the adjacent and want the hypotenuse → cos (CAH).",
+    "cos 30° = 9 / AB",
+    "AB = 9 ÷ cos 30°"
+   ],
+   "id": "trig-037",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the hypotenuse (unknown underneath)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 52° and AC = 6.4 m. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 10.4,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 8.191626446035704,
+    "b": 6.4,
+    "c": 10.395323171089561,
+    "A": 52,
+    "B": 38,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 52,
+    "b": 6.4
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 52,
+     "b": 6.4,
+     "c": "?"
+    },
+    "unit": "m",
+    "aspect": 1.28
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "adj",
+    "find": "hyp",
+    "unit": "m",
+    "theta": 52,
+    "kv": 6.4
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "You know the adjacent and want the hypotenuse → cos (CAH).",
+    "cos 52° = 6.4 / AB",
+    "AB = 6.4 ÷ cos 52°"
+   ],
+   "id": "trig-038",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the hypotenuse (unknown underneath)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 36° and AC = 12.8 cm. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 15.8,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 9.299744358468619,
+    "b": 12.8,
+    "c": 15.821670111997308,
+    "A": 36,
+    "B": 54,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 36,
+    "b": 12.8
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 36,
+     "b": 12.8,
+     "c": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.73
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "adj",
+    "find": "hyp",
+    "unit": "cm",
+    "theta": 36,
+    "kv": 12.8
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "You know the adjacent and want the hypotenuse → cos (CAH).",
+    "cos 36° = 12.8 / AB",
+    "AB = 12.8 ÷ cos 36°"
+   ],
+   "id": "trig-039",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "cos · find the hypotenuse (unknown underneath)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 71° and AC = 5.3 m. Find AB. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 16.3,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 15.392317651681857,
+    "b": 5.3,
+    "c": 16.279233479813378,
+    "A": 71,
+    "B": 19,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 71,
+    "b": 5.3
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 71,
+     "b": 5.3,
+     "c": "?"
+    },
+    "unit": "m",
+    "aspect": 2.9
+   },
+   "variant": {
+    "t": "side",
+    "fn": "cos",
+    "known": "adj",
+    "find": "hyp",
+    "unit": "m",
+    "theta": 71,
+    "kv": 5.3
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "You know the adjacent and want the hypotenuse → cos (CAH).",
+    "cos 71° = 5.3 / AB",
+    "AB = 5.3 ÷ cos 71°"
+   ],
+   "id": "trig-040",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the opposite",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 34° and AC = 10 cm. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 6.7,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 6.745085168424268,
+    "b": 10,
+    "c": 12.062179485039055,
+    "A": 34,
+    "B": 56,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 34,
+    "b": 10
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 34,
+     "b": 10,
+     "a": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.67
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "adj",
+    "find": "opp",
+    "unit": "cm",
+    "theta": 34,
+    "kv": 10
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, BC is the opposite.",
+    "You know the adjacent and want the opposite → tan (TOA).",
+    "tan 34° = BC / 10",
+    "BC = 10 × tan 34°"
+   ],
+   "id": "trig-041",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the opposite",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 58° and AC = 7.5 m. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 12,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 12.002508967807879,
+    "b": 7.5,
+    "c": 14.153099360998938,
+    "A": 58,
+    "B": 32,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 58,
+    "b": 7.5
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 58,
+     "b": 7.5,
+     "a": "?"
+    },
+    "unit": "m",
+    "aspect": 1.6
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "adj",
+    "find": "opp",
+    "unit": "m",
+    "theta": 58,
+    "kv": 7.5
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, BC is the opposite.",
+    "You know the adjacent and want the opposite → tan (TOA).",
+    "tan 58° = BC / 7.5",
+    "BC = 7.5 × tan 58°"
+   ],
+   "id": "trig-042",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the opposite",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 25° and AC = 16 cm. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 7.5,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 7.460922530479977,
+    "b": 16,
+    "c": 17.654046703399867,
+    "A": 25,
+    "B": 65,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 25,
+    "b": 16
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 25,
+     "b": 16,
+     "a": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.47
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "adj",
+    "find": "opp",
+    "unit": "cm",
+    "theta": 25,
+    "kv": 16
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, BC is the opposite.",
+    "You know the adjacent and want the opposite → tan (TOA).",
+    "tan 25° = BC / 16",
+    "BC = 16 × tan 25°"
+   ],
+   "id": "trig-043",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the opposite",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 72° and AC = 4.2 m. Find BC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 12.9,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 12.926270856136062,
+    "b": 4.2,
+    "c": 13.591485505499117,
+    "A": 72,
+    "B": 18,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 72,
+    "b": 4.2
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 72,
+     "b": 4.2,
+     "a": "?"
+    },
+    "unit": "m",
+    "aspect": 3.08
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "adj",
+    "find": "opp",
+    "unit": "m",
+    "theta": 72,
+    "kv": 4.2
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, BC is the opposite.",
+    "You know the adjacent and want the opposite → tan (TOA).",
+    "tan 72° = BC / 4.2",
+    "BC = 4.2 × tan 72°"
+   ],
+   "id": "trig-044",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the adjacent (unknown underneath)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 38° and BC = 9 cm. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 11.5,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 9,
+    "b": 11.519474689737711,
+    "c": 14.618423209344698,
+    "A": 38,
+    "B": 52,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 38,
+    "a": 9
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 38,
+     "a": 9,
+     "b": "?"
+    },
+    "unit": "cm",
+    "aspect": 0.78
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "opp",
+    "find": "adj",
+    "unit": "cm",
+    "theta": 38,
+    "kv": 9
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "You know the opposite and want the adjacent → tan (TOA).",
+    "tan 38° = 9 / AC",
+    "AC = 9 ÷ tan 38°"
+   ],
+   "id": "trig-045",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the adjacent (unknown underneath)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 21° and BC = 5.5 m. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 14.3,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 5.5,
+    "b": 14.32798985581591,
+    "c": 15.347354602939348,
+    "A": 21,
+    "B": 69,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 21,
+    "a": 5.5
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 21,
+     "a": 5.5,
+     "b": "?"
+    },
+    "unit": "m",
+    "aspect": 0.38
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "opp",
+    "find": "adj",
+    "unit": "m",
+    "theta": 21,
+    "kv": 5.5
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "You know the opposite and want the adjacent → tan (TOA).",
+    "tan 21° = 5.5 / AC",
+    "AC = 5.5 ÷ tan 21°"
+   ],
+   "id": "trig-046",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the adjacent (unknown underneath)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 63° and BC = 13 cm. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 6.6,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 13,
+    "b": 6.623830843427576,
+    "c": 14.590241089246692,
+    "A": 63,
+    "B": 27,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 63,
+    "a": 13
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 63,
+     "a": 13,
+     "b": "?"
+    },
+    "unit": "cm",
+    "aspect": 1.96
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "opp",
+    "find": "adj",
+    "unit": "cm",
+    "theta": 63,
+    "kv": 13
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "You know the opposite and want the adjacent → tan (TOA).",
+    "tan 63° = 13 / AC",
+    "AC = 13 ÷ tan 63°"
+   ],
+   "id": "trig-047",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "tan · find the adjacent (unknown underneath)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, angle A = 47° and BC = 8.4 m. Find AC. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 7.8,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 8.4,
+    "b": 7.833126723556358,
+    "c": 11.485550673228202,
+    "A": 47,
+    "B": 43,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 47,
+    "a": 8.4
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "A": 47,
+     "a": 8.4,
+     "b": "?"
+    },
+    "unit": "m",
+    "aspect": 1.07
+   },
+   "variant": {
+    "t": "side",
+    "fn": "tan",
+    "known": "opp",
+    "find": "adj",
+    "unit": "m",
+    "theta": 47,
+    "kv": 8.4
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "You know the opposite and want the adjacent → tan (TOA).",
+    "tan 47° = 8.4 / AC",
+    "AC = 8.4 ÷ tan 47°"
+   ],
+   "id": "trig-048",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Bearings · distance north",
+   "difficulty": "medium",
+   "prompt": "A ship sails 30 km on a bearing of 040°. How far north of its starting point is it? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 23,
+    "dp": 1,
+    "unit": "km"
+   },
+   "check": {
+    "type": "bearing",
+    "d": 30,
+    "bearing": 40,
+    "dir": "north"
+   },
+   "variant": {
+    "t": "bearing",
+    "d": 30,
+    "b": 40,
+    "dir": "north"
+   },
+   "explain": [
+    "Draw a north line and the bearing angle measured clockwise from north.",
+    "Make a right-angled triangle with the sailed distance as the hypotenuse.",
+    "North = 30 × cos 40°"
+   ],
+   "id": "trig-049",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Bearings · distance east",
+   "difficulty": "medium",
+   "prompt": "A ship sails 18 km on a bearing of 065°. How far east of its starting point is it? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 16.3,
+    "dp": 1,
+    "unit": "km"
+   },
+   "check": {
+    "type": "bearing",
+    "d": 18,
+    "bearing": 65,
+    "dir": "east"
+   },
+   "variant": {
+    "t": "bearing",
+    "d": 18,
+    "b": 65,
+    "dir": "east"
+   },
+   "explain": [
+    "Draw a north line and the bearing angle measured clockwise from north.",
+    "Make a right-angled triangle with the sailed distance as the hypotenuse.",
+    "East = 18 × sin 65°"
+   ],
+   "id": "trig-050",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Bearings · distance east",
+   "difficulty": "hard",
+   "prompt": "A ship sails 25 km on a bearing of 025°. How far east of its starting point is it? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 10.6,
+    "dp": 1,
+    "unit": "km"
+   },
+   "check": {
+    "type": "bearing",
+    "d": 25,
+    "bearing": 25,
+    "dir": "east"
+   },
+   "variant": {
+    "t": "bearing",
+    "d": 25,
+    "b": 25,
+    "dir": "east"
+   },
+   "explain": [
+    "Draw a north line and the bearing angle measured clockwise from north.",
+    "Make a right-angled triangle with the sailed distance as the hypotenuse.",
+    "East = 25 × sin 25°"
+   ],
+   "id": "trig-051",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-ratio",
+   "tier": "F",
+   "skill": "Bearings · distance north",
+   "difficulty": "hard",
+   "prompt": "A ship sails 12 km on a bearing of 072°. How far north of its starting point is it? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 3.7,
+    "dp": 1,
+    "unit": "km"
+   },
+   "check": {
+    "type": "bearing",
+    "d": 12,
+    "bearing": 72,
+    "dir": "north"
+   },
+   "variant": {
+    "t": "bearing",
+    "d": 12,
+    "b": 72,
+    "dir": "north"
+   },
+   "explain": [
+    "Draw a north line and the bearing angle measured clockwise from north.",
+    "Make a right-angled triangle with the sailed distance as the hypotenuse.",
+    "North = 12 × cos 72°"
+   ],
+   "id": "trig-052",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "sin⁻¹ · find the angle (opp and hyp)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 4 cm and AB = 9 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 26.4,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 4,
+    "b": 8.06225774829855,
+    "c": 9,
+    "A": 26.387799961243,
+    "B": 63.612200038756995,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 4,
+    "c": 9
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 4,
+     "c": 9,
+     "A": "?"
+    },
+    "aspect": 0.5
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "sin A = 4 / 9 (SOH)",
+    "A = sin⁻¹(4 / 9)"
+   ],
+   "id": "trig-053",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "sin⁻¹ · find the angle (opp and hyp)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 7.5 cm and AB = 13 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 35.2,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 7.5,
+    "b": 10.618380290797651,
+    "c": 13,
+    "A": 35.23441798458118,
+    "B": 54.76558201541882,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 7.5,
+    "c": 13
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 7.5,
+     "c": 13,
+     "A": "?"
+    },
+    "aspect": 0.71
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "sin A = 7.5 / 13 (SOH)",
+    "A = sin⁻¹(7.5 / 13)"
+   ],
+   "id": "trig-054",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "sin⁻¹ · find the angle (opp and hyp)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 12 cm and AB = 15 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 53.1,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 12,
+    "b": 9,
+    "c": 15,
+    "A": 53.13010235415598,
+    "B": 36.86989764584402,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 12,
+    "c": 15
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 12,
+     "c": 15,
+     "A": "?"
+    },
+    "aspect": 1.33
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "sin A = 12 / 15 (SOH)",
+    "A = sin⁻¹(12 / 15)"
+   ],
+   "id": "trig-055",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "sin⁻¹ · find the angle (opp and hyp)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 6.4 cm and AB = 10.2 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 38.9,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 6.4,
+    "b": 7.942291860665911,
+    "c": 10.2,
+    "A": 38.86230987296735,
+    "B": 51.13769012703265,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 6.4,
+    "c": 10.2
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 6.4,
+     "c": 10.2,
+     "A": "?"
+    },
+    "aspect": 0.81
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AB is the hypotenuse.",
+    "sin A = 6.4 / 10.2 (SOH)",
+    "A = sin⁻¹(6.4 / 10.2)"
+   ],
+   "id": "trig-056",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "cos⁻¹ · find the angle (adj and hyp)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, AC = 5 cm and AB = 8 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 51.3,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 6.244997998398398,
+    "b": 5,
+    "c": 8,
+    "A": 51.31781254651057,
+    "B": 38.68218745348943,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "b": 5,
+    "c": 8
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "b": 5,
+     "c": 8,
+     "A": "?"
+    },
+    "aspect": 1.25
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "cos A = 5 / 8 (CAH)",
+    "A = cos⁻¹(5 / 8)"
+   ],
+   "id": "trig-057",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "cos⁻¹ · find the angle (adj and hyp)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, AC = 9.2 cm and AB = 14 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 48.9,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 10.552724766618336,
+    "b": 9.2,
+    "c": 14,
+    "A": 48.91766685954845,
+    "B": 41.08233314045155,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "b": 9.2,
+    "c": 14
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "b": 9.2,
+     "c": 14,
+     "A": "?"
+    },
+    "aspect": 1.15
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "cos A = 9.2 / 14 (CAH)",
+    "A = cos⁻¹(9.2 / 14)"
+   ],
+   "id": "trig-058",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "cos⁻¹ · find the angle (adj and hyp)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, AC = 6 cm and AB = 7.5 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 36.9,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 4.5,
+    "b": 6,
+    "c": 7.5,
+    "A": 36.86989764584402,
+    "B": 53.13010235415598,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "b": 6,
+    "c": 7.5
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "b": 6,
+     "c": 7.5,
+     "A": "?"
+    },
+    "aspect": 0.75
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "cos A = 6 / 7.5 (CAH)",
+    "A = cos⁻¹(6 / 7.5)"
+   ],
+   "id": "trig-059",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "cos⁻¹ · find the angle (adj and hyp)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, AC = 11 cm and AB = 12.5 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 28.4,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 5.937171043518958,
+    "b": 11,
+    "c": 12.5,
+    "A": 28.35763657632798,
+    "B": 61.64236342367202,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "b": 11,
+    "c": 12.5
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "b": 11,
+     "c": 12.5,
+     "A": "?"
+    },
+    "aspect": 0.54
+   },
+   "explain": [
+    "From angle A: AC is the adjacent, AB is the hypotenuse.",
+    "cos A = 11 / 12.5 (CAH)",
+    "A = cos⁻¹(11 / 12.5)"
+   ],
+   "id": "trig-060",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "tan⁻¹ · find the angle (opp and adj)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 5 cm and AC = 8 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 32,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 5,
+    "b": 8,
+    "c": 9.433981132056603,
+    "A": 32.005383208083494,
+    "B": 57.994616791916506,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 5,
+    "b": 8
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 5,
+     "b": 8,
+     "A": "?"
+    },
+    "aspect": 0.63
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "tan A = 5 / 8 (TOA)",
+    "A = tan⁻¹(5 / 8)"
+   ],
+   "id": "trig-061",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "tan⁻¹ · find the angle (opp and adj)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 3.6 cm and AC = 9 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 21.8,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 3.6,
+    "b": 9,
+    "c": 9.69329665284211,
+    "A": 21.80140948635181,
+    "B": 68.19859051364818,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 3.6,
+    "b": 9
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 3.6,
+     "b": 9,
+     "A": "?"
+    },
+    "aspect": 0.4
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "tan A = 3.6 / 9 (TOA)",
+    "A = tan⁻¹(3.6 / 9)"
+   ],
+   "id": "trig-062",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "tan⁻¹ · find the angle (opp and adj)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 12 cm and AC = 5 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 67.4,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 12,
+    "b": 5,
+    "c": 13,
+    "A": 67.38013505195958,
+    "B": 22.619864948040416,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 12,
+    "b": 5
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 12,
+     "b": 5,
+     "A": "?"
+    },
+    "aspect": 2.4
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "tan A = 12 / 5 (TOA)",
+    "A = tan⁻¹(12 / 5)"
+   ],
+   "id": "trig-063",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "tan⁻¹ · find the angle (opp and adj)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle C = 90°, BC = 7.2 cm and AC = 6.1 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 49.7,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 7.2,
+    "b": 6.1,
+    "c": 9.436630754670864,
+    "A": 49.72798781884221,
+    "B": 40.27201218115779,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 7.2,
+    "b": 6.1
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": "C",
+    "show": {
+     "C": 90,
+     "a": 7.2,
+     "b": 6.1,
+     "A": "?"
+    },
+    "aspect": 1.18
+   },
+   "explain": [
+    "From angle A: BC is the opposite, AC is the adjacent.",
+    "tan A = 7.2 / 6.1 (TOA)",
+    "A = tan⁻¹(7.2 / 6.1)"
+   ],
+   "id": "trig-064",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Use the inverse button · sin⁻¹",
+   "difficulty": "easy",
+   "prompt": "sin θ = 7/12. Which expression gives the angle θ?",
+   "kind": "choice",
+   "options": [
+    "θ = sin(7 ÷ 12)",
+    "θ = sin⁻¹(7 ÷ 12)",
+    "θ = sin⁻¹(12 ÷ 7)",
+    "θ = cos⁻¹(7 ÷ 12)"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "inverseExpr",
+    "fn": "sin",
+    "n": 7,
+    "d": 12
+   },
+   "explain": [
+    "To undo sin, use sin⁻¹ on the ratio.",
+    "θ = sin⁻¹(7 ÷ 12)"
+   ],
+   "id": "trig-065",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Use the inverse button · cos⁻¹",
+   "difficulty": "easy",
+   "prompt": "cos θ = 5/9. Which expression gives the angle θ?",
+   "kind": "choice",
+   "options": [
+    "θ = cos(5 ÷ 9)",
+    "θ = cos⁻¹(9 ÷ 5)",
+    "θ = cos⁻¹(5 ÷ 9)",
+    "θ = tan⁻¹(5 ÷ 9)"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "inverseExpr",
+    "fn": "cos",
+    "n": 5,
+    "d": 9
+   },
+   "explain": [
+    "To undo cos, use cos⁻¹ on the ratio.",
+    "θ = cos⁻¹(5 ÷ 9)"
+   ],
+   "id": "trig-066",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Use the inverse button · tan⁻¹",
+   "difficulty": "easy",
+   "prompt": "tan θ = 3/8. Which expression gives the angle θ?",
+   "kind": "choice",
+   "options": [
+    "θ = tan(3 ÷ 8)",
+    "θ = tan⁻¹(8 ÷ 3)",
+    "θ = sin⁻¹(3 ÷ 8)",
+    "θ = tan⁻¹(3 ÷ 8)"
+   ],
+   "correct": 3,
+   "check": {
+    "type": "inverseExpr",
+    "fn": "tan",
+    "n": 3,
+    "d": 8
+   },
+   "explain": [
+    "To undo tan, use tan⁻¹ on the ratio.",
+    "θ = tan⁻¹(3 ÷ 8)"
+   ],
+   "id": "trig-067",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Angle in an isosceles triangle (split in half)",
+   "difficulty": "hard",
+   "prompt": "An isosceles triangle has two equal sides of 13 cm and a base of 10 cm. Find one of the base angles. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 67.4,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 12,
+    "b": 5,
+    "c": 13,
+    "A": 67.38013505195958,
+    "B": 22.619864948040416,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "b": 5,
+    "c": 13
+   },
+   "derived": {
+    "b": {
+     "from": 10,
+     "factor": 0.5
+    }
+   },
+   "ask": "A",
+   "explain": [
+    "Split the triangle down the middle to make two right-angled triangles.",
+    "Half the base = 5 cm (adjacent), equal side = 13 cm (hypotenuse).",
+    "cos A = 5/13 → A = cos⁻¹(5/13)"
+   ],
+   "id": "trig-068",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Angle between the diagonal and a side of a rectangle",
+   "difficulty": "medium",
+   "prompt": "A rectangle is 8 cm long and 6 cm wide. Find the angle between a diagonal and the longer side. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 36.9,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 6,
+    "b": 8,
+    "c": 10,
+    "A": 36.86989764584402,
+    "B": 53.13010235415598,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 6,
+    "b": 8
+   },
+   "ask": "A",
+   "explain": [
+    "The diagonal and two sides make a right-angled triangle.",
+    "Opposite = 6, adjacent = 8 → tan A = 6/8",
+    "A = tan⁻¹(6/8)"
+   ],
+   "id": "trig-069",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Angle of a ramp",
+   "difficulty": "medium",
+   "prompt": "A ramp rises 1.5 m over a horizontal distance of 12 m. Find the angle the ramp makes with the horizontal. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 7.1,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 1.5,
+    "b": 12,
+    "c": 12.093386622447824,
+    "A": 7.125016348901798,
+    "B": 82.8749836510982,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 1.5,
+    "b": 12
+   },
+   "ask": "A",
+   "explain": [
+    "Rise = opposite = 1.5, horizontal = adjacent = 12.",
+    "tan A = 1.5/12",
+    "A = tan⁻¹(1.5/12)"
+   ],
+   "id": "trig-070",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-angle",
+   "tier": "F",
+   "skill": "Angle of a ladder with the ground",
+   "difficulty": "hard",
+   "prompt": "A 5 m ladder reaches 4.5 m up a vertical wall. Find the angle the ladder makes with the ground. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 64.2,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 4.5,
+    "b": 2.179449471770337,
+    "c": 5,
+    "A": 64.15806723683288,
+    "B": 25.841932763167122,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 4.5,
+    "c": 5
+   },
+   "ask": "A",
+   "explain": [
+    "Height up the wall = opposite = 4.5, ladder = hypotenuse = 5.",
+    "sin A = 4.5/5",
+    "A = sin⁻¹(4.5/5)"
+   ],
+   "id": "trig-071",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · sin 30°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of sin 30°.",
+   "kind": "choice",
+   "options": [
+    "1/2",
+    "0",
+    "√3/2",
+    "√3"
+   ],
+   "optionValues": [
+    0.5,
+    0,
+    0.8660254037844386,
+    1.7320508075688772
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 30
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "sin 30° = 1/2"
+   ],
+   "id": "trig-072"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · cos 60°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of cos 60°.",
+   "kind": "choice",
+   "options": [
+    "√2/2",
+    "1/2",
+    "1",
+    "1/√3"
+   ],
+   "optionValues": [
+    0.7071067811865476,
+    0.5,
+    1,
+    0.5773502691896258
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 60
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "cos 60° = 1/2"
+   ],
+   "id": "trig-073"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · tan 45°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of tan 45°.",
+   "kind": "choice",
+   "options": [
+    "0",
+    "√2/2",
+    "1",
+    "√3"
+   ],
+   "optionValues": [
+    0,
+    0.7071067811865476,
+    1,
+    1.7320508075688772
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "tan",
+    "angle": 45
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "tan 45° = 1"
+   ],
+   "id": "trig-074"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · sin 60°",
+   "difficulty": "medium",
+   "prompt": "Write down the exact value of sin 60°.",
+   "kind": "choice",
+   "options": [
+    "1/2",
+    "1",
+    "1/√3",
+    "√3/2"
+   ],
+   "optionValues": [
+    0.5,
+    1,
+    0.5773502691896258,
+    0.8660254037844386
+   ],
+   "correct": 3,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 60
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "sin 60° = √3/2"
+   ],
+   "id": "trig-075"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · cos 30°",
+   "difficulty": "medium",
+   "prompt": "Write down the exact value of cos 30°.",
+   "kind": "choice",
+   "options": [
+    "√3/2",
+    "0",
+    "√2/2",
+    "√3"
+   ],
+   "optionValues": [
+    0.8660254037844386,
+    0,
+    0.7071067811865476,
+    1.7320508075688772
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 30
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "cos 30° = √3/2"
+   ],
+   "id": "trig-076"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · sin 45°",
+   "difficulty": "medium",
+   "prompt": "Write down the exact value of sin 45°.",
+   "kind": "choice",
+   "options": [
+    "1/2",
+    "√2/2",
+    "1",
+    "1/√3"
+   ],
+   "optionValues": [
+    0.5,
+    0.7071067811865476,
+    1,
+    0.5773502691896258
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 45
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "sin 45° = √2/2"
+   ],
+   "id": "trig-077"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · cos 45°",
+   "difficulty": "medium",
+   "prompt": "Write down the exact value of cos 45°.",
+   "kind": "choice",
+   "options": [
+    "0",
+    "√3/2",
+    "√2/2",
+    "√3"
+   ],
+   "optionValues": [
+    0,
+    0.8660254037844386,
+    0.7071067811865476,
+    1.7320508075688772
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 45
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "cos 45° = √2/2"
+   ],
+   "id": "trig-078"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · tan 60°",
+   "difficulty": "medium",
+   "prompt": "Write down the exact value of tan 60°.",
+   "kind": "choice",
+   "options": [
+    "1/2",
+    "√3/2",
+    "1/√3",
+    "√3"
+   ],
+   "optionValues": [
+    0.5,
+    0.8660254037844386,
+    0.5773502691896258,
+    1.7320508075688772
+   ],
+   "correct": 3,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "tan",
+    "angle": 60
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "tan 60° = √3"
+   ],
+   "id": "trig-079"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · tan 30°",
+   "difficulty": "medium",
+   "prompt": "Write down the exact value of tan 30°.",
+   "kind": "choice",
+   "options": [
+    "1/√3",
+    "0",
+    "√2/2",
+    "1"
+   ],
+   "optionValues": [
+    0.5773502691896258,
+    0,
+    0.7071067811865476,
+    1
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "tan",
+    "angle": 30
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "tan 30° = 1/√3"
+   ],
+   "id": "trig-080"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · sin 0°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of sin 0°.",
+   "kind": "choice",
+   "options": [
+    "√2/2",
+    "0",
+    "1",
+    "1/√3"
+   ],
+   "optionValues": [
+    0.7071067811865476,
+    0,
+    1,
+    0.5773502691896258
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 0
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "sin 0° = 0"
+   ],
+   "id": "trig-081"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · cos 0°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of cos 0°.",
+   "kind": "choice",
+   "options": [
+    "0",
+    "√2/2",
+    "1",
+    "√3"
+   ],
+   "optionValues": [
+    0,
+    0.7071067811865476,
+    1,
+    1.7320508075688772
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 0
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "cos 0° = 1"
+   ],
+   "id": "trig-082"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · sin 90°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of sin 90°.",
+   "kind": "choice",
+   "options": [
+    "1/2",
+    "√3/2",
+    "1/√3",
+    "1"
+   ],
+   "optionValues": [
+    0.5,
+    0.8660254037844386,
+    0.5773502691896258,
+    1
+   ],
+   "correct": 3,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 90
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "sin 90° = 1"
+   ],
+   "id": "trig-083"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · cos 90°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of cos 90°.",
+   "kind": "choice",
+   "options": [
+    "0",
+    "1/2",
+    "√3/2",
+    "√3"
+   ],
+   "optionValues": [
+    0,
+    0.5,
+    0.8660254037844386,
+    1.7320508075688772
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 90
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "cos 90° = 0"
+   ],
+   "id": "trig-084"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · tan 0°",
+   "difficulty": "easy",
+   "prompt": "Write down the exact value of tan 0°.",
+   "kind": "choice",
+   "options": [
+    "√2/2",
+    "0",
+    "1",
+    "1/√3"
+   ],
+   "optionValues": [
+    0.7071067811865476,
+    0,
+    1,
+    0.5773502691896258
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "tan",
+    "angle": 0
+   },
+   "explain": [
+    "Use the exact-values table (or the 30-60-90 and 45-45-90 triangles).",
+    "tan 0° = 0"
+   ],
+   "id": "trig-085"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · find the angle from sin θ = 1/2",
+   "difficulty": "medium",
+   "prompt": "θ is an acute angle and sin θ = 1/2. Find θ without a calculator.",
+   "kind": "numeric",
+   "answer": {
+    "value": 30,
+    "dp": 0,
+    "unit": "°"
+   },
+   "calculator": false,
+   "check": {
+    "type": "inverseExact",
+    "fn": "sin",
+    "value": 0.5,
+    "answer": 30
+   },
+   "explain": [
+    "Look for 1/2 in the sin column of the exact-values table.",
+    "θ = 30°"
+   ],
+   "id": "trig-086"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · find the angle from cos θ = 1/2",
+   "difficulty": "medium",
+   "prompt": "θ is an acute angle and cos θ = 1/2. Find θ without a calculator.",
+   "kind": "numeric",
+   "answer": {
+    "value": 60,
+    "dp": 0,
+    "unit": "°"
+   },
+   "calculator": false,
+   "check": {
+    "type": "inverseExact",
+    "fn": "cos",
+    "value": 0.5,
+    "answer": 60
+   },
+   "explain": [
+    "Look for 1/2 in the cos column of the exact-values table.",
+    "θ = 60°"
+   ],
+   "id": "trig-087"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · find the angle from tan θ = 1",
+   "difficulty": "hard",
+   "prompt": "θ is an acute angle and tan θ = 1. Find θ without a calculator.",
+   "kind": "numeric",
+   "answer": {
+    "value": 45,
+    "dp": 0,
+    "unit": "°"
+   },
+   "calculator": false,
+   "check": {
+    "type": "inverseExact",
+    "fn": "tan",
+    "value": 1,
+    "answer": 45
+   },
+   "explain": [
+    "Look for 1 in the tan column of the exact-values table.",
+    "θ = 45°"
+   ],
+   "id": "trig-088"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · find the angle from sin θ = √3/2",
+   "difficulty": "hard",
+   "prompt": "θ is an acute angle and sin θ = √3/2. Find θ without a calculator.",
+   "kind": "numeric",
+   "answer": {
+    "value": 60,
+    "dp": 0,
+    "unit": "°"
+   },
+   "calculator": false,
+   "check": {
+    "type": "inverseExact",
+    "fn": "sin",
+    "value": 0.8660254037844386,
+    "answer": 60
+   },
+   "explain": [
+    "Look for √3/2 in the sin column of the exact-values table.",
+    "θ = 60°"
+   ],
+   "id": "trig-089"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact length · sin 30°",
+   "difficulty": "medium",
+   "prompt": "A right-angled triangle has a 30° angle and a hypotenuse of 10 cm. What is the exact length of the side opposite the 30° angle?",
+   "kind": "choice",
+   "options": [
+    "5√3 cm",
+    "5 cm",
+    "10√3 cm",
+    "5√2 cm"
+   ],
+   "optionValues": [
+    8.660254037844386,
+    5,
+    17.32050807568877,
+    7.0710678118654755
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "rtside",
+    "theta": 30,
+    "known": "hyp",
+    "kv": 10,
+    "find": "opp"
+   },
+   "explain": [
+    "opp = hyp × sin 30°",
+    "= 10 × 1/2 = 5"
+   ],
+   "id": "trig-090"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact length · cos 60°",
+   "difficulty": "medium",
+   "prompt": "In a right-angled triangle the hypotenuse is 8 cm and one angle is 60°. What is the exact length of the side adjacent to the 60° angle?",
+   "kind": "choice",
+   "options": [
+    "4√3 cm",
+    "8√3 cm",
+    "4 cm",
+    "4√2 cm"
+   ],
+   "optionValues": [
+    6.928203230275509,
+    13.856406460551018,
+    4,
+    5.656854249492381
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "rtside",
+    "theta": 60,
+    "known": "hyp",
+    "kv": 8,
+    "find": "adj"
+   },
+   "explain": [
+    "adj = hyp × cos 60°",
+    "= 8 × 1/2 = 4"
+   ],
+   "id": "trig-091"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact length · sin 45°",
+   "difficulty": "hard",
+   "prompt": "A right-angled triangle has a 45° angle and a hypotenuse of 6 cm. What is the exact length of the side opposite the 45° angle?",
+   "kind": "choice",
+   "options": [
+    "3√3 cm",
+    "6√2 cm",
+    "3 cm",
+    "3√2 cm"
+   ],
+   "optionValues": [
+    5.196152422706632,
+    8.485281374238571,
+    3,
+    4.242640687119286
+   ],
+   "correct": 3,
+   "calculator": false,
+   "check": {
+    "type": "rtside",
+    "theta": 45,
+    "known": "hyp",
+    "kv": 6,
+    "find": "opp"
+   },
+   "explain": [
+    "opp = 6 × sin 45° = 6 × √2/2",
+    "= 3√2"
+   ],
+   "id": "trig-092"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact length · tan 60°",
+   "difficulty": "hard",
+   "prompt": "A right-angled triangle has a 60° angle. The side adjacent to the 60° angle is 5 cm. What is the exact length of the opposite side?",
+   "kind": "choice",
+   "options": [
+    "5√3 cm",
+    "5/√3 cm",
+    "5√2 cm",
+    "10 cm"
+   ],
+   "optionValues": [
+    8.660254037844386,
+    2.886751345948129,
+    7.0710678118654755,
+    10
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "rtside",
+    "theta": 60,
+    "known": "adj",
+    "kv": 5,
+    "find": "opp"
+   },
+   "explain": [
+    "opp = adj × tan 60°",
+    "= 5 × √3 = 5√3"
+   ],
+   "id": "trig-093"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · sum of two values",
+   "difficulty": "medium",
+   "prompt": "Work out the exact value of sin 30° + cos 60°.",
+   "kind": "choice",
+   "options": [
+    "1/2",
+    "1",
+    "√3/2",
+    "√3"
+   ],
+   "optionValues": [
+    0.5,
+    1,
+    0.8660254037844386,
+    1.7320508075688772
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "expr",
+    "expr": "sin(30)+cos(60)"
+   },
+   "explain": [
+    "sin 30° = 1/2 and cos 60° = 1/2",
+    "1/2 + 1/2 = 1"
+   ],
+   "id": "trig-094"
+  },
+  {
+   "kp": "g-trig-exact",
+   "tier": "F",
+   "skill": "Exact value · product of two values",
+   "difficulty": "hard",
+   "prompt": "Work out the exact value of sin 60° × cos 30°.",
+   "kind": "choice",
+   "options": [
+    "3/4",
+    "√3/2",
+    "1/4",
+    "3/2"
+   ],
+   "optionValues": [
+    0.75,
+    0.8660254037844386,
+    0.25,
+    1.5
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "expr",
+    "expr": "sin(60)*cos(30)"
+   },
+   "explain": [
+    "sin 60° = √3/2 and cos 30° = √3/2",
+    "(√3/2) × (√3/2) = 3/4"
+   ],
+   "id": "trig-095"
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · definition",
+   "difficulty": "easy",
+   "prompt": "The angle of elevation of the top of a tower is measured from…",
+   "kind": "choice",
+   "options": [
+    "the vertical, looking up to the top",
+    "the ground, looking down",
+    "the horizontal, looking up to the top",
+    "the top of the tower, looking down"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "concept"
+   },
+   "explain": [
+    "An angle of elevation is the angle above the horizontal when you look up at something."
+   ],
+   "id": "trig-096",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of depression · definition",
+   "difficulty": "easy",
+   "prompt": "The angle of depression from the top of a cliff to a boat is measured from…",
+   "kind": "choice",
+   "options": [
+    "the horizontal, looking down to the boat",
+    "the vertical, looking down to the boat",
+    "the sea, looking up to the cliff",
+    "the boat, looking up to the cliff"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "concept"
+   },
+   "explain": [
+    "An angle of depression is the angle below the horizontal when you look down at something."
+   ],
+   "id": "trig-097",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Elevation and depression are equal (alternate angles)",
+   "difficulty": "medium",
+   "prompt": "From a boat, the angle of elevation of the top of a cliff is 25°. What is the angle of depression of a boat from the top of a cliff?",
+   "kind": "numeric",
+   "answer": {
+    "value": 25,
+    "dp": 0,
+    "unit": "°"
+   },
+   "check": {
+    "type": "equal",
+    "given": 25,
+    "answer": 25
+   },
+   "calculator": false,
+   "explain": [
+    "The two horizontals are parallel, so the angles of elevation and depression are alternate angles.",
+    "They are equal: 25°."
+   ],
+   "id": "trig-098"
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Elevation and depression are equal (alternate angles)",
+   "difficulty": "medium",
+   "prompt": "From a swimmer, the angle of elevation of the top of a lighthouse is 38°. What is the angle of depression of a swimmer from the top of a lighthouse?",
+   "kind": "numeric",
+   "answer": {
+    "value": 38,
+    "dp": 0,
+    "unit": "°"
+   },
+   "check": {
+    "type": "equal",
+    "given": 38,
+    "answer": 38
+   },
+   "calculator": false,
+   "explain": [
+    "The two horizontals are parallel, so the angles of elevation and depression are alternate angles.",
+    "They are equal: 38°."
+   ],
+   "id": "trig-099"
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the height",
+   "difficulty": "easy",
+   "prompt": "A surveyor stands 30 m from the base of a tower. The angle of elevation of the top of the tower is 40°. Find the height of the tower. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 25.2,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 25.172988935318397,
+    "b": 30,
+    "c": 39.16221867996836,
+    "A": 40,
+    "B": 50,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 40,
+    "b": 30
+   },
+   "ask": "a",
+   "offset": 0,
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "A": 40,
+     "b": 30,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "Sketch a right-angled triangle: horizontal distance = adjacent, height = opposite.",
+    "tan 40° = height ÷ 30",
+    "height = 30 × tan 40°"
+   ],
+   "id": "trig-100",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the height (add eye level)",
+   "difficulty": "hard",
+   "prompt": "Sam stands 50 m from a building. Her eyes are 1.6 m above the ground and the angle of elevation of the top of the building is 32°. Find the height of the building. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 32.8,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 31.243467595466374,
+    "b": 50,
+    "c": 58.958920168104825,
+    "A": 32,
+    "B": 58,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 32,
+    "b": 50
+   },
+   "ask": "a",
+   "offset": 1.6,
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "A": 32,
+     "b": 50,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "Sketch a right-angled triangle: horizontal distance = adjacent, height = opposite.",
+    "tan 32° = height ÷ 50",
+    "height = 50 × tan 32° then add 1.6 m for eye level"
+   ],
+   "id": "trig-101",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the height",
+   "difficulty": "medium",
+   "prompt": "A tree casts a shadow 12 m long when the angle of elevation of the sun is 55°. Find the height of the tree. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 17.1,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 17.137776080905372,
+    "b": 12,
+    "c": 20.921361547453177,
+    "A": 55,
+    "B": 35,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 55,
+    "b": 12
+   },
+   "ask": "a",
+   "offset": 0,
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "A": 55,
+     "b": 12,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "Sketch a right-angled triangle: horizontal distance = adjacent, height = opposite.",
+    "tan 55° = height ÷ 12",
+    "height = 12 × tan 55°"
+   ],
+   "id": "trig-102",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the height",
+   "difficulty": "medium",
+   "prompt": "From a point 85 m from the foot of a hill-top mast, the angle of elevation of the top of the mast is 18°. Find the height of the mast above the ground. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 27.6,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 27.618174179797034,
+    "b": 85,
+    "c": 89.37428906025272,
+    "A": 18,
+    "B": 72,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 18,
+    "b": 85
+   },
+   "ask": "a",
+   "offset": 0,
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "A": 18,
+     "b": 85,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "Sketch a right-angled triangle: horizontal distance = adjacent, height = opposite.",
+    "tan 18° = height ÷ 85",
+    "height = 85 × tan 18°"
+   ],
+   "id": "trig-103",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the angle",
+   "difficulty": "easy",
+   "prompt": "A vertical pole 5 m tall casts a shadow 8 m long on level ground. Find the angle of elevation of the sun. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 32,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 5,
+    "b": 8,
+    "c": 9.433981132056603,
+    "A": 32.005383208083494,
+    "B": 57.994616791916506,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 5,
+    "b": 8
+   },
+   "ask": "A",
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "a": 5,
+     "b": 8,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "Height = opposite = 5, distance = adjacent = 8.",
+    "tan A = 5 ÷ 8",
+    "A = tan⁻¹(5 ÷ 8)"
+   ],
+   "id": "trig-104",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the angle",
+   "difficulty": "medium",
+   "prompt": "A man stands 60 m from the base of a building 45 m high. Find the angle of elevation of the top of the building from his feet. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 36.9,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 45,
+    "b": 60,
+    "c": 75,
+    "A": 36.86989764584402,
+    "B": 53.13010235415598,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 45,
+    "b": 60
+   },
+   "ask": "A",
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "a": 45,
+     "b": 60,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "Height = opposite = 45, distance = adjacent = 60.",
+    "tan A = 45 ÷ 60",
+    "A = tan⁻¹(45 ÷ 60)"
+   ],
+   "id": "trig-105",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of elevation · find the angle",
+   "difficulty": "hard",
+   "prompt": "A flagpole 12 m tall stands on level ground. A girl stands 7 m from its base. Find the angle of elevation of the top of the pole from her feet. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 59.7,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 12,
+    "b": 7,
+    "c": 13.892443989449806,
+    "A": 59.74356283647074,
+    "B": 30.256437163529263,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 12,
+    "b": 7
+   },
+   "ask": "A",
+   "figure": {
+    "type": "scene",
+    "kind": "elevation",
+    "show": {
+     "C": 90,
+     "a": 12,
+     "b": 7,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "Height = opposite = 12, distance = adjacent = 7.",
+    "tan A = 12 ÷ 7",
+    "A = tan⁻¹(12 ÷ 7)"
+   ],
+   "id": "trig-106",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of depression · find the angle",
+   "difficulty": "medium",
+   "prompt": "From the top of a 60 m cliff, a boat is 150 m from the base of the cliff. Find the angle of depression of the boat from the top of the cliff. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 21.8,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 60,
+    "b": 150,
+    "c": 161.55494421403515,
+    "A": 21.80140948635181,
+    "B": 68.19859051364818,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 60,
+    "b": 150
+   },
+   "ask": "A",
+   "figure": {
+    "type": "scene",
+    "kind": "depression",
+    "show": {
+     "C": 90,
+     "a": 60,
+     "b": 150,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "The angle of depression equals the angle of elevation from the boat (alternate angles).",
+    "tan A = 60 ÷ 150",
+    "A = tan⁻¹(60 ÷ 150)"
+   ],
+   "id": "trig-107",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of depression · find the angle",
+   "difficulty": "hard",
+   "prompt": "A lighthouse is 85 m tall. A ship is 120 m from its base. Find the angle of depression of the ship from the top of the lighthouse. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 35.3,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 85,
+    "b": 120,
+    "c": 147.05441169852742,
+    "A": 35.3112134396332,
+    "B": 54.6887865603668,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "a": 85,
+    "b": 120
+   },
+   "ask": "A",
+   "figure": {
+    "type": "scene",
+    "kind": "depression",
+    "show": {
+     "C": 90,
+     "a": 85,
+     "b": 120,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "The angle of depression equals the angle of elevation from the boat (alternate angles).",
+    "tan A = 85 ÷ 120",
+    "A = tan⁻¹(85 ÷ 120)"
+   ],
+   "id": "trig-108",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of depression · find the distance",
+   "difficulty": "hard",
+   "prompt": "From the top of a 60 m cliff the angle of depression of a boat is 15°. Find the horizontal distance from the boat to the foot of the cliff. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 223.9,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 60,
+    "b": 223.92304845413264,
+    "c": 231.8221983093764,
+    "A": 15,
+    "B": 75,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 15,
+    "a": 60
+   },
+   "ask": "b",
+   "figure": {
+    "type": "scene",
+    "kind": "depression",
+    "show": {
+     "C": 90,
+     "A": 15,
+     "a": 60,
+     "b": "?"
+    }
+   },
+   "explain": [
+    "The angle at the boat equals the angle of depression (alternate angles).",
+    "tan 15° = 60 ÷ distance",
+    "distance = 60 ÷ tan 15°"
+   ],
+   "id": "trig-109",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Angle of depression · find the distance",
+   "difficulty": "hard",
+   "prompt": "A woman on a 45 m tower sees a car on the ground at an angle of depression of 34°. Find the horizontal distance from the car to the foot of the tower. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 66.7,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 45,
+    "b": 66.7152435830733,
+    "c": 80.47312424871302,
+    "A": 34,
+    "B": 56,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 34,
+    "a": 45
+   },
+   "ask": "b",
+   "figure": {
+    "type": "scene",
+    "kind": "depression",
+    "show": {
+     "C": 90,
+     "A": 34,
+     "a": 45,
+     "b": "?"
+    }
+   },
+   "explain": [
+    "The angle at the boat equals the angle of depression (alternate angles).",
+    "tan 34° = 45 ÷ distance",
+    "distance = 45 ÷ tan 34°"
+   ],
+   "id": "trig-110",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "sin in context (ladder, kite, plane)",
+   "difficulty": "easy",
+   "prompt": "A 6 m ladder leans against a vertical wall and makes an angle of 70° with the horizontal ground. How high up the wall does it reach? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 5.6,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 5.63815572471545,
+    "b": 2.052120859954013,
+    "c": 6,
+    "A": 70,
+    "B": 20,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 70,
+    "c": 6
+   },
+   "ask": "a",
+   "figure": {
+    "type": "scene",
+    "kind": "slope",
+    "show": {
+     "C": 90,
+     "A": 70,
+     "c": 6,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "Sketch the right-angled triangle and label hypotenuse and opposite.",
+    "sin 70° = opposite ÷ hypotenuse",
+    "opposite = 6 × sin 70°"
+   ],
+   "id": "trig-111",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "sin in context (ladder, kite, plane)",
+   "difficulty": "medium",
+   "prompt": "A kite is held on a 40 m string. The string makes an angle of 55° with the horizontal ground. How high above the ground is the kite? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 32.8,
+    "dp": 1,
+    "unit": "m"
+   },
+   "tri": {
+    "a": 32.76608177155967,
+    "b": 22.943057454041842,
+    "c": 40,
+    "A": 55,
+    "B": 35,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 55,
+    "c": 40
+   },
+   "ask": "a",
+   "figure": {
+    "type": "scene",
+    "kind": "slope",
+    "show": {
+     "C": 90,
+     "A": 55,
+     "c": 40,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "Sketch the right-angled triangle and label hypotenuse and opposite.",
+    "sin 55° = opposite ÷ hypotenuse",
+    "opposite = 40 × sin 55°"
+   ],
+   "id": "trig-112",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "sin in context (ladder, kite, plane)",
+   "difficulty": "hard",
+   "prompt": "An aeroplane climbs at a constant angle of 12° to the horizontal. How far does it fly along its path to climb 3 km? Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 14.4,
+    "dp": 1,
+    "unit": "km"
+   },
+   "tri": {
+    "a": 3,
+    "b": 14.113890328435364,
+    "c": 14.429203034232394,
+    "A": 12,
+    "B": 78,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "A": 12,
+    "a": 3
+   },
+   "ask": "c",
+   "figure": {
+    "type": "scene",
+    "kind": "slope",
+    "show": {
+     "C": 90,
+     "A": 12,
+     "a": 3,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "Sketch the right-angled triangle and label opposite and hypotenuse.",
+    "sin 12° = opposite ÷ hypotenuse",
+    "hypotenuse = 3 ÷ sin 12°"
+   ],
+   "id": "trig-113",
+   "calculator": true
+  },
+  {
+   "kp": "g-trig-elev",
+   "tier": "F",
+   "skill": "Ladder · find the angle with the ground",
+   "difficulty": "hard",
+   "prompt": "The foot of a 5 m ladder is 2 m from a vertical wall. Find the angle between the ladder and the ground. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 66.4,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 4.58257569495584,
+    "b": 2,
+    "c": 5,
+    "A": 66.42182152179817,
+    "B": 23.578178478201835,
+    "C": 90
+   },
+   "given": {
+    "C": 90,
+    "b": 2,
+    "c": 5
+   },
+   "ask": "A",
+   "figure": {
+    "type": "scene",
+    "kind": "slope",
+    "show": {
+     "C": 90,
+     "b": 2,
+     "c": 5,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "Distance from the wall = adjacent = 2, ladder = hypotenuse = 5.",
+    "cos A = 2 ÷ 5",
+    "A = cos⁻¹(2 ÷ 5)"
+   ],
+   "id": "trig-114",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find a side (two angles and a side)",
+   "difficulty": "easy",
+   "prompt": "In triangle ABC, angle A = 40° and angle B = 65° and a = 8 cm. Find b. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 11.3,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 8,
+    "b": 11.27971695009639,
+    "c": 12.021710583501884,
+    "A": 40,
+    "B": 65,
+    "C": 75
+   },
+   "given": {
+    "A": 40,
+    "B": 65,
+    "a": 8
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "A": 40,
+     "B": 65,
+     "a": 8,
+     "b": "?"
+    }
+   },
+   "explain": [
+    "You know angle A and its opposite side a, so use the sine rule.",
+    "b / sin B = a / sin A",
+    "b = 8 × sin B ÷ sin A"
+   ],
+   "id": "trig-115",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find a side (two angles and a side)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle A = 52° and angle C = 71° and c = 12.5 cm. Find a. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 10.4,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 10.417705875149538,
+    "b": 11.08744171702064,
+    "c": 12.5,
+    "A": 52,
+    "B": 57,
+    "C": 71
+   },
+   "given": {
+    "A": 52,
+    "C": 71,
+    "c": 12.5
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "A": 52,
+     "C": 71,
+     "c": 12.5,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "You know angle C and its opposite side c, so use the sine rule.",
+    "a / sin A = c / sin C",
+    "a = 12.5 × sin A ÷ sin C"
+   ],
+   "id": "trig-116",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find a side (two angles and a side)",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, angle B = 28° and angle C = 105° and b = 6.4 cm. Find c. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 13.2,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 9.970068607749464,
+    "b": 6.4,
+    "c": 13.167837582250733,
+    "A": 47,
+    "B": 28,
+    "C": 105
+   },
+   "given": {
+    "B": 28,
+    "C": 105,
+    "b": 6.4
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "B": 28,
+     "C": 105,
+     "b": 6.4,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "You know angle B and its opposite side b, so use the sine rule.",
+    "c / sin C = b / sin B",
+    "c = 6.4 × sin C ÷ sin B"
+   ],
+   "id": "trig-117",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find a side (obtuse angle)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, angle A = 110° and angle B = 25° and a = 14.2 cm. Find b. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 6.4,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 14.2,
+    "b": 6.386321637493404,
+    "c": 10.685319934141113,
+    "A": 110,
+    "B": 25,
+    "C": 45
+   },
+   "given": {
+    "A": 110,
+    "B": 25,
+    "a": 14.2
+   },
+   "ask": "b",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "A": 110,
+     "B": 25,
+     "a": 14.2,
+     "b": "?"
+    }
+   },
+   "explain": [
+    "You know angle A and its opposite side a, so use the sine rule.",
+    "b / sin B = a / sin A",
+    "b = 14.2 × sin B ÷ sin A"
+   ],
+   "id": "trig-118",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find an angle",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, a = 9.2 cm, b = 6.5 cm and angle A = 70°. Find angle B. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 41.6,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 9.2,
+    "b": 6.5,
+    "c": 9.102979123191394,
+    "A": 70,
+    "B": 41.599007943262194,
+    "C": 68.4009920567378
+   },
+   "given": {
+    "a": 9.2,
+    "b": 6.5,
+    "A": 70
+   },
+   "ask": "B",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 9.2,
+     "b": 6.5,
+     "A": 70,
+     "B": "?"
+    }
+   },
+   "explain": [
+    "You know a side and its opposite angle (a and A), so use the sine rule with the angle on top.",
+    "sin B / b = sin A / a",
+    "sin B = 6.5 × sin 70° ÷ 9.2",
+    "B = sin⁻¹(…)"
+   ],
+   "id": "trig-119",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find an angle",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, a = 14 cm, b = 10 cm and angle A = 58°. Find angle B. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 37.3,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 14,
+    "b": 10,
+    "c": 16.438377651144233,
+    "A": 58,
+    "B": 37.282732713638275,
+    "C": 84.71726728636173
+   },
+   "given": {
+    "a": 14,
+    "b": 10,
+    "A": 58
+   },
+   "ask": "B",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 14,
+     "b": 10,
+     "A": 58,
+     "B": "?"
+    }
+   },
+   "explain": [
+    "You know a side and its opposite angle (a and A), so use the sine rule with the angle on top.",
+    "sin B / b = sin A / a",
+    "sin B = 10 × sin 58° ÷ 14",
+    "B = sin⁻¹(…)"
+   ],
+   "id": "trig-120",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find an angle",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, a = 7.5 cm, b = 5.2 cm and angle A = 84°. Find angle B. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 43.6,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 7.5,
+    "b": 5.2,
+    "c": 5.975439432619386,
+    "A": 84,
+    "B": 43.5933256551481,
+    "C": 52.4066743448519
+   },
+   "given": {
+    "a": 7.5,
+    "b": 5.2,
+    "A": 84
+   },
+   "ask": "B",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 7.5,
+     "b": 5.2,
+     "A": 84,
+     "B": "?"
+    }
+   },
+   "explain": [
+    "You know a side and its opposite angle (a and A), so use the sine rule with the angle on top.",
+    "sin B / b = sin A / a",
+    "sin B = 5.2 × sin 84° ÷ 7.5",
+    "B = sin⁻¹(…)"
+   ],
+   "id": "trig-121",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · find an angle",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, a = 20.4 cm, b = 15.8 cm and angle A = 47°. Find angle B. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 34.5,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 20.4,
+    "b": 15.8,
+    "c": 27.58726635797867,
+    "A": 47,
+    "B": 34.502389897549236,
+    "C": 98.49761010245076
+   },
+   "given": {
+    "a": 20.4,
+    "b": 15.8,
+    "A": 47
+   },
+   "ask": "B",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 20.4,
+     "b": 15.8,
+     "A": 47,
+     "B": "?"
+    }
+   },
+   "explain": [
+    "You know a side and its opposite angle (a and A), so use the sine rule with the angle on top.",
+    "sin B / b = sin A / a",
+    "sin B = 15.8 × sin 47° ÷ 20.4",
+    "B = sin⁻¹(…)"
+   ],
+   "id": "trig-122",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · choose the rule (AAS)",
+   "difficulty": "easy",
+   "prompt": "In a triangle (not right-angled) you know two angles and one side. Which rule do you use to find another side?",
+   "kind": "choice",
+   "options": [
+    "The sine rule",
+    "The cosine rule",
+    "SOH CAH TOA",
+    "Pythagoras' theorem"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "ruleChoice",
+    "info": "AAS",
+    "answer": "sine"
+   },
+   "explain": [
+    "Two angles and a side (AAS) gives a pair of side and opposite angle: use the sine rule."
+   ],
+   "id": "trig-123",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · choose the rule (SSA)",
+   "difficulty": "medium",
+   "prompt": "You know two sides of a triangle and an angle opposite one of them. Which rule helps you find the angle opposite the other side?",
+   "kind": "choice",
+   "options": [
+    "The cosine rule",
+    "The sine rule",
+    "The area formula ½ab sin C",
+    "Pythagoras' theorem"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ruleChoice",
+    "info": "SSA",
+    "answer": "sine"
+   },
+   "explain": [
+    "A side with its opposite angle is a matching pair, so the sine rule works."
+   ],
+   "id": "trig-124",
+   "calculator": true
+  },
+  {
+   "kp": "g-sine",
+   "tier": "H",
+   "skill": "Sine rule · recall the formula",
+   "difficulty": "easy",
+   "prompt": "Which of these is the sine rule?",
+   "kind": "choice",
+   "options": [
+    "a² = b² + c² − 2bc cos A",
+    "a / cos A = b / cos B = c / cos C",
+    "a / sin A = b / sin B = c / sin C",
+    "sin A / sin B = a × b"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "formula",
+    "answer": "sine"
+   },
+   "explain": [
+    "Sides over the sine of the opposite angle are all equal."
+   ],
+   "id": "trig-125",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find a side",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, a = 8 cm, b = 11 cm and angle C = 62°. Find c. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 10.1,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 8,
+    "b": 11,
+    "c": 10.11795458329811,
+    "A": 44.276636467633786,
+    "B": 73.72336353236622,
+    "C": 62
+   },
+   "given": {
+    "a": 8,
+    "b": 11,
+    "C": 62
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 8,
+     "b": 11,
+     "C": 62,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "You know two sides and the angle between them (SAS), so use the cosine rule.",
+    "c² = a² + b² − 2 × a × b × cos C",
+    "c² = 8² + 11² − 2 × 8 × 11 × cos 62°",
+    "c = √(…)"
+   ],
+   "id": "trig-126",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find a side",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, b = 6.5 cm, c = 9.4 cm and angle A = 38°. Find a. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 5.9,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 5.857907980606949,
+    "b": 6.5,
+    "c": 9.4,
+    "A": 38,
+    "B": 43.089883144425066,
+    "C": 98.91011685557493
+   },
+   "given": {
+    "b": 6.5,
+    "c": 9.4,
+    "A": 38
+   },
+   "ask": "a",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "b": 6.5,
+     "c": 9.4,
+     "A": 38,
+     "a": "?"
+    }
+   },
+   "explain": [
+    "You know two sides and the angle between them (SAS), so use the cosine rule.",
+    "a² = b² + c² − 2 × b × c × cos A",
+    "a² = 6.5² + 9.4² − 2 × 6.5 × 9.4 × cos 38°",
+    "a = √(…)"
+   ],
+   "id": "trig-127",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find a side (obtuse angle)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, a = 5.2 cm, b = 7.4 cm and angle C = 125°. Find c. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 11.2,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 5.2,
+    "b": 7.4,
+    "c": 11.22240805449421,
+    "A": 22.30650482040686,
+    "B": 32.69349517959313,
+    "C": 125
+   },
+   "given": {
+    "a": 5.2,
+    "b": 7.4,
+    "C": 125
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 5.2,
+     "b": 7.4,
+     "C": 125,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "You know two sides and the angle between them (SAS), so use the cosine rule.",
+    "c² = a² + b² − 2 × a × b × cos C",
+    "c² = 5.2² + 7.4² − 2 × 5.2 × 7.4 × cos 125°",
+    "c = √(…)"
+   ],
+   "id": "trig-128",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find a side",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, a = 13.5 cm, b = 9.8 cm and angle C = 84°. Find c. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 15.8,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 13.5,
+    "b": 9.8,
+    "c": 15.831353973030193,
+    "A": 58.00202155577395,
+    "B": 37.99797844422605,
+    "C": 84
+   },
+   "given": {
+    "a": 13.5,
+    "b": 9.8,
+    "C": 84
+   },
+   "ask": "c",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 13.5,
+     "b": 9.8,
+     "C": 84,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "You know two sides and the angle between them (SAS), so use the cosine rule.",
+    "c² = a² + b² − 2 × a × b × cos C",
+    "c² = 13.5² + 9.8² − 2 × 13.5 × 9.8 × cos 84°",
+    "c = √(…)"
+   ],
+   "id": "trig-129",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find an angle",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, a = 7 cm, b = 8 cm and c = 10 cm. Find angle C. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 83.3,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 7,
+    "b": 8,
+    "c": 10,
+    "A": 44.04862567408432,
+    "B": 52.616801582135125,
+    "C": 83.33457274378056
+   },
+   "given": {
+    "a": 7,
+    "b": 8,
+    "c": 10
+   },
+   "ask": "C",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 7,
+     "b": 8,
+     "c": 10,
+     "C": "?"
+    }
+   },
+   "explain": [
+    "You know all three sides (SSS), so use the cosine rule rearranged for the angle.",
+    "cos C = (a² + b² − c²) ÷ (2 × …)",
+    "C = cos⁻¹(…)"
+   ],
+   "id": "trig-130",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find an angle (obtuse)",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, a = 5 cm, b = 6 cm and c = 9 cm. Find angle C. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 109.5,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 5,
+    "b": 6,
+    "c": 9,
+    "A": 31.58633809652793,
+    "B": 38.94244126898138,
+    "C": 109.47122063449069
+   },
+   "given": {
+    "a": 5,
+    "b": 6,
+    "c": 9
+   },
+   "ask": "C",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 5,
+     "b": 6,
+     "c": 9,
+     "C": "?"
+    }
+   },
+   "explain": [
+    "You know all three sides (SSS), so use the cosine rule rearranged for the angle.",
+    "cos C = (a² + b² − c²) ÷ (2 × …)",
+    "C = cos⁻¹(…)"
+   ],
+   "id": "trig-131",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find an angle",
+   "difficulty": "medium",
+   "prompt": "In triangle ABC, a = 12 cm, b = 15 cm and c = 20 cm. Find angle A. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 36.7,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 12,
+    "b": 15,
+    "c": 20,
+    "A": 36.71044666830466,
+    "B": 48.34963219953229,
+    "C": 94.93992113216305
+   },
+   "given": {
+    "a": 12,
+    "b": 15,
+    "c": 20
+   },
+   "ask": "A",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 12,
+     "b": 15,
+     "c": 20,
+     "A": "?"
+    }
+   },
+   "explain": [
+    "You know all three sides (SSS), so use the cosine rule rearranged for the angle.",
+    "cos A = (b² + c² − a²) ÷ (2 × …)",
+    "A = cos⁻¹(…)"
+   ],
+   "id": "trig-132",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · find an angle",
+   "difficulty": "hard",
+   "prompt": "In triangle ABC, a = 6.5 cm, b = 8.2 cm and c = 10.4 cm. Find angle B. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 52,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 6.5,
+    "b": 8.2,
+    "c": 10.4,
+    "A": 38.678616984393486,
+    "B": 52.03625509735783,
+    "C": 89.28512791824866
+   },
+   "given": {
+    "a": 6.5,
+    "b": 8.2,
+    "c": 10.4
+   },
+   "ask": "B",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 6.5,
+     "b": 8.2,
+     "c": 10.4,
+     "B": "?"
+    }
+   },
+   "explain": [
+    "You know all three sides (SSS), so use the cosine rule rearranged for the angle.",
+    "cos B = (a² + c² − b²) ÷ (2 × …)",
+    "B = cos⁻¹(…)"
+   ],
+   "id": "trig-133",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · choose the rule (SAS)",
+   "difficulty": "easy",
+   "prompt": "You know two sides of a triangle and the angle between them. Which rule do you use to find the third side?",
+   "kind": "choice",
+   "options": [
+    "The sine rule",
+    "The cosine rule",
+    "SOH CAH TOA",
+    "The area formula ½ab sin C"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "ruleChoice",
+    "info": "SAS",
+    "answer": "cosine"
+   },
+   "explain": [
+    "Two sides and the angle between them (SAS) has no matching side–angle pair: use the cosine rule."
+   ],
+   "id": "trig-134",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · choose the rule (SSS)",
+   "difficulty": "medium",
+   "prompt": "You know all three sides of a triangle and need an angle. Which rule do you use?",
+   "kind": "choice",
+   "options": [
+    "The sine rule",
+    "Pythagoras' theorem",
+    "The cosine rule",
+    "SOH CAH TOA"
+   ],
+   "correct": 2,
+   "check": {
+    "type": "ruleChoice",
+    "info": "SSS",
+    "answer": "cosine"
+   },
+   "explain": [
+    "With three sides and no angle, there is no matching pair for the sine rule. Use the cosine rule."
+   ],
+   "id": "trig-135",
+   "calculator": true
+  },
+  {
+   "kp": "g-cosine",
+   "tier": "H",
+   "skill": "Cosine rule · recall the formula",
+   "difficulty": "easy",
+   "prompt": "Which of these is the cosine rule?",
+   "kind": "choice",
+   "options": [
+    "a² = b² + c² + 2bc cos A",
+    "a² = b² + c² − 2bc sin A",
+    "a / sin A = b / sin B",
+    "a² = b² + c² − 2bc cos A"
+   ],
+   "correct": 3,
+   "check": {
+    "type": "formula",
+    "answer": "cosine"
+   },
+   "explain": [
+    "Remember the minus sign and cos of the angle opposite side a."
+   ],
+   "id": "trig-136",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has a = 6 cm, b = 9 cm and angle C = 40°. Find the area of the triangle. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 17.4,
+    "dp": 1,
+    "unit": "cm²"
+   },
+   "tri": {
+    "a": 6,
+    "b": 9,
+    "c": 5.853819278313123,
+    "A": 41.21140418552367,
+    "B": 98.78859581447634,
+    "C": 40
+   },
+   "given": {
+    "a": 6,
+    "b": 9,
+    "C": 40
+   },
+   "ask": "area",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 6,
+     "b": 9,
+     "C": 40,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "The angle C is between sides a and b, so use area = ½ab sin C.",
+    "area = ½ × 6 × 9 × sin 40°"
+   ],
+   "id": "trig-137",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a = 12.5 cm, b = 8 cm and angle C = 65°. Find the area of the triangle. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 45.3,
+    "dp": 1,
+    "unit": "cm²"
+   },
+   "tri": {
+    "a": 12.5,
+    "b": 8,
+    "c": 11.650165134102611,
+    "A": 76.51216519603449,
+    "B": 38.48783480396551,
+    "C": 65
+   },
+   "given": {
+    "a": 12.5,
+    "b": 8,
+    "C": 65
+   },
+   "ask": "area",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 12.5,
+     "b": 8,
+     "C": 65,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "The angle C is between sides a and b, so use area = ½ab sin C.",
+    "area = ½ × 12.5 × 8 × sin 65°"
+   ],
+   "id": "trig-138",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C (obtuse angle)",
+   "difficulty": "hard",
+   "prompt": "Triangle ABC has a = 7.2 cm, b = 5.5 cm and angle C = 130°. Find the area of the triangle. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 15.2,
+    "dp": 1,
+    "unit": "cm²"
+   },
+   "tri": {
+    "a": 7.2,
+    "b": 5.5,
+    "c": 11.532509643922866,
+    "A": 28.57171917627747,
+    "B": 21.42828082372253,
+    "C": 130
+   },
+   "given": {
+    "a": 7.2,
+    "b": 5.5,
+    "C": 130
+   },
+   "ask": "area",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 7.2,
+     "b": 5.5,
+     "C": 130,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "The angle C is between sides a and b, so use area = ½ab sin C.",
+    "area = ½ × 7.2 × 5.5 × sin 130°"
+   ],
+   "id": "trig-139",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C",
+   "difficulty": "medium",
+   "prompt": "Triangle ABC has a = 10 cm, b = 10 cm and angle C = 25°. Find the area of the triangle. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 21.1,
+    "dp": 1,
+    "unit": "cm²"
+   },
+   "tri": {
+    "a": 10,
+    "b": 10,
+    "c": 4.32879227876206,
+    "A": 77.49999999999999,
+    "B": 77.50000000000001,
+    "C": 25
+   },
+   "given": {
+    "a": 10,
+    "b": 10,
+    "C": 25
+   },
+   "ask": "area",
+   "figure": {
+    "type": "triangle",
+    "rightAngleAt": null,
+    "show": {
+     "a": 10,
+     "b": 10,
+     "C": 25,
+     "c": "?"
+    }
+   },
+   "explain": [
+    "The angle C is between sides a and b, so use area = ½ab sin C.",
+    "area = ½ × 10 × 10 × sin 25°"
+   ],
+   "id": "trig-140",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C · find the angle",
+   "difficulty": "medium",
+   "prompt": "A triangle has sides a = 8 cm and b = 7 cm with an acute angle C between them. Its area is 24 cm². Find angle C. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 59,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 8,
+    "b": 7,
+    "c": 7.437148619771973,
+    "A": 67.22206933376921,
+    "B": 53.780649800104776,
+    "C": 58.99728086612601
+   },
+   "given": {
+    "a": 8,
+    "b": 7,
+    "area": 24
+   },
+   "ask": "C",
+   "area": 24,
+   "figure": {
+    "type": "triangle",
+    "show": {
+     "a": 8,
+     "b": 7,
+     "C": "?"
+    }
+   },
+   "explain": [
+    "area = ½ab sin C → 24 = ½ × 8 × 7 × sin C",
+    "sin C = 48 ÷ 56",
+    "C = sin⁻¹(…)"
+   ],
+   "id": "trig-141",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C · find the angle",
+   "difficulty": "hard",
+   "prompt": "A triangle has sides a = 10 cm and b = 9 cm with an acute angle C between them. Its area is 35 cm². Find angle C. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 51.1,
+    "dp": 1,
+    "unit": "°"
+   },
+   "tri": {
+    "a": 10,
+    "b": 9,
+    "c": 8.237895059428253,
+    "A": 70.75994925093143,
+    "B": 58.18249201804995,
+    "C": 51.057558731018624
+   },
+   "given": {
+    "a": 10,
+    "b": 9,
+    "area": 35
+   },
+   "ask": "C",
+   "area": 35,
+   "figure": {
+    "type": "triangle",
+    "show": {
+     "a": 10,
+     "b": 9,
+     "C": "?"
+    }
+   },
+   "explain": [
+    "area = ½ab sin C → 35 = ½ × 10 × 9 × sin C",
+    "sin C = 70 ÷ 90",
+    "C = sin⁻¹(…)"
+   ],
+   "id": "trig-142",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C · find a side",
+   "difficulty": "medium",
+   "prompt": "A triangle has area 30 cm². Two of its sides are a = 9 cm and b, and the angle between them is C = 48°. Find b. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 9,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 9,
+    "b": 8.970884864042507,
+    "c": 7.30946577583931,
+    "A": 66.20849082067141,
+    "B": 65.79150917932859,
+    "C": 48
+   },
+   "given": {
+    "a": 9,
+    "C": 48,
+    "area": 30
+   },
+   "ask": "b",
+   "area": 30,
+   "figure": {
+    "type": "triangle",
+    "show": {
+     "a": 9,
+     "b": "?",
+     "C": 48
+    }
+   },
+   "explain": [
+    "area = ½ab sin C → 30 = ½ × 9 × b × sin 48°",
+    "b = 60 ÷ (9 × sin 48°)"
+   ],
+   "id": "trig-143",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area = ½ab sin C · find a side",
+   "difficulty": "hard",
+   "prompt": "A triangle has area 52 cm². Two of its sides are a = 11 cm and b, and the angle between them is C = 70°. Find b. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 10.1,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "tri": {
+    "a": 11,
+    "b": 10.061317121590442,
+    "c": 12.10472195029026,
+    "A": 58.642031817524845,
+    "B": 51.35796818247516,
+    "C": 70
+   },
+   "given": {
+    "a": 11,
+    "C": 70,
+    "area": 52
+   },
+   "ask": "b",
+   "area": 52,
+   "figure": {
+    "type": "triangle",
+    "show": {
+     "a": 11,
+     "b": "?",
+     "C": 70
+    }
+   },
+   "explain": [
+    "area = ½ab sin C → 52 = ½ × 11 × b × sin 70°",
+    "b = 104 ÷ (11 × sin 70°)"
+   ],
+   "id": "trig-144",
+   "calculator": true
+  },
+  {
+   "kp": "g-area-sin",
+   "tier": "H",
+   "skill": "Area formula · recall",
+   "difficulty": "easy",
+   "prompt": "Triangle ABC has sides a and b with the angle C between them. Which formula gives its area?",
+   "kind": "choice",
+   "options": [
+    "Area = ½ ab sin C",
+    "Area = ½ ab cos C",
+    "Area = ab sin C",
+    "Area = ½ ab"
+   ],
+   "correct": 0,
+   "check": {
+    "type": "formula",
+    "answer": "area"
+   },
+   "explain": [
+    "Area = ½ × side × side × sine of the angle between them."
+   ],
+   "id": "trig-145",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D Pythagoras · space diagonal of a cuboid",
+   "difficulty": "easy",
+   "prompt": "A cuboid measures 3 cm by 4 cm by 12 cm. Find the length of a space diagonal (corner to opposite corner). Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 13,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 3,
+    "w": 4,
+    "h": 12,
+    "ask": "space-diagonal"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 3,
+    "w": 4,
+    "h": 12
+   },
+   "explain": [
+    "Find the diagonal of the base: √(l² + w²).",
+    "Then use Pythagoras again with the height: √(base diagonal² + h²).",
+    "= √(3² + 4² + 12²)"
+   ],
+   "id": "trig-146",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D Pythagoras · space diagonal of a cuboid",
+   "difficulty": "medium",
+   "prompt": "A cuboid measures 4 cm by 6 cm by 12 cm. Find the length of a space diagonal (corner to opposite corner). Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 14,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 4,
+    "w": 6,
+    "h": 12,
+    "ask": "space-diagonal"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 4,
+    "w": 6,
+    "h": 12
+   },
+   "explain": [
+    "Find the diagonal of the base: √(l² + w²).",
+    "Then use Pythagoras again with the height: √(base diagonal² + h²).",
+    "= √(4² + 6² + 12²)"
+   ],
+   "id": "trig-147",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D Pythagoras · space diagonal of a cuboid",
+   "difficulty": "medium",
+   "prompt": "A cuboid measures 8 cm by 6 cm by 5 cm. Find the length of a space diagonal (corner to opposite corner). Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 11.2,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 8,
+    "w": 6,
+    "h": 5,
+    "ask": "space-diagonal"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 8,
+    "w": 6,
+    "h": 5
+   },
+   "explain": [
+    "Find the diagonal of the base: √(l² + w²).",
+    "Then use Pythagoras again with the height: √(base diagonal² + h²).",
+    "= √(8² + 6² + 5²)"
+   ],
+   "id": "trig-148",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D Pythagoras · space diagonal of a cuboid",
+   "difficulty": "hard",
+   "prompt": "A cuboid measures 9 cm by 6 cm by 7 cm. Find the length of a space diagonal (corner to opposite corner). Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 12.9,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 9,
+    "w": 6,
+    "h": 7,
+    "ask": "space-diagonal"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 9,
+    "w": 6,
+    "h": 7
+   },
+   "explain": [
+    "Find the diagonal of the base: √(l² + w²).",
+    "Then use Pythagoras again with the height: √(base diagonal² + h²).",
+    "= √(9² + 6² + 7²)"
+   ],
+   "id": "trig-149",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D trig · angle between a space diagonal and the base",
+   "difficulty": "medium",
+   "prompt": "A cuboid measures 8 cm by 6 cm by 5 cm. Find the angle between a space diagonal and the base. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 26.6,
+    "dp": 1,
+    "unit": "°"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 8,
+    "w": 6,
+    "h": 5,
+    "ask": "diagonal-base-angle"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 8,
+    "w": 6,
+    "h": 5
+   },
+   "explain": [
+    "Find the diagonal of the base first: √(l² + w²).",
+    "The angle is in a right-angled triangle: opposite = h, adjacent = base diagonal.",
+    "θ = tan⁻¹(h ÷ base diagonal)"
+   ],
+   "id": "trig-150",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D trig · angle between a space diagonal and the base",
+   "difficulty": "hard",
+   "prompt": "A cuboid measures 12 cm by 5 cm by 9 cm. Find the angle between a space diagonal and the base. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 34.7,
+    "dp": 1,
+    "unit": "°"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 12,
+    "w": 5,
+    "h": 9,
+    "ask": "diagonal-base-angle"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 12,
+    "w": 5,
+    "h": 9
+   },
+   "explain": [
+    "Find the diagonal of the base first: √(l² + w²).",
+    "The angle is in a right-angled triangle: opposite = h, adjacent = base diagonal.",
+    "θ = tan⁻¹(h ÷ base diagonal)"
+   ],
+   "id": "trig-151",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D trig · angle between a space diagonal and the base",
+   "difficulty": "hard",
+   "prompt": "A cuboid measures 7 cm by 4 cm by 10 cm. Find the angle between a space diagonal and the base. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 51.1,
+    "dp": 1,
+    "unit": "°"
+   },
+   "solid": {
+    "type": "cuboid",
+    "l": 7,
+    "w": 4,
+    "h": 10,
+    "ask": "diagonal-base-angle"
+   },
+   "figure": {
+    "type": "cuboid",
+    "l": 7,
+    "w": 4,
+    "h": 10
+   },
+   "explain": [
+    "Find the diagonal of the base first: √(l² + w²).",
+    "The angle is in a right-angled triangle: opposite = h, adjacent = base diagonal.",
+    "θ = tan⁻¹(h ÷ base diagonal)"
+   ],
+   "id": "trig-152",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D Pythagoras · length of a sloping edge of a pyramid",
+   "difficulty": "medium",
+   "prompt": "A pyramid has a square base of side 10 cm. Its apex is 12 cm vertically above the centre of the base. Find the length of a sloping edge. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 13.9,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "solid": {
+    "type": "pyramid",
+    "s": 10,
+    "h": 12,
+    "ask": "edge"
+   },
+   "figure": {
+    "type": "pyramid",
+    "s": 10,
+    "h": 12
+   },
+   "explain": [
+    "The centre of the base is half a diagonal from each corner: ½ × s√2.",
+    "Use Pythagoras with the vertical height.",
+    "edge = √(12² + (½ × 10√2)²)"
+   ],
+   "id": "trig-153",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D Pythagoras · length of a sloping edge of a pyramid",
+   "difficulty": "hard",
+   "prompt": "A pyramid has a square base of side 8 cm. Its apex is 10 cm vertically above the centre of the base. Find the length of a sloping edge. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 11.5,
+    "dp": 1,
+    "unit": "cm"
+   },
+   "solid": {
+    "type": "pyramid",
+    "s": 8,
+    "h": 10,
+    "ask": "edge"
+   },
+   "figure": {
+    "type": "pyramid",
+    "s": 8,
+    "h": 10
+   },
+   "explain": [
+    "The centre of the base is half a diagonal from each corner: ½ × s√2.",
+    "Use Pythagoras with the vertical height.",
+    "edge = √(10² + (½ × 8√2)²)"
+   ],
+   "id": "trig-154",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D trig · angle between a sloping edge and the base of a pyramid",
+   "difficulty": "medium",
+   "prompt": "A pyramid has a square base of side 10 cm. Its apex is 12 cm vertically above the centre of the base. Find the angle between a sloping edge and the base. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 59.5,
+    "dp": 1,
+    "unit": "°"
+   },
+   "solid": {
+    "type": "pyramid",
+    "s": 10,
+    "h": 12,
+    "ask": "edge-angle"
+   },
+   "figure": {
+    "type": "pyramid",
+    "s": 10,
+    "h": 12
+   },
+   "explain": [
+    "Half the base diagonal = ½ × s√2 (adjacent).",
+    "Vertical height = h (opposite).",
+    "θ = tan⁻¹(h ÷ half diagonal)"
+   ],
+   "id": "trig-155",
+   "calculator": true
+  },
+  {
+   "kp": "g-3d",
+   "tier": "H",
+   "skill": "3D trig · angle between a sloping edge and the base of a pyramid",
+   "difficulty": "hard",
+   "prompt": "A pyramid has a square base of side 8 cm. Its apex is 10 cm vertically above the centre of the base. Find the angle between a sloping edge and the base. Give your answer to 1 decimal place.",
+   "kind": "numeric",
+   "answer": {
+    "value": 60.5,
+    "dp": 1,
+    "unit": "°"
+   },
+   "solid": {
+    "type": "pyramid",
+    "s": 8,
+    "h": 10,
+    "ask": "edge-angle"
+   },
+   "figure": {
+    "type": "pyramid",
+    "s": 8,
+    "h": 10
+   },
+   "explain": [
+    "Half the base diagonal = ½ × s√2 (adjacent).",
+    "Vertical height = h (opposite).",
+    "θ = tan⁻¹(h ÷ half diagonal)"
+   ],
+   "id": "trig-156",
+   "calculator": true
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Values from the graph · sin 270°",
+   "difficulty": "medium",
+   "prompt": "Write down the value of sin 270°.",
+   "kind": "choice",
+   "options": [
+    "0",
+    "−1",
+    "1/2"
+   ],
+   "optionValues": [
+    0,
+    -1,
+    0.5
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 270
+   },
+   "explain": [
+    "Picture the graph of y = sin x at x = 270°.",
+    "sin 270° = −1"
+   ],
+   "id": "trig-157"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Values from the graph · cos 180°",
+   "difficulty": "medium",
+   "prompt": "Write down the value of cos 180°.",
+   "kind": "choice",
+   "options": [
+    "1",
+    "−1/2",
+    "−1"
+   ],
+   "optionValues": [
+    1,
+    -0.5,
+    -1
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 180
+   },
+   "explain": [
+    "Picture the graph of y = cos x at x = 180°.",
+    "cos 180° = −1"
+   ],
+   "id": "trig-158"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Values from the graph · tan 180°",
+   "difficulty": "medium",
+   "prompt": "Write down the value of tan 180°.",
+   "kind": "choice",
+   "options": [
+    "0",
+    "−1",
+    "1/2"
+   ],
+   "optionValues": [
+    0,
+    -1,
+    0.5
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "tan",
+    "angle": 180
+   },
+   "explain": [
+    "Picture the graph of y = tan x at x = 180°.",
+    "tan 180° = 0"
+   ],
+   "id": "trig-159"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Values from the graph · cos 270°",
+   "difficulty": "hard",
+   "prompt": "Write down the value of cos 270°.",
+   "kind": "choice",
+   "options": [
+    "1",
+    "0",
+    "−1/2"
+   ],
+   "optionValues": [
+    1,
+    0,
+    -0.5
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 270
+   },
+   "explain": [
+    "Picture the graph of y = cos x at x = 270°.",
+    "cos 270° = 0"
+   ],
+   "id": "trig-160"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Values from the graph · sin 180°",
+   "difficulty": "hard",
+   "prompt": "Write down the value of sin 180°.",
+   "kind": "choice",
+   "options": [
+    "−1",
+    "1/2",
+    "0"
+   ],
+   "optionValues": [
+    -1,
+    0.5,
+    0
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "sin",
+    "angle": 180
+   },
+   "explain": [
+    "Picture the graph of y = sin x at x = 180°.",
+    "sin 180° = 0"
+   ],
+   "id": "trig-161"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Values from the graph · cos 360°",
+   "difficulty": "hard",
+   "prompt": "Write down the value of cos 360°.",
+   "kind": "choice",
+   "options": [
+    "1",
+    "0",
+    "−1/2"
+   ],
+   "optionValues": [
+    1,
+    0,
+    -0.5
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "trigvalue",
+    "fn": "cos",
+    "angle": 360
+   },
+   "explain": [
+    "Picture the graph of y = cos x at x = 360°.",
+    "cos 360° = 1"
+   ],
+   "id": "trig-162"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Solve sin x = 0.5 for 0° ≤ x ≤ 360°",
+   "difficulty": "medium",
+   "prompt": "Solve sin x = 0.5 for 0° ≤ x ≤ 360°.",
+   "kind": "choice",
+   "options": [
+    "30° and 330°",
+    "30° and 150°",
+    "60° and 120°",
+    "150° and 210°"
+   ],
+   "correct": 1,
+   "calculator": true,
+   "check": {
+    "type": "solve",
+    "fn": "sin",
+    "value": 0.5,
+    "answer": [
+     30,
+     150
+    ]
+   },
+   "explain": [
+    "First find the acute/principal angle: sin⁻¹(0.5).",
+    "Use the symmetry of the graph (or a CAST diagram) to find the second solution.",
+    "Solutions: 30° and 150°."
+   ],
+   "id": "trig-163"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Solve cos x = 0.5 for 0° ≤ x ≤ 360°",
+   "difficulty": "medium",
+   "prompt": "Solve cos x = 0.5 for 0° ≤ x ≤ 360°.",
+   "kind": "choice",
+   "options": [
+    "60° and 120°",
+    "30° and 330°",
+    "60° and 300°",
+    "120° and 240°"
+   ],
+   "correct": 2,
+   "calculator": true,
+   "check": {
+    "type": "solve",
+    "fn": "cos",
+    "value": 0.5,
+    "answer": [
+     60,
+     300
+    ]
+   },
+   "explain": [
+    "First find the acute/principal angle: cos⁻¹(0.5).",
+    "Use the symmetry of the graph (or a CAST diagram) to find the second solution.",
+    "Solutions: 60° and 300°."
+   ],
+   "id": "trig-164"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Solve tan x = 1 for 0° ≤ x ≤ 360°",
+   "difficulty": "hard",
+   "prompt": "Solve tan x = 1 for 0° ≤ x ≤ 360°.",
+   "kind": "choice",
+   "options": [
+    "45° and 135°",
+    "45° and 315°",
+    "135° and 315°",
+    "45° and 225°"
+   ],
+   "correct": 3,
+   "calculator": true,
+   "check": {
+    "type": "solve",
+    "fn": "tan",
+    "value": 1,
+    "answer": [
+     45,
+     225
+    ]
+   },
+   "explain": [
+    "First find the acute/principal angle: tan⁻¹(1).",
+    "Use the symmetry of the graph (or a CAST diagram) to find the second solution.",
+    "Solutions: 45° and 225°."
+   ],
+   "id": "trig-165"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Solve sin x = -0.5 for 0° ≤ x ≤ 360°",
+   "difficulty": "hard",
+   "prompt": "Solve sin x = −0.5 for 0° ≤ x ≤ 360°.",
+   "kind": "choice",
+   "options": [
+    "210° and 330°",
+    "30° and 150°",
+    "150° and 210°",
+    "240° and 300°"
+   ],
+   "correct": 0,
+   "calculator": true,
+   "check": {
+    "type": "solve",
+    "fn": "sin",
+    "value": -0.5,
+    "answer": [
+     210,
+     330
+    ]
+   },
+   "explain": [
+    "First find the acute/principal angle: sin⁻¹(0.5).",
+    "Use the symmetry of the graph (or a CAST diagram) to find the second solution.",
+    "Solutions: 210° and 330°."
+   ],
+   "id": "trig-166"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Solve cos x = -0.5 for 0° ≤ x ≤ 360°",
+   "difficulty": "hard",
+   "prompt": "Solve cos x = −0.5 for 0° ≤ x ≤ 360°.",
+   "kind": "choice",
+   "options": [
+    "60° and 300°",
+    "120° and 240°",
+    "30° and 150°",
+    "150° and 210°"
+   ],
+   "correct": 1,
+   "calculator": true,
+   "check": {
+    "type": "solve",
+    "fn": "cos",
+    "value": -0.5,
+    "answer": [
+     120,
+     240
+    ]
+   },
+   "explain": [
+    "First find the acute/principal angle: cos⁻¹(0.5).",
+    "Use the symmetry of the graph (or a CAST diagram) to find the second solution.",
+    "Solutions: 120° and 240°."
+   ],
+   "id": "trig-167"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Graph features · maximum value",
+   "difficulty": "medium",
+   "prompt": "What is the maximum value of y = 3 sin x?",
+   "kind": "choice",
+   "options": [
+    "1",
+    "6",
+    "3",
+    "−3"
+   ],
+   "optionValues": [
+    1,
+    6,
+    3,
+    -3
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "extreme",
+    "expr": "3*sin(x)",
+    "which": "max"
+   },
+   "explain": [
+    "sin x has a maximum of 1.",
+    "Multiplying by 3 stretches the graph: maximum 3."
+   ],
+   "id": "trig-168"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Graph features · minimum value",
+   "difficulty": "hard",
+   "prompt": "What is the minimum value of y = 2 cos x + 1?",
+   "kind": "choice",
+   "options": [
+    "−1",
+    "−2",
+    "1",
+    "3"
+   ],
+   "optionValues": [
+    -1,
+    -2,
+    1,
+    3
+   ],
+   "correct": 0,
+   "calculator": false,
+   "check": {
+    "type": "extreme",
+    "expr": "2*cos(x)+1",
+    "which": "min"
+   },
+   "explain": [
+    "cos x has a minimum of −1.",
+    "2 × (−1) + 1 = −1"
+   ],
+   "id": "trig-169"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Graph features · period of tan",
+   "difficulty": "medium",
+   "prompt": "What is the period of y = tan x (the angle after which the graph repeats)?",
+   "kind": "choice",
+   "options": [
+    "90°",
+    "360°",
+    "270°",
+    "180°"
+   ],
+   "optionValues": [
+    90,
+    360,
+    270,
+    180
+   ],
+   "correct": 3,
+   "calculator": false,
+   "check": {
+    "type": "period",
+    "expr": "tan(x)"
+   },
+   "explain": [
+    "The tan graph repeats every 180°."
+   ],
+   "id": "trig-170"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Graph features · number of solutions",
+   "difficulty": "hard",
+   "prompt": "How many solutions does cos x = 0.3 have for 0° ≤ x ≤ 360°?",
+   "kind": "choice",
+   "options": [
+    "1",
+    "2",
+    "3",
+    "4"
+   ],
+   "optionValues": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "correct": 1,
+   "calculator": false,
+   "check": {
+    "type": "rootcount",
+    "expr": "cos(x)-0.3"
+   },
+   "explain": [
+    "The line y = 0.3 crosses one full cosine cycle twice."
+   ],
+   "id": "trig-171"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Identity · tan θ = sin θ ÷ cos θ",
+   "difficulty": "medium",
+   "prompt": "sin θ = 0.6 and cos θ = 0.8. Work out tan θ.",
+   "kind": "choice",
+   "options": [
+    "0.75",
+    "1.33",
+    "0.48",
+    "1.4"
+   ],
+   "optionValues": [
+    0.75,
+    1.33,
+    0.48,
+    1.4
+   ],
+   "correct": 0,
+   "calculator": true,
+   "check": {
+    "type": "expr",
+    "expr": "0.6/0.8",
+    "raw": true
+   },
+   "explain": [
+    "tan θ = sin θ ÷ cos θ",
+    "= 0.6 ÷ 0.8 = 0.75"
+   ],
+   "id": "trig-172"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Identity · sin²θ + cos²θ = 1",
+   "difficulty": "hard",
+   "prompt": "θ is acute and sin θ = 3/5. Use sin²θ + cos²θ = 1 to find cos θ.",
+   "kind": "choice",
+   "options": [
+    "3/5",
+    "2/5",
+    "4/5",
+    "5/4"
+   ],
+   "optionValues": [
+    0.6,
+    0.4,
+    0.8,
+    1.25
+   ],
+   "correct": 2,
+   "calculator": false,
+   "check": {
+    "type": "expr",
+    "expr": "sqrt(1-(3/5)**2)",
+    "raw": true
+   },
+   "explain": [
+    "cos²θ = 1 − (3/5)² = 16/25",
+    "cos θ = 4/5 (positive, as θ is acute)"
+   ],
+   "id": "trig-173"
+  },
+  {
+   "kp": "a-trig-graph",
+   "tier": "H",
+   "skill": "Identity · sin²θ + cos²θ",
+   "difficulty": "medium",
+   "prompt": "Which expression is always equal to sin²θ + cos²θ?",
+   "kind": "choice",
+   "options": [
+    "0",
+    "1",
+    "sin θ cos θ",
+    "tan θ"
+   ],
+   "correct": 1,
+   "check": {
+    "type": "identity"
+   },
+   "explain": [
+    "sin²θ + cos²θ = 1 for every angle θ."
+   ],
+   "id": "trig-174",
+   "calculator": true
+  }
+ ]
+}

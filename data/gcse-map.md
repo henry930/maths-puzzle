@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **86 covered** by a game, **224 gaps**.
+310 knowledge points in 82 topics. **95 covered** by a game, **215 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **10 fully covered**, **19 partly covered** (a game exists but more can be added), **53 with no game yet**.
+82 game-sized topics: **12 fully covered**, **20 partly covered** (a game exists but more can be added), **50 with no game yet**.
 
 ## Topics and games
 
@@ -57,7 +57,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | nth term of a sequence | 0/3 | — |
 | 🟡 | Coordinates and straight-line graphs | 3/5 | Line Hunter |
 | ⬜ | Equations of lines, midpoints and lengths | 0/5 | — |
-| ⬜ | Quadratic, cubic, reciprocal and other graphs | 0/5 | — |
+| 🟡 | Quadratic, cubic, reciprocal and other graphs | 1/5 | Trig Trail |
 | ⬜ | Transforming graphs and circle equations | 0/3 | — |
 | ⬜ | Real-life graphs and rates of change | 0/5 | — |
 | ⬜ | Functions | 0/3 | — |
@@ -96,8 +96,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | 🟡 | Describing and combining transformations | 1/2 | Transform Quest |
 | ⬜ | Vectors | 0/3 | — |
 | ⬜ | Pythagoras' theorem | 0/3 | — |
-| ⬜ | Right-angled trigonometry | 0/4 | — |
-| ⬜ | Sine rule, cosine rule and 3D trigonometry | 0/4 | — |
+| ✅ | Right-angled trigonometry | 4/4 | Trig Trail |
+| ✅ | Sine rule, cosine rule and 3D trigonometry | 4/4 | Trig Trail |
 | 🟡 | Circle theorems | 4/8 | Angle Hunter |
 
 ### Probability
@@ -140,6 +140,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Transform Quest: 46/75 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
+- Trig Trail: 113/113 skills mapped to a knowledge point
 
 ## Number
 
@@ -396,13 +397,13 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Midpoint of a line segment
 - ⬜ Length of a line segment
 
-### Quadratic, cubic, reciprocal and other graphs (0/5 covered)
+### Quadratic, cubic, reciprocal and other graphs (1/5 covered)
 
 - ⬜ Plot and read quadratic graphs
 - ⬜ Roots, intercepts and turning points of quadratics
 - ⬜ Recognise and sketch cubic and reciprocal graphs
 - ⬜ Exponential graphs (H)
-- ⬜ Sine, cosine and tangent graphs (H)
+- ✅ Sine, cosine and tangent graphs (H) — Trig Trail
 
 ### Transforming graphs and circle equations (0/3 covered)
 
@@ -592,19 +593,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Pythagoras: find a shorter side
 - ⬜ Pythagoras in context and on coordinates
 
-### Right-angled trigonometry (0/4 covered)
+### Right-angled trigonometry (4/4 covered)
 
-- ⬜ Trigonometric ratios (SOH CAH TOA): find a side
-- ⬜ Trigonometric ratios: find an angle
-- ⬜ Exact trigonometric values
-- ⬜ Angles of elevation and depression
+- ✅ Trigonometric ratios (SOH CAH TOA): find a side — Trig Trail
+- ✅ Trigonometric ratios: find an angle — Trig Trail
+- ✅ Exact trigonometric values — Trig Trail
+- ✅ Angles of elevation and depression — Trig Trail
 
-### Sine rule, cosine rule and 3D trigonometry (0/4 covered)
+### Sine rule, cosine rule and 3D trigonometry (4/4 covered)
 
-- ⬜ The sine rule (H)
-- ⬜ The cosine rule (H)
-- ⬜ Area of a triangle using ½ab sin C (H)
-- ⬜ Pythagoras and trigonometry in 3D (H)
+- ✅ The sine rule (H) — Trig Trail
+- ✅ The cosine rule (H) — Trig Trail
+- ✅ Area of a triangle using ½ab sin C (H) — Trig Trail
+- ✅ Pythagoras and trigonometry in 3D (H) — Trig Trail
 
 ### Circle theorems (4/8 covered)
 

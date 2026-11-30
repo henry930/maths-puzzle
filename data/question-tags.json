@@ -415,6 +415,366 @@
    "en": "zero in the answer",
    "zh": "商入面有 0"
   },
+  "tg-label": {
+   "g": "shape",
+   "en": "label the sides",
+   "zh": "認邊"
+  },
+  "tg-opp": {
+   "g": "shape",
+   "en": "opposite",
+   "zh": "對邊"
+  },
+  "tg-adj": {
+   "g": "shape",
+   "en": "adjacent",
+   "zh": "鄰邊"
+  },
+  "tg-hyp": {
+   "g": "shape",
+   "en": "hypotenuse",
+   "zh": "斜邊"
+  },
+  "tg-angle-a": {
+   "g": "shape",
+   "en": "angle at A",
+   "zh": "A 角"
+  },
+  "tg-angle-b": {
+   "g": "shape",
+   "en": "angle at B",
+   "zh": "B 角"
+  },
+  "tg-choose-ratio": {
+   "g": "shape",
+   "en": "choose sin, cos or tan",
+   "zh": "揀 sin、cos 定 tan"
+  },
+  "tg-choose-for-side": {
+   "g": "shape",
+   "en": "…to find a side",
+   "zh": "求邊"
+  },
+  "tg-choose-for-angle": {
+   "g": "shape",
+   "en": "…to find an angle",
+   "zh": "求角"
+  },
+  "tg-sin": {
+   "g": "shape",
+   "en": "sin",
+   "zh": "sin"
+  },
+  "tg-cos": {
+   "g": "shape",
+   "en": "cos",
+   "zh": "cos"
+  },
+  "tg-tan": {
+   "g": "shape",
+   "en": "tan",
+   "zh": "tan"
+  },
+  "tg-soh-cah-toa": {
+   "g": "shape",
+   "en": "SOH CAH TOA",
+   "zh": "SOH CAH TOA"
+  },
+  "tg-fraction": {
+   "g": "shape",
+   "en": "ratio as a fraction",
+   "zh": "比值寫成分數"
+  },
+  "tg-find-side": {
+   "g": "shape",
+   "en": "find a side",
+   "zh": "求邊長"
+  },
+  "tg-find-opp": {
+   "g": "shape",
+   "en": "find the opposite",
+   "zh": "求對邊"
+  },
+  "tg-find-adj": {
+   "g": "shape",
+   "en": "find the adjacent",
+   "zh": "求鄰邊"
+  },
+  "tg-find-hyp": {
+   "g": "shape",
+   "en": "find the hypotenuse",
+   "zh": "求斜邊"
+  },
+  "tg-unknown-top": {
+   "g": "shape",
+   "en": "unknown on top",
+   "zh": "未知數喺上面"
+  },
+  "tg-unknown-bottom": {
+   "g": "shape",
+   "en": "unknown underneath",
+   "zh": "未知數喺下面"
+  },
+  "tg-decimals": {
+   "g": "shape",
+   "en": "decimal lengths",
+   "zh": "小數長度"
+  },
+  "tg-bearing": {
+   "g": "shape",
+   "en": "bearings",
+   "zh": "方位角"
+  },
+  "tg-find-angle": {
+   "g": "shape",
+   "en": "find an angle",
+   "zh": "求角"
+  },
+  "tg-inverse": {
+   "g": "shape",
+   "en": "inverse sin, cos, tan",
+   "zh": "反三角函數"
+  },
+  "tg-inverse-button": {
+   "g": "shape",
+   "en": "the inverse button",
+   "zh": "用反函數鍵"
+  },
+  "tg-context": {
+   "g": "shape",
+   "en": "real-life triangles",
+   "zh": "生活中嘅三角形"
+  },
+  "tg-isosceles": {
+   "g": "shape",
+   "en": "isosceles triangle",
+   "zh": "等腰三角形"
+  },
+  "tg-rectangle": {
+   "g": "shape",
+   "en": "rectangle diagonal",
+   "zh": "長方形對角線"
+  },
+  "tg-ramp": {
+   "g": "shape",
+   "en": "ramps",
+   "zh": "斜坡"
+  },
+  "tg-ladder": {
+   "g": "shape",
+   "en": "ladders",
+   "zh": "梯子"
+  },
+  "tg-exact": {
+   "g": "shape",
+   "en": "exact values",
+   "zh": "精確值"
+  },
+  "tg-exact-value": {
+   "g": "shape",
+   "en": "exact trig values",
+   "zh": "三角函數精確值"
+  },
+  "tg-exact-angle": {
+   "g": "shape",
+   "en": "angle from an exact value",
+   "zh": "由精確值求角"
+  },
+  "tg-exact-length": {
+   "g": "shape",
+   "en": "exact lengths",
+   "zh": "精確長度"
+  },
+  "tg-exact-combine": {
+   "g": "shape",
+   "en": "add or multiply exact values",
+   "zh": "精確值加或乘"
+  },
+  "tg-deg-0": {
+   "g": "shape",
+   "en": "0°",
+   "zh": "0°"
+  },
+  "tg-deg-30": {
+   "g": "shape",
+   "en": "30°",
+   "zh": "30°"
+  },
+  "tg-deg-45": {
+   "g": "shape",
+   "en": "45°",
+   "zh": "45°"
+  },
+  "tg-deg-60": {
+   "g": "shape",
+   "en": "60°",
+   "zh": "60°"
+  },
+  "tg-deg-90": {
+   "g": "shape",
+   "en": "90°",
+   "zh": "90°"
+  },
+  "tg-elevation": {
+   "g": "shape",
+   "en": "angle of elevation",
+   "zh": "仰角"
+  },
+  "tg-depression": {
+   "g": "shape",
+   "en": "angle of depression",
+   "zh": "俯角"
+  },
+  "tg-concept": {
+   "g": "shape",
+   "en": "meaning of the angle",
+   "zh": "角嘅意思"
+  },
+  "tg-alternate": {
+   "g": "shape",
+   "en": "elevation = depression",
+   "zh": "仰角等於俯角"
+  },
+  "tg-find-height": {
+   "g": "shape",
+   "en": "find a height",
+   "zh": "求高度"
+  },
+  "tg-find-distance": {
+   "g": "shape",
+   "en": "find a distance",
+   "zh": "求距離"
+  },
+  "tg-eye-level": {
+   "g": "shape",
+   "en": "add eye level",
+   "zh": "加眼睛高度"
+  },
+  "tg-sine-rule": {
+   "g": "shape",
+   "en": "sine rule",
+   "zh": "正弦定理"
+  },
+  "tg-cosine-rule": {
+   "g": "shape",
+   "en": "cosine rule",
+   "zh": "餘弦定理"
+  },
+  "tg-area-sin": {
+   "g": "shape",
+   "en": "area = ½ab sin C",
+   "zh": "面積 = ½ab sin C"
+  },
+  "tg-choose-rule": {
+   "g": "shape",
+   "en": "choose the rule",
+   "zh": "揀公式"
+  },
+  "tg-recall-formula": {
+   "g": "shape",
+   "en": "recall the formula",
+   "zh": "記公式"
+  },
+  "tg-obtuse": {
+   "g": "shape",
+   "en": "obtuse angle",
+   "zh": "鈍角"
+  },
+  "tg-aas": {
+   "g": "shape",
+   "en": "two angles and a side",
+   "zh": "兩角一邊"
+  },
+  "tg-ssa": {
+   "g": "shape",
+   "en": "two sides and a non-included angle",
+   "zh": "兩邊及非夾角"
+  },
+  "tg-sas": {
+   "g": "shape",
+   "en": "two sides and the angle between",
+   "zh": "兩邊夾角"
+  },
+  "tg-sss": {
+   "g": "shape",
+   "en": "three sides",
+   "zh": "三邊"
+  },
+  "tg-find-area": {
+   "g": "shape",
+   "en": "find the area",
+   "zh": "求面積"
+  },
+  "tg-3d": {
+   "g": "shape",
+   "en": "3D shapes",
+   "zh": "立體圖形"
+  },
+  "tg-cuboid": {
+   "g": "shape",
+   "en": "cuboid",
+   "zh": "長方體"
+  },
+  "tg-pyramid": {
+   "g": "shape",
+   "en": "pyramid",
+   "zh": "角錐"
+  },
+  "tg-space-diagonal": {
+   "g": "shape",
+   "en": "space diagonal",
+   "zh": "空間對角線"
+  },
+  "tg-sloping-edge": {
+   "g": "shape",
+   "en": "sloping edge",
+   "zh": "斜稜"
+  },
+  "tg-angle-base": {
+   "g": "shape",
+   "en": "angle with the base",
+   "zh": "同底面嘅夾角"
+  },
+  "tg-graph-value": {
+   "g": "shape",
+   "en": "values from the graph",
+   "zh": "由圖像讀值"
+  },
+  "tg-graph-solve": {
+   "g": "shape",
+   "en": "solve using the graph",
+   "zh": "用圖像解方程"
+  },
+  "tg-graph-feature": {
+   "g": "shape",
+   "en": "features of the graph",
+   "zh": "圖像特徵"
+  },
+  "tg-graph-max": {
+   "g": "shape",
+   "en": "maximum value",
+   "zh": "最大值"
+  },
+  "tg-graph-min": {
+   "g": "shape",
+   "en": "minimum value",
+   "zh": "最小值"
+  },
+  "tg-graph-period": {
+   "g": "shape",
+   "en": "period",
+   "zh": "週期"
+  },
+  "tg-graph-count": {
+   "g": "shape",
+   "en": "number of solutions",
+   "zh": "解嘅數目"
+  },
+  "tg-identity": {
+   "g": "shape",
+   "en": "trig identities",
+   "zh": "三角恆等式"
+  },
   "simplest-form": {
    "g": "num",
    "en": "must simplify",
@@ -1675,7 +2035,7 @@
      ],
      "steps": 1,
      "diff": 1,
-     "score": 1.5
+     "score": 1.4
     },
     {
      "question": 2,
@@ -1728,7 +2088,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.9
+     "score": 1.8
     },
     {
      "question": 5,
@@ -1747,7 +2107,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "question": 6,
@@ -1758,15 +2118,13 @@
       "steps-1",
       "x-one-side"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [
       "div"
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.7
+     "score": 1.6
     },
     {
      "question": 7,
@@ -1785,7 +2143,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2
+     "score": 2.2
     },
     {
      "question": 8,
@@ -1804,7 +2162,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.3
+     "score": 2.4
     },
     {
      "question": 9,
@@ -1823,7 +2181,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.6
+     "score": 2.5
     },
     {
      "question": 10,
@@ -1920,7 +2278,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.4
+     "score": 3.3
     },
     {
      "question": 15,
@@ -1940,7 +2298,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.6
+     "score": 3.5
     },
     {
      "question": 16,
@@ -2000,7 +2358,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "question": 19,
@@ -2020,7 +2378,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "question": 20,
@@ -2111,7 +2469,7 @@
       "add"
      ],
      "steps": 1,
-     "diff": 2,
+     "diff": 3,
      "score": 2.5
     },
     {
@@ -2191,7 +2549,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 29,
@@ -2233,7 +2591,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "question": 31,
@@ -2252,7 +2610,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 32,
@@ -2291,7 +2649,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.8
+     "score": 5.5
     },
     {
      "question": 34,
@@ -2310,7 +2668,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "question": 35,
@@ -2329,7 +2687,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "question": 36,
@@ -2348,7 +2706,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "question": 37,
@@ -2380,13 +2738,14 @@
      "sometimes": [
       "big-numbers",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
+     "diff": 5,
      "score": 5.5
     },
     {
@@ -2406,7 +2765,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 40,
@@ -2514,7 +2873,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "question": 45,
@@ -2555,7 +2914,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.8
+     "score": 4.6
     },
     {
      "question": 47,
@@ -2574,7 +2933,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.5
+     "score": 5.3
     },
     {
      "question": 48,
@@ -2593,7 +2952,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "question": 49,
@@ -2631,7 +2990,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.9
     },
     {
      "question": 51,
@@ -2653,7 +3012,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 4.8
     },
     {
      "question": 52,
@@ -2663,6 +3022,7 @@
       "op-sub"
      ],
      "sometimes": [
+      "big-numbers",
       "neg-const",
       "op-div",
       "steps-2",
@@ -2673,9 +3033,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 3,
-     "diff": 6,
-     "score": 5.7
+     "steps": 2,
+     "diff": 5,
+     "score": 5.3
     },
     {
      "question": 53,
@@ -2698,7 +3058,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 54,
@@ -2721,7 +3081,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 55,
@@ -2744,7 +3104,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.2
+     "score": 6
     },
     {
      "question": 56,
@@ -2766,7 +3126,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "question": 57,
@@ -2781,7 +3141,6 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2789,7 +3148,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 6
     },
     {
      "question": 58,
@@ -2812,7 +3171,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 6
     },
     {
      "question": 59,
@@ -2827,15 +3186,14 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 6.3
+     "diff": 7,
+     "score": 6.6
     },
     {
      "question": 60,
@@ -2857,7 +3215,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.8
+     "score": 6.6
     },
     {
      "question": 61,
@@ -2897,7 +3255,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.7
+     "score": 4
     },
     {
      "question": 63,
@@ -2918,7 +3276,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "question": 64,
@@ -2939,7 +3297,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "question": 65,
@@ -2960,7 +3318,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "question": 66,
@@ -2981,7 +3339,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "question": 67,
@@ -3002,7 +3360,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "question": 68,
@@ -3023,7 +3381,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "question": 69,
@@ -3129,7 +3487,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "question": 74,
@@ -3151,7 +3509,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 75,
@@ -3265,7 +3623,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.4
+     "score": 6.2
     },
     {
      "question": 80,
@@ -3288,7 +3646,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "question": 81,
@@ -3308,7 +3666,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 82,
@@ -3374,7 +3732,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 85,
@@ -3417,7 +3775,7 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
+     "diff": 7,
      "score": 6.5
     },
     {
@@ -3514,7 +3872,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.1
+     "score": 7.2
     },
     {
      "question": 91,
@@ -3539,7 +3897,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8
+     "score": 8.2
     },
     {
      "question": 92,
@@ -3564,11 +3922,36 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.1
+     "score": 8.3
     },
     {
      "question": 93,
      "name": "x/a + b = x + c · medium",
+     "tags": [
+      "frac-unit",
+      "fractions",
+      "op-mul",
+      "op-sub",
+      "steps-3",
+      "x-both-sides",
+      "x-on-right"
+     ],
+     "sometimes": [
+      "neg-const",
+      "op-add",
+      "op-div"
+     ],
+     "ops": [
+      "mul",
+      "sub"
+     ],
+     "steps": 4,
+     "diff": 8,
+     "score": 8.3
+    },
+    {
+     "question": 94,
+     "name": "x/a + b = x + c · hard",
      "tags": [
       "frac-unit",
       "fractions",
@@ -3589,34 +3972,8 @@
       "sub"
      ],
      "steps": 4,
-     "diff": 9,
-     "score": 8.6
-    },
-    {
-     "question": 94,
-     "name": "x/a + b = x + c · hard",
-     "tags": [
-      "frac-unit",
-      "fractions",
-      "op-mul",
-      "op-sub",
-      "steps-3",
-      "x-both-sides",
-      "x-on-right"
-     ],
-     "sometimes": [
-      "big-numbers",
-      "neg-const",
-      "op-add",
-      "op-div"
-     ],
-     "ops": [
-      "mul",
-      "sub"
-     ],
-     "steps": 4,
-     "diff": 9,
-     "score": 8.6
+     "diff": 8,
+     "score": 8.5
     },
     {
      "question": 95,
@@ -3665,7 +4022,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.6
+     "score": 7.7
     },
     {
      "question": 97,
@@ -3702,8 +4059,7 @@
      "sometimes": [
       "big-numbers",
       "frac-both",
-      "frac-nonunit",
-      "frac-unit"
+      "frac-nonunit"
      ],
      "ops": [
       "mul",
@@ -3711,7 +4067,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.2
+     "score": 8.3
     },
     {
      "question": 99,
@@ -3726,7 +4082,8 @@
      "sometimes": [
       "big-numbers",
       "frac-both",
-      "frac-nonunit"
+      "frac-nonunit",
+      "frac-unit"
      ],
      "ops": [
       "mul",
@@ -3734,7 +4091,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.4
+     "score": 8.1
     },
     {
      "question": 100,
@@ -3757,7 +4114,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.5
+     "score": 8.4
     },
     {
      "question": 101,
@@ -3831,7 +4188,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.1
+     "score": 2.2
     },
     {
      "question": 105,
@@ -3871,7 +4228,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.1
+     "score": 2
     },
     {
      "question": 107,
@@ -3891,7 +4248,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.6
+     "score": 2.5
     },
     {
      "question": 108,
@@ -3911,7 +4268,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.7
+     "score": 2.6
     },
     {
      "question": 109,
@@ -4012,7 +4369,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "question": 114,
@@ -4096,7 +4453,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "question": 118,
@@ -4117,7 +4474,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.1
+     "score": 3.9
     },
     {
      "question": 119,
@@ -4138,7 +4495,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.1
+     "score": 4
     },
     {
      "question": 120,
@@ -4181,7 +4538,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.3
+     "score": 3.2
     },
     {
      "question": 122,
@@ -4193,30 +4550,6 @@
       "x-one-side"
      ],
      "sometimes": [
-      "big-numbers",
-      "only-add",
-      "op-div",
-      "steps-1",
-      "steps-2"
-     ],
-     "ops": [
-      "add"
-     ],
-     "steps": 1,
-     "diff": 3,
-     "score": 3.5
-    },
-    {
-     "question": 123,
-     "name": "Flipped negatives · medium",
-     "tags": [
-      "neg-const",
-      "op-add",
-      "x-on-right",
-      "x-one-side"
-     ],
-     "sometimes": [
-      "big-numbers",
       "only-add",
       "op-div",
       "steps-1",
@@ -4226,35 +4559,12 @@
       "add"
      ],
      "steps": 2,
-     "diff": 4,
-     "score": 3.7
+     "diff": 3,
+     "score": 3.4
     },
     {
-     "question": 124,
-     "name": "Flipped negatives · hard",
-     "tags": [
-      "neg-const",
-      "op-add",
-      "x-on-right",
-      "x-one-side"
-     ],
-     "sometimes": [
-      "big-numbers",
-      "only-add",
-      "op-div",
-      "steps-1",
-      "steps-2"
-     ],
-     "ops": [
-      "add"
-     ],
-     "steps": 1,
-     "diff": 4,
-     "score": 3.7
-    },
-    {
-     "question": 125,
-     "name": "Flipped negatives · tough",
+     "question": 123,
+     "name": "Flipped negatives · medium",
      "tags": [
       "neg-const",
       "op-add",
@@ -4276,6 +4586,52 @@
      "score": 3.6
     },
     {
+     "question": 124,
+     "name": "Flipped negatives · hard",
+     "tags": [
+      "neg-const",
+      "op-add",
+      "x-on-right",
+      "x-one-side"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "only-add",
+      "op-div",
+      "steps-1",
+      "steps-2"
+     ],
+     "ops": [
+      "add"
+     ],
+     "steps": 2,
+     "diff": 4,
+     "score": 4.1
+    },
+    {
+     "question": 125,
+     "name": "Flipped negatives · tough",
+     "tags": [
+      "neg-const",
+      "op-add",
+      "x-on-right",
+      "x-one-side"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "only-add",
+      "op-div",
+      "steps-1",
+      "steps-2"
+     ],
+     "ops": [
+      "add"
+     ],
+     "steps": 2,
+     "diff": 4,
+     "score": 4
+    },
+    {
      "question": 126,
      "name": "Flipped: x on both sides · warm-up",
      "tags": [
@@ -4295,7 +4651,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "question": 127,
@@ -4307,7 +4663,10 @@
      ],
      "sometimes": [
       "big-numbers",
+      "neg-const",
+      "op-add",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -4315,7 +4674,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.6
     },
     {
      "question": 128,
@@ -4337,7 +4696,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 129,
@@ -4359,7 +4718,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6.3
     },
     {
      "question": 130,
@@ -4371,6 +4730,8 @@
      ],
      "sometimes": [
       "big-numbers",
+      "neg-const",
+      "op-add",
       "op-div",
       "steps-3"
      ],
@@ -4379,7 +4740,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.3
+     "score": 6.4
     },
     {
      "question": 131,
@@ -4393,7 +4754,9 @@
      ],
      "sometimes": [
       "big-numbers",
+      "neg-const",
       "only-mul",
+      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -4402,8 +4765,8 @@
       "mul"
      ],
      "steps": 1,
-     "diff": 4,
-     "score": 4.4
+     "diff": 5,
+     "score": 4.7
     },
     {
      "question": 132,
@@ -4429,7 +4792,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "question": 133,
@@ -4481,7 +4844,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.4
+     "score": 5.2
     },
     {
      "question": 135,
@@ -4530,7 +4893,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7
+     "score": 7.1
     },
     {
      "question": 137,
@@ -4544,6 +4907,7 @@
       "frac-unit",
       "op-div",
       "op-sub",
+      "steps-2",
       "steps-3",
       "x-both-sides",
       "x-on-right",
@@ -4554,7 +4918,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.3
+     "score": 7.2
     },
     {
      "question": 138,
@@ -4593,6 +4957,8 @@
       "big-numbers",
       "frac-nonunit",
       "frac-unit",
+      "neg-const",
+      "op-add",
       "op-div",
       "op-sub",
       "steps-2",
@@ -4606,7 +4972,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.5
+     "score": 7.7
     },
     {
      "question": 140,
@@ -4621,7 +4987,6 @@
       "frac-unit",
       "op-div",
       "op-sub",
-      "steps-2",
       "steps-3",
       "x-both-sides",
       "x-on-right",
@@ -4690,7 +5055,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "question": 144,
@@ -4710,7 +5075,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.5
+     "score": 3.7
     },
     {
      "question": 145,
@@ -4730,7 +5095,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "question": 146,
@@ -4761,9 +5126,7 @@
       "steps-2",
       "x-one-side"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [
       "div",
       "sub"
@@ -4812,7 +5175,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 150,
@@ -4833,7 +5196,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "question": 151,
@@ -4852,7 +5215,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.3
+     "score": 6.4
     },
     {
      "question": 152,
@@ -4892,7 +5255,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.9
+     "score": 6.8
     },
     {
      "question": 154,
@@ -4913,7 +5276,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7
     },
     {
      "question": 155,
@@ -4941,6 +5304,7 @@
      "name": "Boss 2: all equation types · warm-up",
      "tags": [],
      "sometimes": [
+      "frac-unit",
       "fractions",
       "neg-const",
       "op-add",
@@ -5015,8 +5379,6 @@
      "sometimes": [
       "big-numbers",
       "fractions",
-      "neg-const",
-      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -5040,6 +5402,7 @@
       "big-numbers",
       "fractions",
       "neg-const",
+      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -5053,7 +5416,7 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 4.9
+     "score": 5.3
     }
    ]
   },
@@ -6597,7 +6960,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "question": 3,
@@ -6630,7 +6993,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.1
+     "score": 3.2
     },
     {
      "question": 5,
@@ -6663,8 +7026,8 @@
       "bk-coef-inside"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 3.6
+     "diff": 3,
+     "score": 3.5
     },
     {
      "question": 7,
@@ -6683,7 +7046,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "question": 8,
@@ -6718,7 +7081,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "question": 10,
@@ -6753,7 +7116,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 12,
@@ -6778,6 +7141,7 @@
      "question": 13,
      "name": "Three terms: a(x² + bx + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-num-outside",
@@ -6785,12 +7149,11 @@
       "bk-terms-3"
      ],
      "sometimes": [
-      "big-numbers",
-      "bk-coef-inside"
+      "big-numbers"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 14,
@@ -6809,7 +7172,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 15,
@@ -6870,7 +7233,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.4
+     "score": 6.2
     },
     {
      "question": 18,
@@ -6888,7 +7251,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 19,
@@ -6907,18 +7270,18 @@
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 6,
+     "diff": 5,
      "score": 5.5
     },
     {
      "question": 20,
      "name": "Boss: anything goes!",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-1"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-neg-inside",
       "bk-neg-outside",
@@ -6931,7 +7294,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 5
     },
     {
      "question": 21,
@@ -6974,7 +7337,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.4
+     "score": 3.3
     },
     {
      "question": 24,
@@ -6988,7 +7351,8 @@
      "sometimes": [
       "big-numbers",
       "bk-neg-inside",
-      "bk-neg-outside"
+      "bk-neg-outside",
+      "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 4,
@@ -7012,17 +7376,17 @@
      "question": 26,
      "name": "Letter outside: x(y ± b)",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-2",
       "bk-terms-2",
       "bk-var-outside"
      ],
      "sometimes": [
+      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 27,
@@ -7057,7 +7421,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 6
     },
     {
      "question": 29,
@@ -7074,7 +7438,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "question": 30,
@@ -7130,6 +7494,7 @@
      "question": 33,
      "name": "Two letters · three terms · negative outside",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-2",
       "bk-neg-outside",
       "bk-num-outside",
@@ -7137,13 +7502,12 @@
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.4
     },
     {
      "question": 34,
@@ -7160,7 +7524,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.7
     },
     {
      "question": 35,
@@ -7185,6 +7549,7 @@
      "question": 36,
      "name": "−x(bx − cy + d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-neg-outside",
@@ -7192,18 +7557,18 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 7.4
+     "diff": 8,
+     "score": 7.5
     },
     {
      "question": 37,
      "name": "ax(bx + cy + d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-terms-3",
@@ -7211,7 +7576,6 @@
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -7235,20 +7599,20 @@
      "question": 39,
      "name": "Four terms: a(bx ± cy ± dz ± e)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-3",
       "bk-num-outside",
       "bk-terms-4"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.4
+     "score": 7.2
     },
     {
      "question": 40,
@@ -7305,7 +7669,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 43,
@@ -7361,7 +7725,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.5
     },
     {
      "question": 46,
@@ -7560,23 +7924,23 @@
      "question": 56,
      "name": "x(x² + bx + c)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-sq-inside",
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
      "ops": [],
-     "diff": 6,
+     "diff": 5,
      "score": 5.5
     },
     {
      "question": 57,
      "name": "x(x³ − bx² + c)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
@@ -7585,7 +7949,9 @@
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
      "ops": [],
      "diff": 7,
      "score": 6.8
@@ -7648,7 +8014,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.9
+     "score": 7.8
     },
     {
      "question": 61,
@@ -7704,7 +8070,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.7
     },
     {
      "question": 64,
@@ -7748,7 +8114,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.6
+     "score": 8.7
     },
     {
      "question": 66,
@@ -7787,7 +8153,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.6
     },
     {
      "question": 68,
@@ -7809,7 +8175,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.2
+     "score": 8.1
     },
     {
      "question": 69,
@@ -7829,7 +8195,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.5
     },
     {
      "question": 70,
@@ -7846,7 +8212,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "question": 71,
@@ -7865,7 +8231,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.5
+     "score": 4.6
     },
     {
      "question": 72,
@@ -7884,7 +8250,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.5
     },
     {
      "question": 73,
@@ -7905,19 +8271,19 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.6
     },
     {
      "question": 74,
      "name": "Boss: powers of x",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
       "bk-var-outside"
      ],
      "sometimes": [
+      "bk-coef-inside",
       "bk-multi-outside",
       "bk-neg-inside",
       "bk-neg-outside",
@@ -7928,7 +8294,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.6
     },
     {
      "question": 75,
@@ -8044,7 +8410,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.8
     },
     {
      "question": 82,
@@ -8207,7 +8573,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "question": 91,
@@ -8220,7 +8586,6 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
       "bk-coef-inside",
       "bk-high-power",
       "bk-neg-inside",
@@ -8230,7 +8595,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 8.4
     },
     {
      "question": 92,
@@ -8281,13 +8646,13 @@
      "question": 95,
      "name": "ax(by ± cz ± d)",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-3",
       "bk-terms-3",
       "bk-var-outside"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -8328,7 +8693,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.3
+     "score": 9.2
     },
     {
      "question": 98,
@@ -8405,7 +8770,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "question": 102,
@@ -8444,12 +8809,13 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 7.1
     },
     {
      "question": 104,
      "name": "−ax(−bx² − cx − d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-neg-inside",
@@ -8460,12 +8826,11 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
-      "bk-coef-inside"
+      "big-numbers"
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.9
+     "score": 8
     },
     {
      "question": 105,
@@ -8488,10 +8853,8 @@
      "name": "Mega boss: anything so far",
      "tags": [],
      "sometimes": [
-      "big-numbers",
       "bk-coef-inside",
       "bk-gives-square",
-      "bk-high-power",
       "bk-letters-1",
       "bk-letters-2",
       "bk-multi-outside",
@@ -8505,7 +8868,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     }
    ]
   },
@@ -8536,7 +8899,7 @@
      ],
      "ops": [],
      "diff": 1,
-     "score": 1.3
+     "score": 1.4
     },
     {
      "question": 3,
@@ -8551,7 +8914,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.7
+     "score": 1.8
     },
     {
      "question": 4,
@@ -8593,7 +8956,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "question": 7,
@@ -8608,7 +8971,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "question": 8,
@@ -8622,7 +8985,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.7
+     "score": 2.6
     },
     {
      "question": 9,
@@ -8637,7 +9000,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "question": 10,
@@ -8648,14 +9011,13 @@
      ],
      "sometimes": [
       "fc-cubed",
-      "fc-letter-only",
       "fc-neg-terms",
       "fc-number-and-letter",
       "fc-two-letters"
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "question": 11,
@@ -8687,7 +9049,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.5
+     "score": 4.6
     },
     {
      "question": 13,
@@ -8719,7 +9081,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.2
     },
     {
      "question": 15,
@@ -8735,7 +9097,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.1
     },
     {
      "question": 16,
@@ -8770,7 +9132,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "question": 18,
@@ -8786,8 +9148,8 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 7.5
+     "diff": 8,
+     "score": 7.6
     },
     {
      "question": 19,
@@ -8804,7 +9166,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.4
     },
     {
      "question": 20,
@@ -8839,7 +9201,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.6
     },
     {
      "question": 22,
@@ -8855,8 +9217,8 @@
       "fc-cubed"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 7.6
+     "diff": 7,
+     "score": 7.5
     },
     {
      "question": 23,
@@ -8888,7 +9250,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4
     },
     {
      "question": 25,
@@ -8920,20 +9282,20 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 6.9
     },
     {
      "question": 27,
      "name": "Challenge: three letters with squares",
      "tags": [
       "fc-number-and-letter",
-      "fc-terms-3",
-      "fc-two-letters"
+      "fc-terms-3"
      ],
      "sometimes": [
       "fc-cubed",
       "fc-neg-terms",
-      "fc-three-letters"
+      "fc-three-letters",
+      "fc-two-letters"
      ],
      "ops": [],
      "diff": 7,
@@ -8942,11 +9304,12 @@
     {
      "question": 28,
      "name": "Boss 2: anything goes!",
-     "tags": [],
+     "tags": [
+      "fc-neg-terms"
+     ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-3",
       "fc-terms-4",
@@ -8981,7 +9344,7 @@
      ],
      "ops": [],
      "diff": 1,
-     "score": 1.5
+     "score": 1.4
     },
     {
      "question": 31,
@@ -9009,7 +9372,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "question": 33,
@@ -9047,18 +9410,17 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.6
+     "score": 2.7
     },
     {
      "question": 36,
      "name": "Common number factor · easy",
      "tags": [
+      "fc-neg-terms",
       "fc-number-only",
       "fc-terms-3"
      ],
-     "sometimes": [
-      "fc-neg-terms"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 3,
      "score": 2.8
@@ -9076,7 +9438,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.2
     },
     {
      "question": 38,
@@ -9119,7 +9481,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "question": 41,
@@ -9206,7 +9568,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.1
     },
     {
      "question": 47,
@@ -9222,7 +9584,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "question": 48,
@@ -9252,7 +9614,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "question": 50,
@@ -9268,8 +9630,8 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.5
+     "diff": 4,
+     "score": 4.4
     },
     {
      "question": 51,
@@ -9300,7 +9662,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "question": 53,
@@ -9316,7 +9678,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "question": 54,
@@ -9332,7 +9694,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.8
     },
     {
      "question": 55,
@@ -9378,7 +9740,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 58,
@@ -9410,7 +9772,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "question": 60,
@@ -9427,7 +9789,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.5
+     "score": 5.2
     },
     {
      "question": 61,
@@ -9489,8 +9851,8 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.5
     },
     {
      "question": 65,
@@ -9538,7 +9900,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 68,
@@ -9569,18 +9931,18 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 70,
      "name": "Either letter factor · medium",
      "tags": [
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-3"
      ],
      "sometimes": [
       "fc-cubed",
+      "fc-neg-terms",
       "fc-two-letters"
      ],
      "ops": [],
@@ -9591,13 +9953,13 @@
      "question": 71,
      "name": "Number and letter factor · medium",
      "tags": [
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-3"
      ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
+      "fc-neg-terms",
       "fc-two-letters"
      ],
      "ops": [],
@@ -9651,7 +10013,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "question": 75,
@@ -9759,7 +10121,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.5
     },
     {
      "question": 82,
@@ -9807,7 +10169,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "question": 85,
@@ -9830,14 +10192,13 @@
      "name": "Squared letter factor · hard",
      "tags": [
       "fc-cubed",
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-squared-letter",
       "fc-terms-3",
       "fc-two-letters"
      ],
-     "sometimes": [
-      "fc-neg-terms"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 7,
      "score": 7
@@ -9952,7 +10313,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.6
+     "score": 7.7
     },
     {
      "question": 94,
@@ -9969,20 +10330,20 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 7.6
     },
     {
      "question": 95,
      "name": "Either letter factor · hard",
      "tags": [
       "big-numbers",
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-4",
       "fc-two-letters"
      ],
      "sometimes": [
-      "fc-cubed",
-      "fc-neg-terms"
+      "fc-cubed"
      ],
      "ops": [],
      "diff": 8,
@@ -10018,7 +10379,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 8.1
     },
     {
      "question": 98,
@@ -10040,18 +10401,18 @@
      "question": 99,
      "name": "Three letters · hard",
      "tags": [
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-4",
       "fc-two-letters"
      ],
      "sometimes": [
       "big-numbers",
+      "fc-neg-terms",
       "fc-three-letters"
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.5
+     "score": 8.6
     },
     {
      "question": 100,
@@ -10134,12 +10495,11 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
-      "qd-perfect-square"
+      "qd-all-positive"
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "question": 2,
@@ -10148,12 +10508,11 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
-      "qd-perfect-square"
+      "qd-all-positive"
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "question": 3,
@@ -10166,7 +10525,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 2.1
     },
     {
      "question": 4,
@@ -10189,12 +10548,11 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-neg-middle",
-      "qd-perfect-square"
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.9
+     "score": 3
     },
     {
      "question": 6,
@@ -10221,7 +10579,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.2
     },
     {
      "question": 8,
@@ -10234,7 +10592,7 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 4,
+     "diff": 3,
      "score": 3.5
     },
     {
@@ -10287,7 +10645,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "question": 13,
@@ -10315,7 +10673,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "question": 15,
@@ -10326,12 +10684,11 @@
      "sometimes": [
       "big-numbers",
       "qd-all-positive",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "question": 16,
@@ -10341,12 +10698,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.9
+     "score": 3.6
     },
     {
      "question": 17,
@@ -10397,7 +10755,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "question": 21,
@@ -10424,7 +10782,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "question": 23,
@@ -10434,12 +10792,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.6
     },
     {
      "question": 24,
@@ -10455,7 +10814,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 25,
@@ -10499,7 +10858,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 29,
@@ -10510,7 +10869,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 3.9
+     "score": 3.7
     },
     {
      "question": 30,
@@ -10583,6 +10942,7 @@
       "qd-dos"
      ],
      "sometimes": [
+      "big-numbers",
       "qd-lead-coef",
       "qd-monic"
      ],
@@ -10598,11 +10958,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive"
+      "qd-all-positive",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.5
+     "score": 3.4
     },
     {
      "question": 37,
@@ -10616,7 +10977,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "question": 38,
@@ -10639,12 +11000,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
-      "qd-neg-last"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "question": 40,
@@ -10673,7 +11034,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.6
+     "score": 7.7
     },
     {
      "question": 42,
@@ -10729,7 +11090,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.3
     },
     {
      "question": 46,
@@ -10741,7 +11102,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "question": 47,
@@ -10766,11 +11127,12 @@
      "sometimes": [
       "big-numbers",
       "qd-all-positive",
-      "qd-neg-last"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "question": 49,
@@ -10782,12 +11144,11 @@
      ],
      "sometimes": [
       "qd-all-positive",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-neg-last"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.7
+     "diff": 5,
+     "score": 5.5
     },
     {
      "question": 50,
@@ -10802,7 +11163,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 4
     },
     {
      "question": 51,
@@ -10818,20 +11179,21 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.9
     },
     {
      "question": 52,
      "name": "Boss: factorise anything",
      "tags": [],
      "sometimes": [
+      "qd-all-positive",
       "qd-lead-coef",
       "qd-monic",
-      "qd-neg-last"
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 3.9
     },
     {
      "question": 53,
@@ -10841,11 +11203,12 @@
      ],
      "sometimes": [
       "qd-monic",
-      "qd-perfect-square"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     }
    ]
   },
@@ -10903,7 +11266,7 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 3,
+     "diff": 2,
      "score": 2.5
     },
     {
@@ -10933,7 +11296,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "question": 7,
@@ -10963,7 +11326,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.6
     },
     {
      "question": 9,
@@ -10978,7 +11341,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 10,
@@ -11022,7 +11385,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.3
+     "score": 7
     },
     {
      "question": 13,
@@ -11036,7 +11399,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.5
+     "score": 5.4
     },
     {
      "question": 14,
@@ -11051,7 +11414,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.6
     },
     {
      "question": 15,
@@ -11111,7 +11474,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 19,
@@ -11139,12 +11502,11 @@
      "sometimes": [
       "ln-frac-gradient",
       "ln-neg-gradient",
-      "ln-neg-intercept",
-      "ln-steep"
+      "ln-neg-intercept"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 21,
@@ -11159,7 +11521,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "question": 22,
@@ -11191,7 +11553,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.6
+     "score": 3.7
     },
     {
      "question": 24,
@@ -11206,7 +11568,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.6
+     "score": 3.7
     },
     {
      "question": 25,
@@ -11222,7 +11584,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "question": 26,
@@ -11238,7 +11600,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.4
     },
     {
      "question": 27,
@@ -11250,11 +11612,12 @@
      "sometimes": [
       "ln-frac-gradient",
       "ln-neg-gradient",
-      "ln-neg-intercept"
+      "ln-neg-intercept",
+      "ln-steep"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "question": 28,
@@ -11285,7 +11648,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 7.9
     },
     {
      "question": 30,
@@ -11301,7 +11664,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.6
+     "score": 7.5
     },
     {
      "question": 31,
@@ -11316,8 +11679,8 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 10,
-     "score": 9.6
+     "diff": 9,
+     "score": 9.4
     },
     {
      "question": 32,
@@ -11333,7 +11696,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "question": 33,
@@ -11349,7 +11712,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "question": 34,
@@ -11411,7 +11774,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.1
+     "score": 7
     },
     {
      "question": 38,
@@ -11428,7 +11791,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.6
+     "score": 8.7
     },
     {
      "question": 39,
@@ -11445,7 +11808,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.2
+     "score": 8.1
     },
     {
      "question": 40,
@@ -11480,7 +11843,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.4
+     "score": 9.3
     },
     {
      "question": 42,
@@ -11498,7 +11861,7 @@
      ],
      "ops": [],
      "diff": 10,
-     "score": 9.6
+     "score": 9.5
     },
     {
      "question": 43,
@@ -11513,7 +11876,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 44,
@@ -11527,7 +11890,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 3.9
     },
     {
      "question": 45,
@@ -11557,7 +11920,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "question": 47,
@@ -11569,11 +11932,12 @@
       "ln-neg-gradient",
       "ln-neg-intercept",
       "ln-read-graph",
+      "ln-rearrange",
       "ln-steep"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     }
    ]
   },
@@ -18063,7 +18427,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.3
+     "score": 2.2
     },
     {
      "question": 3,
@@ -18189,7 +18553,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 5
     },
     {
      "question": 12,
@@ -18206,7 +18570,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 13,
@@ -18261,7 +18625,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 17,
@@ -18277,7 +18641,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 4.8
     },
     {
      "question": 18,
@@ -18339,7 +18703,7 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 6,
+     "diff": 7,
      "score": 6.5
     },
     {
@@ -18486,14 +18850,14 @@
      ],
      "sometimes": [
       "tf-enl-centre",
-      "tf-sf-1",
       "tf-sf-2",
+      "tf-sf-3",
       "tf-sf-half",
       "tf-sf-neg"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 32,
@@ -18511,7 +18875,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 5.5
     },
     {
      "question": 33,
@@ -18530,8 +18894,8 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.5
     },
     {
      "question": 34,
@@ -18565,7 +18929,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "question": 36,
@@ -18576,8 +18940,8 @@
      ],
      "sometimes": [
       "tf-clockwise",
-      "tf-neg-vector",
       "tf-reflect-axis",
+      "tf-reflect-diagonal",
       "tf-reflection",
       "tf-rot-180",
       "tf-rot-90",
@@ -18586,7 +18950,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "question": 37,
@@ -18631,8 +18995,8 @@
       "tf-reflect-line"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.5
+     "diff": 5,
+     "score": 5.4
     },
     {
      "question": 40,
@@ -18645,12 +19009,13 @@
      "sometimes": [
       "tf-anticlockwise",
       "tf-clockwise",
+      "tf-rot-180",
       "tf-rot-270",
       "tf-rot-90"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 5.8
     },
     {
      "question": 41,
@@ -18702,7 +19067,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "question": 44,
@@ -18720,7 +19085,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.3
     },
     {
      "question": 45,
@@ -18730,13 +19095,14 @@
       "tf-shape-3"
      ],
      "sometimes": [
+      "tf-enl-centre",
       "tf-enlargement",
       "tf-reflection",
       "tf-rotation"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 6.2
     },
     {
      "question": 46,
@@ -18752,7 +19118,6 @@
       "tf-neg-vector",
       "tf-reflect-axis",
       "tf-reflection",
-      "tf-rot-180",
       "tf-rot-90",
       "tf-rotation"
      ],
@@ -18773,7 +19138,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "question": 48,
@@ -18790,7 +19155,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 6.2
     },
     {
      "question": 49,
@@ -18809,7 +19174,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.7
     },
     {
      "question": 50,
@@ -18822,7 +19187,6 @@
      "sometimes": [
       "tf-enl-centre",
       "tf-sf-1",
-      "tf-sf-2",
       "tf-sf-half",
       "tf-sf-neg"
      ],
@@ -18842,7 +19206,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 2.1
     },
     {
      "question": 52,
@@ -19223,7 +19587,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 79,
@@ -19244,7 +19608,7 @@
     },
     {
      "question": 80,
-     "name": "Combining transformations · hard",
+     "name": "Combining transformations · medium",
      "tags": [
       "tf-combined",
       "tf-enlargement",
@@ -19257,8 +19621,8 @@
       "tf-sf-3"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.5
+     "diff": 7,
+     "score": 6.6
     },
     {
      "question": 81,
@@ -19321,7 +19685,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.3
     },
     {
      "question": 85,
@@ -19462,7 +19826,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.7
     },
     {
      "question": 94,
@@ -19494,7 +19858,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.3
+     "score": 8.1
     },
     {
      "question": 96,
@@ -19555,7 +19919,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.9
+     "score": 3.6
     },
     {
      "question": 100,
@@ -19615,7 +19979,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 104,
@@ -19665,7 +20029,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.1
     },
     {
      "question": 107,
@@ -19697,7 +20061,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 7.9
     },
     {
      "question": 109,
@@ -19751,7 +20115,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8.1
+     "score": 7.9
     }
    ]
   },
@@ -21570,6 +21934,2670 @@
      ],
      "diff": 8,
      "score": 8
+    }
+   ]
+  },
+  "trig": {
+   "name": "Trig Trail",
+   "levels": [
+    {
+     "question": 1,
+     "name": "Label the sides · opposite (angle at A) · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-label",
+      "tg-opp"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-001"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 2,
+     "name": "Label the sides · adjacent (angle at A) · easy",
+     "tags": [
+      "tg-adj",
+      "tg-angle-a",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-002"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 3,
+     "name": "Label the sides · hypotenuse (angle at A) · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-hyp",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-003"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 4,
+     "name": "Label the sides · opposite (angle at B) · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-label",
+      "tg-opp"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-004"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 5,
+     "name": "Label the sides · adjacent (angle at B) · medium",
+     "tags": [
+      "tg-adj",
+      "tg-angle-b",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-005"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 6,
+     "name": "Label the sides · hypotenuse (angle at B) · easy",
+     "tags": [
+      "tg-angle-b",
+      "tg-hyp",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-006"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 7,
+     "name": "Choose the ratio · know hypotenuse, want opposite · easy",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-007"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 8,
+     "name": "Choose the ratio · know opposite, want hypotenuse · easy",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-008"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 9,
+     "name": "Choose the ratio · know hypotenuse, want adjacent · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-cos"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-009"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 10,
+     "name": "Choose the ratio · know adjacent, want hypotenuse · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-cos"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-010"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 11,
+     "name": "Choose the ratio · know opposite, want adjacent · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-011"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 12,
+     "name": "Choose the ratio · know adjacent, want opposite · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-012"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 13,
+     "name": "Choose the ratio · know two sides, want the angle (opp, hyp) · medium",
+     "tags": [
+      "tg-choose-for-angle",
+      "tg-choose-ratio",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-013"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 14,
+     "name": "Choose the ratio · know two sides, want the angle (adj, hyp) · medium",
+     "tags": [
+      "tg-choose-for-angle",
+      "tg-choose-ratio",
+      "tg-cos"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-014"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 15,
+     "name": "Choose the ratio · know two sides, want the angle (opp, adj) · medium",
+     "tags": [
+      "tg-choose-for-angle",
+      "tg-choose-ratio",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-015"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 16,
+     "name": "SOH CAH TOA · SOH · easy",
+     "tags": [
+      "tg-sin",
+      "tg-soh-cah-toa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-016"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 17,
+     "name": "SOH CAH TOA · CAH · easy",
+     "tags": [
+      "tg-cos",
+      "tg-soh-cah-toa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-017"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 18,
+     "name": "SOH CAH TOA · TOA · easy",
+     "tags": [
+      "tg-soh-cah-toa",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-018"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 19,
+     "name": "Write sin as a fraction · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-fraction",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-019"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 20,
+     "name": "Write cos as a fraction · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-cos",
+      "tg-fraction"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-020"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 21,
+     "name": "Write tan as a fraction · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-fraction",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-021"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 22,
+     "name": "Write sin as a fraction · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-fraction",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-022"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 23,
+     "name": "Write cos as a fraction · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-cos",
+      "tg-fraction"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-023"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 24,
+     "name": "Write tan as a fraction · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-fraction",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-024"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 25,
+     "name": "sin · find the opposite · easy",
+     "tags": [
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-025"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 26,
+     "name": "sin · find the opposite · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-026"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 27,
+     "name": "sin · find the opposite · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-027"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 28,
+     "name": "sin · find the opposite · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-028"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 29,
+     "name": "sin · find the hypotenuse (unknown underneath) · easy",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-029"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 30,
+     "name": "sin · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-030"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 31,
+     "name": "sin · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-031"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 32,
+     "name": "sin · find the hypotenuse (unknown underneath) · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-032"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 33,
+     "name": "cos · find the adjacent · easy",
+     "tags": [
+      "tg-cos",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-033"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 34,
+     "name": "cos · find the adjacent · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-034"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 35,
+     "name": "cos · find the adjacent · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-035"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 36,
+     "name": "cos · find the adjacent · hard",
+     "tags": [
+      "tg-cos",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-036"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 37,
+     "name": "cos · find the hypotenuse (unknown underneath) · easy",
+     "tags": [
+      "tg-cos",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-037"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 38,
+     "name": "cos · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-038"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 39,
+     "name": "cos · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-039"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 40,
+     "name": "cos · find the hypotenuse (unknown underneath) · hard",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-040"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 41,
+     "name": "tan · find the opposite · easy",
+     "tags": [
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-041"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 42,
+     "name": "tan · find the opposite · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-042"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 43,
+     "name": "tan · find the opposite · medium",
+     "tags": [
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-043"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 44,
+     "name": "tan · find the opposite · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-044"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 45,
+     "name": "tan · find the adjacent (unknown underneath) · easy",
+     "tags": [
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-045"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "question": 46,
+     "name": "tan · find the adjacent (unknown underneath) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-046"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 47,
+     "name": "tan · find the adjacent (unknown underneath) · medium",
+     "tags": [
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-047"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 48,
+     "name": "tan · find the adjacent (unknown underneath) · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-048"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 49,
+     "name": "Bearings · distance north · medium",
+     "tags": [
+      "tg-bearing",
+      "tg-cos",
+      "tg-find-side"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-049"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 50,
+     "name": "Bearings · distance east · medium",
+     "tags": [
+      "tg-bearing",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-050"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "question": 51,
+     "name": "Bearings · distance east · hard",
+     "tags": [
+      "tg-bearing",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-051"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 52,
+     "name": "Bearings · distance north · hard",
+     "tags": [
+      "tg-bearing",
+      "tg-cos",
+      "tg-find-side"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-052"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 53,
+     "name": "sin⁻¹ · find the angle (opp and hyp) · easy",
+     "tags": [
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-053"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 54,
+     "name": "sin⁻¹ · find the angle (opp and hyp) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-054"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 55,
+     "name": "sin⁻¹ · find the angle (opp and hyp) · medium",
+     "tags": [
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-055"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 56,
+     "name": "sin⁻¹ · find the angle (opp and hyp) · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-056"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 57,
+     "name": "cos⁻¹ · find the angle (adj and hyp) · easy",
+     "tags": [
+      "tg-cos",
+      "tg-find-angle",
+      "tg-inverse"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-057"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 58,
+     "name": "cos⁻¹ · find the angle (adj and hyp) · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-058"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 59,
+     "name": "cos⁻¹ · find the angle (adj and hyp) · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-059"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 60,
+     "name": "cos⁻¹ · find the angle (adj and hyp) · hard",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-060"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 61,
+     "name": "tan⁻¹ · find the angle (opp and adj) · easy",
+     "tags": [
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-061"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 62,
+     "name": "tan⁻¹ · find the angle (opp and adj) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-062"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 63,
+     "name": "tan⁻¹ · find the angle (opp and adj) · medium",
+     "tags": [
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-063"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 64,
+     "name": "tan⁻¹ · find the angle (opp and adj) · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-inverse",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-064"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 65,
+     "name": "Use the inverse button · sin⁻¹ · easy",
+     "tags": [
+      "tg-find-angle",
+      "tg-inverse-button",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-065"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 66,
+     "name": "Use the inverse button · cos⁻¹ · easy",
+     "tags": [
+      "tg-cos",
+      "tg-find-angle",
+      "tg-inverse-button"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-066"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 67,
+     "name": "Use the inverse button · tan⁻¹ · easy",
+     "tags": [
+      "tg-find-angle",
+      "tg-inverse-button",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-067"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 68,
+     "name": "Angle in an isosceles triangle (split in half) · hard",
+     "tags": [
+      "tg-context",
+      "tg-cos",
+      "tg-find-angle",
+      "tg-isosceles"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-068"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 69,
+     "name": "Angle between the diagonal and a side of a rectangle · medium",
+     "tags": [
+      "tg-context",
+      "tg-find-angle",
+      "tg-rectangle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-069"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 70,
+     "name": "Angle of a ramp · medium",
+     "tags": [
+      "tg-context",
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-ramp",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-070"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 71,
+     "name": "Angle of a ladder with the ground · hard",
+     "tags": [
+      "tg-context",
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-ladder",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-071"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 72,
+     "name": "Exact value · sin 30° · easy",
+     "tags": [
+      "tg-deg-30",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-072"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 73,
+     "name": "Exact value · cos 60° · easy",
+     "tags": [
+      "tg-cos",
+      "tg-deg-60",
+      "tg-exact",
+      "tg-exact-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-073"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 74,
+     "name": "Exact value · tan 45° · easy",
+     "tags": [
+      "tg-deg-45",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-074"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 75,
+     "name": "Exact value · sin 60° · medium",
+     "tags": [
+      "tg-deg-60",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-075"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 76,
+     "name": "Exact value · cos 30° · medium",
+     "tags": [
+      "tg-cos",
+      "tg-deg-30",
+      "tg-exact",
+      "tg-exact-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-076"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 77,
+     "name": "Exact value · sin 45° · medium",
+     "tags": [
+      "tg-deg-45",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-077"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 78,
+     "name": "Exact value · cos 45° · medium",
+     "tags": [
+      "tg-cos",
+      "tg-deg-45",
+      "tg-exact",
+      "tg-exact-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-078"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 79,
+     "name": "Exact value · tan 60° · medium",
+     "tags": [
+      "tg-deg-60",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-079"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 80,
+     "name": "Exact value · tan 30° · medium",
+     "tags": [
+      "tg-deg-30",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-080"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 81,
+     "name": "Exact value · sin 0° · easy",
+     "tags": [
+      "tg-deg-0",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-081"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 82,
+     "name": "Exact value · cos 0° · easy",
+     "tags": [
+      "tg-cos",
+      "tg-deg-0",
+      "tg-exact",
+      "tg-exact-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-082"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 83,
+     "name": "Exact value · sin 90° · easy",
+     "tags": [
+      "tg-deg-90",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-083"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 84,
+     "name": "Exact value · cos 90° · easy",
+     "tags": [
+      "tg-cos",
+      "tg-deg-90",
+      "tg-exact",
+      "tg-exact-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-084"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 85,
+     "name": "Exact value · tan 0° · easy",
+     "tags": [
+      "tg-deg-0",
+      "tg-exact",
+      "tg-exact-value",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-085"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 86,
+     "name": "Exact value · find the angle from sin θ = 1/2 · medium",
+     "tags": [
+      "tg-exact",
+      "tg-exact-angle",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-086"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 87,
+     "name": "Exact value · find the angle from cos θ = 1/2 · medium",
+     "tags": [
+      "tg-cos",
+      "tg-exact",
+      "tg-exact-angle"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-087"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 88,
+     "name": "Exact value · find the angle from tan θ = 1 · hard",
+     "tags": [
+      "tg-exact",
+      "tg-exact-angle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-088"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 89,
+     "name": "Exact value · find the angle from sin θ = √3/2 · hard",
+     "tags": [
+      "tg-exact",
+      "tg-exact-angle",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-089"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 90,
+     "name": "Exact length · sin 30° · medium",
+     "tags": [
+      "tg-exact",
+      "tg-exact-length",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-090"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 91,
+     "name": "Exact length · cos 60° · medium",
+     "tags": [
+      "tg-cos",
+      "tg-exact",
+      "tg-exact-length"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-091"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 92,
+     "name": "Exact length · sin 45° · hard",
+     "tags": [
+      "tg-exact",
+      "tg-exact-length",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-092"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 93,
+     "name": "Exact length · tan 60° · hard",
+     "tags": [
+      "tg-exact",
+      "tg-exact-length",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-093"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 94,
+     "name": "Exact value · sum of two values · medium",
+     "tags": [
+      "tg-exact",
+      "tg-exact-combine"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-094"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 95,
+     "name": "Exact value · product of two values · hard",
+     "tags": [
+      "tg-exact",
+      "tg-exact-combine"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-095"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 96,
+     "name": "Angle of elevation · definition · easy",
+     "tags": [
+      "tg-concept",
+      "tg-elevation"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-096"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 97,
+     "name": "Angle of depression · definition · easy",
+     "tags": [
+      "tg-concept",
+      "tg-depression"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-097"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 98,
+     "name": "Elevation and depression are equal (alternate angles) · medium",
+     "tags": [
+      "tg-alternate",
+      "tg-concept",
+      "tg-depression",
+      "tg-elevation"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-098"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 99,
+     "name": "Elevation and depression are equal (alternate angles) · medium",
+     "tags": [
+      "tg-alternate",
+      "tg-concept",
+      "tg-depression",
+      "tg-elevation"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-099"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 100,
+     "name": "Angle of elevation · find the height · easy",
+     "tags": [
+      "tg-elevation",
+      "tg-find-height",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-100"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 101,
+     "name": "Angle of elevation · find the height (add eye level) · hard",
+     "tags": [
+      "tg-elevation",
+      "tg-eye-level",
+      "tg-find-height",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-101"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 102,
+     "name": "Angle of elevation · find the height · medium",
+     "tags": [
+      "tg-elevation",
+      "tg-find-height",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-102"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 103,
+     "name": "Angle of elevation · find the height · medium",
+     "tags": [
+      "tg-elevation",
+      "tg-find-height",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-103"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 104,
+     "name": "Angle of elevation · find the angle · easy",
+     "tags": [
+      "tg-elevation",
+      "tg-find-angle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-104"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 105,
+     "name": "Angle of elevation · find the angle · medium",
+     "tags": [
+      "tg-elevation",
+      "tg-find-angle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-105"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 106,
+     "name": "Angle of elevation · find the angle · hard",
+     "tags": [
+      "tg-elevation",
+      "tg-find-angle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-106"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 107,
+     "name": "Angle of depression · find the angle · medium",
+     "tags": [
+      "tg-depression",
+      "tg-find-angle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-107"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 108,
+     "name": "Angle of depression · find the angle · hard",
+     "tags": [
+      "tg-depression",
+      "tg-find-angle",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-108"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 109,
+     "name": "Angle of depression · find the distance · hard",
+     "tags": [
+      "tg-depression",
+      "tg-find-distance",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-109"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 110,
+     "name": "Angle of depression · find the distance · hard",
+     "tags": [
+      "tg-depression",
+      "tg-find-distance",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-110"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 111,
+     "name": "sin in context (ladder, kite, plane) · easy",
+     "tags": [
+      "tg-context",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-111"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 112,
+     "name": "sin in context (ladder, kite, plane) · medium",
+     "tags": [
+      "tg-context",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-112"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 113,
+     "name": "sin in context (ladder, kite, plane) · hard",
+     "tags": [
+      "tg-context",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-113"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 114,
+     "name": "Ladder · find the angle with the ground · hard",
+     "tags": [
+      "tg-context",
+      "tg-cos",
+      "tg-find-angle",
+      "tg-ladder"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-114"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 115,
+     "name": "Sine rule · find a side (two angles and a side) · easy",
+     "tags": [
+      "tg-aas",
+      "tg-find-side",
+      "tg-sine-rule"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-115"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 116,
+     "name": "Sine rule · find a side (two angles and a side) · medium",
+     "tags": [
+      "tg-aas",
+      "tg-decimals",
+      "tg-find-side",
+      "tg-sine-rule"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-116"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 117,
+     "name": "Sine rule · find a side (two angles and a side) · medium",
+     "tags": [
+      "tg-aas",
+      "tg-decimals",
+      "tg-find-side",
+      "tg-sine-rule"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-117"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 118,
+     "name": "Sine rule · find a side (obtuse angle) · hard",
+     "tags": [
+      "tg-aas",
+      "tg-decimals",
+      "tg-find-side",
+      "tg-obtuse",
+      "tg-sine-rule"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-118"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 119,
+     "name": "Sine rule · find an angle · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-sine-rule",
+      "tg-ssa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-119"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 120,
+     "name": "Sine rule · find an angle · medium",
+     "tags": [
+      "tg-find-angle",
+      "tg-sine-rule",
+      "tg-ssa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-120"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 121,
+     "name": "Sine rule · find an angle · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-sine-rule",
+      "tg-ssa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-121"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 122,
+     "name": "Sine rule · find an angle · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-sine-rule",
+      "tg-ssa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-122"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 123,
+     "name": "Sine rule · choose the rule (AAS) · easy",
+     "tags": [
+      "tg-aas",
+      "tg-choose-rule",
+      "tg-sine-rule"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-123"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 124,
+     "name": "Sine rule · choose the rule (SSA) · medium",
+     "tags": [
+      "tg-choose-rule",
+      "tg-sine-rule",
+      "tg-ssa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-124"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 125,
+     "name": "Sine rule · recall the formula · easy",
+     "tags": [
+      "tg-recall-formula",
+      "tg-sine-rule"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-125"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 126,
+     "name": "Cosine rule · find a side · medium",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-find-side",
+      "tg-sas"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-126"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 127,
+     "name": "Cosine rule · find a side · medium",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-decimals",
+      "tg-find-side",
+      "tg-sas"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-127"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 128,
+     "name": "Cosine rule · find a side (obtuse angle) · hard",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-decimals",
+      "tg-find-side",
+      "tg-obtuse",
+      "tg-sas"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-128"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 129,
+     "name": "Cosine rule · find a side · hard",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-decimals",
+      "tg-find-side",
+      "tg-sas"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-129"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 130,
+     "name": "Cosine rule · find an angle · medium",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-find-angle",
+      "tg-sss"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-130"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 131,
+     "name": "Cosine rule · find an angle (obtuse) · hard",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-find-angle",
+      "tg-obtuse",
+      "tg-sss"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-131"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 132,
+     "name": "Cosine rule · find an angle · medium",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-find-angle",
+      "tg-sss"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-132"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 133,
+     "name": "Cosine rule · find an angle · hard",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-decimals",
+      "tg-find-angle",
+      "tg-sss"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-133"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 134,
+     "name": "Cosine rule · choose the rule (SAS) · easy",
+     "tags": [
+      "tg-choose-rule",
+      "tg-cosine-rule",
+      "tg-sas"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-134"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 135,
+     "name": "Cosine rule · choose the rule (SSS) · medium",
+     "tags": [
+      "tg-choose-rule",
+      "tg-cosine-rule",
+      "tg-sss"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-135"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 136,
+     "name": "Cosine rule · recall the formula · easy",
+     "tags": [
+      "tg-cosine-rule",
+      "tg-recall-formula"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-136"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 137,
+     "name": "Area = ½ab sin C · easy",
+     "tags": [
+      "tg-area-sin",
+      "tg-find-area"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-137"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 138,
+     "name": "Area = ½ab sin C · medium",
+     "tags": [
+      "tg-area-sin",
+      "tg-decimals",
+      "tg-find-area"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-138"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 139,
+     "name": "Area = ½ab sin C (obtuse angle) · hard",
+     "tags": [
+      "tg-area-sin",
+      "tg-decimals",
+      "tg-find-area",
+      "tg-obtuse"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-139"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "question": 140,
+     "name": "Area = ½ab sin C · medium",
+     "tags": [
+      "tg-area-sin",
+      "tg-find-area"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-140"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 141,
+     "name": "Area = ½ab sin C · find the angle · medium",
+     "tags": [
+      "tg-area-sin",
+      "tg-find-angle"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-141"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 142,
+     "name": "Area = ½ab sin C · find the angle · hard",
+     "tags": [
+      "tg-area-sin",
+      "tg-find-angle"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-142"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 143,
+     "name": "Area = ½ab sin C · find a side · medium",
+     "tags": [
+      "tg-area-sin",
+      "tg-find-side"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-143"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 144,
+     "name": "Area = ½ab sin C · find a side · hard",
+     "tags": [
+      "tg-area-sin",
+      "tg-find-side"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-144"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 145,
+     "name": "Area formula · recall · easy",
+     "tags": [
+      "tg-area-sin",
+      "tg-recall-formula"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-145"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "question": 146,
+     "name": "3D Pythagoras · space diagonal of a cuboid · easy",
+     "tags": [
+      "tg-3d",
+      "tg-cuboid",
+      "tg-space-diagonal"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-146"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "question": 147,
+     "name": "3D Pythagoras · space diagonal of a cuboid · medium",
+     "tags": [
+      "tg-3d",
+      "tg-cuboid",
+      "tg-space-diagonal"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-147"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 148,
+     "name": "3D Pythagoras · space diagonal of a cuboid · medium",
+     "tags": [
+      "tg-3d",
+      "tg-cuboid",
+      "tg-space-diagonal"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-148"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 149,
+     "name": "3D Pythagoras · space diagonal of a cuboid · hard",
+     "tags": [
+      "tg-3d",
+      "tg-cuboid",
+      "tg-space-diagonal"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-149"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 150,
+     "name": "3D trig · angle between a space diagonal and the base · medium",
+     "tags": [
+      "tg-3d",
+      "tg-angle-base",
+      "tg-cuboid"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-150"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 151,
+     "name": "3D trig · angle between a space diagonal and the base · hard",
+     "tags": [
+      "tg-3d",
+      "tg-angle-base",
+      "tg-cuboid"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-151"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 152,
+     "name": "3D trig · angle between a space diagonal and the base · hard",
+     "tags": [
+      "tg-3d",
+      "tg-angle-base",
+      "tg-cuboid"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-152"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 153,
+     "name": "3D Pythagoras · length of a sloping edge of a pyramid · medium",
+     "tags": [
+      "tg-3d",
+      "tg-pyramid",
+      "tg-sloping-edge"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-153"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 154,
+     "name": "3D Pythagoras · length of a sloping edge of a pyramid · hard",
+     "tags": [
+      "tg-3d",
+      "tg-pyramid",
+      "tg-sloping-edge"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-154"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 155,
+     "name": "3D trig · angle between a sloping edge and the base of a pyramid · medium",
+     "tags": [
+      "tg-3d",
+      "tg-angle-base",
+      "tg-pyramid"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-155"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "question": 156,
+     "name": "3D trig · angle between a sloping edge and the base of a pyramid · hard",
+     "tags": [
+      "tg-3d",
+      "tg-angle-base",
+      "tg-pyramid"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-156"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "question": 157,
+     "name": "Values from the graph · sin 270° · medium",
+     "tags": [
+      "tg-graph-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-157"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 158,
+     "name": "Values from the graph · cos 180° · medium",
+     "tags": [
+      "tg-cos",
+      "tg-graph-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-158"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 159,
+     "name": "Values from the graph · tan 180° · medium",
+     "tags": [
+      "tg-graph-value",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-159"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 160,
+     "name": "Values from the graph · cos 270° · hard",
+     "tags": [
+      "tg-cos",
+      "tg-graph-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-160"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 161,
+     "name": "Values from the graph · sin 180° · hard",
+     "tags": [
+      "tg-graph-value",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-161"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 162,
+     "name": "Values from the graph · cos 360° · hard",
+     "tags": [
+      "tg-cos",
+      "tg-graph-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-162"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 163,
+     "name": "Solve sin x = 0.5 for 0° ≤ x ≤ 360° · medium",
+     "tags": [
+      "tg-graph-solve",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-163"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 164,
+     "name": "Solve cos x = 0.5 for 0° ≤ x ≤ 360° · medium",
+     "tags": [
+      "tg-cos",
+      "tg-graph-solve"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-164"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 165,
+     "name": "Solve tan x = 1 for 0° ≤ x ≤ 360° · hard",
+     "tags": [
+      "tg-graph-solve",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-165"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 166,
+     "name": "Solve sin x = -0.5 for 0° ≤ x ≤ 360° · hard",
+     "tags": [
+      "tg-graph-solve",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-166"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 167,
+     "name": "Solve cos x = -0.5 for 0° ≤ x ≤ 360° · hard",
+     "tags": [
+      "tg-cos",
+      "tg-graph-solve"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-167"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 168,
+     "name": "Graph features · maximum value · medium",
+     "tags": [
+      "tg-graph-feature",
+      "tg-graph-max"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-168"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 169,
+     "name": "Graph features · minimum value · hard",
+     "tags": [
+      "tg-graph-feature",
+      "tg-graph-min"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-169"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 170,
+     "name": "Graph features · period of tan · medium",
+     "tags": [
+      "tg-graph-feature",
+      "tg-graph-period",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-170"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 171,
+     "name": "Graph features · number of solutions · hard",
+     "tags": [
+      "tg-graph-count",
+      "tg-graph-feature"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-171"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 172,
+     "name": "Identity · tan θ = sin θ ÷ cos θ · medium",
+     "tags": [
+      "tg-identity"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-172"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "question": 173,
+     "name": "Identity · sin²θ + cos²θ = 1 · hard",
+     "tags": [
+      "tg-identity"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-173"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "question": 174,
+     "name": "Identity · sin²θ + cos²θ · medium",
+     "tags": [
+      "tg-identity"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-174"
+     ],
+     "diff": 4,
+     "score": 4
     }
    ]
   }

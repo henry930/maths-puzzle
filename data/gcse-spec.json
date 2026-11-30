@@ -2069,13 +2069,39 @@
        "id": "a-trig-graph",
        "name": "Sine, cosine and tangent graphs",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Values from the graph · sin 270°",
+          "Values from the graph · cos 180°",
+          "Values from the graph · tan 180°",
+          "Values from the graph · cos 270°",
+          "Values from the graph · sin 180°",
+          "Values from the graph · cos 360°",
+          "Solve sin x = 0.5 for 0° ≤ x ≤ 360°",
+          "Solve cos x = 0.5 for 0° ≤ x ≤ 360°",
+          "Solve tan x = 1 for 0° ≤ x ≤ 360°",
+          "Solve sin x = -0.5 for 0° ≤ x ≤ 360°",
+          "Solve cos x = -0.5 for 0° ≤ x ≤ 360°",
+          "Graph features · maximum value",
+          "Graph features · minimum value",
+          "Graph features · period of tan",
+          "Graph features · number of solutions",
+          "Identity · tan θ = sin θ ÷ cos θ",
+          "Identity · sin²θ + cos²θ = 1",
+          "Identity · sin²θ + cos²θ"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "trig"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-gtrans",
@@ -3177,31 +3203,130 @@
        "id": "g-trig-ratio",
        "name": "Trigonometric ratios (SOH CAH TOA): find a side",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Label the sides · opposite (angle at A)",
+          "Label the sides · adjacent (angle at A)",
+          "Label the sides · hypotenuse (angle at A)",
+          "Label the sides · opposite (angle at B)",
+          "Label the sides · adjacent (angle at B)",
+          "Label the sides · hypotenuse (angle at B)",
+          "Choose the ratio · know hypotenuse, want opposite",
+          "Choose the ratio · know opposite, want hypotenuse",
+          "Choose the ratio · know hypotenuse, want adjacent",
+          "Choose the ratio · know adjacent, want hypotenuse",
+          "Choose the ratio · know opposite, want adjacent",
+          "Choose the ratio · know adjacent, want opposite",
+          "Choose the ratio · know two sides, want the angle (opp, hyp)",
+          "Choose the ratio · know two sides, want the angle (adj, hyp)",
+          "Choose the ratio · know two sides, want the angle (opp, adj)",
+          "SOH CAH TOA · SOH",
+          "SOH CAH TOA · CAH",
+          "SOH CAH TOA · TOA",
+          "Write sin as a fraction",
+          "Write cos as a fraction",
+          "Write tan as a fraction",
+          "sin · find the opposite",
+          "sin · find the hypotenuse (unknown underneath)",
+          "cos · find the adjacent",
+          "cos · find the hypotenuse (unknown underneath)",
+          "tan · find the opposite",
+          "tan · find the adjacent (unknown underneath)",
+          "Bearings · distance north",
+          "Bearings · distance east"
+         ]
+        }
+       ]
       },
       {
        "id": "g-trig-angle",
        "name": "Trigonometric ratios: find an angle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "sin⁻¹ · find the angle (opp and hyp)",
+          "cos⁻¹ · find the angle (adj and hyp)",
+          "tan⁻¹ · find the angle (opp and adj)",
+          "Use the inverse button · sin⁻¹",
+          "Use the inverse button · cos⁻¹",
+          "Use the inverse button · tan⁻¹",
+          "Angle in an isosceles triangle (split in half)",
+          "Angle between the diagonal and a side of a rectangle",
+          "Angle of a ramp",
+          "Angle of a ladder with the ground"
+         ]
+        }
+       ]
       },
       {
        "id": "g-trig-exact",
        "name": "Exact trigonometric values",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Exact value · sin 30°",
+          "Exact value · cos 60°",
+          "Exact value · tan 45°",
+          "Exact value · sin 60°",
+          "Exact value · cos 30°",
+          "Exact value · sin 45°",
+          "Exact value · cos 45°",
+          "Exact value · tan 60°",
+          "Exact value · tan 30°",
+          "Exact value · sin 0°",
+          "Exact value · cos 0°",
+          "Exact value · sin 90°",
+          "Exact value · cos 90°",
+          "Exact value · tan 0°",
+          "Exact value · find the angle from sin θ = 1/2",
+          "Exact value · find the angle from cos θ = 1/2",
+          "Exact value · find the angle from tan θ = 1",
+          "Exact value · find the angle from sin θ = √3/2",
+          "Exact length · sin 30°",
+          "Exact length · cos 60°",
+          "Exact length · sin 45°",
+          "Exact length · tan 60°",
+          "Exact value · sum of two values",
+          "Exact value · product of two values"
+         ]
+        }
+       ]
       },
       {
        "id": "g-trig-elev",
        "name": "Angles of elevation and depression",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Angle of elevation · definition",
+          "Angle of depression · definition",
+          "Angle of elevation · find the height",
+          "Angle of elevation · find the height (add eye level)",
+          "Angle of elevation · find the angle",
+          "Angle of depression · find the angle",
+          "Angle of depression · find the distance",
+          "Elevation and depression are equal (alternate angles)",
+          "sin in context (ladder, kite, plane)",
+          "Ladder · find the angle with the ground"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "trig"
+     ],
+     "status": "full"
     },
     {
      "id": "G-trig2",
@@ -3211,31 +3336,79 @@
        "id": "g-sine",
        "name": "The sine rule",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Sine rule · find a side (two angles and a side)",
+          "Sine rule · find a side (obtuse angle)",
+          "Sine rule · find an angle",
+          "Sine rule · choose the rule (AAS)",
+          "Sine rule · choose the rule (SSA)",
+          "Sine rule · recall the formula"
+         ]
+        }
+       ]
       },
       {
        "id": "g-cosine",
        "name": "The cosine rule",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Cosine rule · find a side",
+          "Cosine rule · find a side (obtuse angle)",
+          "Cosine rule · find an angle",
+          "Cosine rule · find an angle (obtuse)",
+          "Cosine rule · choose the rule (SAS)",
+          "Cosine rule · choose the rule (SSS)",
+          "Cosine rule · recall the formula"
+         ]
+        }
+       ]
       },
       {
        "id": "g-area-sin",
        "name": "Area of a triangle using ½ab sin C",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Area = ½ab sin C",
+          "Area = ½ab sin C (obtuse angle)",
+          "Area = ½ab sin C · find the angle",
+          "Area = ½ab sin C · find a side",
+          "Area formula · recall"
+         ]
+        }
+       ]
       },
       {
        "id": "g-3d",
        "name": "Pythagoras and trigonometry in 3D",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "3D Pythagoras · space diagonal of a cuboid",
+          "3D trig · angle between a space diagonal and the base",
+          "3D Pythagoras · length of a sloping edge of a pyramid",
+          "3D trig · angle between a sloping edge and the base of a pyramid"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "trig"
+     ],
+     "status": "full"
     },
     {
      "id": "G-circ",

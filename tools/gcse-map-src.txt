@@ -202,7 +202,7 @@ a-quad-plot ~ Plot and read quadratic graphs ~ F
 a-quad-features ~ Roots, intercepts and turning points of quadratics ~ F
 a-cubic ~ Recognise and sketch cubic and reciprocal graphs ~ F
 a-exp ~ Exponential graphs ~ H
-a-trig-graph ~ Sine, cosine and tangent graphs ~ H
+a-trig-graph ~ Sine, cosine and tangent graphs ~ H ~ trig:^(Values from the graph|Solve (sin|cos|tan)|Graph features|Identity)
 # A-gtrans ~ Transforming graphs and circle equations
 a-graph-trans ~ Transformations of graphs ~ H
 a-circle-eq ~ Equation of a circle ~ H
@@ -337,15 +337,15 @@ g-pyth-hyp ~ Pythagoras: find the hypotenuse ~ F
 g-pyth-side ~ Pythagoras: find a shorter side ~ F
 g-pyth-problems ~ Pythagoras in context and on coordinates ~ F
 # G-trig ~ Right-angled trigonometry
-g-trig-ratio ~ Trigonometric ratios (SOH CAH TOA): find a side ~ F
-g-trig-angle ~ Trigonometric ratios: find an angle ~ F
-g-trig-exact ~ Exact trigonometric values ~ F
-g-trig-elev ~ Angles of elevation and depression ~ F
+g-trig-ratio ~ Trigonometric ratios (SOH CAH TOA): find a side ~ F ~ trig:^Label the sides;trig:^Choose the ratio;trig:^SOH CAH TOA;trig:^Write (sin|cos|tan) as a fraction;trig:^(sin|cos|tan) · find;trig:^Bearings
+g-trig-angle ~ Trigonometric ratios: find an angle ~ F ~ trig:^(sin|cos|tan)⁻¹ · find;trig:^Use the inverse button;trig:^Angle (in an isosceles|between the diagonal|of a ramp|of a ladder)
+g-trig-exact ~ Exact trigonometric values ~ F ~ trig:^Exact
+g-trig-elev ~ Angles of elevation and depression ~ F ~ trig:^Angle of (elevation|depression);trig:^Elevation and depression;trig:^sin in context;trig:^Ladder
 # G-trig2 ~ Sine rule, cosine rule and 3D trigonometry
-g-sine ~ The sine rule ~ H
-g-cosine ~ The cosine rule ~ H
-g-area-sin ~ Area of a triangle using ½ab sin C ~ H
-g-3d ~ Pythagoras and trigonometry in 3D ~ H
+g-sine ~ The sine rule ~ H ~ trig:^Sine rule
+g-cosine ~ The cosine rule ~ H ~ trig:^Cosine rule
+g-area-sin ~ Area of a triangle using ½ab sin C ~ H ~ trig:^Area (=|formula)
+g-3d ~ Pythagoras and trigonometry in 3D ~ H ~ trig:^3D
 # G-circ ~ Circle theorems
 g-circ-centre ~ Angle at the centre is twice the angle at the circumference ~ H ~ angles:^Circle theorems 1
 g-circ-semi ~ Angle in a semicircle ~ H ~ angles:^Circle theorems 1
