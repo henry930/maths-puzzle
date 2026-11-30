@@ -25,8 +25,8 @@ n-dec-div ~ Divide by decimals ~ F
 # N-mental ~ Mental arithmetic and times tables
 n-bonds ~ Number bonds and pairs to 10, 20, 100 ~ F ~ match:.
 n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.
-n-add-sub ~ Add and subtract integers (mental and written) ~ F
-n-mul-div ~ Multiply and divide integers (written methods) ~ F
+n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract))
+n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide))
 # N-neg ~ Negative numbers
 n-neg-order ~ Order and compare negative numbers ~ F
 n-neg-addsub ~ Add and subtract negative numbers ~ F
@@ -36,12 +36,12 @@ n-bidmas ~ Order of operations (BIDMAS) ~ F
 n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F
 n-inverse ~ Use inverse operations to check an answer ~ F
 # N-pow ~ Powers and roots
-n-squares ~ Square numbers and square roots ~ F
-n-cubes ~ Cube numbers and cube roots ~ F
-n-powers ~ Powers and index notation ~ F
-n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F
-n-index-zeroneg ~ Zero and negative indices ~ H
-n-index-frac ~ Fractional indices (roots and p/q) ~ H
+n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
+n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
+n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Evaluate powers|Find the missing base|Build a power|Powers of 10$|Powers in calculations|Negative bases|Compare powers|Prime factors as powers|Review powers and roots)
+n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power))
+n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices)
+n-index-frac ~ Fractional indices (roots and p/q) ~ H ~ indices:^(Fractional index|Roots written as indices|Fractional index of a fraction|Fractional index and powers|Review fractional indices|Build fractional index|Build roots)
 n-recip ~ Reciprocals ~ F
 # N-fm ~ Factors, multiples and primes
 n-multiples ~ Multiples of a number ~ F
@@ -91,16 +91,16 @@ n-pct-change ~ Percentage change (profit, loss, increase, decrease) ~ F ~ percen
 n-pct-reverse ~ Reverse percentages (find the original) ~ F ~ percent:^Reverse
 # N-pct-interest ~ Interest, growth and decay
 n-pct-simple-int ~ Simple interest ~ F ~ percent:^Interest
-n-pct-compound ~ Compound interest and repeated percentage change ~ H
-n-pct-growth ~ Growth and decay problems ~ H
+n-pct-compound ~ Compound interest and repeated percentage change ~ H ~ indices:^Compound interest
+n-pct-growth ~ Growth and decay problems ~ H ~ indices:^(Doubling and tripling|Halving)
 # N-std ~ Standard form
-n-std-big ~ Write large numbers in standard form ~ F
-n-std-small ~ Write small numbers in standard form ~ F
-n-std-calc ~ Calculate with numbers in standard form ~ F
+n-std-big ~ Write large numbers in standard form ~ F ~ indices:^(Powers of 10 and ordinary numbers|Into standard form)
+n-std-small ~ Write small numbers in standard form ~ F ~ indices:^(Powers of 10 and ordinary numbers|Into standard form)
+n-std-calc ~ Calculate with numbers in standard form ~ F ~ indices:^Multiplying in standard form
 # N-idx ~ Indices
-n-idx-laws ~ Laws of indices for numbers ~ F
-n-idx-neg ~ Negative indices ~ F
-n-idx-frac ~ Fractional indices ~ H
+n-idx-laws ~ Laws of indices for numbers ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Index laws with a missing index)
+n-idx-neg ~ Negative indices ~ F ~ indices:^(Index laws with negative indices|Negative index|Build negative index)
+n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional index and powers|Build fractional index)
 # N-surd ~ Surds and exact values
 n-surd-simplify ~ Simplify surds ~ H
 n-surd-calc ~ Add, subtract and multiply surds ~ H
@@ -122,7 +122,7 @@ a-notation ~ Algebraic notation (3x, x², a/b, ab) ~ F
 a-subst ~ Substitute numbers into expressions ~ F
 # A-collect ~ Simplifying expressions
 a-collect ~ Collect like terms ~ F
-a-idx-laws ~ Simplify using the laws of indices ~ F
+a-idx-laws ~ Simplify using the laws of indices ~ F ~ indices:^(Index laws with letters|Simplify: |Three-term index laws|Negative indices with letters|Missing index in brackets|Review algebraic indices|Mixed algebraic indices)
 # A-expand ~ Expanding brackets
 a-expand-single ~ Expand a single bracket ~ F ~ expand:.
 a-expand-neg ~ Expand brackets with a negative outside ~ F ~ expand:^Negative;expand:^−
@@ -219,9 +219,9 @@ a-func-compose ~ Composite functions ~ H
 a-func-inverse ~ Inverse functions ~ H
 
 # X-log ~ Logarithms (extension beyond GCSE)
-x-log-def ~ Index form and log form, log values ~ X
-x-log-laws ~ Laws of logarithms ~ X
-x-log-eq ~ Solve index equations using logs ~ X
+x-log-def ~ Index form and log form, log values ~ X ~ indices:^(Index form and log form|Log values|Special logs|Negative and fractional logs|Fractional log values|Find the base)
+x-log-laws ~ Laws of logarithms ~ X ~ indices:^(Log law|Log laws|Change of base)
+x-log-eq ~ Solve index equations using logs ~ X ~ indices:^(Solve index equations with logs|Solve log equations|Log equations|Hard log equations)
 
 @ R ~ Ratio, proportion and rates of change
 # R-ratio ~ Simplifying and comparing ratios
@@ -247,7 +247,7 @@ r-prop-graph ~ Recognise proportion graphs ~ H
 r-metric ~ Convert metric units of length, mass and capacity ~ F
 r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F
 r-money ~ Money and currency conversion ~ F
-r-conv-area ~ Convert units of area and volume ~ F
+r-conv-area ~ Convert units of area and volume ~ F ~ measure:^(Area units|Volume and capacity)
 r-conv-speed ~ Convert compound units ~ H
 r-map-scale ~ Scale on maps and plans ~ F
 # R-compound ~ Speed, density and pressure
@@ -301,23 +301,23 @@ g-constr-perp ~ Construct perpendiculars ~ F
 g-loci ~ Loci ~ F
 g-scale-draw ~ Scale drawings ~ F
 # G-area ~ Perimeter and area of 2D shapes
-g-perimeter ~ Perimeter of 2D shapes ~ F
-g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F
-g-area-compound ~ Area of compound shapes ~ F
+g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter
+g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F ~ measure:^Area of a (rectangle|triangle|parallelogram|trapezium)
+g-area-compound ~ Area of compound shapes ~ F ~ measure:^(Area of (L-shapes|compound shapes)|Shaded areas)
 # G-circle ~ Circles: circumference, area, arcs and sectors
-g-circle-parts ~ Parts of a circle ~ F
-g-circumference ~ Circumference of a circle ~ F
-g-circle-area ~ Area of a circle ~ F
-g-arc ~ Arc length ~ H
-g-sector ~ Area of a sector ~ H
+g-circle-parts ~ Parts of a circle ~ F ~ measure:^Parts of a circle
+g-circumference ~ Circumference of a circle ~ F ~ measure:^Circumference
+g-circle-area ~ Area of a circle ~ F ~ measure:^Area of a circle
+g-arc ~ Arc length ~ H ~ measure:^Arc length
+g-sector ~ Area of a sector ~ H ~ measure:^Area of a sector
 # G-vol ~ Volume and surface area of prisms and cylinders
-g-prism-vol ~ Volume of prisms and cuboids ~ F
-g-cyl-vol ~ Volume of a cylinder ~ F
-g-sa-prism ~ Surface area of prisms ~ F
-g-sa-cyl ~ Surface area of a cylinder ~ F
+g-prism-vol ~ Volume of prisms and cuboids ~ F ~ measure:^Volume of a (cuboid|prism)
+g-cyl-vol ~ Volume of a cylinder ~ F ~ measure:^Volume of a cylinder
+g-sa-prism ~ Surface area of prisms ~ F ~ measure:^Surface area of a (cuboid|prism)
+g-sa-cyl ~ Surface area of a cylinder ~ F ~ measure:^Surface area of a cylinder
 # G-solids ~ Pyramids, cones, spheres and composite solids
-g-pyr-cone-sph ~ Volume and surface area of pyramids, cones and spheres ~ H
-g-frustum ~ Frustums and composite solids ~ H
+g-pyr-cone-sph ~ Volume and surface area of pyramids, cones and spheres ~ H ~ measure:^(Volume of a pyramid|Cones|Spheres)
+g-frustum ~ Frustums and composite solids ~ H ~ measure:^(Frustums|Composite solids)
 # G-trans-a ~ Translations and reflections
 g-trans-translate ~ Translate a shape by a vector ~ F ~ transform:^Translations
 g-trans-reflect ~ Reflect a shape in a line ~ F ~ transform:^Reflect

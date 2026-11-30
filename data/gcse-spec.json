@@ -100,22 +100,120 @@
        "id": "n-add-sub",
        "name": "Add and subtract integers (mental and written)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "quicksums",
+         "skills": [
+          "Add: 2-digit + 1-digit, no carry",
+          "Add: 2-digit + 2-digit, no carry",
+          "Add: 2-digit + 1-digit, carry",
+          "Add: 2-digit + 2-digit, carry the ones",
+          "Add: 2-digit + 2-digit, carry the tens",
+          "Add: 2-digit + 2-digit, carry twice",
+          "Subtract: 2-digit − 1-digit, no borrow",
+          "Subtract: 2-digit − 2-digit, no borrow",
+          "Subtract: 2-digit − 1-digit, borrow",
+          "Subtract: 2-digit − 2-digit, borrow",
+          "Subtract: borrow from a number ending in 0",
+          "Missing digits · Add: 2-digit + 1-digit, no carry — one digit hidden",
+          "Missing digits · Add: 2-digit + 1-digit, no carry — two digits hidden",
+          "Missing digits · Add: 2-digit + 1-digit, no carry — a digit hidden in each number",
+          "Missing digits · Add: 2-digit + 1-digit, no carry — a whole number hidden",
+          "Missing digits · Add: 2-digit + 2-digit, no carry — one digit hidden",
+          "Missing digits · Add: 2-digit + 2-digit, no carry — two digits hidden",
+          "Missing digits · Add: 2-digit + 2-digit, no carry — a digit hidden in each number",
+          "Missing digits · Add: 2-digit + 2-digit, no carry — a whole number hidden",
+          "Missing digits · Add: 2-digit + 1-digit, carry — one digit hidden",
+          "Missing digits · Add: 2-digit + 1-digit, carry — two digits hidden",
+          "Missing digits · Add: 2-digit + 1-digit, carry — a digit hidden in each number",
+          "Missing digits · Add: 2-digit + 1-digit, carry — a whole number hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry the ones — one digit hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry the ones — two digits hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry the ones — a digit hidden in each number",
+          "Missing digits · Add: 2-digit + 2-digit, carry the ones — a whole number hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry the tens — one digit hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry the tens — two digits hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry the tens — a digit hidden in each number",
+          "Missing digits · Add: 2-digit + 2-digit, carry the tens — a whole number hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry twice — one digit hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry twice — two digits hidden",
+          "Missing digits · Add: 2-digit + 2-digit, carry twice — a digit hidden in each number",
+          "Missing digits · Add: 2-digit + 2-digit, carry twice — a whole number hidden",
+          "Missing digits · Subtract: 2-digit − 1-digit, no borrow — one digit hidden",
+          "Missing digits · Subtract: 2-digit − 1-digit, no borrow — two digits hidden",
+          "Missing digits · Subtract: 2-digit − 1-digit, no borrow — a digit hidden in each number",
+          "Missing digits · Subtract: 2-digit − 1-digit, no borrow — a whole number hidden",
+          "Missing digits · Subtract: 2-digit − 2-digit, no borrow — one digit hidden",
+          "Missing digits · Subtract: 2-digit − 2-digit, no borrow — two digits hidden",
+          "Missing digits · Subtract: 2-digit − 2-digit, no borrow — a digit hidden in each number",
+          "Missing digits · Subtract: 2-digit − 2-digit, no borrow — a whole number hidden",
+          "Missing digits · Subtract: 2-digit − 1-digit, borrow — one digit hidden",
+          "Missing digits · Subtract: 2-digit − 1-digit, borrow — two digits hidden",
+          "Missing digits · Subtract: 2-digit − 1-digit, borrow — a digit hidden in each number",
+          "Missing digits · Subtract: 2-digit − 1-digit, borrow — a whole number hidden",
+          "Missing digits · Subtract: 2-digit − 2-digit, borrow — one digit hidden",
+          "Missing digits · Subtract: 2-digit − 2-digit, borrow — two digits hidden",
+          "Missing digits · Subtract: 2-digit − 2-digit, borrow — a digit hidden in each number",
+          "Missing digits · Subtract: 2-digit − 2-digit, borrow — a whole number hidden",
+          "Missing digits · Subtract: borrow from a number ending in 0 — one digit hidden",
+          "Missing digits · Subtract: borrow from a number ending in 0 — two digits hidden",
+          "Missing digits · Subtract: borrow from a number ending in 0 — a digit hidden in each number",
+          "Missing digits · Subtract: borrow from a number ending in 0 — a whole number hidden"
+         ]
+        }
+       ]
       },
       {
        "id": "n-mul-div",
        "name": "Multiply and divide integers (written methods)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "quicksums",
+         "skills": [
+          "Multiply: 2-digit × 1-digit, no carry",
+          "Multiply: 2-digit × 1-digit, carry the ones",
+          "Multiply: 2-digit × 1-digit, carry twice",
+          "Multiply: 2-digit × 2-digit, tens digit 1",
+          "Multiply: 2-digit × 2-digit",
+          "Divide: 3-digit ÷ 1-digit, 2-digit answer",
+          "Divide: 3-digit ÷ 1-digit, 3-digit answer",
+          "Divide: 3-digit ÷ 1-digit, zero in the answer",
+          "Divide: 3-digit ÷ 2-digit, 1-digit answer",
+          "Divide: 3-digit ÷ 2-digit, 2-digit answer",
+          "Missing digits · Multiply: 2-digit × 1-digit, no carry — one digit hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, no carry — two digits hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, no carry — a digit hidden in each number",
+          "Missing digits · Multiply: 2-digit × 1-digit, no carry — a whole number hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — one digit hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — two digits hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — a digit hidden in each number",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — a whole number hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry twice — one digit hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry twice — two digits hidden",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry twice — a digit hidden in each number",
+          "Missing digits · Multiply: 2-digit × 1-digit, carry twice — a whole number hidden",
+          "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — one digit hidden",
+          "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — two digits hidden",
+          "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — a digit hidden in each number",
+          "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — a whole number hidden",
+          "Missing digits · Multiply: 2-digit × 2-digit — one digit hidden",
+          "Missing digits · Multiply: 2-digit × 2-digit — two digits hidden",
+          "Missing digits · Multiply: 2-digit × 2-digit — a digit hidden in each number",
+          "Missing digits · Multiply: 2-digit × 2-digit — a whole number hidden"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 4,
      "total": 4,
      "games": [
       "match",
-      "times"
+      "times",
+      "quicksums"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-neg",
@@ -181,37 +279,109 @@
        "id": "n-squares",
        "name": "Square numbers and square roots",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Squares and cubes",
+          "Square and cube roots"
+         ]
+        }
+       ]
       },
       {
        "id": "n-cubes",
        "name": "Cube numbers and cube roots",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Squares and cubes",
+          "Square and cube roots"
+         ]
+        }
+       ]
       },
       {
        "id": "n-powers",
        "name": "Powers and index notation",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Repeated multiplication",
+          "Evaluate powers",
+          "Find the missing base",
+          "Build a power",
+          "Powers of 10",
+          "Powers in calculations",
+          "Negative bases",
+          "Compare powers",
+          "Prime factors as powers",
+          "Review powers and roots"
+         ]
+        }
+       ]
       },
       {
        "id": "n-index-laws",
        "name": "Laws of indices (multiply, divide, power of a power)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Index law: multiply",
+          "Index law: divide",
+          "Index law: power of a power",
+          "Build multiplying powers",
+          "Build dividing powers",
+          "Build change the power",
+          "Build power of a power"
+         ]
+        }
+       ]
       },
       {
        "id": "n-index-zeroneg",
        "name": "Zero and negative indices",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Zero index",
+          "Build zero index",
+          "Zero index in expressions",
+          "Negative index",
+          "Build negative index",
+          "Negative index of a fraction",
+          "Powers of ten as decimals",
+          "Review zero and negative indices"
+         ]
+        }
+       ]
       },
       {
        "id": "n-index-frac",
        "name": "Fractional indices (roots and p/q)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Fractional index",
+          "Roots written as indices",
+          "Fractional index of a fraction",
+          "Fractional index and powers",
+          "Review fractional indices",
+          "Build roots",
+          "Build fractional index"
+         ]
+        }
+       ]
       },
       {
        "id": "n-recip",
@@ -220,10 +390,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 6,
      "total": 7,
-     "games": [],
-     "status": "none"
+     "games": [
+      "indices"
+     ],
+     "status": "partial"
     },
     {
      "id": "N-fm",
@@ -956,21 +1128,37 @@
        "id": "n-pct-compound",
        "name": "Compound interest and repeated percentage change",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Compound interest"
+         ]
+        }
+       ]
       },
       {
        "id": "n-pct-growth",
        "name": "Growth and decay problems",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Doubling and tripling",
+          "Halving"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 3,
      "total": 3,
      "games": [
-      "percent"
+      "percent",
+      "indices"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-std",
@@ -980,25 +1168,50 @@
        "id": "n-std-big",
        "name": "Write large numbers in standard form",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Powers of 10 and ordinary numbers",
+          "Into standard form"
+         ]
+        }
+       ]
       },
       {
        "id": "n-std-small",
        "name": "Write small numbers in standard form",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Powers of 10 and ordinary numbers",
+          "Into standard form"
+         ]
+        }
+       ]
       },
       {
        "id": "n-std-calc",
        "name": "Calculate with numbers in standard form",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Multiplying in standard form"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "indices"
+     ],
+     "status": "full"
     },
     {
      "id": "N-idx",
@@ -1008,25 +1221,57 @@
        "id": "n-idx-laws",
        "name": "Laws of indices for numbers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Index law: multiply",
+          "Index law: divide",
+          "Index law: power of a power",
+          "Index laws with a missing index"
+         ]
+        }
+       ]
       },
       {
        "id": "n-idx-neg",
        "name": "Negative indices",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Negative index",
+          "Build negative index",
+          "Negative index of a fraction",
+          "Index laws with negative indices"
+         ]
+        }
+       ]
       },
       {
        "id": "n-idx-frac",
        "name": "Fractional indices",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Fractional index",
+          "Fractional index of a fraction",
+          "Fractional index and powers",
+          "Build fractional index"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "indices"
+     ],
+     "status": "full"
     },
     {
      "id": "N-surd",
@@ -1166,13 +1411,30 @@
        "id": "a-idx-laws",
        "name": "Simplify using the laws of indices",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Index laws with letters",
+          "Simplify: multiply terms",
+          "Simplify: divide terms",
+          "Simplify: power of a product",
+          "Three-term index laws",
+          "Negative indices with letters",
+          "Missing index in brackets",
+          "Review algebraic indices",
+          "Mixed algebraic indices"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "indices"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-expand",
@@ -2207,25 +2469,64 @@
        "id": "x-log-def",
        "name": "Index form and log form, log values",
        "tier": "X",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Index form and log form",
+          "Log values",
+          "Special logs",
+          "Negative and fractional logs",
+          "Find the base",
+          "Fractional log values"
+         ]
+        }
+       ]
       },
       {
        "id": "x-log-laws",
        "name": "Laws of logarithms",
        "tier": "X",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Log law: add",
+          "Log law: subtract",
+          "Log law: powers",
+          "Log laws combined",
+          "Log laws with numbers",
+          "Log laws: subtract numbers",
+          "Log laws with a coefficient",
+          "Change of base"
+         ]
+        }
+       ]
       },
       {
        "id": "x-log-eq",
        "name": "Solve index equations using logs",
        "tier": "X",
-       "games": []
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Solve index equations with logs",
+          "Solve log equations",
+          "Log equations with laws",
+          "Log equations: x − k",
+          "Hard log equations"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "indices"
+     ],
+     "status": "full"
     }
    ]
   },
@@ -2389,7 +2690,15 @@
        "id": "r-conv-area",
        "name": "Convert units of area and volume",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume and capacity units",
+          "Area units"
+         ]
+        }
+       ]
       },
       {
        "id": "r-conv-speed",
@@ -2404,10 +2713,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 6,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "partial"
     },
     {
      "id": "R-compound",
@@ -2869,25 +3180,56 @@
        "id": "g-perimeter",
        "name": "Perimeter of 2D shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Perimeter of a rectangle",
+          "Perimeter: find a missing length",
+          "Perimeter of compound shapes",
+          "Perimeter with algebra"
+         ]
+        }
+       ]
       },
       {
        "id": "g-area-basic",
        "name": "Area of rectangles, triangles, parallelograms and trapeziums",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of a rectangle",
+          "Area of a triangle",
+          "Area of a parallelogram",
+          "Area of a trapezium"
+         ]
+        }
+       ]
       },
       {
        "id": "g-area-compound",
        "name": "Area of compound shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of L-shapes",
+          "Shaded areas",
+          "Area of compound shapes"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-circle",
@@ -2897,37 +3239,74 @@
        "id": "g-circle-parts",
        "name": "Parts of a circle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Parts of a circle"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circumference",
        "name": "Circumference of a circle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Circumference of a circle"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circle-area",
        "name": "Area of a circle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of a circle"
+         ]
+        }
+       ]
       },
       {
        "id": "g-arc",
        "name": "Arc length",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Arc length"
+         ]
+        }
+       ]
       },
       {
        "id": "g-sector",
        "name": "Area of a sector",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of a sector"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 5,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-vol",
@@ -2937,31 +3316,63 @@
        "id": "g-prism-vol",
        "name": "Volume of prisms and cuboids",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume of a cuboid",
+          "Volume of a prism"
+         ]
+        }
+       ]
       },
       {
        "id": "g-cyl-vol",
        "name": "Volume of a cylinder",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume of a cylinder"
+         ]
+        }
+       ]
       },
       {
        "id": "g-sa-prism",
        "name": "Surface area of prisms",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Surface area of a cuboid",
+          "Surface area of a prism"
+         ]
+        }
+       ]
       },
       {
        "id": "g-sa-cyl",
        "name": "Surface area of a cylinder",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Surface area of a cylinder"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-solids",
@@ -2971,19 +3382,38 @@
        "id": "g-pyr-cone-sph",
        "name": "Volume and surface area of pyramids, cones and spheres",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume of a pyramid",
+          "Cones",
+          "Spheres and hemispheres"
+         ]
+        }
+       ]
       },
       {
        "id": "g-frustum",
        "name": "Frustums and composite solids",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Composite solids",
+          "Frustums"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-trans-a",

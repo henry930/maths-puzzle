@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **95 covered** by a game, **215 gaps**.
+310 knowledge points in 82 topics. **130 covered** by a game, **180 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **12 fully covered**, **20 partly covered** (a game exists but more can be added), **50 with no game yet**.
+82 game-sized topics: **21 fully covered**, **21 partly covered** (a game exists but more can be added), **40 with no game yet**.
 
 ## Topics and games
 
@@ -17,10 +17,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
 | ⬜ | Place value and decimals | 0/5 | — |
-| 🟡 | Mental arithmetic and times tables | 2/4 | Number Match, Times Table Tricks |
+| ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Times Table Tricks, Quick Sums |
 | ⬜ | Negative numbers | 0/3 | — |
 | ⬜ | Order of operations and calculator skills | 0/3 | — |
-| ⬜ | Powers and roots | 0/7 | — |
+| 🟡 | Powers and roots | 6/7 | Power Balance |
 | 🟡 | Factors, multiples and primes | 3/5 | Ball Factory |
 | ⬜ | Prime factors, HCF and LCM | 0/5 | — |
 | 🟡 | Fraction basics: naming, equivalent, simplifying, ordering | 4/5 | Fraction Factory |
@@ -30,9 +30,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Fractions, decimals and recurring decimals | 3/3 | Percent Shop, Fraction Factory |
 | ✅ | Percentages of amounts | 5/5 | Percent Shop |
 | 🟡 | Percentage change and reverse percentages | 3/4 | Percent Shop |
-| 🟡 | Interest, growth and decay | 1/3 | Percent Shop |
-| ⬜ | Standard form | 0/3 | — |
-| ⬜ | Indices | 0/3 | — |
+| ✅ | Interest, growth and decay | 3/3 | Percent Shop, Power Balance |
+| ✅ | Standard form | 3/3 | Power Balance |
+| ✅ | Indices | 3/3 | Power Balance |
 | ⬜ | Surds and exact values | 0/4 | — |
 | ⬜ | Rounding and estimating | 0/4 | — |
 | ⬜ | Error intervals and bounds | 0/3 | — |
@@ -42,7 +42,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
 | ⬜ | Algebraic notation and substitution | 0/2 | — |
-| ⬜ | Simplifying expressions | 0/2 | — |
+| 🟡 | Simplifying expressions | 1/2 | Power Balance |
 | 🟡 | Expanding brackets | 3/5 | Break Bracket |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser |
@@ -61,7 +61,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | Transforming graphs and circle equations | 0/3 | — |
 | ⬜ | Real-life graphs and rates of change | 0/5 | — |
 | ⬜ | Functions | 0/3 | — |
-| ⬜ | Logarithms (extension beyond GCSE) | 0/3 | — |
+| ✅ | Logarithms (extension beyond GCSE) | 3/3 | Power Balance |
 
 ### Ratio, proportion and rates of change
 
@@ -71,7 +71,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | Sharing in a ratio and ratio problems | 0/5 | — |
 | ⬜ | Direct proportion, recipes and best buys | 0/3 | — |
 | ⬜ | Inverse proportion and proportion equations | 0/4 | — |
-| ⬜ | Converting units, time, money and map scales | 0/6 | — |
+| 🟡 | Converting units, time, money and map scales | 1/6 | Measure Master |
 | ⬜ | Speed, density and pressure | 0/3 | — |
 | ⬜ | Scale factors and similar shapes | 0/2 | — |
 
@@ -87,10 +87,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | 3D shapes, plans and nets | 0/3 | — |
 | ⬜ | Congruence and similarity | 0/4 | — |
 | ⬜ | Constructions and loci | 0/5 | — |
-| ⬜ | Perimeter and area of 2D shapes | 0/3 | — |
-| ⬜ | Circles: circumference, area, arcs and sectors | 0/5 | — |
-| ⬜ | Volume and surface area of prisms and cylinders | 0/4 | — |
-| ⬜ | Pyramids, cones, spheres and composite solids | 0/2 | — |
+| ✅ | Perimeter and area of 2D shapes | 3/3 | Measure Master |
+| ✅ | Circles: circumference, area, arcs and sectors | 5/5 | Measure Master |
+| ✅ | Volume and surface area of prisms and cylinders | 4/4 | Measure Master |
+| ✅ | Pyramids, cones, spheres and composite solids | 2/2 | Measure Master |
 | ✅ | Translations and reflections | 2/2 | Transform Quest |
 | 🟡 | Rotations and enlargements | 2/3 | Transform Quest |
 | 🟡 | Describing and combining transformations | 1/2 | Transform Quest |
@@ -140,7 +140,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Transform Quest: 46/75 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
+- Power Balance: 70/95 skills mapped to a knowledge point
+- Quick Sums: 85/105 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
+- Measure Master: 29/32 skills mapped to a knowledge point
 
 ## Number
 
@@ -152,12 +155,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Multiply decimals
 - ⬜ Divide by decimals
 
-### Mental arithmetic and times tables (2/4 covered)
+### Mental arithmetic and times tables (4/4 covered)
 
 - ✅ Number bonds and pairs to 10, 20, 100 — Number Match
 - ✅ Times tables up to 12 × 12 — Times Table Tricks
-- ⬜ Add and subtract integers (mental and written)
-- ⬜ Multiply and divide integers (written methods)
+- ✅ Add and subtract integers (mental and written) — Quick Sums
+- ✅ Multiply and divide integers (written methods) — Quick Sums
 
 ### Negative numbers (0/3 covered)
 
@@ -171,14 +174,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Use a calculator efficiently (brackets, memory, fraction keys)
 - ⬜ Use inverse operations to check an answer
 
-### Powers and roots (0/7 covered)
+### Powers and roots (6/7 covered)
 
-- ⬜ Square numbers and square roots
-- ⬜ Cube numbers and cube roots
-- ⬜ Powers and index notation
-- ⬜ Laws of indices (multiply, divide, power of a power)
-- ⬜ Zero and negative indices (H)
-- ⬜ Fractional indices (roots and p/q) (H)
+- ✅ Square numbers and square roots — Power Balance
+- ✅ Cube numbers and cube roots — Power Balance
+- ✅ Powers and index notation — Power Balance
+- ✅ Laws of indices (multiply, divide, power of a power) — Power Balance
+- ✅ Zero and negative indices (H) — Power Balance
+- ✅ Fractional indices (roots and p/q) (H) — Power Balance
 - ⬜ Reciprocals
 
 ### Factors, multiples and primes (3/5 covered)
@@ -245,23 +248,23 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Percentage change (profit, loss, increase, decrease) — Percent Shop
 - ✅ Reverse percentages (find the original) — Percent Shop
 
-### Interest, growth and decay (1/3 covered)
+### Interest, growth and decay (3/3 covered)
 
 - ✅ Simple interest — Percent Shop
-- ⬜ Compound interest and repeated percentage change (H)
-- ⬜ Growth and decay problems (H)
+- ✅ Compound interest and repeated percentage change (H) — Power Balance
+- ✅ Growth and decay problems (H) — Power Balance
 
-### Standard form (0/3 covered)
+### Standard form (3/3 covered)
 
-- ⬜ Write large numbers in standard form
-- ⬜ Write small numbers in standard form
-- ⬜ Calculate with numbers in standard form
+- ✅ Write large numbers in standard form — Power Balance
+- ✅ Write small numbers in standard form — Power Balance
+- ✅ Calculate with numbers in standard form — Power Balance
 
-### Indices (0/3 covered)
+### Indices (3/3 covered)
 
-- ⬜ Laws of indices for numbers
-- ⬜ Negative indices
-- ⬜ Fractional indices (H)
+- ✅ Laws of indices for numbers — Power Balance
+- ✅ Negative indices — Power Balance
+- ✅ Fractional indices (H) — Power Balance
 
 ### Surds and exact values (0/4 covered)
 
@@ -290,10 +293,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Algebraic notation (3x, x², a/b, ab)
 - ⬜ Substitute numbers into expressions
 
-### Simplifying expressions (0/2 covered)
+### Simplifying expressions (1/2 covered)
 
 - ⬜ Collect like terms
-- ⬜ Simplify using the laws of indices
+- ✅ Simplify using the laws of indices — Power Balance
 
 ### Expanding brackets (3/5 covered)
 
@@ -425,11 +428,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Composite functions (H)
 - ⬜ Inverse functions (H)
 
-### Logarithms (extension beyond GCSE) (0/3 covered)
+### Logarithms (extension beyond GCSE) (3/3 covered)
 
-- ⬜ Index form and log form, log values (extension)
-- ⬜ Laws of logarithms (extension)
-- ⬜ Solve index equations using logs (extension)
+- ✅ Index form and log form, log values (extension) — Power Balance
+- ✅ Laws of logarithms (extension) — Power Balance
+- ✅ Solve index equations using logs (extension) — Power Balance
 
 ## Ratio, proportion and rates of change
 
@@ -460,12 +463,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Inverse proportion equations (y = k/x) (H)
 - ⬜ Recognise proportion graphs (H)
 
-### Converting units, time, money and map scales (0/6 covered)
+### Converting units, time, money and map scales (1/6 covered)
 
 - ⬜ Convert metric units of length, mass and capacity
 - ⬜ Time: 12 and 24 hour clock, durations, timetables
 - ⬜ Money and currency conversion
-- ⬜ Convert units of area and volume
+- ✅ Convert units of area and volume — Measure Master
 - ⬜ Convert compound units (H)
 - ⬜ Scale on maps and plans
 
@@ -539,31 +542,31 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Loci
 - ⬜ Scale drawings
 
-### Perimeter and area of 2D shapes (0/3 covered)
+### Perimeter and area of 2D shapes (3/3 covered)
 
-- ⬜ Perimeter of 2D shapes
-- ⬜ Area of rectangles, triangles, parallelograms and trapeziums
-- ⬜ Area of compound shapes
+- ✅ Perimeter of 2D shapes — Measure Master
+- ✅ Area of rectangles, triangles, parallelograms and trapeziums — Measure Master
+- ✅ Area of compound shapes — Measure Master
 
-### Circles: circumference, area, arcs and sectors (0/5 covered)
+### Circles: circumference, area, arcs and sectors (5/5 covered)
 
-- ⬜ Parts of a circle
-- ⬜ Circumference of a circle
-- ⬜ Area of a circle
-- ⬜ Arc length (H)
-- ⬜ Area of a sector (H)
+- ✅ Parts of a circle — Measure Master
+- ✅ Circumference of a circle — Measure Master
+- ✅ Area of a circle — Measure Master
+- ✅ Arc length (H) — Measure Master
+- ✅ Area of a sector (H) — Measure Master
 
-### Volume and surface area of prisms and cylinders (0/4 covered)
+### Volume and surface area of prisms and cylinders (4/4 covered)
 
-- ⬜ Volume of prisms and cuboids
-- ⬜ Volume of a cylinder
-- ⬜ Surface area of prisms
-- ⬜ Surface area of a cylinder
+- ✅ Volume of prisms and cuboids — Measure Master
+- ✅ Volume of a cylinder — Measure Master
+- ✅ Surface area of prisms — Measure Master
+- ✅ Surface area of a cylinder — Measure Master
 
-### Pyramids, cones, spheres and composite solids (0/2 covered)
+### Pyramids, cones, spheres and composite solids (2/2 covered)
 
-- ⬜ Volume and surface area of pyramids, cones and spheres (H)
-- ⬜ Frustums and composite solids (H)
+- ✅ Volume and surface area of pyramids, cones and spheres (H) — Measure Master
+- ✅ Frustums and composite solids (H) — Measure Master
 
 ### Translations and reflections (2/2 covered)
 
@@ -830,3 +833,51 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Transform Quest: Rotations about any point · undo it
 - Transform Quest: Negative and fractional enlargements · undo it
 - Transform Quest: Combining transformations · undo it
+- Power Balance: Index equations: find x
+- Power Balance: Index equations: x + k
+- Power Balance: Index equations: 2x and 3x
+- Power Balance: Index equations: different bases
+- Power Balance: Index equations: negative answers
+- Power Balance: Review index equations
+- Power Balance: Review logs
+- Power Balance: Review real-life powers
+- Power Balance: Mixed indices
+- Power Balance: Mixed logs and laws
+- Power Balance: Mixed index equations
+- Power Balance: Mixed log equations
+- Power Balance: Challenge: indices
+- Power Balance: Final challenge
+- Power Balance: Operate: same base, spot it
+- Power Balance: Operate: same base, rewrite a power
+- Power Balance: Operate: log ⇄ power, translate
+- Power Balance: Operate: log ⇄ power, find the value
+- Power Balance: Operate: index laws, choose the law
+- Power Balance: Operate: index laws, in a chain
+- Power Balance: Operate: different bases, then laws
+- Power Balance: Operate: roots and fractional indices
+- Power Balance: Operate: + − × ÷ on both sides
+- Power Balance: Operate: two-step + − × ÷
+- Power Balance: Solve with operations
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the answer digits to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the products to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the remainders to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — a mix of boxes to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — only the answer digits to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — only the products to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — only the remainders to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — a mix of boxes to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — only the answer digits to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — only the products to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — only the remainders to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — a mix of boxes to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — only the answer digits to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — only the products to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — only the remainders to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — a mix of boxes to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the answer digits to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the products to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the remainders to fill
+- Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — a mix of boxes to fill
+- Measure Master: Area boss mix
+- Measure Master: Volume boss mix
+- Measure Master: Surface area and circles boss mix

@@ -67,5 +67,8 @@ A.transform={bg:'linear-gradient(160deg,#c3fae8,#20c997)',ink:'#087f5b',svg:S(
 A.trig={bg:'linear-gradient(160deg,#c5f6fa,#1098ad)',ink:'#0b5d6b',svg:S(
  `<path d="M24 118h112V34z" fill="#fff" stroke="#0b5d6b" stroke-width="6" stroke-linejoin="round"/><path d="M110 118v-14h14" fill="none" stroke="#0b5d6b" stroke-width="4"/><path d="M52 118a28 28 0 0 0-8-20" stroke="#e8590c" stroke-width="5" fill="none" stroke-linecap="round"/>`+T(62,112,'θ',20,'#e8590c')+
  T(158,88,'opp',14,'#0b5d6b')+T(80,138,'adj',14,'#0b5d6b')+T(60,64,'hyp',14,'#0b5d6b')+R(138,18,56,40,'#ffd43b',10)+T(166,36,'sin θ',16,'#0b5d6b')+T(166,52,'= O/H',14,'#0b5d6b'))};
+A.measure={bg:'linear-gradient(160deg,#d3f9d8,#2f9e44)',ink:'#1b5e20',svg:S(
+ `<path d="M22 118l34-22h56l-34 22z" fill="#fff" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/><path d="M22 118v-40l34-22v40M56 96V56h56v40" fill="#fff" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/><path d="M22 78l34-22h56l-34 22z" fill="#c0eb75" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/>`+
+ `<circle cx="150" cy="86" r="30" fill="#ffd43b" stroke="#1b5e20" stroke-width="5"/><path d="M150 86h30" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/>`+T(150,92,'r',16,'#1b5e20')+T(100,142,'V = l × w × h',16,'#fff'))};
 return A;
 })();

@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, 100+ separate questions 
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -53,3 +53,8 @@ Every generated question can carry tags, so later we can match questions to what
 - One library for every game that needs a calculator-style number pad: `Calc.evaluate` (safe expression evaluator: + − × ÷ ^ x² √ ( ) π Ans sin cos tan sin⁻¹ cos⁻¹ tan⁻¹, degrees), `Calc.key` (the key logic, a small state machine), `Calc.pad` (the keypad).
 - Turn it on with `calc:true` in `mountQuiz(...)` (the answer box becomes the calculator line; ✓ submits a plain number, = works out a sum) or `numpad(onKey,{calc:true})`. Games without the option are unchanged.
 - `node tools/test-calc.js` checks the evaluator against an independent reference on ~3,900 random expressions plus the key logic.
+
+## Measure Master (area, perimeter, volume, surface area)
+- Source: `src/measure.js` (generated questions: each variant of each question type is its own entry, 111 entries, easy/medium/hard). Pictures are drawn in the same file.
+- `node tools/test-measure.js [samples] [--show]` stress-tests every entry (finite answers, decimals, valid tags, no NaN in text or pictures); `--show` prints worked samples.
+- Linked to the GCSE map as game id `measure` in `tools/gcse-map-src.txt` (perimeter, area, compound, circles, arcs and sectors, prisms, cylinders, pyramids, cones, spheres, composite solids, frustums).
