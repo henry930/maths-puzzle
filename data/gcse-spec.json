@@ -4322,13 +4322,22 @@
        "id": "s-tally",
        "name": "Tally charts and frequency tables",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Tally charts and frequency tables"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "partial"
     },
     {
      "id": "S-sample",
@@ -4338,25 +4347,48 @@
        "id": "s-sampling",
        "name": "Sampling methods and bias",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Sampling and capture–recapture"
+         ]
+        }
+       ]
       },
       {
        "id": "s-stratified",
        "name": "Stratified sampling",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Sampling and capture–recapture"
+         ]
+        }
+       ]
       },
       {
        "id": "s-capture",
        "name": "Capture–recapture estimates",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Sampling and capture–recapture"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "full"
     },
     {
      "id": "S-charts",
@@ -4366,19 +4398,40 @@
        "id": "s-pictogram",
        "name": "Pictograms",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Pictograms"
+         ]
+        }
+       ]
       },
       {
        "id": "s-bar",
        "name": "Bar charts, dual and composite bar charts",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Bar charts"
+         ]
+        }
+       ]
       },
       {
        "id": "s-pie",
        "name": "Pie charts",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Pie charts: angles"
+         ]
+        }
+       ]
       },
       {
        "id": "s-misleading",
@@ -4387,10 +4440,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "partial"
     },
     {
      "id": "S-line",
@@ -4400,19 +4455,35 @@
        "id": "s-line",
        "name": "Line graphs and time series",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Line graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "s-stem",
        "name": "Stem-and-leaf diagrams",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Stem-and-leaf diagrams"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "full"
     },
     {
      "id": "S-scatter",
@@ -4422,19 +4493,35 @@
        "id": "s-scatter",
        "name": "Scatter graphs and correlation",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Scatter graphs and lines of best fit"
+         ]
+        }
+       ]
       },
       {
        "id": "s-lobf",
        "name": "Lines of best fit",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Scatter graphs and lines of best fit"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "full"
     },
     {
      "id": "S-avg",
@@ -4444,31 +4531,61 @@
        "id": "s-mean",
        "name": "Mean, median, mode and range of a list",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Mean, median, mode and range"
+         ]
+        }
+       ]
       },
       {
        "id": "s-freq-table",
        "name": "Averages from a frequency table",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Frequency tables: averages"
+         ]
+        }
+       ]
       },
       {
        "id": "s-grouped",
        "name": "Estimate the mean from a grouped frequency table",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Grouped frequency tables"
+         ]
+        }
+       ]
       },
       {
        "id": "s-compare",
        "name": "Compare two distributions using averages and spread",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Comparing distributions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "full"
     },
     {
      "id": "S-hist",
@@ -4478,25 +4595,48 @@
        "id": "s-freq-poly",
        "name": "Frequency polygons",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Frequency polygons"
+         ]
+        }
+       ]
       },
       {
        "id": "s-hist-equal",
        "name": "Histograms with equal class widths",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Histograms"
+         ]
+        }
+       ]
       },
       {
        "id": "s-hist-unequal",
        "name": "Histograms with unequal class widths",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Histograms"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "full"
     },
     {
      "id": "S-cf",
@@ -4506,25 +4646,48 @@
        "id": "s-cf",
        "name": "Cumulative frequency graphs",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Cumulative frequency"
+         ]
+        }
+       ]
       },
       {
        "id": "s-quartiles",
        "name": "Quartiles and the interquartile range",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Quartiles and IQR"
+         ]
+        }
+       ]
       },
       {
        "id": "s-box",
        "name": "Box plots",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "stats",
+         "skills": [
+          "Box plots"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "stats"
+     ],
+     "status": "full"
     }
    ]
   }

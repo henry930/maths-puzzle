@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, 100+ separate questions 
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -58,3 +58,7 @@ Every generated question can carry tags, so later we can match questions to what
 - Source: `src/measure.js` (generated questions: each variant of each question type is its own entry, 111 entries, easy/medium/hard). Pictures are drawn in the same file.
 - `node tools/test-measure.js [samples] [--show]` stress-tests every entry (finite answers, decimals, valid tags, no NaN in text or pictures); `--show` prints worked samples.
 - Linked to the GCSE map as game id `measure` in `tools/gcse-map-src.txt` (perimeter, area, compound, circles, arcs and sectors, prisms, cylinders, pyramids, cones, spheres, composite solids, frustums).
+## Data Detective (GCSE statistics)
+- Source: `src/stats.js` (generated questions: each variant of each question type is its own entry, 102 entries, easy/medium/hard). Charts (bar, pictogram, pie, line, stem-and-leaf, scatter, polygon, histogram, cumulative frequency, box plot) are drawn from the question's own data in the same file, and every plotted value sits on a gridline so it can be read exactly.
+- `node tools/test-stats.js [samples] [--show]` stress-tests every entry (finite positive answers, at most 2 decimals, valid tags, no NaN in text or pictures).
+- Linked to the GCSE map as game id `stats` in `tools/gcse-map-src.txt` (tally, pictograms, bar/pie/line graphs, stem-and-leaf, averages, frequency tables, grouped data, quartiles, box plots, scatter graphs, histograms, cumulative frequency, sampling).

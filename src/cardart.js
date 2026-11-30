@@ -70,5 +70,8 @@ A.trig={bg:'linear-gradient(160deg,#c5f6fa,#1098ad)',ink:'#0b5d6b',svg:S(
 A.measure={bg:'linear-gradient(160deg,#d3f9d8,#2f9e44)',ink:'#1b5e20',svg:S(
  `<path d="M22 118l34-22h56l-34 22z" fill="#fff" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/><path d="M22 118v-40l34-22v40M56 96V56h56v40" fill="#fff" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/><path d="M22 78l34-22h56l-34 22z" fill="#c0eb75" stroke="#1b5e20" stroke-width="5" stroke-linejoin="round"/>`+
  `<circle cx="150" cy="86" r="30" fill="#ffd43b" stroke="#1b5e20" stroke-width="5"/><path d="M150 86h30" stroke="#1b5e20" stroke-width="4" stroke-linecap="round"/>`+T(150,92,'r',16,'#1b5e20')+T(100,142,'V = l × w × h',16,'#fff'))};
+A.stats={bg:'linear-gradient(160deg,#e5dbff,#7048e8)',ink:'#3b1f9e',svg:S(
+ `<path d="M24 120V30M24 120h124" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none"/>`+R(36,76,20,44,'#ffd43b',4)+R(64,52,20,68,'#8ce99a',4)+R(92,88,20,32,'#74c0fc',4)+
+ `<circle cx="132" cy="48" r="22" fill="#fff" stroke="#3b1f9e" stroke-width="5"/><path d="M132 48V26M132 48l18 12" stroke="#3b1f9e" stroke-width="4" fill="none"/>`+T(80,142,'mean · median',14,'#fff'))};
 return A;
 })();

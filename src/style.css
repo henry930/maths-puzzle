@@ -658,3 +658,12 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .ms-svg{max-width:300px}.an-l.ms-d{stroke:#e8590c;stroke-width:2;stroke-dasharray:5 4}.an-l.ms-edge{stroke:#5c7cfa;stroke-width:2}
 .an-poly.ms-shade{fill:#b2f2bb;stroke:#2f9e44}.an-poly.ms-hole{fill:#fff;stroke:#2f9e44}.an-poly.ms-top{fill:#dbe4ff}.an-poly.ms-side{fill:#bac8ff}
 .ms-svg .an-t{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+/* Data Detective (stats.js) */
+.st-svg{max-width:360px}.st-t{font-size:11px;font-weight:700;fill:#364fc7}.st-t.st-sm{font-size:9.5px;fill:#495057;font-weight:600}.st-t.st-mono{font:700 13px ui-monospace,Menlo,monospace;fill:#364fc7}.st-t.st-sym{font-size:15px}
+.st-half{opacity:.35}.st-l{stroke:#364fc7;stroke-width:2;stroke-linecap:round}.st-l.st-ax{stroke:#343a40;stroke-width:2}.st-l.st-gr{stroke:#dee2e6;stroke-width:1}.st-l.st-fit{stroke:#e8590c;stroke-width:2.5}
+.st-l.st-guide{stroke:#e8590c;stroke-width:1.5;stroke-dasharray:4 3}.st-l.st-med{stroke:#e8590c;stroke-width:3}
+.st-r{stroke:#364fc7;stroke-width:1.5}.st-bar{fill:#74c0fc}.st-bar2{fill:#ffa94d}.st-box{fill:#d0ebff;stroke:#364fc7;stroke-width:2}.st-pie{stroke:#fff;stroke-width:2}
+.st-poly{fill:none;stroke:#364fc7;stroke-width:2.5;stroke-linejoin:round}.st-dot{fill:#364fc7;stroke:#fff;stroke-width:1}.st-dot.st-unk{fill:#e03131}
+.st-tbl{border-collapse:collapse;margin:6px auto;font-weight:700}.st-tbl th,.st-tbl td{border:1.5px solid #adb5bd;padding:4px 12px;text-align:center}.st-tbl th{background:#edf2ff;color:#364fc7}
+.st-data{font:700 17px ui-monospace,Menlo,monospace;color:#364fc7;text-align:center;margin:6px 0;letter-spacing:.5px}.st-note{text-align:center;font-weight:700;color:#495057;margin:4px 0}
+.st-tally{font-size:18px;letter-spacing:1px;color:#364fc7}.st-tb{text-decoration:line-through;text-decoration-thickness:2px}
