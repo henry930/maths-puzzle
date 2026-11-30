@@ -1,9 +1,9 @@
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
-  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false;
+  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();buf='';cst=Calc.fresh();scrolled=false;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=o.QT[qs[qi]]();buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   function draw(msg,ok){
     const pop=!!o.popup&&!answered&&!cur.nopad;   /* popup: the number pad only appears when the player taps to answer */
     root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''} ${pop&&padOpen&&isCalc()?'cc':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
@@ -43,6 +43,11 @@ function mountQuiz(root,ctx,o){
     if(isCalc()&&cur.dp!=null&&!cur.parts&&!near(p.v,cur.ans)){const f=Math.pow(10,cur.dp);rnd=Math.abs(Math.round(p.v*f+1e-9)/f-cur.ans)<1e-9;}
     const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):(near(p.v,cur.ans)||rnd);let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
+    if(!ok&&o.retry&&!cur.parts){                      /* retry:true → a wrong answer is not the end: the player keeps trying the same question */
+      answered=false;slips++;tries++;ctx.log('wrong',{typed:buf,expect:cur.ans,err:val?'not_simplified':'wrong_value'});
+      if(cur.nopad){(cur.tried=cur.tried||[]).push(+buf);cur.chosen=null;}
+      const hint=tries>=3&&cur.ex?'<br><span class="tg-hint">💡 '+String(cur.ex).split('<br><b>Answer')[0]+'</span>':'';   /* after 3 tries, show the working (not the answer) */
+      buf='';cst=Calc.fresh();draw('❌ Not quite — try again.'+hint);return;}
     if(ok)right++;else slips++;
     res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
     draw((ok?'✅ Correct! '+(rnd?buf+' rounds to '+cur.ans+' to '+cur.dp+' d.p. ':''):'❌ Not quite. ')+cur.ex,ok);

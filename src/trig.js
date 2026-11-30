@@ -312,7 +312,8 @@ function build(q,v){
     after(root,api){
       const box=root.querySelector('#chp');if(!box)return;const done=cur.chosen!=null;
       box.className='tg-opts';
-      box.innerHTML=opts.map((o,i)=>`<button class="tg-opt${done?(i===q.correct?' good':i===cur.chosen?' bad':' dim'):''}" data-i="${i}"${i===q.correct?' data-ok="1"':''}${done?' disabled':''}>${optH(o)}</button>`).join('');
+      const tried=cur.tried||[];                                          /* options already tried (wrong) stay greyed out; the player keeps trying */
+      box.innerHTML=opts.map((o,i)=>{const wrongTry=tried.includes(i)&&i!==q.correct;return`<button class="tg-opt${done?(i===q.correct?' good':wrongTry?' bad':i===cur.chosen?' bad':' dim'):wrongTry?' bad':''}" data-i="${i}"${i===q.correct?' data-ok="1"':''}${done||wrongTry?' disabled':''}>${optH(o)}</button>`;}).join('');
       if(!done)box.querySelectorAll('.tg-opt').forEach(b=>{b.onclick=()=>{cur.chosen=+b.dataset.i;api.set(cur.chosen);api.submit();};});
     }});
   return cur;
@@ -328,7 +329,7 @@ window.__trig={QT,TRIGQ,variantOf,figSvg,solveSide,build,rtSolve,triSolve,subst}
 REG.push({id:'trig',name:'Trig Trail',emoji:'🧭',color:'#1864ab',cat:'Geometry',qmeta,
  desc:'GCSE trigonometry from the ground up: name the sides, learn SOH CAH TOA, find sides and angles, exact values, elevation and depression, then the sine rule, cosine rule, area ½ab sin C, 3D problems and the trig graphs. Every question is easy, medium or hard.',
  skills:['naming the sides','SOH CAH TOA','sin, cos, tan as fractions','finding a side','finding an angle','exact values','elevation and depression','sine rule','cosine rule','area with sine','3D trigonometry','trig graphs','bearings'],levels:LV,unit:'Question',
- how:'Read the question and look at the triangle. Some questions ask you to tap an answer; others ask for a number (tap the box, use the calculator or type it, then press ✓). Number questions open a calculator: work it out, then type your answer (a long decimal that rounds correctly is fine). Lengths and angles are rounded to 1 decimal place unless the question says otherwise.',
+ how:'Read the question and look at the figure. Wrong? Just keep trying: after three tries you get a hint. Some questions ask you to tap an answer; others ask for a number (tap the box, use the calculator or type it, then press ✓). Number questions open a calculator: work it out, then type your answer (a long decimal that rounds correctly is fine). Lengths and angles are rounded to 1 decimal place unless the question says otherwise.',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 68H104V14Z"/><path d="M92 68V56H104"/><path d="M30 68A18 18 0 0 0 26 59"/></svg>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,winTitle:'Trig tracker!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,retry:true,winTitle:'Trig tracker!'});}});
 })();

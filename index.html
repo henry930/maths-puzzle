@@ -625,6 +625,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tg-dg{stroke:#e8590c;stroke-width:3.5;stroke-linecap:round}.an-poly.tg-top{fill:#e7f5ff}.an-poly.tg-side{fill:#d0ebff}
 .tg-ax{stroke:#495057;stroke-width:1.6}.tg-tk{font-size:11px;font-weight:700;fill:#495057}.tg-cv{fill:none;stroke:#364fc7;stroke-width:3;stroke-linejoin:round}
 .tg-pt{fill:#e8590c;stroke:#fff;stroke-width:2}
+.tg-hint{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#5f3dc4;text-align:left}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Levels ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
@@ -1375,10 +1376,10 @@ async function bootAccount(){
 
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
-  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false;
+  let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();buf='';cst=Calc.fresh();scrolled=false;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=o.QT[qs[qi]]();buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   function draw(msg,ok){
     const pop=!!o.popup&&!answered&&!cur.nopad;   /* popup: the number pad only appears when the player taps to answer */
     root.innerHTML=`<div class="ch ${pop&&padOpen?'padopen':''} ${pop&&padOpen&&isCalc()?'cc':''}">${o.single?'':`<div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>`}
@@ -1418,6 +1419,11 @@ function mountQuiz(root,ctx,o){
     if(isCalc()&&cur.dp!=null&&!cur.parts&&!near(p.v,cur.ans)){const f=Math.pow(10,cur.dp);rnd=Math.abs(Math.round(p.v*f+1e-9)/f-cur.ans)<1e-9;}
     const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):(near(p.v,cur.ans)||rnd);let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
+    if(!ok&&o.retry&&!cur.parts){                      /* retry:true → a wrong answer is not the end: the player keeps trying the same question */
+      answered=false;slips++;tries++;ctx.log('wrong',{typed:buf,expect:cur.ans,err:val?'not_simplified':'wrong_value'});
+      if(cur.nopad){(cur.tried=cur.tried||[]).push(+buf);cur.chosen=null;}
+      const hint=tries>=3&&cur.ex?'<br><span class="tg-hint">💡 '+String(cur.ex).split('<br><b>Answer')[0]+'</span>':'';   /* after 3 tries, show the working (not the answer) */
+      buf='';cst=Calc.fresh();draw('❌ Not quite — try again.'+hint);return;}
     if(ok)right++;else slips++;
     res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
     draw((ok?'✅ Correct! '+(rnd?buf+' rounds to '+cur.ans+' to '+cur.dp+' d.p. ':''):'❌ Not quite. ')+cur.ex,ok);
@@ -6650,7 +6656,8 @@ function build(q,v){
     after(root,api){
       const box=root.querySelector('#chp');if(!box)return;const done=cur.chosen!=null;
       box.className='tg-opts';
-      box.innerHTML=opts.map((o,i)=>`<button class="tg-opt${done?(i===q.correct?' good':i===cur.chosen?' bad':' dim'):''}" data-i="${i}"${i===q.correct?' data-ok="1"':''}${done?' disabled':''}>${optH(o)}</button>`).join('');
+      const tried=cur.tried||[];                                          /* options already tried (wrong) stay greyed out; the player keeps trying */
+      box.innerHTML=opts.map((o,i)=>{const wrongTry=tried.includes(i)&&i!==q.correct;return`<button class="tg-opt${done?(i===q.correct?' good':wrongTry?' bad':i===cur.chosen?' bad':' dim'):wrongTry?' bad':''}" data-i="${i}"${i===q.correct?' data-ok="1"':''}${done||wrongTry?' disabled':''}>${optH(o)}</button>`;}).join('');
       if(!done)box.querySelectorAll('.tg-opt').forEach(b=>{b.onclick=()=>{cur.chosen=+b.dataset.i;api.set(cur.chosen);api.submit();};});
     }});
   return cur;
@@ -6666,9 +6673,9 @@ window.__trig={QT,TRIGQ,variantOf,figSvg,solveSide,build,rtSolve,triSolve,subst}
 REG.push({id:'trig',name:'Trig Trail',emoji:'🧭',color:'#1864ab',cat:'Geometry',qmeta,
  desc:'GCSE trigonometry from the ground up: name the sides, learn SOH CAH TOA, find sides and angles, exact values, elevation and depression, then the sine rule, cosine rule, area ½ab sin C, 3D problems and the trig graphs. Every question is easy, medium or hard.',
  skills:['naming the sides','SOH CAH TOA','sin, cos, tan as fractions','finding a side','finding an angle','exact values','elevation and depression','sine rule','cosine rule','area with sine','3D trigonometry','trig graphs','bearings'],levels:LV,unit:'Question',
- how:'Read the question and look at the triangle. Some questions ask you to tap an answer; others ask for a number (tap the box, use the calculator or type it, then press ✓). Number questions open a calculator: work it out, then type your answer (a long decimal that rounds correctly is fine). Lengths and angles are rounded to 1 decimal place unless the question says otherwise.',
+ how:'Read the question and look at the figure. Wrong? Just keep trying: after three tries you get a hint. Some questions ask you to tap an answer; others ask for a number (tap the box, use the calculator or type it, then press ✓). Number questions open a calculator: work it out, then type your answer (a long decimal that rounds correctly is fine). Lengths and angles are rounded to 1 decimal place unless the question says otherwise.',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 68H104V14Z"/><path d="M92 68V56H104"/><path d="M30 68A18 18 0 0 0 26 59"/></svg>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,winTitle:'Trig tracker!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:['L'+lv],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,retry:true,winTitle:'Trig tracker!'});}});
 })();
 
 /* ---------- question tags for the GCSE games (everything except Balance Scale, which tags itself) ----------
