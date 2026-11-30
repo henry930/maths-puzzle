@@ -112,7 +112,7 @@ const CATALOG={
  g24:['General Puzzles',['Number and Arithmetic','Strategies and planning']],
  match:['General Puzzles',['Number and Arithmetic']],p2048:['General Puzzles',['Number and Arithmetic','Strategies and planning']],
  sudoku:['General Puzzles',['Strategies and planning']],river:['General Puzzles',['Strategies and planning']],nim:['General Puzzles',['Strategies and planning']],
- klotski:['General Puzzles',['Strategies and planning','Geometry']],watersort:['General Puzzles',['Strategies and planning']],euler:['General Puzzles',['Strategies and planning','Geometry']]};
+ klotski:['General Puzzles',['Strategies and planning','Geometry']],watersort:['General Puzzles',['Strategies and planning']],petdoku:['General Puzzles',['Strategies and planning']],euler:['General Puzzles',['Strategies and planning','Geometry']]};
 const catOf=G=>(CATALOG[G.id]||['General Puzzles',[]])[0];
 const tagsOf=G=>(CATALOG[G.id]||['General Puzzles',[]])[1];
 

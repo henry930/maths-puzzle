@@ -64,5 +64,7 @@ A.sudoku={bg:'linear-gradient(160deg,#a5d8ff,#4c6ef5)',ink:'#1c3d99',svg:S(
  grid(4,40,6,30,4,(i,j,x,y,s)=>R(x,y,s,s,'#fff',6,((i+j)%2?'':'opacity=".85"'))+((i*4+j)%3==0?T(x+15,y+23,[1,3,2,4,3,1,4,2][(i*4+j)%8],20,'#1c3d99'):'')).replace('<rect','<rect')+`<path d="M105 5v130M40 70h130" stroke="#1c3d99" stroke-width="3" opacity=".6"/>`)};
 A.transform={bg:'linear-gradient(160deg,#c3fae8,#20c997)',ink:'#087f5b',svg:S(
  `<path d="M100 8v120" stroke="#087f5b" stroke-width="4" stroke-dasharray="7 6"/><path d="M30 110l22-72 30 72z" fill="#fff"/><path d="M170 110l-22-72-30 72z" fill="#ffd43b" opacity=".95"/><path d="M82 120h36" stroke="#087f5b" stroke-width="4" stroke-linecap="round" fill="none"/>`+`<path d="M92 122l-10-3 10-4M108 122l10-3-10-4" stroke="#087f5b" stroke-width="3" fill="none"/>`)};
+A.petdoku={bg:'linear-gradient(160deg,#ffe3d6,#f4a99c)',ink:'#b4375a',svg:S(
+ grid(4,36,6,30,4,(i,j,x,y,s)=>R(x,y,s,s,['#5cb56b','#56b0dc','#f0a068','#e28bb0'][[[0,0,1,1],[0,2,1,1],[2,2,3,1],[2,2,3,3]][i][j]],8)+((i==0&&j==1)||(i==1&&j==3)||(i==2&&j==0)||(i==3&&j==2)?T(x+15,y+23,'🐱',22):(i==1&&j==1)||(i==3&&j==0)?T(x+15,y+22,'✕',18,'#ffffffcc'):'')))};
 return A;
 })();
