@@ -324,7 +324,14 @@
        "id": "n-calc-use",
        "name": "Use a calculator efficiently (brackets, memory, fraction keys)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Calculator skills"
+         ]
+        }
+       ]
       },
       {
        "id": "n-inverse",
@@ -340,12 +347,13 @@
        ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "numbers"
+      "numbers",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-pow",
@@ -809,7 +817,14 @@
        "id": "n-hcf-lcm-venn",
        "name": "HCF and LCM using prime factors and Venn diagrams",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "HCF and LCM from prime factors"
+         ]
+        }
+       ]
       },
       {
        "id": "n-hcf-lcm-problems",
@@ -825,12 +840,13 @@
        ]
       }
      ],
-     "covered": 4,
+     "covered": 5,
      "total": 5,
      "games": [
-      "numbers"
+      "numbers",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-frac-basic",
@@ -880,7 +896,14 @@
        "id": "n-frac-order",
        "name": "Order and compare fractions",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Comparing fractions"
+         ]
+        }
+       ]
       },
       {
        "id": "n-frac-mixed",
@@ -898,12 +921,13 @@
        ]
       }
      ],
-     "covered": 4,
+     "covered": 5,
      "total": 5,
      "games": [
-      "fraction"
+      "fraction",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-frac-addsub",
@@ -940,15 +964,23 @@
        "id": "n-frac-mixed-addsub",
        "name": "Add and subtract mixed numbers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Mixed numbers"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "fraction"
+      "fraction",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-frac-muldiv",
@@ -984,15 +1016,23 @@
        "id": "n-frac-mixed-muldiv",
        "name": "Multiply and divide mixed numbers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Mixed numbers"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "fraction"
+      "fraction",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-frac-of",
@@ -1015,7 +1055,14 @@
        "id": "n-frac-express",
        "name": "Write one quantity as a fraction of another",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "One quantity as a fraction"
+         ]
+        }
+       ]
       },
       {
        "id": "n-frac-reverse",
@@ -1035,15 +1082,23 @@
        "id": "n-frac-problems",
        "name": "Solve worded fraction problems",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Fraction problems"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 4,
      "total": 4,
      "games": [
-      "fraction"
+      "fraction",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-frd",
@@ -1198,7 +1253,14 @@
        "id": "n-pct-multiplier",
        "name": "Percentage multipliers",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Percentage multipliers"
+         ]
+        }
+       ]
       },
       {
        "id": "n-pct-change",
@@ -1229,12 +1291,13 @@
        ]
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 4,
      "games": [
-      "percent"
+      "percent",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-pct-interest",
@@ -1450,15 +1513,23 @@
        "id": "n-exact-pi",
        "name": "Leave answers exactly in terms of π",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Answers in terms of π"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 4,
      "games": [
-      "numbers"
+      "numbers",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "N-round",
@@ -1851,21 +1922,36 @@
        "id": "a-expand-double",
        "name": "Expand and simplify two brackets",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Expanding brackets"
+         ]
+        }
+       ]
       },
       {
        "id": "a-expand-triple",
        "name": "Expand three brackets",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Expanding brackets"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 3,
+     "covered": 5,
      "total": 5,
      "games": [
-      "expand"
+      "expand",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-factor",
@@ -2024,25 +2110,48 @@
        "id": "a-fractions-simplify",
        "name": "Simplify algebraic fractions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Algebraic fractions"
+         ]
+        }
+       ]
       },
       {
        "id": "a-fractions-addsub",
        "name": "Add and subtract algebraic fractions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Algebraic fractions"
+         ]
+        }
+       ]
       },
       {
        "id": "a-fractions-muldiv",
        "name": "Multiply and divide algebraic fractions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Algebraic fractions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "gaps"
+     ],
+     "status": "full"
     },
     {
      "id": "A-formula",
@@ -2301,21 +2410,36 @@
        "id": "a-eq-trial",
        "name": "Solve equations by trial and improvement",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Trial and improvement"
+         ]
+        }
+       ]
       },
       {
        "id": "a-iterate",
        "name": "Iteration to find approximate solutions",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Iteration"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 3,
      "total": 3,
      "games": [
-      "algebra"
+      "algebra",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-sim",
@@ -2325,7 +2449,14 @@
        "id": "a-sim-graph",
        "name": "Solve simultaneous equations from graphs",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Simultaneous equations from graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-sim-linear",
@@ -2345,15 +2476,23 @@
        "id": "a-sim-quad",
        "name": "Solve simultaneous equations (one linear, one quadratic)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Linear and quadratic simultaneous equations"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 3,
      "total": 3,
      "games": [
+      "gaps",
       "solving"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-quadeq",
@@ -2402,7 +2541,14 @@
        "id": "a-quad-graph",
        "name": "Solve quadratic equations from a graph",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Solving quadratics from graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-quad-form",
@@ -2418,12 +2564,13 @@
        ]
       }
      ],
-     "covered": 4,
+     "covered": 5,
      "total": 5,
      "games": [
-      "solving"
+      "solving",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-ineq",
@@ -2486,16 +2633,24 @@
        "id": "a-ineq-region",
        "name": "Show inequalities as regions on a graph",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Inequality regions"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 4,
+     "covered": 5,
      "total": 5,
      "games": [
       "algebra",
-      "solving"
+      "solving",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-seq",
@@ -2637,7 +2792,14 @@
        "id": "a-coord",
        "name": "Coordinates in all four quadrants",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Coordinates in four quadrants"
+         ]
+        }
+       ]
       },
       {
        "id": "a-line-plot",
@@ -2707,13 +2869,14 @@
        ]
       }
      ],
-     "covered": 4,
+     "covered": 5,
      "total": 5,
      "games": [
+      "gaps",
       "solving",
       "lines"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-lines",
@@ -2827,13 +2990,27 @@
        "id": "a-cubic",
        "name": "Recognise and sketch cubic and reciprocal graphs",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Cubic, reciprocal and exponential graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-exp",
        "name": "Exponential graphs",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Cubic, reciprocal and exponential graphs"
+         ]
+        }
+       ]
       },
       {
        "id": "a-trig-graph",
@@ -2866,13 +3043,14 @@
        ]
       }
      ],
-     "covered": 3,
+     "covered": 5,
      "total": 5,
      "games": [
       "solving",
+      "gaps",
       "trig"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-gtrans",
@@ -2908,15 +3086,23 @@
        "id": "a-tangent-eq",
        "name": "Equation of a tangent to a circle",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Tangents to a circle"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "solving"
+      "solving",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-real",
@@ -3570,7 +3756,14 @@
        "id": "g-measure-angle",
        "name": "Measure and draw angles with a protractor",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Using a protractor"
+         ]
+        }
+       ]
       },
       {
        "id": "g-estimate-angle",
@@ -3625,13 +3818,14 @@
        ]
       }
      ],
-     "covered": 5,
+     "covered": 6,
      "total": 6,
      "games": [
       "shapes",
+      "gaps",
       "angles"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "G-ang-basic",
@@ -4448,15 +4642,23 @@
        "id": "g-trans-combine",
        "name": "Combine transformations",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Combining transformations"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 2,
      "total": 2,
      "games": [
-      "transform"
+      "transform",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "G-vec",
@@ -5010,15 +5212,23 @@
        "id": "p-fairness",
        "name": "Fair and biased: compare experimental and theoretical probability",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Relative frequency"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "chance"
+      "chance",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "P-list",
@@ -5124,7 +5334,14 @@
        "id": "p-venn-set",
        "name": "Set notation and Venn diagrams (A ∪ B, A ∩ B, A′)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Set notation"
+         ]
+        }
+       ]
       },
       {
        "id": "p-freq-tree",
@@ -5141,12 +5358,13 @@
        ]
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 4,
      "games": [
-      "chance"
+      "chance",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "P-comb",
@@ -5239,15 +5457,23 @@
        "id": "p-conditional",
        "name": "Conditional probability",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Conditional probability"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
-      "chance"
+      "chance",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     }
    ]
   },
@@ -5263,7 +5489,14 @@
        "id": "s-types",
        "name": "Types of data (qualitative, quantitative, discrete, continuous)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Types of data"
+         ]
+        }
+       ]
       },
       {
        "id": "s-collect",
@@ -5285,9 +5518,10 @@
        ]
       }
      ],
-     "covered": 1,
+     "covered": 2,
      "total": 3,
      "games": [
+      "gaps",
       "stats"
      ],
      "status": "partial"
@@ -5390,15 +5624,23 @@
        "id": "s-misleading",
        "name": "Spot misleading graphs and statistics",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "gaps",
+         "skills": [
+          "Misleading graphs"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 4,
      "games": [
-      "stats"
+      "stats",
+      "gaps"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "S-line",

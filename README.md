@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, 100+ separate questions 
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills) · Sequence Sprint (GCSE sequences and nth term) · Algebra Arena (GCSE algebra skills) · Equation Engine (equations, functions and graphs) · Shape Sleuth (Pythagoras, shapes, similarity, vectors, circle theorems).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills) · Sequence Sprint (GCSE sequences and nth term) · Algebra Arena (GCSE algebra skills) · Equation Engine (equations, functions and graphs) · Shape Sleuth (Pythagoras, shapes, similarity, vectors, circle theorems) · Gap Closer (mixed skills that fill the last GCSE gaps).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -86,3 +86,7 @@ Every generated question can carry tags, so later we can match questions to what
 ## Shape Sleuth (Pythagoras, shapes, 3D, similarity, vectors, circle theorems)
 - Source: `src/shapes.js` (100 entries, easy/medium/hard). Pythagoras (hypotenuse, shorter side, coordinates, triples, rhombus and isosceles problems), properties and symmetry of shapes, 3D solids and nets, congruence, similar shapes (length, area and volume scale factors), vectors, circle theorems, fractional and negative enlargements, loci, scale drawings.
 - `node tools/test-shapes.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `shapes`. Constructions with ruler and compasses are not covered (they need drawing tools).
+
+## Gap Closer (the last GCSE gaps)
+- Source: `src/gaps.js` (114 entries, easy/medium/hard). Calculator use, HCF/LCM from prime factors, comparing fractions, mixed numbers, fractions of quantities, percentage multipliers, answers in terms of π, expanding two and three brackets, algebraic fractions, trial and improvement, iteration, graph skills (simultaneous, quadratic, cubic/exponential, regions, tangents), protractor, combining transformations, relative frequency, set notation, conditional probability, types of data and misleading graphs.
+- `node tools/test-gaps.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `gaps`. The remaining map gaps need drawing tools or written reasoning (constructions, proofs, giving reasons, questionnaires).

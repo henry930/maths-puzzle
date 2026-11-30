@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **272 covered** by a game, **38 gaps**.
+310 knowledge points in 82 topics. **303 covered** by a game, **7 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **55 fully covered**, **26 partly covered** (a game exists but more can be added), **1 with no game yet**.
+82 game-sized topics: **78 fully covered**, **4 partly covered** (a game exists but more can be added), **0 with no game yet**.
 
 ## Topics and games
 
@@ -19,21 +19,21 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Place value and decimals | 5/5 | Number Ninja |
 | ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Times Table Tricks, Quick Sums |
 | ✅ | Negative numbers | 3/3 | Number Ninja |
-| 🟡 | Order of operations and calculator skills | 2/3 | Number Ninja |
+| ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Gap Closer |
 | ✅ | Powers and roots | 7/7 | Power Balance, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Ball Factory |
-| 🟡 | Prime factors, HCF and LCM | 4/5 | Number Ninja |
-| 🟡 | Fraction basics: naming, equivalent, simplifying, ordering | 4/5 | Fraction Factory |
-| 🟡 | Adding and subtracting fractions | 2/3 | Fraction Factory |
-| 🟡 | Multiplying and dividing fractions | 2/3 | Fraction Factory |
-| 🟡 | Fractions of amounts and worded fraction problems | 2/4 | Fraction Factory |
+| ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Gap Closer |
+| ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Gap Closer |
+| ✅ | Adding and subtracting fractions | 3/3 | Fraction Factory, Gap Closer |
+| ✅ | Multiplying and dividing fractions | 3/3 | Fraction Factory, Gap Closer |
+| ✅ | Fractions of amounts and worded fraction problems | 4/4 | Fraction Factory, Gap Closer |
 | ✅ | Fractions, decimals and recurring decimals | 3/3 | Percent Shop, Fraction Factory |
 | ✅ | Percentages of amounts | 5/5 | Percent Shop |
-| 🟡 | Percentage change and reverse percentages | 3/4 | Percent Shop |
+| ✅ | Percentage change and reverse percentages | 4/4 | Percent Shop, Gap Closer |
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop, Power Balance |
 | ✅ | Standard form | 3/3 | Power Balance |
 | ✅ | Indices | 3/3 | Power Balance |
-| 🟡 | Surds and exact values | 3/4 | Number Ninja |
+| ✅ | Surds and exact values | 4/4 | Number Ninja, Gap Closer |
 | ✅ | Rounding and estimating | 4/4 | Number Ninja |
 | ✅ | Error intervals and bounds | 3/3 | Number Ninja |
 
@@ -43,22 +43,22 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 |---|---|---|---|
 | ✅ | Algebraic notation and substitution | 2/2 | Algebra Arena |
 | ✅ | Simplifying expressions | 2/2 | Algebra Arena, Power Balance |
-| 🟡 | Expanding brackets | 3/5 | Break Bracket |
+| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser |
-| ⬜ | Algebraic fractions | 0/3 | — |
+| ✅ | Algebraic fractions | 3/3 | Gap Closer |
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena |
 | ✅ | Solving linear equations | 8/8 | Balance Scale, Algebra Arena, Equation Engine |
-| 🟡 | Forming equations, trial and improvement, iteration | 1/3 | Algebra Arena |
-| 🟡 | Simultaneous equations | 1/3 | Equation Engine |
-| 🟡 | Solving quadratic equations | 4/5 | Equation Engine |
-| 🟡 | Inequalities | 4/5 | Algebra Arena, Equation Engine |
+| ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer |
+| ✅ | Simultaneous equations | 3/3 | Gap Closer, Equation Engine |
+| ✅ | Solving quadratic equations | 5/5 | Equation Engine, Gap Closer |
+| ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Gap Closer |
 | ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint |
 | ✅ | nth term of a sequence | 3/3 | Sequence Sprint |
-| 🟡 | Coordinates and straight-line graphs | 4/5 | Equation Engine, Line Hunter |
+| ✅ | Coordinates and straight-line graphs | 5/5 | Gap Closer, Equation Engine, Line Hunter |
 | ✅ | Equations of lines, midpoints and lengths | 5/5 | Equation Engine |
-| 🟡 | Quadratic, cubic, reciprocal and other graphs | 3/5 | Equation Engine, Trig Trail |
-| 🟡 | Transforming graphs and circle equations | 2/3 | Equation Engine |
+| ✅ | Quadratic, cubic, reciprocal and other graphs | 5/5 | Equation Engine, Gap Closer, Trig Trail |
+| ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Gap Closer |
 | ✅ | Real-life graphs and rates of change | 5/5 | Equation Engine |
 | ✅ | Functions | 3/3 | Equation Engine |
 | ✅ | Logarithms (extension beyond GCSE) | 3/3 | Power Balance |
@@ -79,7 +79,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| 🟡 | Geometry vocabulary, measuring angles, turns and bearings | 5/6 | Shape Sleuth, Angle Hunter |
+| ✅ | Geometry vocabulary, measuring angles, turns and bearings | 6/6 | Shape Sleuth, Gap Closer, Angle Hunter |
 | ✅ | Basic angle facts | 5/5 | Angle Hunter |
 | ✅ | Parallel lines and polygon angles | 2/2 | Angle Hunter |
 | 🟡 | Angle problems: algebra, ratios and reasoning | 3/4 | Angle Hunter |
@@ -93,7 +93,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Pyramids, cones, spheres and composite solids | 2/2 | Measure Master |
 | ✅ | Translations and reflections | 2/2 | Transform Quest |
 | ✅ | Rotations and enlargements | 3/3 | Transform Quest, Shape Sleuth |
-| 🟡 | Describing and combining transformations | 1/2 | Transform Quest |
+| ✅ | Describing and combining transformations | 2/2 | Transform Quest, Gap Closer |
 | ✅ | Vectors | 3/3 | Shape Sleuth |
 | ✅ | Pythagoras' theorem | 3/3 | Shape Sleuth |
 | ✅ | Right-angled trigonometry | 4/4 | Trig Trail |
@@ -105,19 +105,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
 | ✅ | Probability basics | 5/5 | Chance Lab |
-| 🟡 | Relative frequency and expected outcomes | 2/3 | Chance Lab |
+| ✅ | Relative frequency and expected outcomes | 3/3 | Chance Lab, Gap Closer |
 | ✅ | Listing outcomes, sample spaces and counting | 4/4 | Chance Lab |
-| 🟡 | Two-way tables, Venn diagrams and frequency trees | 3/4 | Chance Lab |
+| ✅ | Two-way tables, Venn diagrams and frequency trees | 4/4 | Chance Lab, Gap Closer |
 | ✅ | Combined events: and, or, at least one | 3/3 | Chance Lab |
-| 🟡 | Tree diagrams and conditional probability | 2/3 | Chance Lab |
+| ✅ | Tree diagrams and conditional probability | 3/3 | Chance Lab, Gap Closer |
 
 ### Statistics
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| 🟡 | Types of data and collecting it | 1/3 | Data Detective |
+| 🟡 | Types of data and collecting it | 2/3 | Gap Closer, Data Detective |
 | ✅ | Sampling | 3/3 | Data Detective |
-| 🟡 | Pictograms, bar charts, pie charts and misleading graphs | 3/4 | Data Detective |
+| ✅ | Pictograms, bar charts, pie charts and misleading graphs | 4/4 | Data Detective, Gap Closer |
 | ✅ | Line graphs, time series and stem-and-leaf diagrams | 2/2 | Data Detective |
 | ✅ | Scatter graphs and lines of best fit | 2/2 | Data Detective |
 | ✅ | Averages and spread | 4/4 | Data Detective |
@@ -151,6 +151,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Algebra Arena: 17/21 skills mapped to a knowledge point
 - Equation Engine: 17/20 skills mapped to a knowledge point
 - Shape Sleuth: 16/19 skills mapped to a knowledge point
+- Gap Closer: 26/29 skills mapped to a knowledge point
 
 ## Number
 
@@ -175,10 +176,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Add and subtract negative numbers — Number Ninja
 - ✅ Multiply and divide negative numbers — Number Ninja
 
-### Order of operations and calculator skills (2/3 covered)
+### Order of operations and calculator skills (3/3 covered)
 
 - ✅ Order of operations (BIDMAS) — Number Ninja
-- ⬜ Use a calculator efficiently (brackets, memory, fraction keys)
+- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — Gap Closer
 - ✅ Use inverse operations to check an answer — Number Ninja
 
 ### Powers and roots (7/7 covered)
@@ -199,40 +200,40 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Recognise prime numbers — Ball Factory
 - ✅ Factor pairs and composite numbers — Ball Factory
 
-### Prime factors, HCF and LCM (4/5 covered)
+### Prime factors, HCF and LCM (5/5 covered)
 
 - ✅ Write a number as a product of prime factors — Number Ninja
 - ✅ Highest common factor (HCF) — Number Ninja
 - ✅ Lowest common multiple (LCM) — Number Ninja
-- ⬜ HCF and LCM using prime factors and Venn diagrams
+- ✅ HCF and LCM using prime factors and Venn diagrams — Gap Closer
 - ✅ Solve problems using HCF and LCM — Number Ninja
 
-### Fraction basics: naming, equivalent, simplifying, ordering (4/5 covered)
+### Fraction basics: naming, equivalent, simplifying, ordering (5/5 covered)
 
 - ✅ Name and write fractions from diagrams — Fraction Factory
 - ✅ Equivalent fractions — Fraction Factory
 - ✅ Simplify fractions — Fraction Factory
-- ⬜ Order and compare fractions
+- ✅ Order and compare fractions — Gap Closer
 - ✅ Convert between mixed numbers and improper fractions — Fraction Factory
 
-### Adding and subtracting fractions (2/3 covered)
+### Adding and subtracting fractions (3/3 covered)
 
 - ✅ Add and subtract fractions with the same denominator — Fraction Factory
 - ✅ Add and subtract fractions with different denominators — Fraction Factory
-- ⬜ Add and subtract mixed numbers
+- ✅ Add and subtract mixed numbers — Gap Closer
 
-### Multiplying and dividing fractions (2/3 covered)
+### Multiplying and dividing fractions (3/3 covered)
 
 - ✅ Multiply fractions — Fraction Factory
 - ✅ Divide fractions — Fraction Factory
-- ⬜ Multiply and divide mixed numbers
+- ✅ Multiply and divide mixed numbers — Gap Closer
 
-### Fractions of amounts and worded fraction problems (2/4 covered)
+### Fractions of amounts and worded fraction problems (4/4 covered)
 
 - ✅ Find a fraction of an amount — Fraction Factory
-- ⬜ Write one quantity as a fraction of another
+- ✅ Write one quantity as a fraction of another — Gap Closer
 - ✅ Find the whole from a fraction of it — Fraction Factory
-- ⬜ Solve worded fraction problems
+- ✅ Solve worded fraction problems — Gap Closer
 
 ### Fractions, decimals and recurring decimals (3/3 covered)
 
@@ -248,10 +249,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Convert between percentages, fractions and decimals — Percent Shop
 - ✅ Write one quantity as a percentage of another — Percent Shop
 
-### Percentage change and reverse percentages (3/4 covered)
+### Percentage change and reverse percentages (4/4 covered)
 
 - ✅ Increase and decrease an amount by a percentage — Percent Shop
-- ⬜ Percentage multipliers
+- ✅ Percentage multipliers — Gap Closer
 - ✅ Percentage change (profit, loss, increase, decrease) — Percent Shop
 - ✅ Reverse percentages (find the original) — Percent Shop
 
@@ -273,12 +274,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Negative indices — Power Balance
 - ✅ Fractional indices (H) — Power Balance
 
-### Surds and exact values (3/4 covered)
+### Surds and exact values (4/4 covered)
 
 - ✅ Simplify surds (H) — Number Ninja
 - ✅ Add, subtract and multiply surds (H) — Number Ninja
 - ✅ Rationalise a denominator (H) — Number Ninja
-- ⬜ Leave answers exactly in terms of π
+- ✅ Leave answers exactly in terms of π — Gap Closer
 
 ### Rounding and estimating (4/4 covered)
 
@@ -305,13 +306,13 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Collect like terms — Algebra Arena
 - ✅ Simplify using the laws of indices — Power Balance
 
-### Expanding brackets (3/5 covered)
+### Expanding brackets (5/5 covered)
 
 - ✅ Expand a single bracket — Break Bracket
 - ✅ Expand brackets with a negative outside — Break Bracket
 - ✅ Expand brackets with letters outside and inside — Break Bracket
-- ⬜ Expand and simplify two brackets
-- ⬜ Expand three brackets (H)
+- ✅ Expand and simplify two brackets — Gap Closer
+- ✅ Expand three brackets (H) — Gap Closer
 
 ### Factorising: common factors (2/2 covered)
 
@@ -324,11 +325,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Factorise a difference of two squares — Quadratic Factoriser
 - ✅ Factorise ax² + bx + c (H) — Quadratic Factoriser
 
-### Algebraic fractions (0/3 covered)
+### Algebraic fractions (3/3 covered)
 
-- ⬜ Simplify algebraic fractions (H)
-- ⬜ Add and subtract algebraic fractions (H)
-- ⬜ Multiply and divide algebraic fractions (H)
+- ✅ Simplify algebraic fractions (H) — Gap Closer
+- ✅ Add and subtract algebraic fractions (H) — Gap Closer
+- ✅ Multiply and divide algebraic fractions (H) — Gap Closer
 
 ### Formulae, changing the subject, identities and proof (6/6 covered)
 
@@ -350,33 +351,33 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Solve equations with the unknown on the right — Balance Scale
 - ✅ Solve equations with algebraic fractions (H) — Equation Engine
 
-### Forming equations, trial and improvement, iteration (1/3 covered)
+### Forming equations, trial and improvement, iteration (3/3 covered)
 
 - ✅ Form and solve equations from a situation — Algebra Arena
-- ⬜ Solve equations by trial and improvement
-- ⬜ Iteration to find approximate solutions (H)
+- ✅ Solve equations by trial and improvement — Gap Closer
+- ✅ Iteration to find approximate solutions (H) — Gap Closer
 
-### Simultaneous equations (1/3 covered)
+### Simultaneous equations (3/3 covered)
 
-- ⬜ Solve simultaneous equations from graphs
+- ✅ Solve simultaneous equations from graphs — Gap Closer
 - ✅ Solve linear simultaneous equations algebraically (H) — Equation Engine
-- ⬜ Solve simultaneous equations (one linear, one quadratic) (H)
+- ✅ Solve simultaneous equations (one linear, one quadratic) (H) — Gap Closer
 
-### Solving quadratic equations (4/5 covered)
+### Solving quadratic equations (5/5 covered)
 
 - ✅ Solve quadratic equations by factorising — Equation Engine
 - ✅ Solve quadratic equations by completing the square (H) — Equation Engine
 - ✅ Solve quadratic equations using the formula (H) — Equation Engine
-- ⬜ Solve quadratic equations from a graph
+- ✅ Solve quadratic equations from a graph — Gap Closer
 - ✅ Form and solve quadratic equations from a situation (H) — Equation Engine
 
-### Inequalities (4/5 covered)
+### Inequalities (5/5 covered)
 
 - ✅ Inequality notation and number lines — Algebra Arena
 - ✅ Solve linear inequalities — Algebra Arena
 - ✅ List the integers that satisfy an inequality — Algebra Arena
 - ✅ Solve quadratic inequalities (H) — Equation Engine
-- ⬜ Show inequalities as regions on a graph (H)
+- ✅ Show inequalities as regions on a graph (H) — Gap Closer
 
 ### Sequences: patterns and rules (4/4 covered)
 
@@ -391,9 +392,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Decide whether a number is in a sequence — Sequence Sprint
 - ✅ Find the nth term of a quadratic sequence (H) — Sequence Sprint
 
-### Coordinates and straight-line graphs (4/5 covered)
+### Coordinates and straight-line graphs (5/5 covered)
 
-- ⬜ Coordinates in all four quadrants
+- ✅ Coordinates in all four quadrants — Gap Closer
 - ✅ Plot straight-line graphs from a table of values — Equation Engine
 - ✅ Find and use the gradient of a line — Line Hunter
 - ✅ Find and use the y-intercept — Line Hunter
@@ -407,19 +408,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Midpoint of a line segment — Equation Engine
 - ✅ Length of a line segment — Equation Engine
 
-### Quadratic, cubic, reciprocal and other graphs (3/5 covered)
+### Quadratic, cubic, reciprocal and other graphs (5/5 covered)
 
 - ✅ Plot and read quadratic graphs — Equation Engine
 - ✅ Roots, intercepts and turning points of quadratics — Equation Engine
-- ⬜ Recognise and sketch cubic and reciprocal graphs
-- ⬜ Exponential graphs (H)
+- ✅ Recognise and sketch cubic and reciprocal graphs — Gap Closer
+- ✅ Exponential graphs (H) — Gap Closer
 - ✅ Sine, cosine and tangent graphs (H) — Trig Trail
 
-### Transforming graphs and circle equations (2/3 covered)
+### Transforming graphs and circle equations (3/3 covered)
 
 - ✅ Transformations of graphs (H) — Equation Engine
 - ✅ Equation of a circle (H) — Equation Engine
-- ⬜ Equation of a tangent to a circle (H)
+- ✅ Equation of a tangent to a circle (H) — Gap Closer
 
 ### Real-life graphs and rates of change (5/5 covered)
 
@@ -492,10 +493,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Geometry and measures
 
-### Geometry vocabulary, measuring angles, turns and bearings (5/6 covered)
+### Geometry vocabulary, measuring angles, turns and bearings (6/6 covered)
 
 - ✅ Vocabulary of points, lines, angles and shapes — Shape Sleuth
-- ⬜ Measure and draw angles with a protractor
+- ✅ Measure and draw angles with a protractor — Gap Closer
 - ✅ Estimate the size of an angle — Angle Hunter
 - ✅ Types of angle (acute, obtuse, reflex) — Angle Hunter
 - ✅ Turns, clock angles and compass points — Angle Hunter
@@ -586,10 +587,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Enlarge a shape by a positive whole-number scale factor — Transform Quest
 - ✅ Enlarge by a fractional or negative scale factor (H) — Shape Sleuth
 
-### Describing and combining transformations (1/2 covered)
+### Describing and combining transformations (2/2 covered)
 
 - ✅ Describe a single transformation fully — Transform Quest
-- ⬜ Combine transformations (H)
+- ✅ Combine transformations (H) — Gap Closer
 
 ### Vectors (3/3 covered)
 
@@ -638,11 +639,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Probabilities of all outcomes add up to 1 — Chance Lab
 - ✅ Write probabilities as fractions, decimals and percentages — Chance Lab
 
-### Relative frequency and expected outcomes (2/3 covered)
+### Relative frequency and expected outcomes (3/3 covered)
 
 - ✅ Relative frequency — Chance Lab
 - ✅ Expected number of outcomes — Chance Lab
-- ⬜ Fair and biased: compare experimental and theoretical probability
+- ✅ Fair and biased: compare experimental and theoretical probability — Gap Closer
 
 ### Listing outcomes, sample spaces and counting (4/4 covered)
 
@@ -651,11 +652,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ The product rule for counting — Chance Lab
 - ✅ Arrangements and permutations (H) — Chance Lab
 
-### Two-way tables, Venn diagrams and frequency trees (3/4 covered)
+### Two-way tables, Venn diagrams and frequency trees (4/4 covered)
 
 - ✅ Two-way tables — Chance Lab
 - ✅ Venn diagrams — Chance Lab
-- ⬜ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) (H)
+- ✅ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) (H) — Gap Closer
 - ✅ Frequency trees — Chance Lab
 
 ### Combined events: and, or, at least one (3/3 covered)
@@ -664,17 +665,17 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Independent events: the “and” rule — Chance Lab
 - ✅ “At least one” probabilities (H) — Chance Lab
 
-### Tree diagrams and conditional probability (2/3 covered)
+### Tree diagrams and conditional probability (3/3 covered)
 
 - ✅ Tree diagrams with independent events — Chance Lab
 - ✅ Tree diagrams with dependent events (without replacement) (H) — Chance Lab
-- ⬜ Conditional probability (H)
+- ✅ Conditional probability (H) — Gap Closer
 
 ## Statistics
 
-### Types of data and collecting it (1/3 covered)
+### Types of data and collecting it (2/3 covered)
 
-- ⬜ Types of data (qualitative, quantitative, discrete, continuous)
+- ✅ Types of data (qualitative, quantitative, discrete, continuous) — Gap Closer
 - ⬜ Data collection methods and questionnaires
 - ✅ Tally charts and frequency tables — Data Detective
 
@@ -684,12 +685,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Stratified sampling (H) — Data Detective
 - ✅ Capture–recapture estimates (H) — Data Detective
 
-### Pictograms, bar charts, pie charts and misleading graphs (3/4 covered)
+### Pictograms, bar charts, pie charts and misleading graphs (4/4 covered)
 
 - ✅ Pictograms — Data Detective
 - ✅ Bar charts, dual and composite bar charts — Data Detective
 - ✅ Pie charts — Data Detective
-- ⬜ Spot misleading graphs and statistics
+- ✅ Spot misleading graphs and statistics — Gap Closer
 
 ### Line graphs, time series and stem-and-leaf diagrams (2/2 covered)
 
@@ -909,3 +910,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Shape Sleuth: Pythagoras boss mix
 - Shape Sleuth: Shapes and similarity boss mix
 - Shape Sleuth: Higher geometry boss mix
+- Gap Closer: Number gaps boss mix
+- Gap Closer: Algebra gaps boss mix
+- Gap Closer: Geometry and data gaps boss mix
