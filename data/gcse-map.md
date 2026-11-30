@@ -43,22 +43,22 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 |---|---|---|---|
 | ✅ | Algebraic notation and substitution | 2/2 | Algebra Arena |
 | ✅ | Simplifying expressions | 2/2 | Algebra Arena, Power Balance |
-| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer |
+| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer, Quadratic Quest |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
-| ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser |
+| ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser, Quadratic Quest |
 | ✅ | Algebraic fractions | 3/3 | Gap Closer |
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena |
 | ✅ | Solving linear equations | 8/8 | Balance Scale, Algebra Arena, Equation Engine |
 | ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer |
 | ✅ | Simultaneous equations | 3/3 | Gap Closer, Equation Engine |
-| ✅ | Solving quadratic equations | 5/5 | Equation Engine, Gap Closer |
-| ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Gap Closer |
+| ✅ | Solving quadratic equations | 5/5 | Equation Engine, Quadratic Quest, Gap Closer |
+| ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Quadratic Quest, Gap Closer |
 | ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint |
 | ✅ | nth term of a sequence | 3/3 | Sequence Sprint |
 | ✅ | Coordinates and straight-line graphs | 5/5 | Gap Closer, Equation Engine, Line Hunter |
 | ✅ | Equations of lines, midpoints and lengths | 5/5 | Equation Engine |
-| ✅ | Quadratic, cubic, reciprocal and other graphs | 5/5 | Equation Engine, Gap Closer, Trig Trail |
-| ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Gap Closer |
+| ✅ | Quadratic, cubic, reciprocal and other graphs | 5/5 | Equation Engine, Quadratic Quest, Gap Closer, Trig Trail |
+| ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Quadratic Quest, Gap Closer |
 | ✅ | Real-life graphs and rates of change | 5/5 | Equation Engine |
 | ✅ | Functions | 3/3 | Equation Engine |
 | ✅ | Logarithms (extension beyond GCSE) | 3/3 | Power Balance |
@@ -153,6 +153,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Shape Sleuth: 16/19 skills mapped to a knowledge point
 - Gap Closer: 26/29 skills mapped to a knowledge point
 - Why Wizard: 10/17 skills mapped to a knowledge point
+- Quadratic Quest: 11/19 skills mapped to a knowledge point
 
 ## Number
 
@@ -312,7 +313,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Expand a single bracket — Break Bracket
 - ✅ Expand brackets with a negative outside — Break Bracket
 - ✅ Expand brackets with letters outside and inside — Break Bracket
-- ✅ Expand and simplify two brackets — Gap Closer
+- ✅ Expand and simplify two brackets — Gap Closer, Quadratic Quest
 - ✅ Expand three brackets (H) — Gap Closer
 
 ### Factorising: common factors (2/2 covered)
@@ -322,7 +323,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Factorising quadratics (3/3 covered)
 
-- ✅ Factorise x² + bx + c — Quadratic Factoriser
+- ✅ Factorise x² + bx + c — Quadratic Factoriser, Quadratic Quest
 - ✅ Factorise a difference of two squares — Quadratic Factoriser
 - ✅ Factorise ax² + bx + c (H) — Quadratic Factoriser
 
@@ -366,18 +367,18 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Solving quadratic equations (5/5 covered)
 
-- ✅ Solve quadratic equations by factorising — Equation Engine
-- ✅ Solve quadratic equations by completing the square (H) — Equation Engine
-- ✅ Solve quadratic equations using the formula (H) — Equation Engine
+- ✅ Solve quadratic equations by factorising — Equation Engine, Quadratic Quest
+- ✅ Solve quadratic equations by completing the square (H) — Equation Engine, Quadratic Quest
+- ✅ Solve quadratic equations using the formula (H) — Equation Engine, Quadratic Quest
 - ✅ Solve quadratic equations from a graph — Gap Closer
-- ✅ Form and solve quadratic equations from a situation (H) — Equation Engine
+- ✅ Form and solve quadratic equations from a situation (H) — Equation Engine, Quadratic Quest
 
 ### Inequalities (5/5 covered)
 
 - ✅ Inequality notation and number lines — Algebra Arena
 - ✅ Solve linear inequalities — Algebra Arena
 - ✅ List the integers that satisfy an inequality — Algebra Arena
-- ✅ Solve quadratic inequalities (H) — Equation Engine
+- ✅ Solve quadratic inequalities (H) — Equation Engine, Quadratic Quest
 - ✅ Show inequalities as regions on a graph (H) — Gap Closer
 
 ### Sequences: patterns and rules (4/4 covered)
@@ -411,15 +412,15 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Quadratic, cubic, reciprocal and other graphs (5/5 covered)
 
-- ✅ Plot and read quadratic graphs — Equation Engine
-- ✅ Roots, intercepts and turning points of quadratics — Equation Engine
+- ✅ Plot and read quadratic graphs — Equation Engine, Quadratic Quest
+- ✅ Roots, intercepts and turning points of quadratics — Equation Engine, Quadratic Quest
 - ✅ Recognise and sketch cubic and reciprocal graphs — Gap Closer
 - ✅ Exponential graphs (H) — Gap Closer
 - ✅ Sine, cosine and tangent graphs (H) — Trig Trail
 
 ### Transforming graphs and circle equations (3/3 covered)
 
-- ✅ Transformations of graphs (H) — Equation Engine
+- ✅ Transformations of graphs (H) — Equation Engine, Quadratic Quest
 - ✅ Equation of a circle (H) — Equation Engine
 - ✅ Equation of a tangent to a circle (H) — Gap Closer
 
@@ -921,3 +922,11 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Why Wizard: Reasons boss mix
 - Why Wizard: Circle and construction boss mix
 - Why Wizard: Higher reasons boss mix
+- Quadratic Quest: Equations from roots
+- Quadratic Quest: Square roots and simple quadratics
+- Quadratic Quest: Function values
+- Quadratic Quest: Lines meeting parabolas
+- Quadratic Quest: Basics boss mix
+- Quadratic Quest: The discriminant
+- Quadratic Quest: Graphs boss mix
+- Quadratic Quest: Higher quadratics boss mix

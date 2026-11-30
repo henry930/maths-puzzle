@@ -97,3 +97,6 @@ Every generated question can carry tags, so later we can match questions to what
 
 ## Figures in questions
 Geometry, graph and coordinate questions now show a drawn figure instead of only words. The shared helpers live in `src/figs.js` (`FG`): coordinate planes with lines, curves, regions, vectors and circles; angle diagrams (straight lines, parallel lines, triangles, quadrilaterals); circle-theorem diagrams; right triangles with squares on the sides; cuboids and other solids; protractor; number lines for inequalities; and pattern pictures. `node tools/show-figs.js <game>` writes a page with one sample of every question so the pictures can be checked by eye.
+
+## Quadratic Quest (`quadratics`)
+101 questions, easy to hard, all about GCSE quadratics: expanding, factorising, solving by factorising, roots and graphs, turning points (max/min), completing the square, the formula and discriminant, sum/product of roots, word problems, inequalities, transformations and lines meeting parabolas. Most graph questions show the parabola. Test: `node tools/test-quadratics.js`.
