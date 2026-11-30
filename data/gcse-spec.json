@@ -1590,19 +1590,41 @@
        "id": "a-notation",
        "name": "Algebraic notation (3x, x², a/b, ab)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Substituting into expressions",
+          "Collecting like terms",
+          "Substituting two letters",
+          "Substituting negative numbers"
+         ]
+        }
+       ]
       },
       {
        "id": "a-subst",
        "name": "Substitute numbers into expressions",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Substituting into expressions",
+          "Substituting two letters",
+          "Mixed substitution",
+          "Substituting negative numbers"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "algebra"
+     ],
+     "status": "full"
     },
     {
      "id": "A-collect",
@@ -1612,7 +1634,14 @@
        "id": "a-collect",
        "name": "Collect like terms",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Collecting like terms"
+         ]
+        }
+       ]
       },
       {
        "id": "a-idx-laws",
@@ -1636,12 +1665,13 @@
        ]
       }
      ],
-     "covered": 1,
+     "covered": 2,
      "total": 2,
      "games": [
+      "algebra",
       "indices"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "A-expand",
@@ -2022,43 +2052,87 @@
        "id": "a-formula-subst",
        "name": "Substitute into formulae",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Using formulae"
+         ]
+        }
+       ]
       },
       {
        "id": "a-formula-derive",
        "name": "Write a formula from a situation",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Writing formulae"
+         ]
+        }
+       ]
       },
       {
        "id": "a-subject-simple",
        "name": "Rearrange a formula (subject appears once)",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Rearranging formulae: simple"
+         ]
+        }
+       ]
       },
       {
        "id": "a-subject-hard",
        "name": "Rearrange a formula (subject appears twice or in a power)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Rearranging formulae: harder"
+         ]
+        }
+       ]
       },
       {
        "id": "a-identity",
        "name": "Show two expressions are identical",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Identities"
+         ]
+        }
+       ]
       },
       {
        "id": "a-proof",
        "name": "Algebraic proof (odd, even, consecutive numbers)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Algebraic proof"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 6,
      "total": 6,
-     "games": [],
-     "status": "none"
+     "games": [
+      "algebra"
+     ],
+     "status": "full"
     },
     {
      "id": "A-eq-lin",
@@ -2131,7 +2205,14 @@
        "id": "a-eq-brackets",
        "name": "Solve equations with brackets",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Equations with brackets"
+         ]
+        }
+       ]
       },
       {
        "id": "a-eq-frac",
@@ -2183,10 +2264,11 @@
        "games": []
       }
      ],
-     "covered": 6,
+     "covered": 7,
      "total": 8,
      "games": [
-      "balance"
+      "balance",
+      "algebra"
      ],
      "status": "partial"
     },
@@ -2198,7 +2280,14 @@
        "id": "a-eq-form",
        "name": "Form and solve equations from a situation",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Forming equations"
+         ]
+        }
+       ]
       },
       {
        "id": "a-eq-trial",
@@ -2213,10 +2302,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "algebra"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-sim",
@@ -2294,19 +2385,41 @@
        "id": "a-ineq-notation",
        "name": "Inequality notation and number lines",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Inequalities and integers"
+         ]
+        }
+       ]
       },
       {
        "id": "a-ineq-solve",
        "name": "Solve linear inequalities",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Solving inequalities"
+         ]
+        }
+       ]
       },
       {
        "id": "a-ineq-int",
        "name": "List the integers that satisfy an inequality",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "algebra",
+         "skills": [
+          "Inequalities with integers 2",
+          "Inequalities: harder"
+         ]
+        }
+       ]
       },
       {
        "id": "a-ineq-quad",
@@ -2321,10 +2434,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "algebra"
+     ],
+     "status": "partial"
     },
     {
      "id": "A-seq",

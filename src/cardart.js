@@ -79,5 +79,7 @@ A.numbers={bg:'linear-gradient(160deg,#ffe8cc,#e8590c)',ink:'#7a2e00',svg:S(
  T(40,64,'−7',34,'#fff')+T(112,64,'√2',34,'#7a2e00')+T(76,112,'0.5',26,'#fff')+T(120,128,'π',22,'#fff'))};
 A.sequences={bg:'linear-gradient(160deg,#e5dbff,#7048e8)',ink:'#3b1f8f',svg:S(
  T(30,70,'3',30,'#fff')+T(75,70,'7',30,'#fff')+T(120,70,'11',30,'#fff')+T(170,70,'…',30,'#fff')+T(100,125,'4n − 1',26,'#3b1f8f'))};
+A.algebra={bg:'linear-gradient(160deg,#d0ebff,#1971c2)',ink:'#0b3d6e',svg:S(
+ T(60,70,'3x',34,'#fff')+T(110,70,'+',30,'#0b3d6e')+T(150,70,'2',34,'#fff')+T(100,122,'x &lt; 5',26,'#0b3d6e'))};
 return A;
 })();
