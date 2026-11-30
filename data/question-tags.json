@@ -260,6 +260,161 @@
    "en": "log laws to a number",
    "zh": "log laws to a number"
   },
+  "qs-add": {
+   "g": "num",
+   "en": "addition",
+   "zh": "加法"
+  },
+  "qs-sub": {
+   "g": "num",
+   "en": "subtraction",
+   "zh": "減法"
+  },
+  "qs-mul": {
+   "g": "num",
+   "en": "multiplication",
+   "zh": "乘法"
+  },
+  "qs-div": {
+   "g": "num",
+   "en": "division",
+   "zh": "除法"
+  },
+  "qs-2d1d": {
+   "g": "num",
+   "en": "2-digit and 1-digit",
+   "zh": "兩位數同一位數"
+  },
+  "qs-2d2d": {
+   "g": "num",
+   "en": "2-digit and 2-digit",
+   "zh": "兩位數同兩位數"
+  },
+  "qs-3d1d": {
+   "g": "num",
+   "en": "3-digit ÷ 1-digit",
+   "zh": "三位數 ÷ 一位數"
+  },
+  "qs-3d2d": {
+   "g": "num",
+   "en": "3-digit ÷ 2-digit",
+   "zh": "三位數 ÷ 兩位數"
+  },
+  "qs-nocarry": {
+   "g": "num",
+   "en": "no carrying",
+   "zh": "唔使進位"
+  },
+  "qs-carry": {
+   "g": "num",
+   "en": "carrying",
+   "zh": "要進位"
+  },
+  "qs-carry-ones": {
+   "g": "num",
+   "en": "carry from the ones",
+   "zh": "個位進位"
+  },
+  "qs-carry-tens": {
+   "g": "num",
+   "en": "carry from the tens",
+   "zh": "十位進位"
+  },
+  "qs-3d-answer": {
+   "g": "num",
+   "en": "3-digit answer",
+   "zh": "答案係三位數"
+  },
+  "qs-noborrow": {
+   "g": "num",
+   "en": "no borrowing",
+   "zh": "唔使借位"
+  },
+  "qs-borrow": {
+   "g": "num",
+   "en": "borrowing",
+   "zh": "要借位"
+  },
+  "qs-zero-ones": {
+   "g": "num",
+   "en": "top number ends in 0",
+   "zh": "被減數個位係 0"
+  },
+  "qs-missing": {
+   "g": "num",
+   "en": "missing digits",
+   "zh": "搵出缺少嘅數字"
+  },
+  "qs-hide-1": {
+   "g": "num",
+   "en": "one digit hidden",
+   "zh": "隱藏一個數字"
+  },
+  "qs-hide-2": {
+   "g": "num",
+   "en": "two digits hidden",
+   "zh": "隱藏兩個數字"
+  },
+  "qs-hide-each": {
+   "g": "num",
+   "en": "a digit hidden in each number",
+   "zh": "每個數都隱藏一個數字"
+  },
+  "qs-hide-whole": {
+   "g": "num",
+   "en": "a whole number hidden",
+   "zh": "隱藏成個數"
+  },
+  "qs-reveal-q": {
+   "g": "num",
+   "en": "fill the answer digits",
+   "zh": "填商嘅數字"
+  },
+  "qs-reveal-prod": {
+   "g": "num",
+   "en": "fill the products",
+   "zh": "填乘積"
+  },
+  "qs-reveal-rem": {
+   "g": "num",
+   "en": "fill the remainders",
+   "zh": "填餘數"
+  },
+  "qs-reveal-mix": {
+   "g": "num",
+   "en": "fill a mix of boxes",
+   "zh": "填部分空格"
+  },
+  "qs-partial": {
+   "g": "num",
+   "en": "two partial rows",
+   "zh": "兩行部分積"
+  },
+  "qs-long-division": {
+   "g": "num",
+   "en": "long division",
+   "zh": "長除法"
+  },
+  "qs-q1d": {
+   "g": "num",
+   "en": "1-digit answer",
+   "zh": "商係一位數"
+  },
+  "qs-q2d": {
+   "g": "num",
+   "en": "2-digit answer",
+   "zh": "商係兩位數"
+  },
+  "qs-q3d": {
+   "g": "num",
+   "en": "3-digit answer",
+   "zh": "商係三位數"
+  },
+  "qs-zero-quotient": {
+   "g": "num",
+   "en": "zero in the answer",
+   "zh": "商入面有 0"
+  },
   "simplest-form": {
    "g": "num",
    "en": "must simplify",
@@ -324,6 +479,11 @@
    "g": "skill",
    "en": "x² in answer",
    "zh": "答案有平方"
+  },
+  "bk-high-power": {
+   "g": "skill",
+   "en": "power of 4 or more",
+   "zh": "四次或以上"
   },
   "bk-sq-inside": {
    "g": "skill",
@@ -430,6 +590,26 @@
    "en": "difference of two squares",
    "zh": "平方差"
   },
+  "qd-common-factor": {
+   "g": "skill",
+   "en": "common factor",
+   "zh": "公因數"
+  },
+  "qd-factor-first": {
+   "g": "skill",
+   "en": "take out a common factor first",
+   "zh": "先提公因數"
+  },
+  "qd-perfect-square": {
+   "g": "skill",
+   "en": "perfect square",
+   "zh": "完全平方"
+  },
+  "qd-solve": {
+   "g": "skill",
+   "en": "solve the equation",
+   "zh": "解方程"
+  },
   "ln-gradient-only": {
    "g": "skill",
    "en": "gradient only",
@@ -469,6 +649,36 @@
    "g": "skill",
    "en": "negative intercept",
    "zh": "負截距"
+  },
+  "ln-read-graph": {
+   "g": "skill",
+   "en": "read the equation from a graph",
+   "zh": "由圖像讀方程"
+  },
+  "ln-parallel": {
+   "g": "skill",
+   "en": "parallel lines",
+   "zh": "平行線"
+  },
+  "ln-perpendicular": {
+   "g": "skill",
+   "en": "perpendicular lines",
+   "zh": "垂直線"
+  },
+  "ln-rearrange": {
+   "g": "skill",
+   "en": "rearrange to y = mx + c",
+   "zh": "整理成 y = mx + c"
+  },
+  "ln-standard-form": {
+   "g": "skill",
+   "en": "ax + by = c form",
+   "zh": "ax + by = c 形式"
+  },
+  "ln-fraction-rearrange": {
+   "g": "skill",
+   "en": "rearranging with a coefficient on y",
+   "zh": "y 前面有係數"
   },
   "fa-prime": {
    "g": "skill",
@@ -575,6 +785,81 @@
    "en": "find the whole",
    "zh": "倒推原數"
   },
+  "fr-compare": {
+   "g": "skill",
+   "en": "compare and order",
+   "zh": "比較大細"
+  },
+  "fr-hcf": {
+   "g": "skill",
+   "en": "highest common factor",
+   "zh": "最大公因數"
+  },
+  "fr-express": {
+   "g": "skill",
+   "en": "one quantity as a fraction of another",
+   "zh": "化為分數"
+  },
+  "fr-remaining": {
+   "g": "skill",
+   "en": "what is left",
+   "zh": "剩下幾多"
+  },
+  "fr-improper": {
+   "g": "skill",
+   "en": "improper fractions",
+   "zh": "假分數"
+  },
+  "fr-unit": {
+   "g": "skill",
+   "en": "units and fractions",
+   "zh": "單位同分數"
+  },
+  "fr-brackets": {
+   "g": "skill",
+   "en": "brackets and order of operations",
+   "zh": "括號同運算次序"
+  },
+  "fr-reciprocal": {
+   "g": "skill",
+   "en": "reciprocals",
+   "zh": "倒數"
+  },
+  "fr-decimal": {
+   "g": "skill",
+   "en": "fractions and decimals",
+   "zh": "分數同小數"
+  },
+  "fr-percent": {
+   "g": "skill",
+   "en": "fractions and percentages",
+   "zh": "分數同百分比"
+  },
+  "fr-word": {
+   "g": "skill",
+   "en": "word problems",
+   "zh": "文字題"
+  },
+  "fr-ratio": {
+   "g": "skill",
+   "en": "ratio and fractions",
+   "zh": "比同分數"
+  },
+  "fr-unit-frac": {
+   "g": "skill",
+   "en": "unit fractions",
+   "zh": "單位分數"
+  },
+  "fr-algebra": {
+   "g": "skill",
+   "en": "fractions in algebra",
+   "zh": "分數代數"
+  },
+  "fr-power": {
+   "g": "skill",
+   "en": "squaring fractions",
+   "zh": "分數平方"
+  },
   "pc-read-grid": {
    "g": "skill",
    "en": "percent of a grid",
@@ -659,6 +944,81 @@
    "g": "skill",
    "en": "compound interest",
    "zh": "複利息"
+  },
+  "pc-mental": {
+   "g": "skill",
+   "en": "mental percentages",
+   "zh": "心算百分比"
+  },
+  "pc-multiplier": {
+   "g": "skill",
+   "en": "multipliers",
+   "zh": "乘數"
+  },
+  "pc-express": {
+   "g": "skill",
+   "en": "one amount as a percentage of another",
+   "zh": "求百分比"
+  },
+  "pc-unit": {
+   "g": "skill",
+   "en": "units and percentages",
+   "zh": "單位同百分比"
+  },
+  "pc-part-total": {
+   "g": "skill",
+   "en": "parts of a total",
+   "zh": "整體嘅部分"
+  },
+  "pc-find-whole": {
+   "g": "skill",
+   "en": "find the whole",
+   "zh": "求原數"
+  },
+  "pc-from-percent": {
+   "g": "skill",
+   "en": "from a percentage",
+   "zh": "百分比轉換"
+  },
+  "pc-points": {
+   "g": "skill",
+   "en": "percentage points",
+   "zh": "百分點"
+  },
+  "pc-profit-loss": {
+   "g": "skill",
+   "en": "profit and loss",
+   "zh": "盈虧"
+  },
+  "pc-successive": {
+   "g": "skill",
+   "en": "successive changes",
+   "zh": "連續變化"
+  },
+  "pc-depreciation": {
+   "g": "skill",
+   "en": "depreciation",
+   "zh": "貶值"
+  },
+  "pc-ratio": {
+   "g": "skill",
+   "en": "ratio and percentage",
+   "zh": "比同百分比"
+  },
+  "pc-offers": {
+   "g": "skill",
+   "en": "comparing offers",
+   "zh": "比較優惠"
+  },
+  "pc-tax": {
+   "g": "skill",
+   "en": "tax, tips and commission",
+   "zh": "稅、貼士同佣金"
+  },
+  "pc-pie": {
+   "g": "skill",
+   "en": "pie charts",
+   "zh": "圓形圖"
   },
   "pr-bag": {
    "g": "skill",
@@ -1195,6 +1555,46 @@
    "en": "quadrilateral",
    "zh": "四邊形"
   },
+  "tf-rot-270": {
+   "g": "skill",
+   "en": "270°",
+   "zh": "270°"
+  },
+  "tf-rot-centre": {
+   "g": "skill",
+   "en": "about a point (not the origin)",
+   "zh": "繞某點旋轉"
+  },
+  "tf-enl-centre": {
+   "g": "skill",
+   "en": "centre not the origin",
+   "zh": "放大中心唔係原點"
+  },
+  "tf-sf-half": {
+   "g": "skill",
+   "en": "scale factor ½",
+   "zh": "比例 ½"
+  },
+  "tf-sf-neg": {
+   "g": "skill",
+   "en": "negative scale factor",
+   "zh": "負比例"
+  },
+  "tf-combined": {
+   "g": "skill",
+   "en": "two-step transformation",
+   "zh": "兩步變換"
+  },
+  "tf-describe": {
+   "g": "skill",
+   "en": "describe the transformation",
+   "zh": "描述變換"
+  },
+  "tf-inverse": {
+   "g": "skill",
+   "en": "undo a transformation",
+   "zh": "還原變換"
+  },
   "dd-1-die": {
    "g": "skill",
    "en": "one die",
@@ -1260,7 +1660,7 @@
      ],
      "steps": 1,
      "diff": 1,
-     "score": 1.5
+     "score": 1.4
     },
     {
      "level": 2,
@@ -1294,7 +1694,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.7
     },
     {
      "level": 4,
@@ -1313,7 +1713,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.9
     },
     {
      "level": 5,
@@ -1351,7 +1751,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.7
     },
     {
      "level": 7,
@@ -1370,7 +1770,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.1
+     "score": 2.2
     },
     {
      "level": 8,
@@ -1389,7 +1789,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.3
+     "score": 2.4
     },
     {
      "level": 9,
@@ -1445,7 +1845,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 2.7
+     "score": 2.8
     },
     {
      "level": 12,
@@ -1505,7 +1905,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.4
+     "score": 3.3
     },
     {
      "level": 15,
@@ -1525,7 +1925,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.5
+     "score": 3.6
     },
     {
      "level": 16,
@@ -1545,7 +1945,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3
+     "score": 3.1
     },
     {
      "level": 17,
@@ -1565,7 +1965,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.5
+     "score": 3.4
     },
     {
      "level": 18,
@@ -1625,7 +2025,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "level": 21,
@@ -1696,7 +2096,7 @@
       "add"
      ],
      "steps": 1,
-     "diff": 3,
+     "diff": 2,
      "score": 2.5
     },
     {
@@ -1734,7 +2134,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.6
+     "score": 3.7
     },
     {
      "level": 27,
@@ -1755,7 +2155,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "level": 28,
@@ -1776,7 +2176,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "level": 29,
@@ -1797,7 +2197,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "level": 30,
@@ -1837,7 +2237,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.6
+     "score": 4.7
     },
     {
      "level": 32,
@@ -1857,7 +2257,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "level": 33,
@@ -1869,15 +2269,14 @@
      "sometimes": [
       "big-numbers",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
       "sub"
      ],
      "steps": 3,
-     "diff": 5,
-     "score": 5.5
+     "diff": 6,
+     "score": 5.6
     },
     {
      "level": 34,
@@ -1896,7 +2295,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.9
     },
     {
      "level": 35,
@@ -1934,7 +2333,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "level": 37,
@@ -1971,8 +2370,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.4
     },
     {
      "level": 39,
@@ -1991,7 +2390,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.6
+     "score": 5.8
     },
     {
      "level": 40,
@@ -2010,7 +2409,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.9
     },
     {
      "level": 41,
@@ -2032,7 +2431,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "level": 42,
@@ -2076,7 +2475,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.2
+     "score": 6.1
     },
     {
      "level": 44,
@@ -2097,8 +2496,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.5
     },
     {
      "level": 45,
@@ -2120,7 +2519,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.5
+     "score": 6.6
     },
     {
      "level": 46,
@@ -2139,30 +2538,11 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "level": 47,
      "name": "x on both sides · bigger numbers · easy",
-     "tags": [
-      "op-sub",
-      "x-both-sides"
-     ],
-     "sometimes": [
-      "big-numbers",
-      "op-div",
-      "steps-3"
-     ],
-     "ops": [
-      "sub"
-     ],
-     "steps": 3,
-     "diff": 5,
-     "score": 5.5
-    },
-    {
-     "level": 48,
-     "name": "x on both sides · bigger numbers · medium",
      "tags": [
       "op-sub",
       "x-both-sides"
@@ -2177,8 +2557,27 @@
       "sub"
      ],
      "steps": 3,
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "level": 48,
+     "name": "x on both sides · bigger numbers · medium",
+     "tags": [
+      "op-sub",
+      "x-both-sides"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "op-div",
+      "steps-3"
+     ],
+     "ops": [
+      "sub"
+     ],
+     "steps": 3,
      "diff": 6,
-     "score": 5.5
+     "score": 5.7
     },
     {
      "level": 49,
@@ -2197,7 +2596,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 6
     },
     {
      "level": 50,
@@ -2305,9 +2704,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 3,
+     "steps": 2,
      "diff": 6,
-     "score": 6.1
+     "score": 6.2
     },
     {
      "level": 55,
@@ -2328,7 +2727,7 @@
      "ops": [
       "sub"
      ],
-     "steps": 3,
+     "steps": 2,
      "diff": 6,
      "score": 6.4
     },
@@ -2350,9 +2749,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 2,
+     "steps": 3,
      "diff": 5,
-     "score": 4.8
+     "score": 5
     },
     {
      "level": 57,
@@ -2363,6 +2762,7 @@
       "x-on-right"
      ],
      "sometimes": [
+      "big-numbers",
       "neg-const",
       "op-add",
       "op-div",
@@ -2374,7 +2774,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "level": 58,
@@ -2389,6 +2789,7 @@
       "neg-const",
       "op-add",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2396,7 +2797,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.2
+     "score": 6.1
     },
     {
      "level": 59,
@@ -2417,8 +2818,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.7
     },
     {
      "level": 60,
@@ -2480,7 +2881,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "level": 63,
@@ -2564,7 +2965,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "level": 67,
@@ -2585,7 +2986,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "level": 68,
@@ -2606,7 +3007,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "level": 69,
@@ -2648,7 +3049,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "level": 71,
@@ -2668,7 +3069,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "level": 72,
@@ -2734,7 +3135,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5
     },
     {
      "level": 75,
@@ -2756,7 +3157,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "level": 76,
@@ -2779,7 +3180,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.7
+     "score": 5.6
     },
     {
      "level": 77,
@@ -2802,7 +3203,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6
+     "score": 6.2
     },
     {
      "level": 78,
@@ -2825,7 +3226,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.3
+     "score": 6.1
     },
     {
      "level": 79,
@@ -2848,7 +3249,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 80,
@@ -2891,7 +3292,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "level": 82,
@@ -2912,7 +3313,7 @@
       "mul"
      ],
      "steps": 2,
-     "diff": 5,
+     "diff": 6,
      "score": 5.5
     },
     {
@@ -2957,7 +3358,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "level": 85,
@@ -2979,7 +3380,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6
+     "score": 5.8
     },
     {
      "level": 86,
@@ -3122,7 +3523,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8
+     "score": 8.2
     },
     {
      "level": 92,
@@ -3173,7 +3574,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.4
+     "score": 8.3
     },
     {
      "level": 94,
@@ -3199,7 +3600,7 @@
      ],
      "steps": 4,
      "diff": 9,
-     "score": 8.5
+     "score": 8.6
     },
     {
      "level": 95,
@@ -3209,6 +3610,7 @@
       "fractions",
       "op-mul",
       "op-sub",
+      "steps-3",
       "x-both-sides",
       "x-on-right"
      ],
@@ -3216,8 +3618,7 @@
       "big-numbers",
       "neg-const",
       "op-add",
-      "op-div",
-      "steps-3"
+      "op-div"
      ],
      "ops": [
       "mul",
@@ -3225,7 +3626,7 @@
      ],
      "steps": 4,
      "diff": 9,
-     "score": 8.7
+     "score": 8.8
     },
     {
      "level": 96,
@@ -3247,8 +3648,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 8,
-     "score": 7.8
+     "diff": 7,
+     "score": 7.5
     },
     {
      "level": 97,
@@ -3270,7 +3671,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.9
+     "score": 8
     },
     {
      "level": 98,
@@ -3338,8 +3739,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 9,
-     "score": 8.5
+     "diff": 8,
+     "score": 8.4
     },
     {
      "level": 101,
@@ -3357,7 +3758,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.7
+     "score": 1.8
     },
     {
      "level": 102,
@@ -3433,7 +3834,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.3
+     "score": 2.2
     },
     {
      "level": 106,
@@ -3473,7 +3874,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.4
+     "score": 2.5
     },
     {
      "level": 108,
@@ -3493,7 +3894,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.8
+     "score": 2.6
     },
     {
      "level": 109,
@@ -3513,7 +3914,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.8
+     "score": 2.9
     },
     {
      "level": 110,
@@ -3533,7 +3934,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.9
+     "score": 2.8
     },
     {
      "level": 111,
@@ -3552,7 +3953,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "level": 112,
@@ -3573,7 +3974,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.2
+     "score": 3.3
     },
     {
      "level": 113,
@@ -3761,7 +4162,7 @@
      "ops": [
       "add"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 3,
      "score": 3.2
     },
@@ -3783,9 +4184,9 @@
      "ops": [
       "add"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "level": 123,
@@ -3807,7 +4208,7 @@
       "add"
      ],
      "steps": 1,
-     "diff": 3,
+     "diff": 4,
      "score": 3.5
     },
     {
@@ -3831,7 +4232,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "level": 125,
@@ -3852,9 +4253,9 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 3.7
     },
     {
      "level": 126,
@@ -3865,6 +4266,8 @@
       "x-on-right"
      ],
      "sometimes": [
+      "neg-const",
+      "op-add",
       "op-div",
       "steps-2",
       "steps-3"
@@ -3874,7 +4277,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "level": 127,
@@ -3909,10 +4312,7 @@
      ],
      "sometimes": [
       "big-numbers",
-      "neg-const",
-      "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -3920,7 +4320,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 6.1
     },
     {
      "level": 129,
@@ -3978,7 +4378,9 @@
      ],
      "sometimes": [
       "big-numbers",
+      "neg-const",
       "only-mul",
+      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -3986,9 +4388,9 @@
      "ops": [
       "mul"
      ],
-     "steps": 1,
-     "diff": 4,
-     "score": 4.5
+     "steps": 2,
+     "diff": 5,
+     "score": 4.7
     },
     {
      "level": 132,
@@ -4014,7 +4416,7 @@
      ],
      "steps": 1,
      "diff": 5,
-     "score": 4.9
+     "score": 5
     },
     {
      "level": 133,
@@ -4040,7 +4442,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "level": 134,
@@ -4064,7 +4466,7 @@
      "ops": [
       "mul"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 5,
      "score": 5.2
     },
@@ -4088,9 +4490,9 @@
      "ops": [
       "mul"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "level": 136,
@@ -4115,7 +4517,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7
+     "score": 6.9
     },
     {
      "level": 137,
@@ -4125,6 +4527,7 @@
       "op-mul"
      ],
      "sometimes": [
+      "big-numbers",
       "frac-nonunit",
       "frac-unit",
       "op-div",
@@ -4140,7 +4543,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.1
+     "score": 7.2
     },
     {
      "level": 138,
@@ -4166,7 +4569,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.3
+     "score": 7.5
     },
     {
      "level": 139,
@@ -4178,6 +4581,7 @@
      "sometimes": [
       "big-numbers",
       "frac-nonunit",
+      "frac-unit",
       "op-div",
       "op-sub",
       "steps-2",
@@ -4190,8 +4594,8 @@
       "mul"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 7.3
+     "diff": 8,
+     "score": 7.7
     },
     {
      "level": 140,
@@ -4217,7 +4621,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.8
+     "score": 7.7
     },
     {
      "level": 141,
@@ -4235,7 +4639,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.8
+     "score": 2.9
     },
     {
      "level": 142,
@@ -4247,13 +4651,15 @@
       "steps-1",
       "x-one-side"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [
       "div"
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.1
+     "score": 3.2
     },
     {
      "level": 143,
@@ -4293,7 +4699,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.5
+     "score": 3.6
     },
     {
      "level": 145,
@@ -4313,7 +4719,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "level": 146,
@@ -4332,7 +4738,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.1
+     "score": 4
     },
     {
      "level": 147,
@@ -4395,7 +4801,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "level": 150,
@@ -4517,13 +4923,14 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.3
+     "score": 7.2
     },
     {
      "level": 156,
      "name": "Boss 2: all equation types · warm-up",
      "tags": [],
      "sometimes": [
+      "frac-unit",
       "fractions",
       "neg-const",
       "op-add",
@@ -4540,7 +4947,7 @@
      "ops": [],
      "steps": 2,
      "diff": 4,
-     "score": 4.3
+     "score": 4.1
     },
     {
      "level": 157,
@@ -4548,6 +4955,8 @@
      "tags": [],
      "sometimes": [
       "big-numbers",
+      "frac-nonunit",
+      "frac-unit",
       "fractions",
       "neg-const",
       "op-add",
@@ -4578,6 +4987,7 @@
       "op-div",
       "op-mul",
       "op-sub",
+      "steps-1",
       "steps-2",
       "steps-3",
       "x-both-sides",
@@ -4609,8 +5019,8 @@
      ],
      "ops": [],
      "steps": 2,
-     "diff": 4,
-     "score": 4.4
+     "diff": 5,
+     "score": 4.9
     },
     {
      "level": 160,
@@ -4618,7 +5028,6 @@
      "tags": [],
      "sometimes": [
       "big-numbers",
-      "frac-unit",
       "fractions",
       "neg-const",
       "op-add",
@@ -4635,7 +5044,7 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 4.9
     }
    ]
   },
@@ -4644,20 +5053,7 @@
    "levels": [
     {
      "level": 1,
-     "name": "Repeated multiplication → power",
-     "tags": [
-      "ix-repeat"
-     ],
-     "sometimes": [],
-     "types": [
-      "R1"
-     ],
-     "diff": 1,
-     "score": 1
-    },
-    {
-     "level": 2,
-     "name": "Repeated multiplication · find the index",
+     "name": "Repeated multiplication · easy",
      "tags": [],
      "sometimes": [
       "ix-find-index",
@@ -4672,8 +5068,8 @@
      "score": 1.5
     },
     {
-     "level": 3,
-     "name": "Evaluate powers",
+     "level": 2,
+     "name": "Evaluate powers · easy",
      "tags": [
       "ix-eval"
      ],
@@ -4685,8 +5081,8 @@
      "score": 1
     },
     {
-     "level": 4,
-     "name": "Find the missing base",
+     "level": 3,
+     "name": "Find the missing base · easy",
      "tags": [],
      "sometimes": [
       "ix-find-base",
@@ -4701,35 +5097,133 @@
      "score": 2.5
     },
     {
+     "level": 4,
+     "name": "Build a power · easy",
+     "tags": [],
+     "sometimes": [
+      "ix-law-div",
+      "ix-repeat"
+     ],
+     "types": [
+      "B1",
+      "B2"
+     ],
+     "diff": 2,
+     "score": 1.5
+    },
+    {
      "level": 5,
-     "name": "Zero index · the halving ladder",
+     "name": "Squares and cubes · easy",
      "tags": [
-      "ix-zero"
+      "ix-square"
      ],
      "sometimes": [],
      "types": [
-      "Z1"
+      "P1"
      ],
-     "diff": 2,
-     "score": 2
+     "diff": 1,
+     "score": 1
     },
     {
      "level": 6,
-     "name": "Zero index",
+     "name": "Powers of 10 · easy",
      "tags": [
-      "ix-zero"
+      "ix-ten"
      ],
      "sometimes": [],
      "types": [
-      "Z1",
-      "Z2"
+      "P2"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 7,
+     "name": "Square and cube roots · easy",
+     "tags": [
+      "ix-root"
+     ],
+     "sometimes": [],
+     "types": [
+      "P4"
      ],
      "diff": 2,
      "score": 2
     },
     {
-     "level": 7,
-     "name": "Zero index · mixed",
+     "level": 8,
+     "name": "Powers in calculations · easy",
+     "tags": [
+      "ix-bidmas"
+     ],
+     "sometimes": [],
+     "types": [
+      "P3"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 9,
+     "name": "Negative bases · easy",
+     "tags": [
+      "ix-negbase"
+     ],
+     "sometimes": [],
+     "types": [
+      "P7"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 10,
+     "name": "Compare powers · easy",
+     "tags": [
+      "ix-eval"
+     ],
+     "sometimes": [],
+     "types": [
+      "P5"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 11,
+     "name": "Prime factors as powers · medium",
+     "tags": [
+      "ix-prime"
+     ],
+     "sometimes": [],
+     "types": [
+      "P9"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 12,
+     "name": "Review powers and roots · easy",
+     "tags": [],
+     "sometimes": [
+      "ix-bidmas",
+      "ix-negbase",
+      "ix-root",
+      "ix-square"
+     ],
+     "types": [
+      "P1",
+      "P4",
+      "P3",
+      "P7"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 13,
+     "name": "Zero index · easy",
      "tags": [
       "ix-zero"
      ],
@@ -4737,47 +5231,48 @@
       "ix-eval"
      ],
      "types": [
+      "Z1",
       "Z2",
       "Z3"
      ],
-     "diff": 3,
-     "score": 2.5
+     "diff": 2,
+     "score": 2.3
     },
     {
-     "level": 8,
-     "name": "Negative index · keep dividing",
+     "level": 14,
+     "name": "Build zero index · easy",
      "tags": [
-      "ix-neg"
+      "ix-zero"
      ],
      "sometimes": [],
      "types": [
-      "N1"
+      "B4"
      ],
      "diff": 3,
      "score": 3
     },
     {
-     "level": 9,
-     "name": "Negative index · fractions",
+     "level": 15,
+     "name": "Zero index in expressions · easy",
+     "tags": [
+      "ix-zero"
+     ],
+     "sometimes": [],
+     "types": [
+      "Z4"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 16,
+     "name": "Negative index · easy",
      "tags": [
       "ix-neg"
      ],
      "sometimes": [],
      "types": [
       "N1",
-      "N2"
-     ],
-     "diff": 3,
-     "score": 3
-    },
-    {
-     "level": 10,
-     "name": "Negative index · decimals",
-     "tags": [
-      "ix-neg"
-     ],
-     "sometimes": [],
-     "types": [
       "N2",
       "N3"
      ],
@@ -4785,31 +5280,17 @@
      "score": 3
     },
     {
-     "level": 11,
-     "name": "Powers as negative indices",
+     "level": 17,
+     "name": "Negative index · medium",
      "tags": [
       "ix-neg"
      ],
      "sometimes": [
-      "ix-find-index"
-     ],
-     "types": [
-      "N4",
-      "N2"
-     ],
-     "diff": 4,
-     "score": 3.5
-    },
-    {
-     "level": 12,
-     "name": "Negative index · fraction base",
-     "tags": [
-      "ix-neg"
-     ],
-     "sometimes": [
+      "ix-find-index",
       "ix-neg-frac-base"
      ],
      "types": [
+      "N4",
       "N5",
       "N2"
      ],
@@ -4817,21 +5298,65 @@
      "score": 4
     },
     {
-     "level": 13,
-     "name": "Fractional index · square roots",
+     "level": 18,
+     "name": "Build negative index · easy",
      "tags": [
-      "ix-frac"
+      "ix-neg"
      ],
      "sometimes": [],
      "types": [
-      "F1"
+      "B5"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 19,
+     "name": "Negative index of a fraction · medium",
+     "tags": [
+      "ix-neg-frac-base"
+     ],
+     "sometimes": [],
+     "types": [
+      "N6"
      ],
      "diff": 4,
      "score": 4
     },
     {
-     "level": 14,
-     "name": "Fractional index · cube roots and more",
+     "level": 20,
+     "name": "Powers of ten as decimals · easy",
+     "tags": [
+      "ix-neg"
+     ],
+     "sometimes": [],
+     "types": [
+      "N9"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 21,
+     "name": "Review zero and negative indices · easy",
+     "tags": [],
+     "sometimes": [
+      "ix-neg",
+      "ix-neg-frac-base",
+      "ix-zero"
+     ],
+     "types": [
+      "Z4",
+      "N6",
+      "N9",
+      "N2"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 22,
+     "name": "Fractional index · medium",
      "tags": [
       "ix-frac"
      ],
@@ -4845,55 +5370,86 @@
      "score": 4.3
     },
     {
-     "level": 15,
-     "name": "Fractional index · p/q",
+     "level": 23,
+     "name": "Fractional index · hard",
      "tags": [
       "ix-frac"
      ],
      "sometimes": [
+      "ix-find-index",
+      "ix-frac-neg",
       "ix-frac-pq"
      ],
      "types": [
+      "F5",
       "F4",
-      "F2"
+      "F6"
+     ],
+     "diff": 7,
+     "score": 6.7
+    },
+    {
+     "level": 24,
+     "name": "Roots written as indices · medium",
+     "tags": [
+      "ix-frac"
+     ],
+     "sometimes": [],
+     "types": [
+      "F7",
+      "F12"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 25,
+     "name": "Fractional index of a fraction · medium",
+     "tags": [
+      "ix-frac-pq"
+     ],
+     "sometimes": [],
+     "types": [
+      "F9"
      ],
      "diff": 5,
      "score": 5
     },
     {
-     "level": 16,
-     "name": "Negative fractional index",
+     "level": 26,
+     "name": "Fractional index and powers · medium",
      "tags": [
-      "ix-frac",
       "ix-frac-pq"
-     ],
-     "sometimes": [
-      "ix-frac-neg"
-     ],
-     "types": [
-      "F5",
-      "F4"
-     ],
-     "diff": 7,
-     "score": 6.5
-    },
-    {
-     "level": 17,
-     "name": "Find the fractional index",
-     "tags": [
-      "ix-find-index",
-      "ix-frac"
      ],
      "sometimes": [],
      "types": [
-      "F6"
+      "F10",
+      "F11"
      ],
-     "diff": 7,
-     "score": 7
+     "diff": 5,
+     "score": 5
     },
     {
-     "level": 18,
-     "name": "Index law · multiply",
+     "level": 27,
+     "name": "Review fractional indices · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-frac",
+      "ix-frac-pq"
+     ],
+     "types": [
+      "F7",
+      "F9",
+      "F10",
+      "F11",
+      "F4"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 28,
+     "name": "Index law: multiply · easy",
      "tags": [
       "ix-law-mul"
      ],
@@ -4905,8 +5461,8 @@
      "score": 3
     },
     {
-     "level": 19,
-     "name": "Index law · divide",
+     "level": 29,
+     "name": "Index law: divide · easy",
      "tags": [
       "ix-law-div"
      ],
@@ -4921,8 +5477,8 @@
      "score": 3
     },
     {
-     "level": 20,
-     "name": "Index law · power of a power",
+     "level": 30,
+     "name": "Index law: power of a power · medium",
      "tags": [
       "ix-law-pow"
      ],
@@ -4934,25 +5490,8 @@
      "score": 4
     },
     {
-     "level": 21,
-     "name": "Index laws · all three",
-     "tags": [],
-     "sometimes": [
-      "ix-law-div",
-      "ix-law-mul",
-      "ix-law-pow"
-     ],
-     "types": [
-      "L1",
-      "L2",
-      "L3"
-     ],
-     "diff": 3,
-     "score": 3.3
-    },
-    {
-     "level": 22,
-     "name": "Index laws · negative indices",
+     "level": 31,
+     "name": "Index laws with negative indices · medium",
      "tags": [
       "ix-law-neg"
      ],
@@ -4964,8 +5503,8 @@
      "score": 5
     },
     {
-     "level": 23,
-     "name": "Index laws · with letters",
+     "level": 32,
+     "name": "Index laws with letters · medium",
      "tags": [
       "ix-letters"
      ],
@@ -4977,8 +5516,8 @@
      "score": 4
     },
     {
-     "level": 24,
-     "name": "Index laws · missing index",
+     "level": 33,
+     "name": "Index laws with a missing index · medium",
      "tags": [],
      "sometimes": [
       "ix-combine",
@@ -4992,8 +5531,282 @@
      "score": 5.5
     },
     {
-     "level": 25,
-     "name": "Index → log · 2ˣ = 8",
+     "level": 34,
+     "name": "Build multiplying powers · easy",
+     "tags": [
+      "ix-law-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "B3"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 35,
+     "name": "Build dividing powers · easy",
+     "tags": [
+      "ix-law-div"
+     ],
+     "sometimes": [
+      "ix-neg"
+     ],
+     "types": [
+      "B7",
+      "B2"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 36,
+     "name": "Build change the power · medium",
+     "tags": [
+      "ix-law-div",
+      "ix-law-mul",
+      "ix-neg"
+     ],
+     "sometimes": [],
+     "types": [
+      "B6"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 37,
+     "name": "Build power of a power · easy",
+     "tags": [
+      "ix-law-pow"
+     ],
+     "sometimes": [],
+     "types": [
+      "B8"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 38,
+     "name": "Build roots · medium",
+     "tags": [
+      "ix-frac"
+     ],
+     "sometimes": [],
+     "types": [
+      "B9"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 39,
+     "name": "Build fractional index · medium",
+     "tags": [
+      "ix-frac",
+      "ix-frac-pq"
+     ],
+     "sometimes": [],
+     "types": [
+      "B10"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 40,
+     "name": "Simplify: multiply terms · easy",
+     "tags": [
+      "ix-coef"
+     ],
+     "sometimes": [],
+     "types": [
+      "A1",
+      "A2"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 41,
+     "name": "Simplify: divide terms · easy",
+     "tags": [
+      "ix-coef"
+     ],
+     "sometimes": [],
+     "types": [
+      "A3",
+      "A4"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 42,
+     "name": "Simplify: power of a product · medium",
+     "tags": [
+      "ix-coef"
+     ],
+     "sometimes": [],
+     "types": [
+      "A5",
+      "A6"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 43,
+     "name": "Three-term index laws · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-law-div",
+      "ix-law-pow"
+     ],
+     "types": [
+      "A7",
+      "A8"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 44,
+     "name": "Negative indices with letters · medium",
+     "tags": [
+      "ix-neg"
+     ],
+     "sometimes": [],
+     "types": [
+      "A9"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 45,
+     "name": "Missing index in brackets · medium",
+     "tags": [
+      "ix-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "A12"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 46,
+     "name": "Review algebraic indices · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-coef",
+      "ix-law-pow",
+      "ix-neg"
+     ],
+     "types": [
+      "A1",
+      "A4",
+      "A6",
+      "A7",
+      "A9"
+     ],
+     "diff": 4,
+     "score": 3.6
+    },
+    {
+     "level": 47,
+     "name": "Index equations: find x · easy",
+     "tags": [],
+     "sometimes": [
+      "ix-eqn",
+      "ix-find-index",
+      "lg-convert"
+     ],
+     "types": [
+      "E10",
+      "R3"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 48,
+     "name": "Index equations: x + k · medium",
+     "tags": [
+      "ix-eqn"
+     ],
+     "sometimes": [],
+     "types": [
+      "E2",
+      "E4"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 49,
+     "name": "Index equations: 2x and 3x · medium",
+     "tags": [
+      "ix-eqn"
+     ],
+     "sometimes": [],
+     "types": [
+      "E3",
+      "E7"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 50,
+     "name": "Index equations: different bases · medium",
+     "tags": [
+      "ix-eqn"
+     ],
+     "sometimes": [],
+     "types": [
+      "E5"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 51,
+     "name": "Index equations: negative answers · medium",
+     "tags": [
+      "ix-eqn"
+     ],
+     "sometimes": [],
+     "types": [
+      "E6",
+      "E10"
+     ],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 52,
+     "name": "Review index equations · medium",
+     "tags": [
+      "ix-eqn"
+     ],
+     "sometimes": [],
+     "types": [
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7"
+     ],
+     "diff": 5,
+     "score": 5.4
+    },
+    {
+     "level": 53,
+     "name": "Index form and log form · medium",
      "tags": [
       "ix-find-index",
       "lg-convert"
@@ -5006,8 +5819,8 @@
      "score": 4
     },
     {
-     "level": 26,
-     "name": "Log values",
+     "level": 54,
+     "name": "Log values · medium",
      "tags": [
       "lg-value"
      ],
@@ -5023,8 +5836,8 @@
      "score": 5
     },
     {
-     "level": 27,
-     "name": "Special logs · log 1 and log a",
+     "level": 55,
+     "name": "Special logs · medium",
      "tags": [
       "lg-special"
      ],
@@ -5036,8 +5849,8 @@
      "score": 5
     },
     {
-     "level": 28,
-     "name": "Negative and fractional logs",
+     "level": 56,
+     "name": "Negative and fractional logs · hard",
      "tags": [
       "lg-frac",
       "lg-neg",
@@ -5051,8 +5864,8 @@
      "score": 7
     },
     {
-     "level": 29,
-     "name": "Find the base",
+     "level": 57,
+     "name": "Find the base · medium",
      "tags": [],
      "sometimes": [
       "lg-base",
@@ -5067,8 +5880,8 @@
      "score": 6
     },
     {
-     "level": 30,
-     "name": "Solve index equations with logs",
+     "level": 58,
+     "name": "Solve index equations with logs · medium",
      "tags": [
       "lg-convert"
      ],
@@ -5085,8 +5898,34 @@
      "score": 6
     },
     {
-     "level": 31,
-     "name": "Log law · add",
+     "level": 59,
+     "name": "Solve log equations · medium",
+     "tags": [
+      "lg-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG4"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 60,
+     "name": "Fractional log values · medium",
+     "tags": [
+      "lg-frac"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG6"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 61,
+     "name": "Log law: add · medium",
      "tags": [
       "lg-add"
      ],
@@ -5098,8 +5937,8 @@
      "score": 6
     },
     {
-     "level": 32,
-     "name": "Log law · subtract",
+     "level": 62,
+     "name": "Log law: subtract · hard",
      "tags": [
       "lg-sub"
      ],
@@ -5114,8 +5953,8 @@
      "score": 6.5
     },
     {
-     "level": 33,
-     "name": "Log law · powers",
+     "level": 63,
+     "name": "Log law: powers · hard",
      "tags": [
       "lg-pow"
      ],
@@ -5130,8 +5969,8 @@
      "score": 7
     },
     {
-     "level": 34,
-     "name": "Log laws · combine",
+     "level": 64,
+     "name": "Log laws combined · hard",
      "tags": [],
      "sometimes": [
       "lg-add",
@@ -5148,8 +5987,217 @@
      "score": 7.7
     },
     {
-     "level": 35,
-     "name": "Boss · indices",
+     "level": 65,
+     "name": "Log laws with numbers · medium",
+     "tags": [
+      "lg-add"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG7",
+      "LG8"
+     ],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "level": 66,
+     "name": "Log laws: subtract numbers · medium",
+     "tags": [
+      "lg-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG9"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 67,
+     "name": "Log laws with a coefficient · hard",
+     "tags": [
+      "lg-mix"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG10"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 68,
+     "name": "Log equations with laws · medium",
+     "tags": [
+      "lg-add"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG14"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 69,
+     "name": "Log equations: x − k · medium",
+     "tags": [
+      "lg-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG15"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 70,
+     "name": "Hard log equations · hard",
+     "tags": [
+      "lg-mix"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG16"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 71,
+     "name": "Change of base · hard",
+     "tags": [
+      "lg-base"
+     ],
+     "sometimes": [],
+     "types": [
+      "LG17"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 72,
+     "name": "Review logs · medium",
+     "tags": [],
+     "sometimes": [
+      "lg-add",
+      "lg-frac",
+      "lg-mix",
+      "lg-value"
+     ],
+     "types": [
+      "LG4",
+      "LG6",
+      "LG7",
+      "LG10",
+      "LG14"
+     ],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "level": 73,
+     "name": "Powers of 10 and ordinary numbers · easy",
+     "tags": [
+      "ix-std"
+     ],
+     "sometimes": [],
+     "types": [
+      "M5"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 74,
+     "name": "Into standard form · medium",
+     "tags": [
+      "ix-std"
+     ],
+     "sometimes": [],
+     "types": [
+      "M7",
+      "M8"
+     ],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "level": 75,
+     "name": "Multiplying in standard form · medium",
+     "tags": [
+      "ix-std"
+     ],
+     "sometimes": [],
+     "types": [
+      "M6"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 76,
+     "name": "Doubling and tripling · easy",
+     "tags": [
+      "ix-apply"
+     ],
+     "sometimes": [],
+     "types": [
+      "M2",
+      "M3"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 77,
+     "name": "Halving · medium",
+     "tags": [
+      "ix-apply"
+     ],
+     "sometimes": [],
+     "types": [
+      "M4"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 78,
+     "name": "Compound interest · medium",
+     "tags": [
+      "ix-apply"
+     ],
+     "sometimes": [],
+     "types": [
+      "M1"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 79,
+     "name": "Review real-life powers · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-apply",
+      "ix-std"
+     ],
+     "types": [
+      "M1",
+      "M2",
+      "M4",
+      "M5"
+     ],
+     "diff": 4,
+     "score": 3.8
+    },
+    {
+     "level": 80,
+     "name": "Mixed indices · medium",
      "tags": [],
      "sometimes": [
       "ix-combine",
@@ -5174,8 +6222,8 @@
      "score": 3.9
     },
     {
-     "level": 36,
-     "name": "Boss · logs and laws",
+     "level": 81,
+     "name": "Mixed logs and laws · hard",
      "tags": [],
      "sometimes": [
       "lg-add",
@@ -5198,6 +6246,311 @@
      ],
      "diff": 7,
      "score": 6.7
+    },
+    {
+     "level": 82,
+     "name": "Mixed algebraic indices · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-coef",
+      "ix-law-mul",
+      "ix-law-pow",
+      "ix-neg"
+     ],
+     "types": [
+      "A1",
+      "A3",
+      "A5",
+      "A7",
+      "A9",
+      "L1"
+     ],
+     "diff": 4,
+     "score": 3.5
+    },
+    {
+     "level": 83,
+     "name": "Mixed index equations · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-eqn",
+      "lg-convert",
+      "lg-frac",
+      "lg-neg"
+     ],
+     "types": [
+      "E2",
+      "E3",
+      "E5",
+      "E6",
+      "E7",
+      "C8"
+     ],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "level": 84,
+     "name": "Mixed log equations · medium",
+     "tags": [],
+     "sometimes": [
+      "lg-add",
+      "lg-mix",
+      "lg-value"
+     ],
+     "types": [
+      "LG4",
+      "LG14",
+      "LG15",
+      "LG16"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 85,
+     "name": "Challenge: indices · medium",
+     "tags": [],
+     "sometimes": [
+      "ix-bidmas",
+      "ix-eqn",
+      "ix-frac-pq",
+      "ix-missing",
+      "ix-neg-frac-base"
+     ],
+     "types": [
+      "F9",
+      "F10",
+      "A12",
+      "E5",
+      "P3",
+      "N6"
+     ],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "level": 86,
+     "name": "Final challenge · hard",
+     "tags": [],
+     "sometimes": [
+      "ix-apply",
+      "ix-eqn",
+      "ix-frac-pq",
+      "lg-base",
+      "lg-mix"
+     ],
+     "types": [
+      "LG10",
+      "LG16",
+      "LG17",
+      "E6",
+      "F10",
+      "M1"
+     ],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 87,
+     "name": "Operate: same base, spot it · easy",
+     "tags": [
+      "ix-find-base"
+     ],
+     "sometimes": [],
+     "types": [
+      "SB1"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 88,
+     "name": "Operate: same base, rewrite a power · easy",
+     "tags": [
+      "ix-find-base",
+      "ix-law-pow"
+     ],
+     "sometimes": [],
+     "types": [
+      "SB2"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 89,
+     "name": "Operate: log ⇄ power, translate · easy",
+     "tags": [
+      "lg-convert"
+     ],
+     "sometimes": [],
+     "types": [
+      "LC1"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 90,
+     "name": "Operate: log ⇄ power, find the value · medium",
+     "tags": [
+      "lg-value"
+     ],
+     "sometimes": [],
+     "types": [
+      "LC2"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 91,
+     "name": "Operate: index laws, choose the law · easy",
+     "tags": [
+      "ix-law-div",
+      "ix-law-mul",
+      "ix-law-pow"
+     ],
+     "sometimes": [],
+     "types": [
+      "IL1"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 92,
+     "name": "Operate: index laws, in a chain · medium",
+     "tags": [
+      "ix-law-div",
+      "ix-law-mul",
+      "ix-law-pow"
+     ],
+     "sometimes": [],
+     "types": [
+      "IL2"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 93,
+     "name": "Operate: different bases, then laws · medium",
+     "tags": [
+      "ix-find-base",
+      "ix-law-mul",
+      "ix-law-pow"
+     ],
+     "sometimes": [],
+     "types": [
+      "IL3"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 94,
+     "name": "Operate: roots and fractional indices · medium",
+     "tags": [
+      "ix-frac"
+     ],
+     "sometimes": [],
+     "types": [
+      "IL4"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 95,
+     "name": "Operate: + − × ÷ on both sides · easy",
+     "tags": [
+      "ix-find-index"
+     ],
+     "sometimes": [],
+     "types": [
+      "O4"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 96,
+     "name": "Operate: two-step + − × ÷ · medium",
+     "tags": [
+      "ix-find-index"
+     ],
+     "sometimes": [],
+     "types": [
+      "O5"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 97,
+     "name": "Solve with operations · easy",
+     "tags": [
+      "ix-find-index",
+      "lg-convert"
+     ],
+     "sometimes": [],
+     "types": [
+      "S1"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 98,
+     "name": "Solve with operations · medium",
+     "tags": [
+      "ix-find-index",
+      "ix-frac",
+      "lg-frac"
+     ],
+     "sometimes": [],
+     "types": [
+      "S2"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 99,
+     "name": "Solve with operations · hard",
+     "tags": [
+      "ix-find-index",
+      "lg-convert"
+     ],
+     "sometimes": [
+      "ix-law-pow",
+      "lg-value"
+     ],
+     "types": [
+      "S3",
+      "S4"
+     ],
+     "diff": 8,
+     "score": 7.5
+    },
+    {
+     "level": 100,
+     "name": "Solve with operations · hard",
+     "tags": [
+      "ix-find-base",
+      "ix-find-index"
+     ],
+     "sometimes": [
+      "lg-convert"
+     ],
+     "types": [
+      "S5",
+      "S6"
+     ],
+     "diff": 7,
+     "score": 7
     }
    ]
   },
@@ -5218,7 +6571,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.6
+     "score": 2.5
     },
     {
      "level": 2,
@@ -5235,7 +6588,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 3.1
     },
     {
      "level": 3,
@@ -5285,7 +6638,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 3.2
     },
     {
      "level": 6,
@@ -5302,7 +6655,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.6
+     "score": 3.5
     },
     {
      "level": 7,
@@ -5340,7 +6693,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "level": 9,
@@ -5356,7 +6709,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "level": 10,
@@ -5428,12 +6781,13 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "level": 14,
      "name": "Three terms · mixed signs",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-num-outside",
@@ -5442,12 +6796,11 @@
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "level": 15,
@@ -5487,7 +6840,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "level": 17,
@@ -5508,7 +6861,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 18,
@@ -5526,7 +6879,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "level": 19,
@@ -5546,17 +6899,17 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.5
+     "score": 5.6
     },
     {
      "level": 20,
      "name": "Boss: anything goes!",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-1"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-neg-inside",
       "bk-neg-outside",
@@ -5569,7 +6922,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "level": 21,
@@ -5612,7 +6965,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.4
+     "score": 3.3
     },
     {
      "level": 24,
@@ -5630,8 +6983,8 @@
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.4
+     "diff": 5,
+     "score": 4.6
     },
     {
      "level": 25,
@@ -5702,18 +7055,18 @@
      "level": 29,
      "name": "ax(y + b)",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-2",
       "bk-terms-2",
       "bk-var-outside"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5
     },
     {
      "level": 30,
@@ -5730,7 +7083,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "level": 31,
@@ -5746,7 +7099,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "level": 32,
@@ -5767,9 +7120,8 @@
     },
     {
      "level": 33,
-     "name": "Three terms · negative outside",
+     "name": "Two letters · three terms · negative outside",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-2",
       "bk-neg-outside",
       "bk-num-outside",
@@ -5777,12 +7129,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 34,
@@ -5818,7 +7171,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.9
     },
     {
      "level": 36,
@@ -5837,7 +7190,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.4
+     "score": 7.5
     },
     {
      "level": 37,
@@ -5855,7 +7208,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 6.1
     },
     {
      "level": 38,
@@ -5874,20 +7227,20 @@
      "level": 39,
      "name": "Four terms: a(bx ± cy ± dz ± e)",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-3",
       "bk-num-outside",
       "bk-terms-4"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.4
+     "score": 7.2
     },
     {
      "level": 40,
@@ -5898,7 +7251,6 @@
       "bk-terms-4"
      ],
      "sometimes": [
-      "big-numbers",
       "bk-gives-square",
       "bk-multi-outside",
       "bk-neg-inside",
@@ -5908,8 +7260,1245 @@
       "bk-var-outside"
      ],
      "ops": [],
+     "diff": 8,
+     "score": 8.2
+    },
+    {
+     "level": 41,
+     "name": "x²(x + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.7
+    },
+    {
+     "level": 42,
+     "name": "x²(x − b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "level": 43,
+     "name": "x³(x + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 44,
+     "name": "x²(bx + c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.1
+    },
+    {
+     "level": 45,
+     "name": "x²(x² + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 46,
+     "name": "x²(x² − bx)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.9
+    },
+    {
+     "level": 47,
+     "name": "x³(x² ± b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.6
+    },
+    {
+     "level": 48,
+     "name": "ax²(x + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "level": 49,
+     "name": "ax²(bx − c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 50,
+     "name": "−x²(x + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.7
+    },
+    {
+     "level": 51,
+     "name": "−ax²(x − b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.2
+    },
+    {
+     "level": 52,
+     "name": "x²(x² + bx + c)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.3
+    },
+    {
+     "level": 53,
+     "name": "x²(ax² − bx + c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 7.8
+    },
+    {
+     "level": 54,
+     "name": "ax²(bx + c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "level": 55,
+     "name": "x³(x² − x + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "level": 56,
+     "name": "x(x² + bx + c)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.5
+    },
+    {
+     "level": 57,
+     "name": "x(x³ − bx² + c)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-neg-inside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 58,
+     "name": "−x(x² + bx − c)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.8
+    },
+    {
+     "level": 59,
+     "name": "ax³(bx − c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.2
+    },
+    {
+     "level": 60,
+     "name": "ax²(bx² + cx + d)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.8
+    },
+    {
+     "level": 61,
+     "name": "x²(x³ + x² + x)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 62,
+     "name": "Four terms: x(x³ + bx² + cx + d)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-sq-inside",
+      "bk-terms-4",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.6
+    },
+    {
+     "level": 63,
+     "name": "Four terms: ax(bx³ ± cx² ± dx ± e)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-sq-inside",
+      "bk-terms-4",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.8
+    },
+    {
+     "level": 64,
+     "name": "Four terms · negative outside",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-outside",
+      "bk-sq-inside",
+      "bk-terms-4",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 10,
+     "score": 9.9
+    },
+    {
+     "level": 65,
+     "name": "Five terms: a(bx⁴ ± cx³ ± dx² ± ex ± f)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-num-outside",
+      "bk-sq-inside",
+      "bk-terms-4"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
      "diff": 9,
-     "score": 8.7
+     "score": 8.9
+    },
+    {
+     "level": 66,
+     "name": "x⁴(x ± b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "level": 67,
+     "name": "ax⁴(x² ± b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.7
+    },
+    {
+     "level": 68,
+     "name": "−x³(x² ± bx)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 69,
+     "name": "Cubes: x³(x³ ± b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.6
+    },
+    {
+     "level": 70,
+     "name": "Large numbers: a(bx − c)",
+     "tags": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-letters-1",
+      "bk-num-outside",
+      "bk-terms-2"
+     ],
+     "sometimes": [
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.1
+    },
+    {
+     "level": 71,
+     "name": "Large numbers · negative outside",
+     "tags": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-letters-1",
+      "bk-neg-outside",
+      "bk-num-outside",
+      "bk-terms-2"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.5
+    },
+    {
+     "level": 72,
+     "name": "Large numbers: ax²(bx − c)",
+     "tags": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "level": 73,
+     "name": "Large numbers · three terms",
+     "tags": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-num-outside",
+      "bk-sq-inside",
+      "bk-terms-3"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 74,
+     "name": "Boss: powers of x",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-terms-3",
+      "bk-terms-4"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "level": 75,
+     "name": "x²(y + b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "level": 76,
+     "name": "x²(x + y)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.1
+    },
+    {
+     "level": 77,
+     "name": "xy(x² + y)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "level": 78,
+     "name": "xy(ax + by)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "level": 79,
+     "name": "x²y(x + y)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.1
+    },
+    {
+     "level": 80,
+     "name": "xy²(x − y)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "level": 81,
+     "name": "x²y(ax + by + c)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 82,
+     "name": "y²(x² + xy + y²)",
+     "tags": [
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 8,
+     "score": 7.6
+    },
+    {
+     "level": 83,
+     "name": "x(x² + xy + y²)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "level": 84,
+     "name": "−xy(x² ± xy ± y²)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-neg-outside",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 8.8
+    },
+    {
+     "level": 85,
+     "name": "ax²(y + bx − c)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.2
+    },
+    {
+     "level": 86,
+     "name": "x²y²(x + y)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.1
+    },
+    {
+     "level": 87,
+     "name": "ax²(by ± cx ± d)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.9
+    },
+    {
+     "level": 88,
+     "name": "ax²y(bx + cy)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "level": 89,
+     "name": "−ax²y(bx ± cy ± d)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-neg-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-neg-inside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 8.6
+    },
+    {
+     "level": 90,
+     "name": "Large numbers: ax(by − c)",
+     "tags": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-letters-2",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.4
+    },
+    {
+     "level": 91,
+     "name": "Boss: two letters with powers",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-high-power",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-sq-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.8
+    },
+    {
+     "level": 92,
+     "name": "xy(x + y + z)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 93,
+     "name": "xyz(x + y + z)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 94,
+     "name": "x²(x + y + z)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 95,
+     "name": "ax(by ± cz ± d)",
+     "tags": [
+      "bk-letters-3",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside",
+      "bk-neg-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.9
+    },
+    {
+     "level": 96,
+     "name": "xz(xy − z)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "level": 97,
+     "name": "−xyz(ax ± by ± cz)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-neg-outside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 9.1
+    },
+    {
+     "level": 98,
+     "name": "Four terms with powers",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-sq-inside",
+      "bk-terms-4",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg"
+     ],
+     "ops": [],
+     "diff": 10,
+     "score": 9.8
+    },
+    {
+     "level": 99,
+     "name": "Boss: three letters with powers",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-terms-4"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "level": 100,
+     "name": "x²(−bx − c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.3
+    },
+    {
+     "level": 101,
+     "name": "a(−bx − c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-letters-1",
+      "bk-neg-inside",
+      "bk-num-outside",
+      "bk-terms-2"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.1
+    },
+    {
+     "level": 102,
+     "name": "−a(−bx − c)",
+     "tags": [
+      "bk-coef-inside",
+      "bk-letters-1",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-num-outside",
+      "bk-terms-2"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.9
+    },
+    {
+     "level": 103,
+     "name": "−x²(−x − b)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 104,
+     "name": "−ax(−bx² − cx − d)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-1",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-neg-times-neg",
+      "bk-sq-inside",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "bk-coef-inside"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 105,
+     "name": "xyz(xy − yz)",
+     "tags": [
+      "bk-gives-square",
+      "bk-letters-3",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-terms-2",
+      "bk-var-outside"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "level": 106,
+     "name": "Mega boss: anything so far",
+     "tags": [],
+     "sometimes": [
+      "bk-coef-inside",
+      "bk-gives-square",
+      "bk-high-power",
+      "bk-letters-1",
+      "bk-letters-2",
+      "bk-multi-outside",
+      "bk-neg-inside",
+      "bk-neg-outside",
+      "bk-num-outside",
+      "bk-sq-inside",
+      "bk-terms-2",
+      "bk-terms-3",
+      "bk-var-outside"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
     }
    ]
   },
@@ -5971,7 +8560,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.6
+     "score": 2.5
     },
     {
      "level": 5,
@@ -6011,8 +8600,8 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "level": 8,
@@ -6052,13 +8641,14 @@
      ],
      "sometimes": [
       "fc-cubed",
+      "fc-letter-only",
       "fc-neg-terms",
       "fc-number-and-letter",
       "fc-two-letters"
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 4.8
     },
     {
      "level": 11,
@@ -6074,7 +8664,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.4
     },
     {
      "level": 12,
@@ -6090,7 +8680,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "level": 13,
@@ -6173,7 +8763,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.6
     },
     {
      "level": 18,
@@ -6190,7 +8780,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.6
+     "score": 7.5
     },
     {
      "level": 19,
@@ -6207,7 +8797,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.5
     },
     {
      "level": 20,
@@ -6224,7 +8814,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "level": 21,
@@ -6241,8 +8831,8 @@
       "fc-two-letters"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.3
     },
     {
      "level": 22,
@@ -6291,7 +8881,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4
     },
     {
      "level": 25,
@@ -6307,7 +8897,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "level": 26,
@@ -6340,26 +8930,27 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "level": 28,
      "name": "Boss 2: anything goes!",
      "tags": [
-      "fc-neg-terms",
       "fc-two-letters"
      ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
+      "fc-neg-terms",
       "fc-number-and-letter",
+      "fc-squared-letter",
       "fc-terms-3",
       "fc-terms-4",
       "fc-terms-5"
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.5
+     "score": 7.6
     }
    ]
   },
@@ -6370,47 +8961,52 @@
      "level": 1,
      "name": "x² + 5x + 6 · all positive",
      "tags": [
-      "qd-all-positive",
       "qd-monic"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "qd-all-positive",
+      "qd-perfect-square"
+     ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 1.9
     },
     {
      "level": 2,
      "name": "All positive · up to 6",
      "tags": [
-      "qd-all-positive",
       "qd-monic"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "qd-all-positive",
+      "qd-perfect-square"
+     ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 1.9
     },
     {
      "level": 3,
      "name": "All positive · up to 9",
      "tags": [
-      "qd-all-positive",
       "qd-monic"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "qd-all-positive"
+     ],
      "ops": [],
      "diff": 2,
-     "score": 2.1
+     "score": 2.2
     },
     {
      "level": 4,
      "name": "All positive · up to 12",
      "tags": [
-      "qd-all-positive",
       "qd-monic"
      ],
      "sometimes": [
-      "big-numbers"
+      "big-numbers",
+      "qd-all-positive"
      ],
      "ops": [],
      "diff": 2,
@@ -6420,10 +9016,11 @@
      "level": 5,
      "name": "Minus in the middle: x² − 5x + 6",
      "tags": [
-      "qd-monic",
+      "qd-monic"
+     ],
+     "sometimes": [
       "qd-neg-middle"
      ],
-     "sometimes": [],
      "ops": [],
      "diff": 3,
      "score": 3
@@ -6432,41 +9029,42 @@
      "level": 6,
      "name": "Minus in the middle · up to 8",
      "tags": [
-      "qd-monic",
+      "qd-monic"
+     ],
+     "sometimes": [
       "qd-neg-middle"
      ],
-     "sometimes": [],
      "ops": [],
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "level": 7,
      "name": "Minus in the middle · up to 10",
      "tags": [
-      "qd-monic",
-      "qd-neg-middle"
+      "qd-monic"
      ],
      "sometimes": [
-      "big-numbers"
+      "big-numbers",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.3
     },
     {
      "level": 8,
      "name": "Minus in the middle · up to 12",
      "tags": [
-      "qd-monic",
-      "qd-neg-middle"
+      "qd-monic"
      ],
      "sometimes": [
-      "big-numbers"
+      "big-numbers",
+      "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 3.6
+     "diff": 3,
+     "score": 3.4
     },
     {
      "level": 9,
@@ -6527,10 +9125,12 @@
       "qd-dos",
       "qd-monic"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [],
      "diff": 3,
-     "score": 2.6
+     "score": 2.7
     },
     {
      "level": 14,
@@ -6559,8 +9159,8 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 3.6
+     "diff": 3,
+     "score": 3.4
     },
     {
      "level": 16,
@@ -6576,28 +9176,30 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.6
+     "score": 3.7
     },
     {
      "level": 17,
      "name": "Number in front: 2x² + 7x + 6",
      "tags": [
-      "qd-all-positive",
       "qd-lead-coef"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "qd-all-positive"
+     ],
      "ops": [],
-     "diff": 5,
+     "diff": 4,
      "score": 4.5
     },
     {
      "level": 18,
      "name": "Number in front · up to 3x²",
      "tags": [
-      "qd-all-positive",
       "qd-lead-coef"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "qd-all-positive"
+     ],
      "ops": [],
      "diff": 5,
      "score": 5.2
@@ -6606,13 +9208,14 @@
      "level": 19,
      "name": "Number in front · minus in the middle",
      "tags": [
-      "qd-lead-coef",
+      "qd-lead-coef"
+     ],
+     "sometimes": [
       "qd-neg-middle"
      ],
-     "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 6.1
+     "score": 6.2
     },
     {
      "level": 20,
@@ -6624,7 +9227,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "level": 21,
@@ -6639,7 +9242,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.5
     },
     {
      "level": 22,
@@ -6665,12 +9268,375 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.5
     },
     {
      "level": 24,
      "name": "Boss 2: the hardest",
+     "tags": [
+      "qd-lead-coef"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 25,
+     "name": "Common factor · x² + 5x",
+     "tags": [
+      "qd-common-factor"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 26,
+     "name": "Common factor · x² − 7x",
+     "tags": [
+      "qd-common-factor"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 2.5
+    },
+    {
+     "level": 27,
+     "name": "Common factor · 3x² + 6x",
+     "tags": [
+      "qd-common-factor"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 28,
+     "name": "Common factor · 6x² − 9x",
+     "tags": [
+      "qd-common-factor"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4.3
+    },
+    {
+     "level": 29,
+     "name": "Common factor · any signs and sizes",
+     "tags": [
+      "qd-common-factor"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 3.7
+    },
+    {
+     "level": 30,
+     "name": "Perfect squares · (x + p)²",
+     "tags": [
+      "qd-monic",
+      "qd-perfect-square"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 31,
+     "name": "Perfect squares · (x − p)²",
+     "tags": [
+      "qd-monic",
+      "qd-perfect-square"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 2.8
+    },
+    {
+     "level": 32,
+     "name": "Perfect squares · (mx ± p)²",
+     "tags": [
+      "qd-lead-coef",
+      "qd-perfect-square"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5.4
+    },
+    {
+     "level": 33,
+     "name": "Difference of two squares · 9x² − 16",
+     "tags": [
+      "qd-dos",
+      "qd-lead-coef"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "level": 34,
+     "name": "Difference of two squares · bigger numbers",
+     "tags": [
+      "qd-dos",
+      "qd-lead-coef"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 35,
+     "name": "Difference of two squares · all kinds",
+     "tags": [
+      "qd-dos"
+     ],
+     "sometimes": [
+      "qd-lead-coef",
+      "qd-monic"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.2
+    },
+    {
+     "level": 36,
+     "name": "Take out a factor first · 2x² + 10x + 12",
+     "tags": [
+      "qd-factor-first",
+      "qd-monic"
+     ],
+     "sometimes": [
+      "qd-all-positive",
+      "qd-perfect-square"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.4
+    },
+    {
+     "level": 37,
+     "name": "Take out a factor first · minus in the middle",
+     "tags": [
+      "qd-factor-first",
+      "qd-monic"
+     ],
+     "sometimes": [
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "level": 38,
+     "name": "Take out a factor first · minus at the end",
+     "tags": [
+      "qd-factor-first",
+      "qd-monic",
+      "qd-neg-last"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 39,
+     "name": "Take out a factor first · any signs",
+     "tags": [
+      "qd-factor-first",
+      "qd-monic"
+     ],
+     "sometimes": [
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "level": 40,
+     "name": "Take out a factor first · difference of two squares",
+     "tags": [
+      "qd-dos",
+      "qd-factor-first",
+      "qd-monic"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 41,
+     "name": "Take out a factor first · number in front",
+     "tags": [
+      "qd-factor-first",
+      "qd-lead-coef"
+     ],
+     "sometimes": [
+      "qd-all-positive",
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "level": 42,
+     "name": "Solve · x² + 5x + 6 = 0",
+     "tags": [
+      "qd-monic",
+      "qd-solve"
+     ],
+     "sometimes": [
+      "qd-all-positive"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 3.2
+    },
+    {
+     "level": 43,
+     "name": "Solve · minus in the middle",
+     "tags": [
+      "qd-monic",
+      "qd-solve"
+     ],
+     "sometimes": [
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.2
+    },
+    {
+     "level": 44,
+     "name": "Solve · minus at the end",
+     "tags": [
+      "qd-monic",
+      "qd-neg-last",
+      "qd-solve"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.7
+    },
+    {
+     "level": 45,
+     "name": "Solve · difference of two squares",
+     "tags": [
+      "qd-dos",
+      "qd-monic",
+      "qd-solve"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.2
+    },
+    {
+     "level": 46,
+     "name": "Solve · common factor x² + 5x = 0",
+     "tags": [
+      "qd-common-factor",
+      "qd-solve"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 4,
+     "score": 4.1
+    },
+    {
+     "level": 47,
+     "name": "Solve · perfect squares",
+     "tags": [
+      "qd-monic",
+      "qd-perfect-square",
+      "qd-solve"
+     ],
+     "sometimes": [
+      "big-numbers"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.7
+    },
+    {
+     "level": 48,
+     "name": "Solve · any monic quadratic",
+     "tags": [
+      "qd-monic",
+      "qd-solve"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "qd-neg-last"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.7
+    },
+    {
+     "level": 49,
+     "name": "Solve · take out a factor first",
+     "tags": [
+      "qd-factor-first",
+      "qd-monic",
+      "qd-solve"
+     ],
+     "sometimes": [
+      "qd-all-positive",
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.7
+    },
+    {
+     "level": 50,
+     "name": "Larger numbers · up to 20",
+     "tags": [
+      "qd-monic"
+     ],
+     "sometimes": [
+      "big-numbers",
+      "qd-all-positive",
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.8
+    },
+    {
+     "level": 51,
+     "name": "Number in front · larger numbers",
      "tags": [
       "qd-lead-coef"
      ],
@@ -6683,6 +9649,35 @@
      "ops": [],
      "diff": 7,
      "score": 6.8
+    },
+    {
+     "level": 52,
+     "name": "Boss: factorise anything",
+     "tags": [],
+     "sometimes": [
+      "qd-lead-coef",
+      "qd-monic",
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.3
+    },
+    {
+     "level": 53,
+     "name": "Boss: solve anything",
+     "tags": [
+      "qd-solve"
+     ],
+     "sometimes": [
+      "qd-monic",
+      "qd-neg-last",
+      "qd-neg-middle"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.3
     }
    ]
   },
@@ -6741,7 +9736,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.6
+     "score": 2.5
     },
     {
      "level": 5,
@@ -6756,7 +9751,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.9
+     "score": 2.8
     },
     {
      "level": 6,
@@ -6770,7 +9765,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "level": 7,
@@ -6784,8 +9779,8 @@
       "ln-steep"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "level": 8,
@@ -6815,7 +9810,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "level": 10,
@@ -6860,6 +9855,558 @@
      "ops": [],
      "diff": 7,
      "score": 7.1
+    },
+    {
+     "level": 13,
+     "name": "Read the graph · y = x and y = −x",
+     "tags": [
+      "ln-both",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-gradient"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.4
+    },
+    {
+     "level": 14,
+     "name": "Read the graph · y = mx through the origin",
+     "tags": [
+      "ln-both",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "level": 15,
+     "name": "Read the graph · y = x + c",
+     "tags": [
+      "ln-both",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.3
+    },
+    {
+     "level": 16,
+     "name": "Read the graph · y = −x + c",
+     "tags": [
+      "ln-both",
+      "ln-neg-gradient",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 17,
+     "name": "Read the graph · positive gradients",
+     "tags": [
+      "ln-both",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 18,
+     "name": "Read the graph · negative gradients",
+     "tags": [
+      "ln-both",
+      "ln-neg-gradient",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "level": 19,
+     "name": "Read the graph · fractional gradients",
+     "tags": [
+      "ln-both",
+      "ln-frac-gradient",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 20,
+     "name": "Read the graph · no hints",
+     "tags": [
+      "ln-both",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "level": 21,
+     "name": "Read the graph · horizontal lines",
+     "tags": [
+      "ln-both",
+      "ln-flat",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.3
+    },
+    {
+     "level": 22,
+     "name": "Boss · read any line",
+     "tags": [
+      "ln-both",
+      "ln-read-graph"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 8.6
+    },
+    {
+     "level": 23,
+     "name": "Parallel lines · same gradient",
+     "tags": [
+      "ln-intercept-only",
+      "ln-parallel"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.7
+    },
+    {
+     "level": 24,
+     "name": "Parallel · through the origin",
+     "tags": [
+      "ln-intercept-only",
+      "ln-parallel"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 3.7
+    },
+    {
+     "level": 25,
+     "name": "Parallel · fractional gradients",
+     "tags": [
+      "ln-frac-gradient",
+      "ln-intercept-only",
+      "ln-parallel"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.1
+    },
+    {
+     "level": 26,
+     "name": "Parallel · steep lines",
+     "tags": [
+      "ln-intercept-only",
+      "ln-parallel",
+      "ln-steep"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.3
+    },
+    {
+     "level": 27,
+     "name": "Boss · parallel lines",
+     "tags": [
+      "ln-intercept-only",
+      "ln-parallel"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.3
+    },
+    {
+     "level": 28,
+     "name": "Perpendicular · gradient 1 and −1",
+     "tags": [
+      "ln-both",
+      "ln-perpendicular"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.2
+    },
+    {
+     "level": 29,
+     "name": "Perpendicular · gradient 2 and ½",
+     "tags": [
+      "ln-both",
+      "ln-perpendicular"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.7
+    },
+    {
+     "level": 30,
+     "name": "Perpendicular · all the pairs",
+     "tags": [
+      "ln-both",
+      "ln-perpendicular"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 7.6
+    },
+    {
+     "level": 31,
+     "name": "Boss · perpendicular lines",
+     "tags": [
+      "ln-both",
+      "ln-perpendicular"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 9.5
+    },
+    {
+     "level": 32,
+     "name": "Rearrange · y = c + mx",
+     "tags": [
+      "ln-both",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 33,
+     "name": "Rearrange · y − c = mx",
+     "tags": [
+      "ln-both",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.9
+    },
+    {
+     "level": 34,
+     "name": "Rearrange · y − mx = c",
+     "tags": [
+      "ln-both",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 35,
+     "name": "Rearrange · x + y = k",
+     "tags": [
+      "ln-both",
+      "ln-neg-gradient",
+      "ln-rearrange",
+      "ln-standard-form"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 36,
+     "name": "Rearrange · ax + y = k",
+     "tags": [
+      "ln-both",
+      "ln-neg-gradient",
+      "ln-rearrange",
+      "ln-standard-form"
+     ],
+     "sometimes": [
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.3
+    },
+    {
+     "level": 37,
+     "name": "Rearrange · mixed simple forms",
+     "tags": [
+      "ln-both",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7.2
+    },
+    {
+     "level": 38,
+     "name": "Rearrange · 2y = …",
+     "tags": [
+      "ln-both",
+      "ln-fraction-rearrange",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 8.6
+    },
+    {
+     "level": 39,
+     "name": "Rearrange · 3y = …",
+     "tags": [
+      "ln-both",
+      "ln-fraction-rearrange",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 8,
+     "score": 8.1
+    },
+    {
+     "level": 40,
+     "name": "Rearrange · ax + 2y = k",
+     "tags": [
+      "ln-both",
+      "ln-neg-gradient",
+      "ln-rearrange",
+      "ln-standard-form"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 9.2
+    },
+    {
+     "level": 41,
+     "name": "Rearrange · y = x/2 + c",
+     "tags": [
+      "ln-both",
+      "ln-frac-gradient",
+      "ln-fraction-rearrange",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 9.3
+    },
+    {
+     "level": 42,
+     "name": "Boss · rearrange anything",
+     "tags": [
+      "ln-both",
+      "ln-rearrange"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-fraction-rearrange",
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 9,
+     "score": 9.5
+    },
+    {
+     "level": 43,
+     "name": "Two stars · steep lines",
+     "tags": [
+      "ln-both",
+      "ln-steep"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.8
+    },
+    {
+     "level": 44,
+     "name": "Fractional gradient · through the origin",
+     "tags": [
+      "ln-frac-gradient",
+      "ln-gradient-only"
+     ],
+     "sometimes": [
+      "ln-neg-gradient"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 45,
+     "name": "Fixed gradient · big intercepts",
+     "tags": [
+      "ln-intercept-only"
+     ],
+     "sometimes": [
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-steep"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 2.9
+    },
+    {
+     "level": 46,
+     "name": "Three stars · all gradients",
+     "tags": [
+      "ln-both"
+     ],
+     "sometimes": [
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.7
+    },
+    {
+     "level": 47,
+     "name": "Final boss · any kind of line puzzle",
+     "tags": [],
+     "sometimes": [
+      "ln-both",
+      "ln-frac-gradient",
+      "ln-neg-gradient",
+      "ln-neg-intercept",
+      "ln-read-graph",
+      "ln-rearrange"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.7
     }
    ]
   },
@@ -8345,6 +11892,376 @@
      ],
      "diff": 5,
      "score": 4.8
+    },
+    {
+     "level": 13,
+     "name": "Compare & order",
+     "tags": [
+      "fr-compare"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-sub"
+     ],
+     "types": [
+      "B1"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 14,
+     "name": "Equivalent fractions",
+     "tags": [
+      "fr-equivalent"
+     ],
+     "sometimes": [
+      "fr-algebra"
+     ],
+     "types": [
+      "B2"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 15,
+     "name": "Simplify & HCF",
+     "tags": [
+      "fr-simplify"
+     ],
+     "sometimes": [
+      "fr-hcf",
+      "fr-improper"
+     ],
+     "types": [
+      "B3"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 16,
+     "name": "Fraction of an amount",
+     "tags": [
+      "fr-of-amount"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-improper",
+      "fr-unit"
+     ],
+     "types": [
+      "B4"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 17,
+     "name": "Express as a fraction",
+     "tags": [
+      "fr-express",
+      "fr-simplify"
+     ],
+     "sometimes": [
+      "fr-unit"
+     ],
+     "types": [
+      "B5"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 18,
+     "name": "Fractions of fractions",
+     "tags": [
+      "fr-remaining"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-mul",
+      "fr-of-amount"
+     ],
+     "types": [
+      "B6"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 19,
+     "name": "Mixed numbers + / −",
+     "tags": [
+      "fr-mixed"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-diff-denom",
+      "fr-same-denom",
+      "fr-sub"
+     ],
+     "types": [
+      "B7"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 20,
+     "name": "Mixed & improper",
+     "tags": [
+      "fr-mixed",
+      "fr-mixed-improper"
+     ],
+     "sometimes": [
+      "fr-decimal",
+      "fr-improper"
+     ],
+     "types": [
+      "B8"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 21,
+     "name": "Multiply fractions",
+     "tags": [
+      "fr-mul"
+     ],
+     "sometimes": [
+      "fr-mixed",
+      "fr-power"
+     ],
+     "types": [
+      "B9"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 22,
+     "name": "Divide fractions",
+     "tags": [
+      "fr-div"
+     ],
+     "sometimes": [
+      "fr-mixed"
+     ],
+     "types": [
+      "B10"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 23,
+     "name": "Brackets & BIDMAS",
+     "tags": [
+      "fr-brackets"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-div",
+      "fr-mul",
+      "fr-sub"
+     ],
+     "types": [
+      "B11"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 24,
+     "name": "Reciprocals",
+     "tags": [
+      "fr-reciprocal"
+     ],
+     "sometimes": [
+      "fr-decimal",
+      "fr-mixed"
+     ],
+     "types": [
+      "B12"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 25,
+     "name": "Fractions & decimals",
+     "tags": [
+      "fr-decimal"
+     ],
+     "sometimes": [
+      "fr-compare",
+      "fr-simplify"
+     ],
+     "types": [
+      "B13"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 26,
+     "name": "Fractions & percentages",
+     "tags": [
+      "fr-percent"
+     ],
+     "sometimes": [
+      "fr-decimal",
+      "fr-improper",
+      "fr-simplify"
+     ],
+     "types": [
+      "B14"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 27,
+     "name": "Word problems",
+     "tags": [
+      "fr-word"
+     ],
+     "sometimes": [
+      "fr-div",
+      "fr-mixed",
+      "fr-mul",
+      "fr-of-amount",
+      "fr-remaining"
+     ],
+     "types": [
+      "B15"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 28,
+     "name": "Reverse problems",
+     "tags": [
+      "fr-reverse"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-of-amount",
+      "fr-remaining"
+     ],
+     "types": [
+      "B16"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 29,
+     "name": "Ratio & fractions",
+     "tags": [
+      "fr-ratio"
+     ],
+     "sometimes": [
+      "fr-of-amount",
+      "fr-remaining"
+     ],
+     "types": [
+      "B17"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 30,
+     "name": "Unit fractions",
+     "tags": [
+      "fr-unit-frac"
+     ],
+     "sometimes": [
+      "fr-add",
+      "fr-div"
+     ],
+     "types": [
+      "B18"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 31,
+     "name": "Fractions in algebra",
+     "tags": [
+      "fr-algebra"
+     ],
+     "sometimes": [
+      "fr-equivalent"
+     ],
+     "types": [
+      "B19"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 32,
+     "name": "Grand boss",
+     "tags": [],
+     "sometimes": [
+      "fr-add",
+      "fr-algebra",
+      "fr-brackets",
+      "fr-compare",
+      "fr-decimal",
+      "fr-diff-denom",
+      "fr-div",
+      "fr-equivalent",
+      "fr-express",
+      "fr-hcf",
+      "fr-improper",
+      "fr-mixed",
+      "fr-mixed-improper",
+      "fr-mul",
+      "fr-of-amount",
+      "fr-percent",
+      "fr-power",
+      "fr-ratio",
+      "fr-reciprocal",
+      "fr-remaining",
+      "fr-reverse",
+      "fr-same-denom",
+      "fr-simplify",
+      "fr-sub",
+      "fr-unit",
+      "fr-unit-frac",
+      "fr-word"
+     ],
+     "types": [
+      "B1",
+      "B2",
+      "B3",
+      "B4",
+      "B5",
+      "B6",
+      "B7",
+      "B8",
+      "B9",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19"
+     ],
+     "diff": 5,
+     "score": 4.8
     }
    ]
   },
@@ -8553,6 +12470,336 @@
      ],
      "diff": 5,
      "score": 5
+    },
+    {
+     "level": 13,
+     "name": "Mental percentages",
+     "tags": [
+      "pc-mental",
+      "pc-of-amount"
+     ],
+     "sometimes": [],
+     "types": [
+      "P13"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 14,
+     "name": "Multipliers",
+     "tags": [
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "types": [
+      "P14"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 15,
+     "name": "Increase with a multiplier",
+     "tags": [
+      "pc-increase",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "types": [
+      "P15"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 16,
+     "name": "Decrease with a multiplier",
+     "tags": [
+      "pc-decrease",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "types": [
+      "P16"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 17,
+     "name": "Express as a percentage",
+     "tags": [
+      "pc-express"
+     ],
+     "sometimes": [
+      "pc-unit"
+     ],
+     "types": [
+      "P17"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 18,
+     "name": "Parts of a total",
+     "tags": [
+      "pc-part-total"
+     ],
+     "sometimes": [],
+     "types": [
+      "P18"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 19,
+     "name": "Find the whole",
+     "tags": [
+      "pc-find-whole",
+      "pc-reverse"
+     ],
+     "sometimes": [],
+     "types": [
+      "P19"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 20,
+     "name": "Awkward conversions",
+     "tags": [
+      "pc-convert"
+     ],
+     "sometimes": [
+      "pc-from-decimal",
+      "pc-from-fraction",
+      "pc-from-percent"
+     ],
+     "types": [
+      "P20"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 21,
+     "name": "Percentage points & marks",
+     "tags": [
+      "pc-points"
+     ],
+     "sometimes": [],
+     "types": [
+      "P21"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 22,
+     "name": "Profit & loss",
+     "tags": [
+      "pc-profit-loss"
+     ],
+     "sometimes": [
+      "pc-reverse"
+     ],
+     "types": [
+      "P22"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 23,
+     "name": "Successive changes",
+     "tags": [
+      "pc-multiplier",
+      "pc-successive"
+     ],
+     "sometimes": [],
+     "types": [
+      "P23"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 24,
+     "name": "Compound growth",
+     "tags": [
+      "pc-compound-interest"
+     ],
+     "sometimes": [],
+     "types": [
+      "P24"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 25,
+     "name": "Depreciation",
+     "tags": [
+      "pc-depreciation",
+      "pc-multiplier"
+     ],
+     "sometimes": [],
+     "types": [
+      "P25"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 26,
+     "name": "Simple interest (any unknown)",
+     "tags": [
+      "pc-simple-interest"
+     ],
+     "sometimes": [
+      "pc-find-whole"
+     ],
+     "types": [
+      "P26"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 27,
+     "name": "Reverse with multipliers",
+     "tags": [
+      "pc-multiplier",
+      "pc-reverse"
+     ],
+     "sometimes": [
+      "pc-vat"
+     ],
+     "types": [
+      "P27"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 28,
+     "name": "Ratio & percentage",
+     "tags": [
+      "pc-ratio"
+     ],
+     "sometimes": [
+      "pc-change"
+     ],
+     "types": [
+      "P28"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 29,
+     "name": "Comparing offers",
+     "tags": [
+      "pc-offers"
+     ],
+     "sometimes": [
+      "pc-decrease"
+     ],
+     "types": [
+      "P29"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 30,
+     "name": "Tax, tips & commission",
+     "tags": [
+      "pc-tax"
+     ],
+     "sometimes": [
+      "pc-vat"
+     ],
+     "types": [
+      "P30"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 31,
+     "name": "Pie charts & units",
+     "tags": [
+      "pc-pie"
+     ],
+     "sometimes": [
+      "pc-unit"
+     ],
+     "types": [
+      "P31"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 32,
+     "name": "Grand boss",
+     "tags": [],
+     "sometimes": [
+      "pc-change",
+      "pc-compound-interest",
+      "pc-convert",
+      "pc-decrease",
+      "pc-depreciation",
+      "pc-express",
+      "pc-find-whole",
+      "pc-from-decimal",
+      "pc-from-fraction",
+      "pc-from-percent",
+      "pc-increase",
+      "pc-mental",
+      "pc-multiplier",
+      "pc-of-amount",
+      "pc-offers",
+      "pc-part-total",
+      "pc-pie",
+      "pc-points",
+      "pc-profit-loss",
+      "pc-ratio",
+      "pc-reverse",
+      "pc-simple-interest",
+      "pc-successive",
+      "pc-tax",
+      "pc-unit",
+      "pc-vat"
+     ],
+     "types": [
+      "P13",
+      "P14",
+      "P15",
+      "P16",
+      "P17",
+      "P18",
+      "P19",
+      "P20",
+      "P21",
+      "P22",
+      "P23",
+      "P24",
+      "P25",
+      "P26",
+      "P27",
+      "P28",
+      "P29",
+      "P30",
+      "P31"
+     ],
+     "diff": 5,
+     "score": 5.1
     }
    ]
   },
@@ -9807,7 +14054,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.2
+     "score": 2.3
     },
     {
      "level": 3,
@@ -9905,7 +14152,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "level": 10,
@@ -9933,7 +14180,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "level": 12,
@@ -9944,11 +14191,2437 @@
      "sometimes": [
       "tf-reflect-diagonal",
       "tf-reflection",
+      "tf-rot-90",
       "tf-rotation"
      ],
      "ops": [],
      "diff": 5,
+     "score": 4.9
+    },
+    {
+     "level": 13,
+     "name": "Translations · bigger vectors",
+     "tags": [
+      "tf-shape-4",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 3,
+     "score": 2.7
+    },
+    {
+     "level": 14,
+     "name": "Reflect in x = k",
+     "tags": [
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "level": 15,
+     "name": "Reflect in y = k",
+     "tags": [
+      "tf-reflect-line",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 4.5
+    },
+    {
+     "level": 16,
+     "name": "Reflect in any horizontal or vertical line",
+     "tags": [
+      "tf-reflection",
+      "tf-shape-4"
+     ],
+     "sometimes": [
+      "tf-reflect-axis",
+      "tf-reflect-line"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.3
+    },
+    {
+     "level": 17,
+     "name": "Reflect · all mirror lines",
+     "tags": [
+      "tf-reflection",
+      "tf-shape-4"
+     ],
+     "sometimes": [
+      "tf-reflect-axis",
+      "tf-reflect-diagonal",
+      "tf-reflect-line"
+     ],
+     "ops": [],
+     "diff": 5,
      "score": 4.8
+    },
+    {
+     "level": 18,
+     "name": "Rotate 90° clockwise about a point",
+     "tags": [
+      "tf-clockwise",
+      "tf-rot-90",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 19,
+     "name": "Rotate 90° anticlockwise about a point",
+     "tags": [
+      "tf-anticlockwise",
+      "tf-rot-90",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 20,
+     "name": "Rotate 180° about a point",
+     "tags": [
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 21,
+     "name": "Rotate about any point",
+     "tags": [
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.6
+    },
+    {
+     "level": 22,
+     "name": "Rotate 270° about the origin",
+     "tags": [
+      "tf-rot-270",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 23,
+     "name": "Rotate 90°, 180° or 270° about any point",
+     "tags": [
+      "tf-rotation",
+      "tf-shape-4"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-270",
+      "tf-rot-90",
+      "tf-rot-centre"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "level": 24,
+     "name": "Enlarge · scale factor 2, any centre",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-2",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 25,
+     "name": "Enlarge · scale factor 3, any centre",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-3",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 26,
+     "name": "Enlarge · scale factor ½ (origin)",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 27,
+     "name": "Enlarge · scale factor ½, any centre",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-half",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 28,
+     "name": "Enlarge · scale factor −1",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-1",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 29,
+     "name": "Enlarge · scale factor −2",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-2",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 6,
+     "score": 5.5
+    },
+    {
+     "level": 30,
+     "name": "Enlarge · negative scale factor, any centre",
+     "tags": [
+      "tf-enl-centre",
+      "tf-enlargement",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-sf-1",
+      "tf-sf-2"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 31,
+     "name": "Enlarge · any scale factor, any centre",
+     "tags": [
+      "tf-enlargement",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre",
+      "tf-sf-1",
+      "tf-sf-2",
+      "tf-sf-3",
+      "tf-sf-neg"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "level": 32,
+     "name": "Two steps: reflect then translate",
+     "tags": [
+      "tf-combined",
+      "tf-reflection",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector",
+      "tf-reflect-axis",
+      "tf-reflect-diagonal"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.8
+    },
+    {
+     "level": 33,
+     "name": "Two steps: rotate then translate",
+     "tags": [
+      "tf-combined",
+      "tf-rotation",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-neg-vector",
+      "tf-rot-180",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.5
+    },
+    {
+     "level": 34,
+     "name": "Two steps: reflect in both axes",
+     "tags": [
+      "tf-combined",
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 35,
+     "name": "Two steps: translate then enlarge",
+     "tags": [
+      "tf-combined",
+      "tf-enlargement",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector",
+      "tf-sf-1",
+      "tf-sf-2",
+      "tf-sf-half",
+      "tf-sf-neg"
+     ],
+     "ops": [],
+     "diff": 7,
+     "score": 6.8
+    },
+    {
+     "level": 36,
+     "name": "Boss: two-step transformations",
+     "tags": [
+      "tf-combined",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-clockwise",
+      "tf-neg-vector",
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-rot-180",
+      "tf-rot-90",
+      "tf-rotation",
+      "tf-translation"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.2
+    },
+    {
+     "level": 37,
+     "name": "Describe it · translations",
+     "tags": [
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 2.2
+    },
+    {
+     "level": 38,
+     "name": "Describe it · reflections in the axes",
+     "tags": [
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [],
+     "ops": [],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 39,
+     "name": "Describe it · reflections in any line",
+     "tags": [
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-reflect-axis",
+      "tf-reflect-diagonal",
+      "tf-reflect-line"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.5
+    },
+    {
+     "level": 40,
+     "name": "Describe it · rotations about the origin",
+     "tags": [
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-270",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 4.8
+    },
+    {
+     "level": 41,
+     "name": "Describe it · rotations about any point",
+     "tags": [
+      "tf-rot-centre",
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-90"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.9
+    },
+    {
+     "level": 42,
+     "name": "Describe it · enlargements",
+     "tags": [
+      "tf-enlargement",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-sf-2",
+      "tf-sf-3"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.5
+    },
+    {
+     "level": 43,
+     "name": "Describe it · enlargements, any centre or ½",
+     "tags": [
+      "tf-enlargement",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre",
+      "tf-sf-2",
+      "tf-sf-half"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.3
+    },
+    {
+     "level": 44,
+     "name": "Describe it · negative scale factors",
+     "tags": [
+      "tf-enlargement",
+      "tf-sf-neg",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre",
+      "tf-sf-1",
+      "tf-sf-2"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "level": 45,
+     "name": "Describe it · any single transformation",
+     "tags": [
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enlargement",
+      "tf-reflection",
+      "tf-rotation"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 46,
+     "name": "Boss: describe it · two steps",
+     "tags": [
+      "tf-combined",
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-clockwise",
+      "tf-neg-vector",
+      "tf-reflect-axis",
+      "tf-reflection",
+      "tf-rot-180",
+      "tf-rotation"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.6
+    },
+    {
+     "level": 47,
+     "name": "Undo it · translations",
+     "tags": [
+      "tf-shape-3",
+      "tf-translation"
+     ],
+     "sometimes": [
+      "tf-neg-vector"
+     ],
+     "ops": [],
+     "diff": 2,
+     "score": 2.1
+    },
+    {
+     "level": 48,
+     "name": "Undo it · reflections",
+     "tags": [
+      "tf-reflection",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-reflect-axis",
+      "tf-reflect-diagonal"
+     ],
+     "ops": [],
+     "diff": 4,
+     "score": 4.2
+    },
+    {
+     "level": 49,
+     "name": "Undo it · rotations",
+     "tags": [
+      "tf-rotation",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-anticlockwise",
+      "tf-clockwise",
+      "tf-rot-180",
+      "tf-rot-90",
+      "tf-rot-centre"
+     ],
+     "ops": [],
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "level": 50,
+     "name": "Undo it · enlargements",
+     "tags": [
+      "tf-enlargement",
+      "tf-shape-3"
+     ],
+     "sometimes": [
+      "tf-enl-centre",
+      "tf-sf-1",
+      "tf-sf-2",
+      "tf-sf-half",
+      "tf-sf-neg"
+     ],
+     "ops": [],
+     "diff": 6,
+     "score": 5.7
+    }
+   ]
+  },
+  "quicksums": {
+   "name": "Quick Sums",
+   "levels": [
+    {
+     "level": 1,
+     "name": "Add: 2-digit + 1-digit, no carry · easy",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q1"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 2,
+     "name": "Add: 2-digit + 2-digit, no carry · easy",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q2"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 3,
+     "name": "Add: 2-digit + 1-digit, carry · easy",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q3"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 4,
+     "name": "Add: 2-digit + 2-digit, carry the ones · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q4"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 5,
+     "name": "Add: 2-digit + 2-digit, carry the tens · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-tens"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q5"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 6,
+     "name": "Add: 2-digit + 2-digit, carry twice · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q6"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 7,
+     "name": "Subtract: 2-digit − 1-digit, no borrow · easy",
+     "tags": [
+      "qs-2d1d",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q7"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 8,
+     "name": "Subtract: 2-digit − 2-digit, no borrow · easy",
+     "tags": [
+      "qs-2d2d",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q8"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 9,
+     "name": "Subtract: 2-digit − 1-digit, borrow · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-borrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q9"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 10,
+     "name": "Subtract: 2-digit − 2-digit, borrow · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q10"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 11,
+     "name": "Subtract: borrow from a number ending in 0 · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-sub",
+      "qs-zero-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q11"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 12,
+     "name": "Multiply: 2-digit × 1-digit, no carry · easy",
+     "tags": [
+      "qs-2d1d",
+      "qs-mul",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q12"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 13,
+     "name": "Multiply: 2-digit × 1-digit, carry the ones · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q13"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 14,
+     "name": "Multiply: 2-digit × 1-digit, carry twice · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-3d-answer",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q14"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 15,
+     "name": "Multiply: 2-digit × 2-digit, tens digit 1 · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q15"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 16,
+     "name": "Multiply: 2-digit × 2-digit · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-carry",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q16"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 17,
+     "name": "Divide: 3-digit ÷ 1-digit, 2-digit answer · medium",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q17"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 18,
+     "name": "Divide: 3-digit ÷ 1-digit, 3-digit answer · medium",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q3d"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q18"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 19,
+     "name": "Divide: 3-digit ÷ 1-digit, zero in the answer · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-zero-quotient"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q19"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 20,
+     "name": "Divide: 3-digit ÷ 2-digit, 1-digit answer · medium",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q1d"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q20"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 21,
+     "name": "Divide: 3-digit ÷ 2-digit, 2-digit answer · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q21"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 22,
+     "name": "Missing digits · Add: 2-digit + 1-digit, no carry — one digit hidden · easy",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q22"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 23,
+     "name": "Missing digits · Add: 2-digit + 1-digit, no carry — two digits hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q23"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 24,
+     "name": "Missing digits · Add: 2-digit + 1-digit, no carry — a digit hidden in each number · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q24"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 25,
+     "name": "Missing digits · Add: 2-digit + 1-digit, no carry — a whole number hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q25"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 26,
+     "name": "Missing digits · Add: 2-digit + 2-digit, no carry — one digit hidden · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q26"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 27,
+     "name": "Missing digits · Add: 2-digit + 2-digit, no carry — two digits hidden · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q27"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 28,
+     "name": "Missing digits · Add: 2-digit + 2-digit, no carry — a digit hidden in each number · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q28"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 29,
+     "name": "Missing digits · Add: 2-digit + 2-digit, no carry — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q29"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 30,
+     "name": "Missing digits · Add: 2-digit + 1-digit, carry — one digit hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-1",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q30"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 31,
+     "name": "Missing digits · Add: 2-digit + 1-digit, carry — two digits hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-2",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q31"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 32,
+     "name": "Missing digits · Add: 2-digit + 1-digit, carry — a digit hidden in each number · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-each",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q32"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 33,
+     "name": "Missing digits · Add: 2-digit + 1-digit, carry — a whole number hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-whole",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q33"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 34,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the ones — one digit hidden · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-1",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q34"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 35,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the ones — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-2",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q35"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 36,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the ones — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-each",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q36"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 37,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the ones — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-whole",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q37"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 38,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the tens — one digit hidden · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-tens",
+      "qs-hide-1",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q38"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 39,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the tens — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-tens",
+      "qs-hide-2",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q39"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 40,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the tens — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-tens",
+      "qs-hide-each",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q40"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 41,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry the tens — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-tens",
+      "qs-hide-whole",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q41"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 42,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry twice — one digit hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-1",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q42"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 43,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry twice — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-2",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q43"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 44,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry twice — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-each",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q44"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 45,
+     "name": "Missing digits · Add: 2-digit + 2-digit, carry twice — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-3d-answer",
+      "qs-add",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-whole",
+      "qs-missing"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q45"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 46,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, no borrow — one digit hidden · easy",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q46"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 47,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, no borrow — two digits hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q47"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 48,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, no borrow — a digit hidden in each number · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q48"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 49,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, no borrow — a whole number hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q49"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 50,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, no borrow — one digit hidden · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q50"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 51,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, no borrow — two digits hidden · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q51"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 52,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, no borrow — a digit hidden in each number · medium",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q52"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 53,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, no borrow — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-noborrow",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q53"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 54,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, borrow — one digit hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-borrow",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q54"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 55,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, borrow — two digits hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-borrow",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q55"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 56,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, borrow — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-borrow",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q56"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 57,
+     "name": "Missing digits · Subtract: 2-digit − 1-digit, borrow — a whole number hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-borrow",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q57"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 58,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, borrow — one digit hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q58"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 59,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, borrow — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q59"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 60,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, borrow — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q60"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 61,
+     "name": "Missing digits · Subtract: 2-digit − 2-digit, borrow — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-sub"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q61"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 62,
+     "name": "Missing digits · Subtract: borrow from a number ending in 0 — one digit hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-sub",
+      "qs-zero-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q62"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 63,
+     "name": "Missing digits · Subtract: borrow from a number ending in 0 — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-sub",
+      "qs-zero-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q63"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 64,
+     "name": "Missing digits · Subtract: borrow from a number ending in 0 — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-sub",
+      "qs-zero-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q64"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 65,
+     "name": "Missing digits · Subtract: borrow from a number ending in 0 — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-borrow",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-sub",
+      "qs-zero-ones"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q65"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 66,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, no carry — one digit hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-mul",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q66"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 67,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, no carry — two digits hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-mul",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q67"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 68,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, no carry — a digit hidden in each number · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-mul",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q68"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 69,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, no carry — a whole number hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-mul",
+      "qs-nocarry"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q69"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 70,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — one digit hidden · medium",
+     "tags": [
+      "qs-2d1d",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q70"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 71,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — two digits hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q71"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 72,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q72"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 73,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry the ones — a whole number hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q73"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 74,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry twice — one digit hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-3d-answer",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q74"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 75,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry twice — two digits hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-3d-answer",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q75"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 76,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry twice — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-3d-answer",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q76"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 77,
+     "name": "Missing digits · Multiply: 2-digit × 1-digit, carry twice — a whole number hidden · hard",
+     "tags": [
+      "qs-2d1d",
+      "qs-3d-answer",
+      "qs-carry",
+      "qs-carry-ones",
+      "qs-carry-tens",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-mul"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q77"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 78,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — one digit hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q78"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 79,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q79"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 80,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q80"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 81,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit, tens digit 1 — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q81"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 82,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit — one digit hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-carry",
+      "qs-hide-1",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q82"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 83,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit — two digits hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-carry",
+      "qs-hide-2",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q83"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 84,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit — a digit hidden in each number · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-carry",
+      "qs-hide-each",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q84"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 85,
+     "name": "Missing digits · Multiply: 2-digit × 2-digit — a whole number hidden · hard",
+     "tags": [
+      "qs-2d2d",
+      "qs-carry",
+      "qs-hide-whole",
+      "qs-missing",
+      "qs-mul",
+      "qs-partial"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q85"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "level": 86,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the answer digits to fill · medium",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-q"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q86"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 87,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the products to fill · medium",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-prod"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q87"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 88,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — only the remainders to fill · medium",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-rem"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q88"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 89,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 2-digit answer — a mix of boxes to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-mix"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q89"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 90,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — only the answer digits to fill · medium",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q3d",
+      "qs-reveal-q"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q90"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 91,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — only the products to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q3d",
+      "qs-reveal-prod"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q91"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 92,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — only the remainders to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q3d",
+      "qs-reveal-rem"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q92"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 93,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, 3-digit answer — a mix of boxes to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q3d",
+      "qs-reveal-mix"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q93"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 94,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — only the answer digits to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-reveal-q",
+      "qs-zero-quotient"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q94"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 95,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — only the products to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-reveal-prod",
+      "qs-zero-quotient"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q95"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 96,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — only the remainders to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-reveal-rem",
+      "qs-zero-quotient"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q96"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 97,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 1-digit, zero in the answer — a mix of boxes to fill · hard",
+     "tags": [
+      "qs-3d1d",
+      "qs-div",
+      "qs-long-division",
+      "qs-reveal-mix",
+      "qs-zero-quotient"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q97"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 98,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — only the answer digits to fill · medium",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q1d",
+      "qs-reveal-q"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q98"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 99,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — only the products to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q1d",
+      "qs-reveal-prod"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q99"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 100,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — only the remainders to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q1d",
+      "qs-reveal-rem"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q100"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 101,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 1-digit answer — a mix of boxes to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q1d",
+      "qs-reveal-mix"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q101"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 102,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the answer digits to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-q"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q102"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 103,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the products to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-prod"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q103"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 104,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the remainders to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-rem"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q104"
+     ],
+     "diff": 7,
+     "score": 7
+    },
+    {
+     "level": 105,
+     "name": "Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — a mix of boxes to fill · hard",
+     "tags": [
+      "qs-3d2d",
+      "qs-div",
+      "qs-long-division",
+      "qs-q2d",
+      "qs-reveal-mix"
+     ],
+     "sometimes": [],
+     "types": [
+      "Q105"
+     ],
+     "diff": 8,
+     "score": 8
     }
    ]
   }

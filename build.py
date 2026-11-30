@@ -3,7 +3,8 @@ d='src/'
 css=open(d+'style.css').read()
 import os
 ixa=sorted(f[:-4] for f in os.listdir('audio/indices') if f.endswith('.mp3')) if os.path.isdir('audio/indices') else []
-js=('const IXA=new Set(%s);\n'%__import__('json').dumps(ixa) if ixa else '')+''.join(open(d+f).read()+'\n' for f in ['config.js','news.js','core.js','tags.js','account.js','quiz.js','g24.js','grid.js','digits.js','sudoku.js','river.js','klotski.js','euler.js','nim.js','chance.js','angles.js','transform.js','balance.js','lines.js','match.js','p2048.js','fraction.js','percent.js','factors.js','expand.js','times.js','factorise.js','quad.js','indices.js','qtags.js','intro.js','intros.js'])
+qsa=sorted(f[:-4] for f in os.listdir('audio/quicksums') if f.endswith('.mp3')) if os.path.isdir('audio/quicksums') else []
+js=('const IXA=new Set(%s);\n'%__import__('json').dumps(ixa) if ixa else '')+('const QSA=new Set(%s);\n'%__import__('json').dumps(qsa) if qsa else '')+''.join(open(d+f).read()+'\n' for f in ['config.js','news.js','core.js','tags.js','account.js','quiz.js','g24.js','grid.js','digits.js','sudoku.js','river.js','klotski.js','euler.js','nim.js','chance.js','angles.js','transform.js','balance.js','lines.js','match.js','p2048.js','fraction.js','percent.js','factors.js','expand.js','times.js','quicksums.js','factorise.js','quad.js','indices.js','qtags.js','intro.js','intros.js'])
 html=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6741d9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
 <title>Maths Puzzle Arcade</title><style>{css}</style></head><body><div class="wrap">
