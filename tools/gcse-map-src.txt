@@ -118,10 +118,10 @@ n-bounds-calc ~ Calculate with bounds ~ H ~ numbers:^Calculating with bounds
 
 @ A ~ Algebra
 # A-notation ~ Algebraic notation and substitution
-a-notation ~ Algebraic notation (3x, x², a/b, ab) ~ F
-a-subst ~ Substitute numbers into expressions ~ F
+a-notation ~ Algebraic notation (3x, x², a/b, ab) ~ F ~ algebra:^(Substituting|Collecting)
+a-subst ~ Substitute numbers into expressions ~ F ~ algebra:^(Substituting|Mixed substitution)
 # A-collect ~ Simplifying expressions
-a-collect ~ Collect like terms ~ F
+a-collect ~ Collect like terms ~ F ~ algebra:^Collecting
 a-idx-laws ~ Simplify using the laws of indices ~ F ~ indices:^(Index laws with letters|Simplify: |Three-term index laws|Negative indices with letters|Missing index in brackets|Review algebraic indices|Mixed algebraic indices)
 # A-expand ~ Expanding brackets
 a-expand-single ~ Expand a single bracket ~ F ~ expand:.
@@ -141,23 +141,23 @@ a-fractions-simplify ~ Simplify algebraic fractions ~ H
 a-fractions-addsub ~ Add and subtract algebraic fractions ~ H
 a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H
 # A-formula ~ Formulae, changing the subject, identities and proof
-a-formula-subst ~ Substitute into formulae ~ F
-a-formula-derive ~ Write a formula from a situation ~ F
-a-subject-simple ~ Rearrange a formula (subject appears once) ~ F
-a-subject-hard ~ Rearrange a formula (subject appears twice or in a power) ~ H
-a-identity ~ Show two expressions are identical ~ H
-a-proof ~ Algebraic proof (odd, even, consecutive numbers) ~ H
+a-formula-subst ~ Substitute into formulae ~ F ~ algebra:^Using formulae
+a-formula-derive ~ Write a formula from a situation ~ F ~ algebra:^Writing formulae
+a-subject-simple ~ Rearrange a formula (subject appears once) ~ F ~ algebra:^Rearranging formulae: simple
+a-subject-hard ~ Rearrange a formula (subject appears twice or in a power) ~ H ~ algebra:^Rearranging formulae: harder
+a-identity ~ Show two expressions are identical ~ H ~ algebra:^Identities
+a-proof ~ Algebraic proof (odd, even, consecutive numbers) ~ H ~ algebra:^Algebraic proof
 # A-eq-lin ~ Solving linear equations
 a-eq-onestep ~ Solve one-step equations ~ F ~ balance:^x \+ a;balance:^Multiples;balance:^x/a = b$
 a-eq-twostep ~ Solve two-step equations ~ F ~ balance:^Two-step;balance:^x/a [+−] b
 a-eq-neg ~ Solve equations with negative numbers and negative answers ~ F ~ balance:^Negatives;balance:^Negative answers
 a-eq-both ~ Solve equations with the unknown on both sides ~ F ~ balance:^x on both sides
-a-eq-brackets ~ Solve equations with brackets ~ F
+a-eq-brackets ~ Solve equations with brackets ~ F ~ algebra:^Equations with brackets
 a-eq-frac ~ Solve equations with fractions ~ F ~ balance:^Fractions;balance:^Fraction answers;balance:^x/a
 a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flipped
 a-eq-algfrac ~ Solve equations with algebraic fractions ~ H
 # A-eq-form ~ Forming equations, trial and improvement, iteration
-a-eq-form ~ Form and solve equations from a situation ~ F
+a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equations
 a-eq-trial ~ Solve equations by trial and improvement ~ F
 a-iterate ~ Iteration to find approximate solutions ~ H
 # A-sim ~ Simultaneous equations
@@ -171,9 +171,9 @@ a-quad-formula ~ Solve quadratic equations using the formula ~ H
 a-quad-graph ~ Solve quadratic equations from a graph ~ F
 a-quad-form ~ Form and solve quadratic equations from a situation ~ H
 # A-ineq ~ Inequalities
-a-ineq-notation ~ Inequality notation and number lines ~ F
-a-ineq-solve ~ Solve linear inequalities ~ F
-a-ineq-int ~ List the integers that satisfy an inequality ~ F
+a-ineq-notation ~ Inequality notation and number lines ~ F ~ algebra:^Inequalities and integers
+a-ineq-solve ~ Solve linear inequalities ~ F ~ algebra:^Solving inequalities
+a-ineq-int ~ List the integers that satisfy an inequality ~ F ~ algebra:^(Inequalities: harder|Inequalities with integers 2)
 a-ineq-quad ~ Solve quadratic inequalities ~ H
 a-ineq-region ~ Show inequalities as regions on a graph ~ H
 # A-seq ~ Sequences: patterns and rules

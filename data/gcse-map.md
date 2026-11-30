@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **210 covered** by a game, **100 gaps**.
+310 knowledge points in 82 topics. **224 covered** by a game, **86 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **42 fully covered**, **23 partly covered** (a game exists but more can be added), **17 with no game yet**.
+82 game-sized topics: **45 fully covered**, **24 partly covered** (a game exists but more can be added), **13 with no game yet**.
 
 ## Topics and games
 
@@ -41,18 +41,18 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ⬜ | Algebraic notation and substitution | 0/2 | — |
-| 🟡 | Simplifying expressions | 1/2 | Power Balance |
+| ✅ | Algebraic notation and substitution | 2/2 | Algebra Arena |
+| ✅ | Simplifying expressions | 2/2 | Algebra Arena, Power Balance |
 | 🟡 | Expanding brackets | 3/5 | Break Bracket |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser |
 | ⬜ | Algebraic fractions | 0/3 | — |
-| ⬜ | Formulae, changing the subject, identities and proof | 0/6 | — |
-| 🟡 | Solving linear equations | 6/8 | Balance Scale |
-| ⬜ | Forming equations, trial and improvement, iteration | 0/3 | — |
+| ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena |
+| 🟡 | Solving linear equations | 7/8 | Balance Scale, Algebra Arena |
+| 🟡 | Forming equations, trial and improvement, iteration | 1/3 | Algebra Arena |
 | ⬜ | Simultaneous equations | 0/3 | — |
 | ⬜ | Solving quadratic equations | 0/5 | — |
-| ⬜ | Inequalities | 0/5 | — |
+| 🟡 | Inequalities | 3/5 | Algebra Arena |
 | ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint |
 | ✅ | nth term of a sequence | 3/3 | Sequence Sprint |
 | 🟡 | Coordinates and straight-line graphs | 3/5 | Line Hunter |
@@ -148,6 +148,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Ratio Rally: 25/28 skills mapped to a knowledge point
 - Number Ninja: 28/30 skills mapped to a knowledge point
 - Sequence Sprint: 24/27 skills mapped to a knowledge point
+- Algebra Arena: 17/21 skills mapped to a knowledge point
 
 ## Number
 
@@ -292,14 +293,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Algebra
 
-### Algebraic notation and substitution (0/2 covered)
+### Algebraic notation and substitution (2/2 covered)
 
-- ⬜ Algebraic notation (3x, x², a/b, ab)
-- ⬜ Substitute numbers into expressions
+- ✅ Algebraic notation (3x, x², a/b, ab) — Algebra Arena
+- ✅ Substitute numbers into expressions — Algebra Arena
 
-### Simplifying expressions (1/2 covered)
+### Simplifying expressions (2/2 covered)
 
-- ⬜ Collect like terms
+- ✅ Collect like terms — Algebra Arena
 - ✅ Simplify using the laws of indices — Power Balance
 
 ### Expanding brackets (3/5 covered)
@@ -327,29 +328,29 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Add and subtract algebraic fractions (H)
 - ⬜ Multiply and divide algebraic fractions (H)
 
-### Formulae, changing the subject, identities and proof (0/6 covered)
+### Formulae, changing the subject, identities and proof (6/6 covered)
 
-- ⬜ Substitute into formulae
-- ⬜ Write a formula from a situation
-- ⬜ Rearrange a formula (subject appears once)
-- ⬜ Rearrange a formula (subject appears twice or in a power) (H)
-- ⬜ Show two expressions are identical (H)
-- ⬜ Algebraic proof (odd, even, consecutive numbers) (H)
+- ✅ Substitute into formulae — Algebra Arena
+- ✅ Write a formula from a situation — Algebra Arena
+- ✅ Rearrange a formula (subject appears once) — Algebra Arena
+- ✅ Rearrange a formula (subject appears twice or in a power) (H) — Algebra Arena
+- ✅ Show two expressions are identical (H) — Algebra Arena
+- ✅ Algebraic proof (odd, even, consecutive numbers) (H) — Algebra Arena
 
-### Solving linear equations (6/8 covered)
+### Solving linear equations (7/8 covered)
 
 - ✅ Solve one-step equations — Balance Scale
 - ✅ Solve two-step equations — Balance Scale
 - ✅ Solve equations with negative numbers and negative answers — Balance Scale
 - ✅ Solve equations with the unknown on both sides — Balance Scale
-- ⬜ Solve equations with brackets
+- ✅ Solve equations with brackets — Algebra Arena
 - ✅ Solve equations with fractions — Balance Scale
 - ✅ Solve equations with the unknown on the right — Balance Scale
 - ⬜ Solve equations with algebraic fractions (H)
 
-### Forming equations, trial and improvement, iteration (0/3 covered)
+### Forming equations, trial and improvement, iteration (1/3 covered)
 
-- ⬜ Form and solve equations from a situation
+- ✅ Form and solve equations from a situation — Algebra Arena
 - ⬜ Solve equations by trial and improvement
 - ⬜ Iteration to find approximate solutions (H)
 
@@ -367,11 +368,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Solve quadratic equations from a graph
 - ⬜ Form and solve quadratic equations from a situation (H)
 
-### Inequalities (0/5 covered)
+### Inequalities (3/5 covered)
 
-- ⬜ Inequality notation and number lines
-- ⬜ Solve linear inequalities
-- ⬜ List the integers that satisfy an inequality
+- ✅ Inequality notation and number lines — Algebra Arena
+- ✅ Solve linear inequalities — Algebra Arena
+- ✅ List the integers that satisfy an inequality — Algebra Arena
 - ⬜ Solve quadratic inequalities (H)
 - ⬜ Show inequalities as regions on a graph (H)
 
@@ -896,3 +897,7 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Sequence Sprint: Foundation sequences boss mix
 - Sequence Sprint: Nth term boss mix
 - Sequence Sprint: Higher sequences boss mix
+- Algebra Arena: Unknown on both sides
+- Algebra Arena: Substitution and formulae boss mix
+- Algebra Arena: Formulae and proof boss mix
+- Algebra Arena: Inequalities and equations boss mix

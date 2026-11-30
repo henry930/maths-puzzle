@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, 100+ separate questions 
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills) · Sequence Sprint (GCSE sequences and nth term).
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, all 9 knowledge points) · Measure Master (area, perimeter, volume and surface area) · Data Detective (GCSE statistics) · Ratio Rally (GCSE ratio and proportion) · Number Ninja (GCSE number skills) · Sequence Sprint (GCSE sequences and nth term) · Algebra Arena (GCSE algebra skills).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -74,3 +74,7 @@ Every generated question can carry tags, so later we can match questions to what
 ## Sequence Sprint (sequences and nth term)
 - Source: `src/sequences.js` (103 entries, easy/medium/hard). Continuing and describing sequences, term-to-term rules, special and geometric sequences, nth term of linear and quadratic sequences, testing whether a number is in a sequence. Yes/no questions are answered 1 or 0.
 - `node tools/test-sequences.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `sequences` (covers all 7 sequence points).
+
+## Algebra Arena (substitution, formulae, inequalities, equations)
+- Source: `src/algebra.js` (106 entries, easy/medium/hard). Substitution (including negatives), collecting like terms, using and writing formulae, rearranging, identities and proof, inequalities with integer solutions, equations with brackets and unknown on both sides, forming equations.
+- `node tools/test-algebra.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `algebra`.
