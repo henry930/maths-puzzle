@@ -654,6 +654,25 @@ function logLaw(k,b,Lh,X,indexH,ex,dis){
 }
 
 /* ---- levels: name, question types, and difficulty / tags per question type ---- */
+
+/* ---- Log Lab extra questions: one generator per base and skill (keys LB*), added as extra levels ---- */
+const LBK=[],LBD={};
+(()=>{const BS=[2,3,4,5,6,7,8,9,10,12],reg=(key,d,tags,fn)=>{QT[key]=fn;LBK.push(key);LBD[key]=[d,tags];};
+ const dif=(b,base)=>base+(b>=10?1:b>=6?1:0),mx=b=>b===2?7:b===3||b===4?5:b===10?5:4;
+ BS.forEach(b=>reg('LBV'+b,dif(b,2),['lg-value'],()=>{const n=R(1,mx(b)),N=exp(b,n);return nq('LBV'+b,lg(b,N),`Work out ${lg(b,N)}.`,n,`${pw(b,n)} = ${N}, so ${lg(b,N)} = ${n}.`);}));
+ [2,3,4,5,6,8,9,10].forEach(b=>reg('LBN'+b,dif(b,4),['lg-neg'],()=>{const n=R(1,b>=8?2:3),N=`<span class="fr"><i>1</i><i>${exp(b,n)}</i></span>`;return nq('LBN'+b,lg(b,N),`Work out ${lg(b,N)}.`,-n,`1/${exp(b,n)} = ${pw(b,'−'+n)}, so ${lg(b,N)} = −${n}.`);}));
+ BS.forEach(b=>reg('LBX'+b,dif(b,3),['lg-convert'],()=>{const n=R(2,b>=8?3:4);const X=exp(b,n);return nq('LBX'+b,`${lg(b,'<var>x</var>')} = ${n}`,`${lg(b,'<var>x</var>')} = ${n}. Find x.`,X,`Turn it into a power: x = ${pw(b,n)} = ${X}.`);}));
+ [[2,2],[3,2],[2,3],[3,3],[4,2],[2,4]].forEach(([n,lo],i)=>reg('LBB'+i,3+(n>2?1:0),['lg-base'],()=>{const b=R(2,n===2?10:n===3?5:3),N=exp(b,n);return nq('LBB'+i,`${lg('<var>x</var>',N)} = ${n}`,`${lg('<var>x</var>',N)} = ${n}. Find the base x.`,b,`${n} times: x<sup>${n}</sup> = ${N}, so x = ${b}.`);}));
+ const split=(b,n)=>{const T=exp(b,n),d=[];for(let k=2;k<T;k++)if(T%k===0)d.push(k);const A=pick(d);return[A,T/A,T];};
+ [2,3,4,5,6,7,8,10].forEach(b=>{
+  reg('LBA'+b,dif(b,4),['lg-add'],()=>{const n=R(2,b>=7?2:3),[A,C,T]=split(b,n);return nq('LBA'+b,`${lg(b,A)} + ${lg(b,C)}`,`Work out ${lg(b,A)} + ${lg(b,C)}.`,n,`Adding logs multiplies: ${A} × ${C} = ${T}. ${lg(b,T)} = ${n}.`);});
+  reg('LBS'+b,dif(b,4),['lg-sub'],()=>{const n=R(1,2),C=pick([2,3,4,5].filter(c=>c!==b)),A=C*exp(b,n);return nq('LBS'+b,`${lg(b,A)} − ${lg(b,C)}`,`Work out ${lg(b,A)} − ${lg(b,C)}.`,n,`Subtracting logs divides: ${A} ÷ ${C} = ${exp(b,n)}. ${lg(b,exp(b,n))} = ${n}.`);});
+  reg('LBP'+b,dif(b,5),['lg-pow'],()=>{const m=R(1,2),k=R(2,4),a=exp(b,m);return nq('LBP'+b,`${k} ${lg(b,a)}`,`Work out ${k} ${lg(b,a)}.`,k*m,`${lg(b,a)} = ${m}, so ${k} × ${m} = ${k*m}.`);});
+  reg('LBE'+b,dif(b,5),['lg-convert','lg-add'],()=>{const c=pick([2,3,4,5]),x=R(2,6),d=x*c;return nq('LBE'+b,`${lg(b,'<var>x</var>')} + ${lg(b,c)} = ${lg(b,d)}`,`${lg(b,'<var>x</var>')} + ${lg(b,c)} = ${lg(b,d)}. Find x.`,x,`Adding logs multiplies: x × ${c} = ${d}, so x = ${x}.`);});
+  reg('LBQ'+b,dif(b,5),['lg-convert'],()=>{const n=R(1,b>=8?1:3),m=R(1,Math.min(9,exp(b,n)-1)),X=exp(b,n)+m;return nq('LBQ'+b,`${lg(b,`(<var>x</var> + ${m})`)} = ${n}`,`${lg(b,`(<var>x</var> + ${m})`)} = ${n}. Find x.`,exp(b,n)-m,`x + ${m} = ${pw(b,n)} = ${exp(b,n)}, so x = ${exp(b,n)-m}.`);});
+ });
+ [[4,2,1/2],[9,3,1/2],[8,2,1/3],[27,3,1/3],[16,2,1/4],[25,5,1/2],[8,4,2/3],[9,27,3/2],[16,8,3/4],[32,2,1/5]].forEach(([b,N,X],i)=>reg('LBF'+i,6,['lg-frac'],()=>nq('LBF'+i,lg(b,N),`Work out ${lg(b,N)}. Give a fraction.`,X,`${b} to the power ${H(X)} is ${N}, so ${lg(b,N)} = ${H(X)}.`)));
+})();
 const D={P1:[1,['ix-square']],P2:[1,['ix-ten']],P3:[2,['ix-bidmas']],P4:[2,['ix-root']],P5:[3,['ix-eval']],P7:[3,['ix-negbase']],P9:[4,['ix-prime']],Z4:[2,['ix-zero']],N6:[4,['ix-neg-frac-base']],N9:[3,['ix-neg']],F7:[4,['ix-frac']],F9:[5,['ix-frac-pq']],F10:[5,['ix-frac-pq']],F11:[5,['ix-frac-pq']],F12:[4,['ix-frac']],A1:[2,['ix-coef']],A2:[2,['ix-coef']],A3:[3,['ix-coef']],A4:[3,['ix-coef']],A5:[4,['ix-coef']],A6:[4,['ix-coef']],A7:[4,['ix-law-pow']],A8:[4,['ix-law-div']],A9:[5,['ix-neg']],A12:[5,['ix-missing']],E2:[4,['ix-eqn']],E3:[4,['ix-eqn']],E4:[4,['ix-eqn']],E5:[6,['ix-eqn']],E6:[7,['ix-eqn']],E7:[6,['ix-eqn']],E10:[4,['ix-eqn']],LG4:[4,['lg-value']],LG6:[6,['lg-frac']],LG7:[5,['lg-add']],LG8:[4,['lg-add']],LG9:[5,['lg-sub']],LG10:[7,['lg-mix']],LG14:[6,['lg-add']],LG15:[6,['lg-value']],LG16:[8,['lg-mix']],LG17:[7,['lg-base']],M1:[5,['ix-apply']],M2:[3,['ix-apply']],M3:[3,['ix-apply']],M4:[4,['ix-apply']],M5:[3,['ix-std']],M6:[5,['ix-std']],M7:[4,['ix-std']],M8:[5,['ix-std']],B8:[3,['ix-law-pow']],B9:[5,['ix-frac']],B10:[6,['ix-frac','ix-frac-pq']],B1:[1,['ix-repeat']],B2:[2,['ix-law-div']],B3:[2,['ix-law-mul']],B4:[3,['ix-zero']],B5:[3,['ix-neg']],B6:[4,['ix-law-mul','ix-law-div','ix-neg']],B7:[4,['ix-law-div','ix-neg']],R1:[1,['ix-repeat']],R2:[1,['ix-eval']],R3:[2,['ix-find-index','lg-convert']],R4:[3,['ix-find-base']],
  Z1:[2,['ix-zero']],Z2:[2,['ix-zero']],Z3:[3,['ix-zero','ix-eval']],
  N1:[3,['ix-neg']],N2:[3,['ix-neg']],N3:[3,['ix-neg']],N4:[4,['ix-neg','ix-find-index']],N5:[5,['ix-neg','ix-neg-frac-base']],
@@ -663,6 +682,7 @@ const D={P1:[1,['ix-square']],P2:[1,['ix-ten']],P3:[2,['ix-bidmas']],P4:[2,['ix-
  G1:[6,['lg-add']],G2:[6,['lg-sub']],G3:[7,['lg-pow']],G4:[8,['lg-mix']],G5:[7,['lg-simplify','lg-sub']],G6:[7,['lg-simplify','lg-add']],G7:[8,['lg-mix','lg-pow']],G8:[7,['lg-pow','lg-simplify']],S1:[3,['lg-convert','ix-find-index']],S2:[5,['ix-find-index','ix-frac','lg-frac']],S3:[7,['ix-find-index','lg-convert','ix-law-pow']],S4:[8,['lg-convert','lg-value','ix-find-index']],SB1:[2,['ix-find-base']],SB2:[3,['ix-find-base','ix-law-pow']],LC1:[3,['lg-convert']],LC2:[4,['lg-value']],IL1:[3,['ix-law-mul','ix-law-div','ix-law-pow']],IL2:[5,['ix-law-mul','ix-law-div','ix-law-pow']],IL3:[5,['ix-find-base','ix-law-pow','ix-law-mul']],IL4:[5,['ix-frac']],O4:[2,['ix-find-index']],O5:[4,['ix-find-index']],S5:[6,['ix-find-index','ix-find-base']],S6:[8,['lg-convert','ix-find-index','ix-find-base']]};
 const clamp=d=>Math.max(1,Math.min(10,d));
 /* one level = one question.  A level is named  “skill · easy|medium|hard”; the difficulty word is worked out from the question tags, the same way the player profile does it. */
+Object.assign(D,LBD);
 const LVS=[
  ['Repeated multiplication',['R1','R3']],
  ['Evaluate powers',['R2']],
@@ -749,7 +769,8 @@ const LVS=[
  ['Mixed index equations',['E2','E3','E5','E6','E7','C8']],
  ['Mixed log equations',['LG4','LG14','LG15','LG16']],
  ['Challenge: indices',['F9','F10','A12','E5','P3','N6']],
- ['Final challenge',['LG10','LG16','LG17','E6','F10']]];
+ ['Final challenge',['LG10','LG16','LG17','E6','F10']],
+ ...LBK.map(key=>{const t=key[2],r=key.slice(3),nm={V:'Log values',N:'Negative and fractional logs',X:'Solve log equations',B:'Find the base',A:'Log law: add',S:'Log law: subtract',P:'Log law: powers',E:'Log equations with laws',Q:'Log equations: x + k',F:'Fractional log values'}[t];return[nm+(t==='B'||t==='F'?' · set '+(+r+1):' · base '+r),[key]];})];
 
 /* ---- animated tutorials: blocks slide, group, cancel and regroup on a small stage ---- */
 const TOPY=40,GAP=31,tb=(id,t,c,x,y,o)=>Object.assign({id,k:'b',t,c,x,y},o||{}),tt=(id,h,x,y,o)=>Object.assign({id,k:'t',h,x,y},o||{}),
