@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **303 covered** by a game, **7 gaps**.
+310 knowledge points in 82 topics. **310 covered** by a game, **0 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **78 fully covered**, **4 partly covered** (a game exists but more can be added), **0 with no game yet**.
+82 game-sized topics: **82 fully covered**, **0 partly covered** (a game exists but more can be added), **0 with no game yet**.
 
 ## Topics and games
 
@@ -82,11 +82,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Geometry vocabulary, measuring angles, turns and bearings | 6/6 | Shape Sleuth, Gap Closer, Angle Hunter |
 | ✅ | Basic angle facts | 5/5 | Angle Hunter |
 | ✅ | Parallel lines and polygon angles | 2/2 | Angle Hunter |
-| 🟡 | Angle problems: algebra, ratios and reasoning | 3/4 | Angle Hunter |
+| ✅ | Angle problems: algebra, ratios and reasoning | 4/4 | Angle Hunter, Why Wizard |
 | ✅ | Properties of 2D shapes and symmetry | 4/4 | Shape Sleuth |
 | ✅ | 3D shapes, plans and nets | 3/3 | Shape Sleuth |
 | ✅ | Congruence and similarity | 4/4 | Shape Sleuth |
-| 🟡 | Constructions and loci | 2/5 | Shape Sleuth |
+| ✅ | Constructions and loci | 5/5 | Why Wizard, Shape Sleuth |
 | ✅ | Perimeter and area of 2D shapes | 3/3 | Measure Master |
 | ✅ | Circles: circumference, area, arcs and sectors | 5/5 | Measure Master |
 | ✅ | Volume and surface area of prisms and cylinders | 4/4 | Measure Master |
@@ -98,7 +98,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Pythagoras' theorem | 3/3 | Shape Sleuth |
 | ✅ | Right-angled trigonometry | 4/4 | Trig Trail |
 | ✅ | Sine rule, cosine rule and 3D trigonometry | 4/4 | Trig Trail |
-| 🟡 | Circle theorems | 6/8 | Angle Hunter, Shape Sleuth |
+| ✅ | Circle theorems | 8/8 | Angle Hunter, Shape Sleuth, Why Wizard |
 
 ### Probability
 
@@ -115,7 +115,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| 🟡 | Types of data and collecting it | 2/3 | Gap Closer, Data Detective |
+| ✅ | Types of data and collecting it | 3/3 | Gap Closer, Why Wizard, Data Detective |
 | ✅ | Sampling | 3/3 | Data Detective |
 | ✅ | Pictograms, bar charts, pie charts and misleading graphs | 4/4 | Data Detective, Gap Closer |
 | ✅ | Line graphs, time series and stem-and-leaf diagrams | 2/2 | Data Detective |
@@ -152,6 +152,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Equation Engine: 17/20 skills mapped to a knowledge point
 - Shape Sleuth: 16/19 skills mapped to a knowledge point
 - Gap Closer: 26/29 skills mapped to a knowledge point
+- Why Wizard: 10/17 skills mapped to a knowledge point
 
 ## Number
 
@@ -515,11 +516,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Angles in parallel lines — Angle Hunter
 - ✅ Interior and exterior angles of polygons — Angle Hunter
 
-### Angle problems: algebra, ratios and reasoning (3/4 covered)
+### Angle problems: algebra, ratios and reasoning (4/4 covered)
 
 - ✅ Angle problems using algebra — Angle Hunter
 - ✅ Angles in a ratio — Angle Hunter
-- ⬜ Give reasons for angle calculations
+- ✅ Give reasons for angle calculations — Why Wizard
 - ✅ Choose the right angle rule in mixed problems — Angle Hunter
 
 ### Properties of 2D shapes and symmetry (4/4 covered)
@@ -542,12 +543,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Similar shapes and similar triangles — Shape Sleuth
 - ✅ Area and volume of similar shapes (H) — Shape Sleuth
 
-### Constructions and loci (2/5 covered)
+### Constructions and loci (5/5 covered)
 
-- ⬜ Construct triangles with ruler and compasses
-- ⬜ Bisect an angle or a line
-- ⬜ Construct perpendiculars
-- ✅ Loci — Shape Sleuth
+- ✅ Construct triangles with ruler and compasses — Why Wizard
+- ✅ Bisect an angle or a line — Why Wizard
+- ✅ Construct perpendiculars — Why Wizard
+- ✅ Loci — Shape Sleuth, Why Wizard
 - ✅ Scale drawings — Shape Sleuth
 
 ### Perimeter and area of 2D shapes (3/3 covered)
@@ -618,16 +619,16 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Area of a triangle using ½ab sin C (H) — Trig Trail
 - ✅ Pythagoras and trigonometry in 3D (H) — Trig Trail
 
-### Circle theorems (6/8 covered)
+### Circle theorems (8/8 covered)
 
 - ✅ Angle at the centre is twice the angle at the circumference (H) — Angle Hunter
 - ✅ Angle in a semicircle (H) — Angle Hunter
 - ✅ Angles in the same segment (H) — Angle Hunter
 - ✅ Opposite angles of a cyclic quadrilateral (H) — Angle Hunter
 - ✅ Tangents and radii (H) — Shape Sleuth
-- ⬜ Alternate segment theorem (H)
+- ✅ Alternate segment theorem (H) — Why Wizard
 - ✅ Chords and perpendicular bisectors (H) — Shape Sleuth
-- ⬜ Prove circle theorems (H)
+- ✅ Prove circle theorems (H) — Why Wizard
 
 ## Probability
 
@@ -673,10 +674,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Statistics
 
-### Types of data and collecting it (2/3 covered)
+### Types of data and collecting it (3/3 covered)
 
 - ✅ Types of data (qualitative, quantitative, discrete, continuous) — Gap Closer
-- ⬜ Data collection methods and questionnaires
+- ✅ Data collection methods and questionnaires — Why Wizard
 - ✅ Tally charts and frequency tables — Data Detective
 
 ### Sampling (3/3 covered)
@@ -913,3 +914,10 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Gap Closer: Number gaps boss mix
 - Gap Closer: Algebra gaps boss mix
 - Gap Closer: Geometry and data gaps boss mix
+- Why Wizard: Angle facts
+- Why Wizard: Polygons and angles
+- Why Wizard: True or false: geometry facts
+- Why Wizard: Mixed constructions and circles
+- Why Wizard: Reasons boss mix
+- Why Wizard: Circle and construction boss mix
+- Why Wizard: Higher reasons boss mix

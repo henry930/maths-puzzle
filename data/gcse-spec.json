@@ -3985,7 +3985,16 @@
        "id": "g-ang-reason",
        "name": "Give reasons for angle calculations",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Name the angle reason",
+          "Parallel lines with reasons",
+          "Angles and algebra"
+         ]
+        }
+       ]
       },
       {
        "id": "g-ang-mixed",
@@ -4004,12 +4013,13 @@
        ]
       }
      ],
-     "covered": 3,
+     "covered": 4,
      "total": 4,
      "games": [
-      "angles"
+      "angles",
+      "reasons"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "G-shapes",
@@ -4199,19 +4209,40 @@
        "id": "g-constr-tri",
        "name": "Construct triangles with ruler and compasses",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Constructing triangles"
+         ]
+        }
+       ]
       },
       {
        "id": "g-constr-bisect",
        "name": "Bisect an angle or a line",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Bisectors"
+         ]
+        }
+       ]
       },
       {
        "id": "g-constr-perp",
        "name": "Construct perpendiculars",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Perpendiculars"
+         ]
+        }
+       ]
       },
       {
        "id": "g-loci",
@@ -4220,6 +4251,12 @@
        "games": [
         {
          "game": "shapes",
+         "skills": [
+          "Loci"
+         ]
+        },
+        {
+         "game": "reasons",
          "skills": [
           "Loci"
          ]
@@ -4240,12 +4277,13 @@
        ]
       }
      ],
-     "covered": 2,
+     "covered": 5,
      "total": 5,
      "games": [
+      "reasons",
       "shapes"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "G-area",
@@ -5054,7 +5092,15 @@
        "id": "g-circ-alt",
        "name": "Alternate segment theorem",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Circle theorem reasons",
+          "Circle proofs"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circ-chord",
@@ -5073,16 +5119,24 @@
        "id": "g-circ-proof",
        "name": "Prove circle theorems",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Circle proofs"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 6,
+     "covered": 8,
      "total": 8,
      "games": [
       "angles",
-      "shapes"
+      "shapes",
+      "reasons"
      ],
-     "status": "partial"
+     "status": "full"
     }
    ]
   },
@@ -5502,7 +5556,14 @@
        "id": "s-collect",
        "name": "Data collection methods and questionnaires",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "reasons",
+         "skills": [
+          "Questionnaires"
+         ]
+        }
+       ]
       },
       {
        "id": "s-tally",
@@ -5518,13 +5579,14 @@
        ]
       }
      ],
-     "covered": 2,
+     "covered": 3,
      "total": 3,
      "games": [
       "gaps",
+      "reasons",
       "stats"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "S-sample",

@@ -87,5 +87,7 @@ A.shapes={bg:'linear-gradient(160deg,#d3f9d8,#2b8a3e)',ink:'#0b4a1c',svg:S(
  '<path d="M40 120h90V45z" fill="#fff" stroke="#0b4a1c" stroke-width="5"/>'+T(85,142,'a',20,'#0b4a1c')+T(145,88,'b',20,'#0b4a1c')+T(78,76,'c',20,'#0b4a1c'))};
 A.gaps={bg:'linear-gradient(160deg,#e5dbff,#5f3dc4)',ink:'#2b1a73',svg:S(
  '<rect x="30" y="40" width="50" height="50" rx="8" fill="#fff"/><rect x="90" y="40" width="50" height="50" rx="8" fill="#fff"/><rect x="60" y="85" width="50" height="50" rx="8" fill="#ffd43b"/>'+T(55,75,'½',28,'#2b1a73')+T(115,75,'π',28,'#2b1a73')+T(85,120,'?',30,'#2b1a73'))};
+A.reasons={bg:'linear-gradient(160deg,#f3d9fa,#862e9c)',ink:'#4a0f5c',svg:S(
+ '<path d="M40 120h110L95 40z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M70 120a28 28 0 0 1 8-20" fill="none" stroke="#4a0f5c" stroke-width="4"/>'+T(100,28,'∴',30,'#4a0f5c')+T(160,70,'?',30,'#fff'))};
 return A;
 })();
