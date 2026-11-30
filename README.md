@@ -94,3 +94,6 @@ Every generated question can carry tags, so later we can match questions to what
 ## Why Wizard (reasons, constructions, circle proofs, questionnaires)
 - Source: `src/reasons.js` (102 entries, easy/medium/hard). Name the angle fact behind a calculation (the options are numbered in the question), angles with algebra, parallel lines and polygons, circle theorem reasons and proofs, facts about constructions (bisectors, perpendiculars, triangles, loci) and questionnaires. Yes/no and true/false questions use 1 and 0.
 - `node tools/test-reasons.js [samples] [--show]` stress-tests every entry. Linked to the GCSE map as game id `reasons`. It tests the reasoning and facts behind constructions; it does not provide a drawing canvas for compasses and ruler.
+
+## Figures in questions
+Geometry, graph and coordinate questions now show a drawn figure instead of only words. The shared helpers live in `src/figs.js` (`FG`): coordinate planes with lines, curves, regions, vectors and circles; angle diagrams (straight lines, parallel lines, triangles, quadrilaterals); circle-theorem diagrams; right triangles with squares on the sides; cuboids and other solids; protractor; number lines for inequalities; and pattern pictures. `node tools/show-figs.js <game>` writes a page with one sample of every question so the pictures can be checked by eye.

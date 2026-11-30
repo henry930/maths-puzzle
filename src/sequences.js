@@ -67,10 +67,10 @@ V('GE',mk([
  ()=>{const m=R(2,3),a=R(1,3);return O(ex(`${a}, ${a*m}, ${a*m*m}, …`),`A <b>geometric sequence</b> starts ${a}, ${a*m}, ${a*m*m}, … Which <b>term number</b> is ${a*m**5}?`,6,[`${a}, ${a*m}, ${a*m*m}, ${a*m**3}, ${a*m**4}, ${a*m**5}`],'6th term',['sq-geo','sq-test']);}
 ]));
 V('PT',mk([
- ()=>{const a=R(3,6),d=R(2,4),n=R(5,9);return O(big('🔥'),`Pattern 1 has <b>${a}</b> matchsticks. Each new pattern adds <b>${d}</b> more. How many matchsticks in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth','sq-word']);},
- ()=>{const d=R(3,5),n=R(5,10);return O(big('⬜'),`Pattern <b>n</b> is made of <b>${d}n + 1</b> squares. How many squares in pattern <b>${n}</b>?`,d*n+1,[`${d} × ${n} + 1`],String(d*n+1),['sq-pattern','sq-nth']);},
- ()=>{const d=R(3,6),c=R(1,4),n=R(1,4);const t=pr(k=>d*k+c,3);return O(ex(seq(t)+', …'),`Pattern 1, 2, 3 use <b>${seq(t)}</b> counters. The rule is <b>${d}n + ${c}</b>. How many counters in pattern <b>${n+10}</b>?`,d*(n+10)+c,[`${d} × ${n+10} + ${c}`],String(d*(n+10)+c),['sq-pattern','sq-nth','sq-word']);},
- ()=>{const d=R(2,4),a=R(5,9),b=d*R(6,9)+a-d;const n=(b-a)/d+1;return O(big('🔥'),`Pattern 1 has <b>${a}</b> matches and each pattern adds <b>${d}</b>. Which <b>pattern</b> has <b>${b}</b> matches?`,n,[`${b} = ${a} + ${d}(n − 1)`,`n = ${n}`],`pattern ${n}`,['sq-pattern','sq-test','sq-word']);}
+ ()=>{const a=R(3,6),d=R(2,4),n=R(5,9);return O(FG.rowsq([a,a+d,a+2*d]),`Pattern 1 has <b>${a}</b> matchsticks. Each new pattern adds <b>${d}</b> more. How many matchsticks in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth','sq-word']);},
+ ()=>{const d=R(3,5),n=R(5,10);return O(FG.rowsq([d+1,2*d+1,3*d+1]),`Pattern <b>n</b> is made of <b>${d}n + 1</b> squares. How many squares in pattern <b>${n}</b>?`,d*n+1,[`${d} × ${n} + 1`],String(d*n+1),['sq-pattern','sq-nth']);},
+ ()=>{const d=R(3,6),c=R(1,4),n=R(1,4);const t=pr(k=>d*k+c,3);return O(FG.rowsq(t),`Pattern 1, 2, 3 use <b>${seq(t)}</b> counters. The rule is <b>${d}n + ${c}</b>. How many counters in pattern <b>${n+10}</b>?`,d*(n+10)+c,[`${d} × ${n+10} + ${c}`],String(d*(n+10)+c),['sq-pattern','sq-nth','sq-word']);},
+ ()=>{const d=R(2,4),a=R(5,9),b=d*R(6,9)+a-d;const n=(b-a)/d+1;return O(FG.rowsq([a,a+d,a+2*d]),`Pattern 1 has <b>${a}</b> matches and each pattern adds <b>${d}</b>. Which <b>pattern</b> has <b>${b}</b> matches?`,n,[`${b} = ${a} + ${d}(n − 1)`,`n = ${n}`],`pattern ${n}`,['sq-pattern','sq-test','sq-word']);}
 ]));
 V('NV',mk([
  ()=>{const d=R(2,9),c=R(1,9),n=R(5,10);return O(ex('nth term = '+nth(d,c)),`The <b>nth term</b> of a sequence is <b>${nth(d,c)}</b>. Find the <b>${n}th term</b>.`,d*n+c,[`Replace n with ${n}`,`${d} × ${n} + ${c}`],String(d*n+c),['sq-nth']);},
@@ -163,10 +163,10 @@ V('TS',mk([
  ()=>{const a=R(2,5),m=R(2,3);const s=pr(n=>a*m**(n-1),5);return O(ex(seq(s)+', …'),`Find the <b>sum of the first 4 terms</b> of <b>${seq(s)}, …</b>`,s[0]+s[1]+s[2]+s[3],[`${s[0]} + ${s[1]} + ${s[2]} + ${s[3]}`],String(s[0]+s[1]+s[2]+s[3]),['sq-geo','sq-continue']);}
 ]));
 V('PX',mk([
- ()=>{const d=R(3,6),a=R(2,5),n=R(10,20);return O(big('🔶'),`Pattern 1 has <b>${a}</b> tiles. Each pattern has <b>${d}</b> more tiles than the one before. How many tiles in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth']);},
- ()=>{const d=R(4,6),n=R(5,10);return O(big('🔲'),`A pattern of squares uses <b>${d}n + 2</b> matchsticks for pattern <b>n</b>. How many matchsticks for pattern <b>${n}</b>?`,d*n+2,[`${d} × ${n} + 2`],String(d*n+2),['sq-pattern','sq-nth']);},
- ()=>{const d=R(3,5),c=R(1,3),n=R(8,15);return O(big('🔶'),`Pattern <b>n</b> has <b>${d}n − ${c}</b> dots. Which pattern has <b>${d*n-c}</b> dots?`,n,[`${d}n − ${c} = ${d*n-c}`,`${d}n = ${d*n}`],`pattern ${n}`,['sq-pattern','sq-test']);},
- ()=>{const n=R(4,9);return O(big('🔷'),`Pattern <b>n</b> is a square of tiles with <b>n</b> tiles along each side. How many tiles in pattern <b>${n}</b>?`,n*n,[`${n} × ${n}`],String(n*n),['sq-pattern','sq-special']);}
+ ()=>{const d=R(3,6),a=R(2,5),n=R(10,20);return O(FG.rowsq([a,a+d,a+2*d],'#ffd8a8'),`Pattern 1 has <b>${a}</b> tiles. Each pattern has <b>${d}</b> more tiles than the one before. How many tiles in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth']);},
+ ()=>{const d=R(4,6),n=R(5,10);return O(FG.rowsq([d+2,2*d+2,3*d+2]),`A pattern of squares uses <b>${d}n + 2</b> matchsticks for pattern <b>n</b>. How many matchsticks for pattern <b>${n}</b>?`,d*n+2,[`${d} × ${n} + 2`],String(d*n+2),['sq-pattern','sq-nth']);},
+ ()=>{const d=R(3,5),c=R(1,3),n=R(8,15);return O(FG.rowsq([d-c,2*d-c,3*d-c],'#ffd8a8'),`Pattern <b>n</b> has <b>${d}n − ${c}</b> dots. Which pattern has <b>${d*n-c}</b> dots?`,n,[`${d}n − ${c} = ${d*n-c}`,`${d}n = ${d*n}`],`pattern ${n}`,['sq-pattern','sq-test']);},
+ ()=>{const n=R(4,9);return O(FG.gridsq([1,2,3]),`Pattern <b>n</b> is a square of tiles with <b>n</b> tiles along each side. How many tiles in pattern <b>${n}</b>?`,n*n,[`${n} × ${n}`],String(n*n),['sq-pattern','sq-special']);}
 ]));
 V('GX',mk([
  ()=>{const a=R(1,3)*2,s=pr(n=>a*3**(n-1),4);return O(ex(seq(s)+', …'),`Find the <b>common ratio</b> of <b>${seq(s)}, …</b>`,3,[`${s[1]} ÷ ${s[0]}`],'3',['sq-geo','sq-term']);},

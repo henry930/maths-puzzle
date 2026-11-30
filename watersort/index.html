@@ -673,6 +673,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .rt-svg{max-width:340px}.rt-t{font-size:13px;font-weight:800;fill:#064e5a}.rt-r{stroke:#0c8599;stroke-width:2}.rt-poly{fill:#e3fafc;stroke:#0c8599;stroke-width:2.5}
 
 .ch-big.nn-ex{font-size:30px;font-weight:700;line-height:1.3;padding:6px 10px;word-break:break-word}.nn-ex .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center}.nn-ex .fr i{font-style:normal;padding:0 4px}.nn-ex .fr i:first-child{border-bottom:2px solid currentColor}
+.ch-svg.fg{max-width:300px;width:100%;height:auto;font-family:inherit}
+.ch-svg.fg.wide{max-width:320px}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Questions ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
@@ -7984,6 +7986,171 @@ REG.push({id:'ratio',name:'Ratio Rally',emoji:'⚖️',color:'#0c8599',cat:'Numb
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:false,minus:false,dot:true,compact:true,calc:true,retry:true,winTitle:'Ratio champion!'});}});
 })();
 
+/* ---------- Figures: shared SVG helpers (coordinate planes, angle/circle/shape diagrams) ----------
+   FG.plane({x0,x1,y0,y1,grid:true,W,H}) -> builder p with p.pt/seg/line/curve/poly/region/arrow/text/circle/arc/ang/ra and p.svg().
+   Maths coordinates (y up). With grid:false and a pixel-sized box it is also a free diagram canvas. */
+const FG=(()=>{
+const C={a:'#1971c2',b:'#e8590c',g:'#2f9e44',r:'#e03131',k:'#343a40',p:'#7048e8',gr:'#adb5bd'};
+const fm=n=>String(Math.round(n*100)/100).replace('-','−');
+let uid=0;
+const D=Math.PI/180;
+function plane(o){
+ const W=o.W||280,H=o.H||(o.grid===false?W*.8:W*.9),m=o.m!==undefined?o.m:(o.grid===false?0:26);
+ const nx=o.x1-o.x0,ny=o.y1-o.y0,ua=Math.min((W-2*m)/nx,(H-2*m)/ny);
+ const ns=o.grid!==false&&!o.sq&&(Math.max(nx/ny,ny/nx)>2.2);
+ const ux=ns?(W-2*m)/nx:ua,uy=ns?(H-2*m)/ny:ua,u=ux;
+ const ox=(W-nx*ux)/2,oy=(H-ny*uy)/2;
+ const X=x=>+(ox+(x-o.x0)*ux).toFixed(1),Y=y=>+(H-oy-(y-o.y0)*uy).toFixed(1);
+ const nice=n=>{for(const t of [1,2,5,10,20,50,100])if(n/t<=10)return t;return 100;};
+ const stx=o.step||nice(nx),sty=o.step||nice(ny);
+ const id='fg'+(++uid);
+ let s='';
+ const p={X,Y,u,
+  pt(x,y,l,col,pos){col=col||C.r;s+=`<circle cx="${X(x)}" cy="${Y(y)}" r="4" fill="${col}"/>`;if(l){const d={ur:[7,-7],ul:[-7,-7],dr:[7,14],dl:[-7,14],r:[9,4],l:[-9,4],u:[0,-9],d:[0,16]}[pos||'ur'];s+=`<text x="${X(x)+d[0]}" y="${Y(y)+d[1]}" font-size="13" font-weight="800" fill="${col}" text-anchor="${d[0]<0?'end':d[0]>0?'start':'middle'}">${l}</text>`;}return p;},
+  seg(a,b,c,d,col,dash,w){s+=`<line x1="${X(a)}" y1="${Y(b)}" x2="${X(c)}" y2="${Y(d)}" stroke="${col||C.a}" stroke-width="${w||2.5}"${dash?' stroke-dasharray="6 4"':''} stroke-linecap="round"/>`;return p;},
+  line(mm,c,col,dash,w){const x0=o.x0-1,x1=o.x1+1;s+=`<line clip-path="url(#${id})" x1="${X(x0)}" y1="${Y(mm*x0+c)}" x2="${X(x1)}" y2="${Y(mm*x1+c)}" stroke="${col||C.a}" stroke-width="${w||2.5}"${dash?' stroke-dasharray="6 4"':''}/>`;return p;},
+  vline(x,col,dash){s+=`<line x1="${X(x)}" y1="${Y(o.y0)}" x2="${X(x)}" y2="${Y(o.y1)}" stroke="${col||C.a}" stroke-width="2.5"${dash?' stroke-dasharray="6 4"':''}/>`;return p;},
+  hline(y,col,dash){s+=`<line x1="${X(o.x0)}" y1="${Y(y)}" x2="${X(o.x1)}" y2="${Y(y)}" stroke="${col||C.a}" stroke-width="2.5"${dash?' stroke-dasharray="6 4"':''}/>`;return p;},
+  curve(fn,col,w){let d='';const n=80;for(let i=0;i<=n;i++){const x=o.x0+(o.x1-o.x0)*i/n,y=fn(x);if(!isFinite(y))continue;d+=(d?'L':'M')+X(x)+' '+Y(y);}s+=`<path clip-path="url(#${id})" d="${d}" fill="none" stroke="${col||C.a}" stroke-width="${w||2.5}"/>`;return p;},
+  poly(pts,fill,stroke,dash){s+=`<polygon points="${pts.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${fill||'#e7f5ff'}" stroke="${stroke||C.a}" stroke-width="2.5" stroke-linejoin="round"${dash?' stroke-dasharray="6 4"':''}/>`;return p;},
+  region(cons,fill){ /* each constraint [a,b,c] means a*x+b*y<=c */
+    let P=[[o.x0,o.y0],[o.x1,o.y0],[o.x1,o.y1],[o.x0,o.y1]];
+    cons.forEach(([a,b,c])=>{const Q=[];for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],fa=a*A[0]+b*A[1]-c,fb=a*B[0]+b*B[1]-c;if(fa<=0)Q.push(A);if((fa<0&&fb>0)||(fa>0&&fb<0)){const t=fa/(fa-fb);Q.push([A[0]+t*(B[0]-A[0]),A[1]+t*(B[1]-A[1])]);}}P=Q;});
+    if(P.length>2)s+=`<polygon points="${P.map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="${fill||'#74c0fc'}" fill-opacity=".45" stroke="none"/>`;return p;},
+  arrow(a,b,c,d,col,w){const x1=X(a),y1=Y(b),x2=X(c),y2=Y(d),t=Math.atan2(y2-y1,x2-x1),L=11;col=col||C.a;s+=`<line x1="${x1}" y1="${y1}" x2="${x2-Math.cos(t)*6}" y2="${y2-Math.sin(t)*6}" stroke="${col}" stroke-width="${w||3}" stroke-linecap="round"/><polygon points="${x2},${y2} ${x2-L*Math.cos(t-.4)},${y2-L*Math.sin(t-.4)} ${x2-L*Math.cos(t+.4)},${y2-L*Math.sin(t+.4)}" fill="${col}"/>`;return p;},
+  text(x,y,t,col,anchor,size){s+=`<text x="${X(x)}" y="${Y(y)+4}" font-size="${size||14}" font-weight="800" fill="${col||C.k}" text-anchor="${anchor||'middle'}">${t}</text>`;return p;},
+  circle(cx,cy,r,col,fill,dash){s+=`<ellipse cx="${X(cx)}" cy="${Y(cy)}" rx="${r*ux}" ry="${r*uy}" fill="${fill||'none'}" stroke="${col||C.a}" stroke-width="2.5"${dash?' stroke-dasharray="6 4"':''}/>`;return p;},
+  arc(cx,cy,r,a1,a2,col){ /* degrees anticlockwise from a1 to a2 */
+    const x1=X(cx+r*Math.cos(a1*D)),y1=Y(cy+r*Math.sin(a1*D)),x2=X(cx+r*Math.cos(a2*D)),y2=Y(cy+r*Math.sin(a2*D));
+    s+=`<path d="M${x1} ${y1}A${r*u} ${r*u} 0 ${((a2-a1)%360+360)%360>180?1:0} 0 ${x2} ${y2}" fill="none" stroke="${col||C.b}" stroke-width="2.5"/>`;return p;},
+  ang(cx,cy,a1,a2,l,r,col){ /* angle mark with label */
+    r=r||0.7;col=col||C.b;p.arc(cx,cy,r,a1,a2,col);
+    if(l!==undefined&&l!==null){const m=(a1+(((a2-a1)%360+360)%360)/2)*D,rr=r*1.55+(String(l).length>2?.25:0);s+=`<text x="${X(cx+rr*Math.cos(m))}" y="${Y(cy+rr*Math.sin(m))+4}" font-size="12" font-weight="800" fill="${col}" text-anchor="middle">${l}</text>`;}return p;},
+  angp(c,A,B,l,r,col){const a=Math.atan2(A[1]-c[1],A[0]-c[0])/D,b=Math.atan2(B[1]-c[1],B[0]-c[0])/D;const sw=((b-a)%360+360)%360;return sw<=180?p.ang(c[0],c[1],a,a+sw,l,r,col):p.ang(c[0],c[1],b,b+(360-sw),l,r,col);},
+  ra(x,y,a,len,col){ /* right-angle square at (x,y), first arm direction a (deg), second a+90 */
+    len=len||0.5;const A=[x+len*Math.cos(a*D),y+len*Math.sin(a*D)],B=[x+len*Math.cos(a*D)+len*Math.cos((a+90)*D),y+len*Math.sin(a*D)+len*Math.sin((a+90)*D)],Cc=[x+len*Math.cos((a+90)*D),y+len*Math.sin((a+90)*D)];
+    s+=`<polyline points="${[A,B,Cc].map(q=>X(q[0])+','+Y(q[1])).join(' ')}" fill="none" stroke="${col||C.k}" stroke-width="2"/>`;return p;},
+  tick(x1,y1,x2,y2,n,col){ /* equal-length marks on a segment */
+    const mx=(x1+x2)/2,my=(y1+y2)/2,t=Math.atan2(Y(y2)-Y(y1),X(x2)-X(x1)),px=-Math.sin(t),py=Math.cos(t),cx=X(mx),cy=Y(my);
+    for(let i=0;i<(n||1);i++){const k=(i-((n||1)-1)/2)*5;s+=`<line x1="${cx+Math.cos(t)*k-px*6}" y1="${cy+Math.sin(t)*k-py*6}" x2="${cx+Math.cos(t)*k+px*6}" y2="${cy+Math.sin(t)*k+py*6}" stroke="${col||C.k}" stroke-width="2"/>`;}return p;},
+  arrows(x1,y1,x2,y2,n,col){ /* parallel-line marks */
+    const mx=(x1+x2)/2,my=(y1+y2)/2,t=Math.atan2(Y(y2)-Y(y1),X(x2)-X(x1)),cx=X(mx),cy=Y(my);
+    for(let i=0;i<(n||1);i++){const k=(i-((n||1)-1)/2)*8,qx=cx+Math.cos(t)*k,qy=cy+Math.sin(t)*k;s+=`<polyline points="${qx-Math.cos(t)*4-Math.sin(t)*4},${qy-Math.sin(t)*4+Math.cos(t)*4} ${qx+Math.cos(t)*3},${qy+Math.sin(t)*3} ${qx-Math.cos(t)*4+Math.sin(t)*4},${qy-Math.sin(t)*4-Math.cos(t)*4}" fill="none" stroke="${col||C.k}" stroke-width="2"/>`;}return p;},
+  raw(str){s+=str;return p;},
+  svg(cls){
+   let g='';
+   if(o.grid!==false){
+    for(let x=Math.ceil(o.x0/stx)*stx;x<=o.x1+1e-9;x+=stx)g+=`<line x1="${X(x)}" y1="${Y(o.y0)}" x2="${X(x)}" y2="${Y(o.y1)}" stroke="#dee2e6" stroke-width="1"/>`;
+    for(let y=Math.ceil(o.y0/sty)*sty;y<=o.y1+1e-9;y+=sty)g+=`<line x1="${X(o.x0)}" y1="${Y(y)}" x2="${X(o.x1)}" y2="${Y(y)}" stroke="#dee2e6" stroke-width="1"/>`;
+    const ax=o.x0<=0&&o.x1>=0?0:o.x0,ay=o.y0<=0&&o.y1>=0?0:o.y0;
+    g+=`<line x1="${X(o.x0)}" y1="${Y(ay)}" x2="${X(o.x1)}" y2="${Y(ay)}" stroke="#495057" stroke-width="2"/><line x1="${X(ax)}" y1="${Y(o.y0)}" x2="${X(ax)}" y2="${Y(o.y1)}" stroke="#495057" stroke-width="2"/>`;
+    const tsx=o.tick||stx,tsy=o.tick||sty;
+    for(let x=Math.ceil(o.x0/tsx)*tsx;x<=o.x1+1e-9;x+=tsx)if(Math.abs(x)>1e-9||ax!==0)g+=`<text x="${X(x)}" y="${Y(ay)+(o.y0<0&&ay===0?-5:13)}" font-size="10" fill="#495057" text-anchor="middle">${fm(x)}</text>`;
+    for(let y=Math.ceil(o.y0/tsy)*tsy;y<=o.y1+1e-9;y+=tsy)if(Math.abs(y)>1e-9||ay!==0)g+=`<text x="${X(ax)-4}" y="${Y(y)+3}" font-size="10" fill="#495057" text-anchor="end">${fm(y)}</text>`;
+    g+=`<text x="${X(o.x1)+3}" y="${Y(ay)+4}" font-size="12" font-style="italic" fill="#495057" text-anchor="start">${o.xl||'x'}</text><text x="${X(ax)+6}" y="${Y(o.y1)+10}" font-size="12" font-style="italic" fill="#495057">${o.yl||'y'}</text>`;
+   }
+   return `<svg class="ch-svg fg ${cls||''}" viewBox="0 0 ${W} ${H}"><defs><clipPath id="${id}"><rect x="${X(o.x0)}" y="${Y(o.y1)}" width="${(o.x1-o.x0)*ux}" height="${(o.y1-o.y0)*uy}"/></clipPath></defs>${g}${s}</svg>`;
+  }};
+ return p;
+}
+/* free-hand diagram in a W×H box (y up, no grid) */
+const free=(W,H)=>plane({x0:0,x1:W,y0:0,y1:H,grid:false,W,H,m:0});
+const pol=(cx,cy,r,a)=>[cx+r*Math.cos(a*D),cy+r*Math.sin(a*D)];
+/* number line for inequalities: marks=[{v,open}] ; range [a,b]; shade 'l'|'r'|[lo,hi] */
+function nline(a,b,o){o=o||{};const W=290,H=70,m=18,u=(W-2*m)/(b-a),X=v=>m+(v-a)*u;let s='';
+ s+=`<line x1="${m-8}" y1="38" x2="${W-m+8}" y2="38" stroke="#495057" stroke-width="2.5"/><polygon points="${W-m+12},38 ${W-m+3},33 ${W-m+3},43" fill="#495057"/><polygon points="${m-12},38 ${m-3},33 ${m-3},43" fill="#495057"/>`;
+ for(let v=Math.ceil(a);v<=b;v++)s+=`<line x1="${X(v)}" y1="33" x2="${X(v)}" y2="43" stroke="#495057" stroke-width="2"/><text x="${X(v)}" y="60" font-size="12" fill="#495057" text-anchor="middle">${fm(v)}</text>`;
+ (o.shade||[]).forEach(r=>{const lo=r[0]===null?m-8:X(r[0]),hi=r[1]===null?W-m+8:X(r[1]);s+=`<line x1="${lo}" y1="28" x2="${hi}" y2="28" stroke="#e8590c" stroke-width="5" stroke-linecap="round"/>`;});
+ (o.pts||[]).forEach(q=>{s+=`<circle cx="${X(q.v)}" cy="38" r="6" fill="${q.open?'#fff':'#e8590c'}" stroke="#e8590c" stroke-width="3"/>`;});
+ return `<svg class="ch-svg fg" viewBox="0 0 ${W} ${H}">${s}</svg>`;}
+
+const T=(p,x,y,t,col,anchor)=>p.text(x,y,t,col||C.k,anchor,13);
+/* right triangle with optional squares on the sides: legs a (bottom), b (right), hypotenuse c */
+function rtri(la,lb,lc,sq){const f=free(sq?300:330,sq?280:170);const A=sq?[95,100]:[25,25],B=[A[0]+(sq?100:170),A[1]],Cc=[B[0],A[1]+(sq?75:105)];
+ if(sq){f.poly([A,B,[B[0],B[1]-100],[A[0],A[1]-100]].map(q=>q),'#fff3bf','#f59f00');f.poly([B,Cc,[Cc[0]+75,Cc[1]],[B[0]+75,B[1]]],'#d3f9d8','#2f9e44');const dx=Cc[0]-A[0],dy=Cc[1]-A[1];f.poly([A,Cc,[Cc[0]-dy,Cc[1]+dx],[A[0]-dy,A[1]+dx]],'#ffe3e3','#e03131');}
+ f.poly([A,B,Cc],'#e7f5ff',C.a).ra(B[0],B[1],90,10);
+ if(sq){T(f,(A[0]+B[0])/2,A[1]-50,sq[0],'#e67700');T(f,B[0]+37,B[1]+37,sq[1],'#2b8a3e');const mx=(A[0]+Cc[0])/2,my=(A[1]+Cc[1])/2,dx=Cc[0]-A[0],dy=Cc[1]-A[1];T(f,mx-dy/2,my+dx/2,sq[2],'#c92a2a');}
+ else{T(f,(A[0]+B[0])/2,A[1]-12,la);T(f,B[0]+16,(B[1]+Cc[1])/2,lb,C.k,'start');T(f,(A[0]+Cc[0])/2-12,(A[1]+Cc[1])/2+12,lc,C.r,'end');}
+ return f.svg();}
+function rectD(wl,hl,dl){const f=free(270,150);f.poly([[30,25],[210,25],[210,120],[30,120]]).seg(30,25,210,120,C.r,true);T(f,120,12,wl);T(f,220,72,hl,C.k,'start');if(dl)T(f,100,84,dl,C.r,'end');return f.svg();}
+function isos(bl,hl,sl,ang){const f=free(240,170);f.poly([[20,25],[220,25],[120,150]]).seg(120,25,120,150,C.r,true).ra(120,25,90,10);f.tick(20,25,120,150,1).tick(220,25,120,150,1);T(f,70,12,bl,C.k,'middle');if(hl)T(f,112,88,hl,C.r,'end');if(sl)T(f,52,100,sl,C.k,'end');return f.svg();}
+/* cuboid in oblique view: l wide, w deep, h tall. diag: 'base' draws base diagonal, 'space' the space diagonal */
+function cuboid(ll,wl,hl,diag,hid){const f=free(285,190);const x0=62,y0=25,L=130,H=85,dx=50,dy=38;
+ f.poly([[x0,y0],[x0+L,y0],[x0+L,y0+H],[x0,y0+H]],'#e7f5ff');
+ f.poly([[x0,y0+H],[x0+dx,y0+H+dy],[x0+L+dx,y0+H+dy],[x0+L,y0+H]],'#d0ebff');
+ f.poly([[x0+L,y0],[x0+L+dx,y0+dy],[x0+L+dx,y0+H+dy],[x0+L,y0+H]],'#a5d8ff');
+ if(diag==='base')f.seg(x0,y0,x0+L+dx,y0+dy,C.r,true);
+ if(diag==='space')f.seg(x0,y0,x0+L+dx,y0+H+dy,C.r,true);
+ if(diag==='face')f.seg(x0,y0,x0+L,y0+H,C.r,true);
+ T(f,x0+L/2,y0-10,ll);T(f,x0+L+dx/2+12,y0+dy/2-12,wl,C.k,'start');T(f,x0-8,y0+H/2,hl,C.k,'end');
+ return f.svg();}
+/* circle diagrams. kind: centre|semi|cyc|tan|chord|twotan|alt|same|ext */
+function circ(kind,L){L=L||{};const f=free(290,210),O=[125,105],r=78,P=a=>FG.pol(O[0],O[1],r,a);f.circle(O[0],O[1],r,C.a,'#f8f9fa');
+ const lab=(q,t,dx,dy,col)=>T(f,q[0]+dx,q[1]+dy,t,col||C.k);const dot=(q,t,dx,dy)=>{f.pt(q[0],q[1],'',C.k);lab(q,t,dx,dy);};
+ if(kind==='centre'){const A=P(210),B=P(330),Q=P(90);f.seg(O[0],O[1],A[0],A[1],C.b).seg(O[0],O[1],B[0],B[1],C.b).seg(Q[0],Q[1],A[0],A[1]).seg(Q[0],Q[1],B[0],B[1]);dot(A,'A',-12,-8);dot(B,'B',12,-8);dot(Q,'P',0,14);f.pt(O[0],O[1],'O',C.k,'d');f.angp(O,A,B,L.o,20,C.b);f.angp(Q,A,B,L.p,26,C.g);}
+ else if(kind==='semi'){const A=P(180),B=P(0),Q=P(L.pa||65);f.seg(A[0],A[1],B[0],B[1]).seg(A[0],A[1],Q[0],Q[1]).seg(Q[0],Q[1],B[0],B[1]);dot(A,'A',-12,0);dot(B,'B',12,0);dot(Q,'P',0,14);f.pt(O[0],O[1],'O',C.k,'d');f.angp(Q,A,B,L.p,22,C.g);}
+ else if(kind==='cyc'){const A=P(110),B=P(200),Cc=P(300),Dd=P(30);f.poly([A,B,Cc,Dd],'rgba(116,192,252,.25)',C.a);dot(A,'A',0,14);dot(B,'B',-12,0);dot(Cc,'C',0,-14);dot(Dd,'D',12,0);f.angp(B,A,Cc,L.b,20,C.b);f.angp(Dd,A,Cc,L.d,20,C.g);}
+ else if(kind==='tan'||kind==='ext'){const A=P(250),Pp=[A[0]+(L.far||110),A[1]];f.seg(A[0]-70,A[1],Pp[0]+30,A[1],C.k).seg(O[0],O[1],A[0],A[1],C.b).seg(O[0],O[1],Pp[0],Pp[1],C.r,true);f.ra(A[0],A[1],0,10);f.pt(O[0],O[1],'O',C.k,'ul');dot(A,'A',0,-14);dot(Pp,'P',0,-14);if(L.r)lab([(O[0]+A[0])/2,(O[1]+A[1])/2],L.r,-14,0,C.b);if(L.t)lab([(A[0]+Pp[0])/2,A[1]],L.t,0,12);if(L.d)lab([(O[0]+Pp[0])/2,(O[1]+Pp[1])/2],L.d,14,10,C.r);if(L.o!==undefined)f.angp(O,A,Pp,L.o,24,C.b);if(L.p!==undefined)f.angp(Pp,A,O,L.p,24,C.g);}
+ else if(kind==='chord'){const y=O[1]-(L.dist||44),h=Math.sqrt(r*r-(O[1]-y)**2),A=[O[0]-h,y],B=[O[0]+h,y];f.seg(A[0],A[1],B[0],B[1]).seg(O[0],O[1],O[0],y,C.r,true).seg(O[0],O[1],B[0],B[1],C.b);f.ra(O[0],y,90,8);f.pt(O[0],O[1],'O',C.k,'ul');dot(A,'A',-12,0);dot(B,'B',12,0);if(L.d)lab([O[0],(O[1]+y)/2],L.d,14,0,C.r);if(L.r)lab([(O[0]+B[0])/2,(O[1]+B[1])/2],L.r,12,8,C.b);if(L.h)lab([(O[0]+B[0])/2,y],L.h,0,-14);if(L.c)lab([O[0]-h/2,y],L.c,0,-14);}
+ else if(kind==='twotan'){const Pp=[O[0]+r/Math.cos(55*D)*0+r*1.75,O[1]],a=Math.acos(r/(Pp[0]-O[0]))/D,A=P(a),B=P(-a);f.seg(Pp[0],Pp[1],A[0],A[1]).seg(Pp[0],Pp[1],B[0],B[1]).seg(A[0],A[1],B[0],B[1],C.k,true).seg(O[0],O[1],A[0],A[1],C.b,true).seg(O[0],O[1],B[0],B[1],C.b,true);f.pt(O[0],O[1],'O',C.k,'l');dot(A,'A',0,-12);dot(B,'B',0,16);dot(Pp,'P',14,4);if(L.p!==undefined)f.angp(Pp,A,B,L.p,28,C.g);if(L.a!==undefined)f.angp(A,Pp,B,L.a,22,C.b);}
+ else if(kind==='alt'){const A=P(270),B=P(150),Cc=P(55);f.seg(A[0]-85,A[1],A[0]+85,A[1],C.k).seg(A[0],A[1],B[0],B[1]).seg(B[0],B[1],Cc[0],Cc[1],C.g).seg(Cc[0],Cc[1],A[0],A[1],C.g);dot(A,'A',0,-14);dot(B,'B',-12,0);dot(Cc,'C',10,-8);f.angp(A,[A[0]-50,A[1]],B,L.t,22,C.b);f.angp(Cc,B,A,L.c,26,C.g);}
+ else if(kind==='same'){const A=P(205),B=P(335),X1=P(70),X2=P(125);f.seg(A[0],A[1],B[0],B[1],C.k,true);[X1,X2].forEach(q=>{f.seg(q[0],q[1],A[0],A[1]).seg(q[0],q[1],B[0],B[1]);});dot(A,'A',-12,-6);dot(B,'B',12,-6);dot(X1,'C',12,-6);dot(X2,'D',-12,-6);f.angp(X1,A,B,L.x,30,C.b);f.angp(X2,A,B,L.y,30,C.g);}
+ else if(kind==='tchord'){const A=P(270),B=P(150);f.seg(A[0]-85,A[1],A[0]+85,A[1],C.k).seg(O[0],O[1],A[0],A[1],C.b).seg(A[0],A[1],B[0],B[1]);f.pt(O[0],O[1],'O',C.k,'u');dot(A,'A',0,-14);dot(B,'B',-12,0);f.angp(A,O,B,L.o,24,C.b);f.angp(A,[A[0]-50,A[1]],B,L.t,34,C.g);}
+ else if(kind==='oab'){const A=P(210),B=P(330);f.seg(O[0],O[1],A[0],A[1],C.b).seg(O[0],O[1],B[0],B[1],C.b).seg(A[0],A[1],B[0],B[1]);f.tick(O[0],O[1],A[0],A[1],1).tick(O[0],O[1],B[0],B[1],1);dot(A,'A',-12,-8);dot(B,'B',12,-8);f.pt(O[0],O[1],'O',C.k,'u');f.angp(O,A,B,L.o,20,C.b);f.angp(A,O,B,L.a,26,C.g);}
+ else if(kind==='oabc'){const A=P(210),B=P(90),Cc=P(-30);[A,B,Cc].forEach(q=>f.seg(O[0],O[1],q[0],q[1],C.b));f.seg(A[0],A[1],B[0],B[1]).seg(B[0],B[1],Cc[0],Cc[1]);dot(A,'A',-12,-4);dot(B,'B',0,14);dot(Cc,'C',12,-4);f.pt(O[0],O[1],'O',C.k,'d');f.angp(A,O,B,L.a,26,C.g);f.angp(B,O,Cc,L.b,26,C.p);}
+ return f.svg();}
+/* parallel lines cut by a transversal; labels L: {1:{ang},..} -> simple: draws two parallel lines + transversal and marks listed angles */
+function par(marks,o){o=o||{};const f=free(270,190),y1=60,y2=130,t=o.tilt||65;const c1=[130,y1];
+ f.seg(15,y1,255,y1,C.k).seg(15,y2,255,y2,C.k).arrows(70,y1,100,y1,o.n||1).arrows(70,y2,100,y2,o.n||1);
+ /* transversal from y=170 to y=15 through crossings (y up: lower line is y1=60) */
+ const ex=(y)=>c1[0]+(y-c1[1])/Math.tan(t*D);f.seg(ex(15),15,ex(175),175,C.a);
+ const cr=[[ex(y1),y1],[ex(y2),y2]];
+ const dirs={ur:[0,t],ul:[t,180],dl:[180,180+t],dr:[180+t,360]};
+ (marks||[]).forEach(m=>{const c=cr[m.at||0],d=dirs[m.q];f.ang(c[0],c[1],d[0],d[1],m.l,m.r||18,m.col||(m.at?C.g:C.b));});
+ return f.svg();}
+
+/* rays from one point: dirs in degrees, labs[i] = label for the sector from dirs[i] to dirs[i+1] (sorted, wrapping); dash = indices of dashed rays */
+function rays(dirs,labs,o){o=o||{};const f=free(270,190),c=[135,95],L=o.len||80;const idx=dirs.map((d,i)=>i).sort((a,b)=>dirs[a]-dirs[b]);const dd=idx.map(i=>dirs[i]);
+ idx.forEach((i,k)=>{const q=pol(c[0],c[1],L,dd[k]);f.seg(c[0],c[1],q[0],q[1],(o.dash||[]).includes(i)?C.k:C.a,(o.dash||[]).includes(i));});
+ if(o.line){const q=pol(c[0],c[1],L,dd[0]+180);f.seg(c[0],c[1],q[0],q[1],C.a);}
+ dd.forEach((d,k)=>{const n=dd[(k+1)%dd.length]+(k===dd.length-1?360:0),l=labs[idx[k]];if(l!==null&&l!==undefined&&l!=='')f.ang(c[0],c[1],d,n,l,o.r||24,[C.b,C.g,C.p,C.r][k%4]);});
+ if(o.pt)f.pt(c[0],c[1],'',C.k);return f.svg();}
+/* polygon with angle labels at the vertices (convex, listed anticlockwise): labs align with pts; marks: 'iso' pairs of equal sides given as [i,j] */
+function polya(pts,labs,o){o=o||{};const xs=pts.map(q=>q[0]),ys=pts.map(q=>q[1]),W=Math.max(...xs)+40,H=Math.max(...ys)+30;const f=free(W,H);f.poly(pts);const n=pts.length;
+ (o.eq||[]).forEach(e=>f.tick(pts[e[0]][0],pts[e[0]][1],pts[e[1]][0],pts[e[1]][1],e[2]||1));
+ (o.par||[]).forEach(e=>f.arrows(pts[e[0]][0],pts[e[0]][1],pts[e[1]][0],pts[e[1]][1],1));
+ pts.forEach((q,i)=>{if(labs[i]!==null&&labs[i]!==undefined&&labs[i]!=='')f.angp(q,pts[(i+n-1)%n],pts[(i+1)%n],labs[i],o.r||24,[C.b,C.g,C.p,C.r][i%4]);});
+ (o.names||[]).forEach((t,i)=>{const q=pts[i],cx=xs.reduce((a,b)=>a+b)/n,cy=ys.reduce((a,b)=>a+b)/n,d=Math.hypot(q[0]-cx,q[1]-cy)||1;f.text(q[0]+(q[0]-cx)/d*12,q[1]+(q[1]-cy)/d*12-2,t,C.k,'middle',13);});
+ return f.svg();}
+const TRI=[[25,30],[235,30],[150,140]],QD=[[30,30],[220,30],[250,130],[60,140]];
+/* graph helpers */
+const lns=(L,x,y)=>{const p=plane({x0:-1,x1:Math.max(x+4,6),y0:-1,y1:Math.max(y+4,6)});L.forEach((l,i)=>{const col=[C.a,C.b][i%2];if(l[1]===0)p.vline(l[2]/l[0],col);else p.line(-l[0]/l[1],l[2]/l[1],col);});p.pt(x,y,'',C.r);return p.svg();};
+const para=(f,x0,x1,y0,y1,o)=>{o=o||{};const p=plane({x0,x1,y0,y1});p.curve(f);(o.roots||[]).forEach(r=>p.pt(r,0,'',C.r));if(o.x!==undefined)p.vline(o.x,'#adb5bd',true);if(o.y0)p.pt(0,f(0),'',C.r);return p.svg();};
+const twoP=(a,b,c,d,la,lb)=>{const p=plane({x0:Math.min(0,a,c)-1,x1:Math.max(a,c)+2,y0:Math.min(0,b,d)-1,y1:Math.max(b,d)+2});p.seg(a,b,c,d).pt(a,b,la,C.r,'dl').pt(c,d,lb,C.r,'ul');return p;};
+/* protractor with one or more rays (theta measured anticlockwise from the right end; outer scale reads theta, inner reads 180 - theta) */
+function protractor(thetas,lab){const f=free(300,170),c=[150,24],R=125;
+ f.raw(`<path d="M${c[0]-R} ${170-c[1]}A${R} ${R} 0 0 1 ${c[0]+R} ${170-c[1]}Z" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>`);
+ for(let a=0;a<=180;a+=10){const q1=pol(c[0],c[1],R,a),q2=pol(c[0],c[1],R-(a%30?7:12),a);f.seg(q1[0],q1[1],q2[0],q2[1],'#495057',false,1.5);
+  if(a%30===0){const o1=pol(c[0],c[1],R-22,a),i1=pol(c[0],c[1],R-40,a);f.text(o1[0],o1[1],a,'#1971c2','middle',10);f.text(i1[0],i1[1],180-a,'#e8590c','middle',10);}}
+ f.seg(c[0]-R-8,c[1],c[0]+R+8,c[1],'#343a40').pt(c[0],c[1],'',C.k);
+ thetas.forEach((t,i)=>{const q=pol(c[0],c[1],R+10,t);f.seg(c[0],c[1],q[0],q[1],i?C.g:C.r,false,2.5);});
+ return f.svg();}
+
+/* pattern pictures: rows of unit squares for patterns 1,2,3 ... ; grid squares n x n */
+function rowsq(counts,col){const f=free(280,counts.length*26+14),u=Math.min(13,Math.floor(210/Math.max(...counts)));counts.forEach((n,i)=>{const yy=counts.length*26-i*26-10;f.text(18,yy+u/2,'P'+(i+1),C.k,'middle',12);for(let k=0;k<n;k++)f.poly([[40+k*(u+1),yy],[40+k*(u+1)+u,yy],[40+k*(u+1)+u,yy+u],[40+k*(u+1),yy+u]],col||'#a5d8ff','#1971c2');});return f.svg();}
+function gridsq(ns){const f=free(300,130),u=14;let x=12;ns.forEach((n,i)=>{for(let r=0;r<n;r++)for(let c=0;c<n;c++)f.poly([[x+c*u,20+r*u],[x+c*u+u,20+r*u],[x+c*u+u,20+r*u+u],[x+c*u,20+r*u+u]],'#a5d8ff','#1971c2');f.text(x+n*u/2,8,'P'+(i+1),C.k,'middle',12);x+=n*u+24;});return f.svg();}
+/* constructions / loci pictures */
+function seg2(len,o){o=o||{};const f=free(280,150);f.seg(30,75,250,75,C.a).pt(30,75,'A',C.r,'dl').pt(250,75,'B',C.r,'dr');
+ if(o.mid){f.pt(140,75,'M',C.g,'dl');}
+ if(o.bis){f.seg(140,20,140,130,C.b,true).ra(140,75,0,9);}
+ if(o.arcs){f.circle(30,75,o.arcs[0],'#adb5bd','none',true).circle(250,75,o.arcs[1],'#adb5bd','none',true);}
+ if(o.p){f.pt(140,115,'P',C.g,'r').seg(30,75,140,115,C.g).seg(250,75,140,115,C.g);if(o.dl)f.text(75,106,o.dl,C.g,'middle',12);if(o.dr)f.text(205,106,o.dr,C.g,'middle',12);}
+ if(len)f.text(88,88,len,C.k,'middle',13);return f.svg();}
+function trisides(a,b,c){const f=free(280,170);const A=[30,25],B=[250,25],t=(c*c+a*a-b*b)/(2*c),h=Math.sqrt(Math.max(a*a-t*t,1)),k=220/c;const Cp=[A[0]+t*k,A[1]+Math.min(h*k,125)];f.poly([A,B,Cp]);f.text(140,10,c+' cm',C.k,'middle',13);f.text((A[0]+Cp[0])/2-8,(A[1]+Cp[1])/2+6,a+' cm',C.k,'end',13);f.text((B[0]+Cp[0])/2+8,(B[1]+Cp[1])/2+6,b+' cm',C.k,'start',13);return f.svg();}
+function rpoly(n,lab){const f=free(260,190),c=[110,95],R=62;const pts=[];for(let i=0;i<n;i++)pts.push(pol(c[0],c[1],R,-90+360*i/n+180/n));f.poly(pts);const A=pts[0],B=pts[1],d=Math.atan2(B[1]-A[1],B[0]-A[0]);const E=[B[0]+50*Math.cos(d),B[1]+50*Math.sin(d)];f.seg(B[0],B[1],E[0],E[1],C.k);const C2=pts[2%n];if(lab!==null&&lab!==undefined)f.angp(B,E,C2,lab,22,C.b);return f.svg();}
+return {C,fm,plane,free,pol,nline,D,rowsq,gridsq,lns,para,twoP,protractor,rays,polya,TRI,QD,seg2,trisides,rpoly,rtri,rectD,isos,cuboid,circ,par};
+})();
+
 /* ---------- Number Ninja: GCSE number skills ----------
    Place value, decimals, negatives, BIDMAS, rounding and estimating, bounds, multiples, divisibility, prime factors, HCF and LCM,
    reciprocals and surds. One question = one entry (see SK). Answers are numbers typed on the calculator pad (negative answers allowed).
@@ -8296,10 +8463,10 @@ V('GE',mk([
  ()=>{const m=R(2,3),a=R(1,3);return O(ex(`${a}, ${a*m}, ${a*m*m}, …`),`A <b>geometric sequence</b> starts ${a}, ${a*m}, ${a*m*m}, … Which <b>term number</b> is ${a*m**5}?`,6,[`${a}, ${a*m}, ${a*m*m}, ${a*m**3}, ${a*m**4}, ${a*m**5}`],'6th term',['sq-geo','sq-test']);}
 ]));
 V('PT',mk([
- ()=>{const a=R(3,6),d=R(2,4),n=R(5,9);return O(big('🔥'),`Pattern 1 has <b>${a}</b> matchsticks. Each new pattern adds <b>${d}</b> more. How many matchsticks in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth','sq-word']);},
- ()=>{const d=R(3,5),n=R(5,10);return O(big('⬜'),`Pattern <b>n</b> is made of <b>${d}n + 1</b> squares. How many squares in pattern <b>${n}</b>?`,d*n+1,[`${d} × ${n} + 1`],String(d*n+1),['sq-pattern','sq-nth']);},
- ()=>{const d=R(3,6),c=R(1,4),n=R(1,4);const t=pr(k=>d*k+c,3);return O(ex(seq(t)+', …'),`Pattern 1, 2, 3 use <b>${seq(t)}</b> counters. The rule is <b>${d}n + ${c}</b>. How many counters in pattern <b>${n+10}</b>?`,d*(n+10)+c,[`${d} × ${n+10} + ${c}`],String(d*(n+10)+c),['sq-pattern','sq-nth','sq-word']);},
- ()=>{const d=R(2,4),a=R(5,9),b=d*R(6,9)+a-d;const n=(b-a)/d+1;return O(big('🔥'),`Pattern 1 has <b>${a}</b> matches and each pattern adds <b>${d}</b>. Which <b>pattern</b> has <b>${b}</b> matches?`,n,[`${b} = ${a} + ${d}(n − 1)`,`n = ${n}`],`pattern ${n}`,['sq-pattern','sq-test','sq-word']);}
+ ()=>{const a=R(3,6),d=R(2,4),n=R(5,9);return O(FG.rowsq([a,a+d,a+2*d]),`Pattern 1 has <b>${a}</b> matchsticks. Each new pattern adds <b>${d}</b> more. How many matchsticks in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth','sq-word']);},
+ ()=>{const d=R(3,5),n=R(5,10);return O(FG.rowsq([d+1,2*d+1,3*d+1]),`Pattern <b>n</b> is made of <b>${d}n + 1</b> squares. How many squares in pattern <b>${n}</b>?`,d*n+1,[`${d} × ${n} + 1`],String(d*n+1),['sq-pattern','sq-nth']);},
+ ()=>{const d=R(3,6),c=R(1,4),n=R(1,4);const t=pr(k=>d*k+c,3);return O(FG.rowsq(t),`Pattern 1, 2, 3 use <b>${seq(t)}</b> counters. The rule is <b>${d}n + ${c}</b>. How many counters in pattern <b>${n+10}</b>?`,d*(n+10)+c,[`${d} × ${n+10} + ${c}`],String(d*(n+10)+c),['sq-pattern','sq-nth','sq-word']);},
+ ()=>{const d=R(2,4),a=R(5,9),b=d*R(6,9)+a-d;const n=(b-a)/d+1;return O(FG.rowsq([a,a+d,a+2*d]),`Pattern 1 has <b>${a}</b> matches and each pattern adds <b>${d}</b>. Which <b>pattern</b> has <b>${b}</b> matches?`,n,[`${b} = ${a} + ${d}(n − 1)`,`n = ${n}`],`pattern ${n}`,['sq-pattern','sq-test','sq-word']);}
 ]));
 V('NV',mk([
  ()=>{const d=R(2,9),c=R(1,9),n=R(5,10);return O(ex('nth term = '+nth(d,c)),`The <b>nth term</b> of a sequence is <b>${nth(d,c)}</b>. Find the <b>${n}th term</b>.`,d*n+c,[`Replace n with ${n}`,`${d} × ${n} + ${c}`],String(d*n+c),['sq-nth']);},
@@ -8392,10 +8559,10 @@ V('TS',mk([
  ()=>{const a=R(2,5),m=R(2,3);const s=pr(n=>a*m**(n-1),5);return O(ex(seq(s)+', …'),`Find the <b>sum of the first 4 terms</b> of <b>${seq(s)}, …</b>`,s[0]+s[1]+s[2]+s[3],[`${s[0]} + ${s[1]} + ${s[2]} + ${s[3]}`],String(s[0]+s[1]+s[2]+s[3]),['sq-geo','sq-continue']);}
 ]));
 V('PX',mk([
- ()=>{const d=R(3,6),a=R(2,5),n=R(10,20);return O(big('🔶'),`Pattern 1 has <b>${a}</b> tiles. Each pattern has <b>${d}</b> more tiles than the one before. How many tiles in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth']);},
- ()=>{const d=R(4,6),n=R(5,10);return O(big('🔲'),`A pattern of squares uses <b>${d}n + 2</b> matchsticks for pattern <b>n</b>. How many matchsticks for pattern <b>${n}</b>?`,d*n+2,[`${d} × ${n} + 2`],String(d*n+2),['sq-pattern','sq-nth']);},
- ()=>{const d=R(3,5),c=R(1,3),n=R(8,15);return O(big('🔶'),`Pattern <b>n</b> has <b>${d}n − ${c}</b> dots. Which pattern has <b>${d*n-c}</b> dots?`,n,[`${d}n − ${c} = ${d*n-c}`,`${d}n = ${d*n}`],`pattern ${n}`,['sq-pattern','sq-test']);},
- ()=>{const n=R(4,9);return O(big('🔷'),`Pattern <b>n</b> is a square of tiles with <b>n</b> tiles along each side. How many tiles in pattern <b>${n}</b>?`,n*n,[`${n} × ${n}`],String(n*n),['sq-pattern','sq-special']);}
+ ()=>{const d=R(3,6),a=R(2,5),n=R(10,20);return O(FG.rowsq([a,a+d,a+2*d],'#ffd8a8'),`Pattern 1 has <b>${a}</b> tiles. Each pattern has <b>${d}</b> more tiles than the one before. How many tiles in <b>pattern ${n}</b>?`,a+(n-1)*d,[`${a} + ${n-1} × ${d}`],String(a+(n-1)*d),['sq-pattern','sq-nth']);},
+ ()=>{const d=R(4,6),n=R(5,10);return O(FG.rowsq([d+2,2*d+2,3*d+2]),`A pattern of squares uses <b>${d}n + 2</b> matchsticks for pattern <b>n</b>. How many matchsticks for pattern <b>${n}</b>?`,d*n+2,[`${d} × ${n} + 2`],String(d*n+2),['sq-pattern','sq-nth']);},
+ ()=>{const d=R(3,5),c=R(1,3),n=R(8,15);return O(FG.rowsq([d-c,2*d-c,3*d-c],'#ffd8a8'),`Pattern <b>n</b> has <b>${d}n − ${c}</b> dots. Which pattern has <b>${d*n-c}</b> dots?`,n,[`${d}n − ${c} = ${d*n-c}`,`${d}n = ${d*n}`],`pattern ${n}`,['sq-pattern','sq-test']);},
+ ()=>{const n=R(4,9);return O(FG.gridsq([1,2,3]),`Pattern <b>n</b> is a square of tiles with <b>n</b> tiles along each side. How many tiles in pattern <b>${n}</b>?`,n*n,[`${n} × ${n}`],String(n*n),['sq-pattern','sq-special']);}
 ]));
 V('GX',mk([
  ()=>{const a=R(1,3)*2,s=pr(n=>a*3**(n-1),4);return O(ex(seq(s)+', …'),`Find the <b>common ratio</b> of <b>${seq(s)}, …</b>`,3,[`${s[1]} ÷ ${s[0]}`],'3',['sq-geo','sq-term']);},
@@ -8552,12 +8719,12 @@ V('PF',mk([
  ()=>{const n=R(5,15);return O(ex('(n + 1)² − n²'),`<b>(n + 1)² − n² = 2n + 1</b>. Use this to work out <b>${n+1}² − ${n}²</b>.`,2*n+1,[`2 × ${n} + 1`],String(2*n+1),['al-proof','al-ident']);}
 ]));
 V('IN',mk([
- ()=>{const k=R(-3,8);return O(ex(`x &gt; ${k}`),`<b>x</b> is an integer and <b>x &gt; ${k}</b>. What is the <b>smallest</b> value of x?`,k+1,['x cannot equal '+sg(k)],sg(k+1),['al-ineq','al-int']);},
- ()=>{const k=R(2,9);return O(ex(`x ≤ ${k}`),`<b>x</b> is an integer and <b>x ≤ ${k}</b>. What is the <b>largest</b> value of x?`,k,['x can equal '+k],String(k),['al-ineq','al-int']);},
- ()=>{const a=-R(1,4),b=R(2,6);return O(ex(`−${-a} &lt; x ≤ ${b}`),`<b>x</b> is an integer and <b>−${-a} &lt; x ≤ ${b}</b>. How many values can x take?`,b-a,[`x = ${a+1}, … , ${b}`],String(b-a),['al-ineq','al-int']);},
- ()=>{const a=R(1,4),b=R(a+3,a+7);let sum=0;for(let x=a;x<b;x++)sum+=x;return O(ex(`${a} ≤ x &lt; ${b}`),`<b>x</b> is an integer and <b>${a} ≤ x &lt; ${b}</b>. Find the <b>sum</b> of all the possible values of x.`,sum,[`x = ${Array.from({length:b-a},(_,i)=>a+i).join(', ')}`],String(sum),['al-ineq','al-int']);},
- ()=>{const a=-R(2,5),b=R(2,5);let c=0;for(let x=a;x<=b;x++)c++;return O(ex(`−${-a} ≤ x ≤ ${b}`),`<b>x</b> is an integer and <b>−${-a} ≤ x ≤ ${b}</b>. How many values can x take?`,c,['Include both ends and 0'],String(c),['al-ineq','al-int']);},
- ()=>{const k=R(2,9);return O(ex(`x &lt; ${k}`),`<b>x</b> is a <b>positive integer</b> and <b>x &lt; ${k}</b>. How many values can x take?`,k-1,[`x = 1, 2, …, ${k-1}`],String(k-1),['al-ineq','al-int']);}
+ ()=>{const k=R(-3,8);return O(FG.nline(k-4,k+5,{shade:[[k,null]],pts:[{v:k,open:1}]}),`<b>x</b> is an integer and <b>x &gt; ${k}</b>. What is the <b>smallest</b> value of x?`,k+1,['x cannot equal '+sg(k)],sg(k+1),['al-ineq','al-int']);},
+ ()=>{const k=R(2,9);return O(FG.nline(k-6,k+3,{shade:[[null,k]],pts:[{v:k}]}),`<b>x</b> is an integer and <b>x ≤ ${k}</b>. What is the <b>largest</b> value of x?`,k,['x can equal '+k],String(k),['al-ineq','al-int']);},
+ ()=>{const a=-R(1,4),b=R(2,6);return O(FG.nline(a-2,b+2,{shade:[[a,b]],pts:[{v:a,open:1},{v:b}]}),`<b>x</b> is an integer and <b>−${-a} &lt; x ≤ ${b}</b>. How many values can x take?`,b-a,[`x = ${a+1}, … , ${b}`],String(b-a),['al-ineq','al-int']);},
+ ()=>{const a=R(1,4),b=R(a+3,a+7);let sum=0;for(let x=a;x<b;x++)sum+=x;return O(FG.nline(a-2,b+2,{shade:[[a,b]],pts:[{v:a},{v:b,open:1}]}),`<b>x</b> is an integer and <b>${a} ≤ x &lt; ${b}</b>. Find the <b>sum</b> of all the possible values of x.`,sum,[`x = ${Array.from({length:b-a},(_,i)=>a+i).join(', ')}`],String(sum),['al-ineq','al-int']);},
+ ()=>{const a=-R(2,5),b=R(2,5);let c=0;for(let x=a;x<=b;x++)c++;return O(FG.nline(a-2,b+2,{shade:[[a,b]],pts:[{v:a},{v:b}]}),`<b>x</b> is an integer and <b>−${-a} ≤ x ≤ ${b}</b>. How many values can x take?`,c,['Include both ends and 0'],String(c),['al-ineq','al-int']);},
+ ()=>{const k=R(2,9);return O(FG.nline(-2,k+2,{shade:[[null,k]],pts:[{v:k,open:1}]}),`<b>x</b> is a <b>positive integer</b> and <b>x &lt; ${k}</b>. How many values can x take?`,k-1,[`x = 1, 2, …, ${k-1}`],String(k-1),['al-ineq','al-int']);}
 ]));
 V('IS',mk([
  ()=>{const a=R(2,5),x=R(3,8),b=R(1,6);const t=a*x+b;return O(ex(`${a}x + ${b} &lt; ${t}`),`<b>x</b> is an integer and <b>${a}x + ${b} &lt; ${t}</b>. What is the <b>largest</b> value of x?`,x-1,[`${a}x &lt; ${t-b}`,`x &lt; ${x}`],String(x-1),['al-ineq','al-int']);},
@@ -8670,18 +8837,20 @@ const pr=(f,n)=>Array.from({length:n},(_,i)=>f(i+1));
 
 const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
 const mk=arr=>arr.map(g=>()=>int(g));
+const FGc=FG.C;
+const {lns,para,twoP}=FG;
 const qd=(b,c)=>'x<sup>2</sup>'+(b?(b>0?' + ':' − ')+(Math.abs(b)===1?'':Math.abs(b))+'x':'')+(c?(c>0?' + ':' − ')+Math.abs(c):'');
 const nz=a=>a.filter(x=>x!==0);
 V('SA',mk([
- ()=>{const x=R(2,9),y=R(1,8);return O(ex(`x + y = ${x+y}<br>x − y = ${x-y}`),`<b>x + y = ${x+y}</b> and <b>x − y = ${x-y}</b>. Find <b>x</b>.`,x,['Add the equations: 2x = '+2*x],String(x),['sv-simul']);},
- ()=>{const x=R(5,12),y=R(1,4);return O(ex(`x + y = ${x+y}<br>x − y = ${x-y}`),`<b>x + y = ${x+y}</b> and <b>x − y = ${x-y}</b>. Find <b>y</b>.`,y,['Subtract the equations: 2y = '+2*y],String(y),['sv-simul']);},
- ()=>{const x=R(2,7),y=R(2,7);return O(ex(`2x + y = ${2*x+y}<br>x + y = ${x+y}`),`<b>2x + y = ${2*x+y}</b> and <b>x + y = ${x+y}</b>. Find <b>x</b>.`,x,[`Subtract: x = ${2*x+y} − ${x+y}`],String(x),['sv-simul']);},
- ()=>{const x=R(2,7),y=R(2,7);return O(ex(`x + 2y = ${x+2*y}<br>x + y = ${x+y}`),`<b>x + 2y = ${x+2*y}</b> and <b>x + y = ${x+y}</b>. Find <b>y</b>.`,y,[`Subtract: y = ${x+2*y} − ${x+y}`],String(y),['sv-simul']);},
- ()=>{const x=R(2,6),y=R(2,6);return O(ex(`3x + 2y = ${3*x+2*y}<br>x + 2y = ${x+2*y}`),`<b>3x + 2y = ${3*x+2*y}</b> and <b>x + 2y = ${x+2*y}</b>. Find <b>x</b>.`,x,[`Subtract: 2x = ${2*x}`],String(x),['sv-simul']);},
- ()=>{const x=R(2,6),y=R(2,6);return O(ex(`2x + 3y = ${2*x+3*y}<br>4x + y = ${4*x+y}`),`<b>2x + 3y = ${2*x+3*y}</b> and <b>4x + y = ${4*x+y}</b>. Find <b>x</b>.`,x,[`Multiply the first by 2: 4x + 6y = ${4*x+6*y}`,`Subtract: 5y = ${5*y}`,`y = ${y}, so 4x = ${4*x}`],String(x),['sv-simul']);},
- ()=>{const x=R(2,6),y=R(2,6);return O(ex(`3x + 2y = ${3*x+2*y}<br>2x + 5y = ${2*x+5*y}`),`<b>3x + 2y = ${3*x+2*y}</b> and <b>2x + 5y = ${2*x+5*y}</b>. Find <b>y</b>.`,y,[`Multiply the first by 2 and the second by 3`,`6x + 4y = ${6*x+4*y}`,`6x + 15y = ${6*x+15*y}`,`Subtract: 11y = ${11*y}`],String(y),['sv-simul']);},
- ()=>{const x=R(2,6),k=R(2,4),y=k*x;return O(ex(`y = ${k}x<br>x + y = ${x+y}`),`<b>y = ${k}x</b> and <b>x + y = ${x+y}</b>. Find <b>x</b>.`,x,[`Substitute: x + ${k}x = ${x+y}`,`${k+1}x = ${x+y}`],String(x),['sv-simul']);},
- ()=>{const x=R(2,7),a=R(2,4),b=R(1,5),y=a*x+b;return O(ex(`y = ${a}x + ${b}<br>x + y = ${x+y}`),`<b>y = ${a}x + ${b}</b> and <b>x + y = ${x+y}</b>. Find <b>x</b>.`,x,[`x + ${a}x + ${b} = ${x+y}`,`${a+1}x = ${x+y-b}`],String(x),['sv-simul']);}
+ ()=>{const x=R(2,9),y=R(1,8);return O(lns([[1,1,x+y],[1,-1,x-y]],x,y),`<b>x + y = ${x+y}</b> and <b>x − y = ${x-y}</b>. Find <b>x</b>.`,x,['Add the equations: 2x = '+2*x],String(x),['sv-simul']);},
+ ()=>{const x=R(5,12),y=R(1,4);return O(lns([[1,1,x+y],[1,-1,x-y]],x,y),`<b>x + y = ${x+y}</b> and <b>x − y = ${x-y}</b>. Find <b>y</b>.`,y,['Subtract the equations: 2y = '+2*y],String(y),['sv-simul']);},
+ ()=>{const x=R(2,7),y=R(2,7);return O(lns([[2,1,2*x+y],[1,1,x+y]],x,y),`<b>2x + y = ${2*x+y}</b> and <b>x + y = ${x+y}</b>. Find <b>x</b>.`,x,[`Subtract: x = ${2*x+y} − ${x+y}`],String(x),['sv-simul']);},
+ ()=>{const x=R(2,7),y=R(2,7);return O(lns([[1,2,x+2*y],[1,1,x+y]],x,y),`<b>x + 2y = ${x+2*y}</b> and <b>x + y = ${x+y}</b>. Find <b>y</b>.`,y,[`Subtract: y = ${x+2*y} − ${x+y}`],String(y),['sv-simul']);},
+ ()=>{const x=R(2,6),y=R(2,6);return O(lns([[3,2,3*x+2*y],[1,2,x+2*y]],x,y),`<b>3x + 2y = ${3*x+2*y}</b> and <b>x + 2y = ${x+2*y}</b>. Find <b>x</b>.`,x,[`Subtract: 2x = ${2*x}`],String(x),['sv-simul']);},
+ ()=>{const x=R(2,6),y=R(2,6);return O(lns([[2,3,2*x+3*y],[4,1,4*x+y]],x,y),`<b>2x + 3y = ${2*x+3*y}</b> and <b>4x + y = ${4*x+y}</b>. Find <b>x</b>.`,x,[`Multiply the first by 2: 4x + 6y = ${4*x+6*y}`,`Subtract: 5y = ${5*y}`,`y = ${y}, so 4x = ${4*x}`],String(x),['sv-simul']);},
+ ()=>{const x=R(2,6),y=R(2,6);return O(lns([[3,2,3*x+2*y],[2,5,2*x+5*y]],x,y),`<b>3x + 2y = ${3*x+2*y}</b> and <b>2x + 5y = ${2*x+5*y}</b>. Find <b>y</b>.`,y,[`Multiply the first by 2 and the second by 3`,`6x + 4y = ${6*x+4*y}`,`6x + 15y = ${6*x+15*y}`,`Subtract: 11y = ${11*y}`],String(y),['sv-simul']);},
+ ()=>{const x=R(2,6),k=R(2,4),y=k*x;return O(lns([[k,-1,0],[1,1,x+y]],x,y),`<b>y = ${k}x</b> and <b>x + y = ${x+y}</b>. Find <b>x</b>.`,x,[`Substitute: x + ${k}x = ${x+y}`,`${k+1}x = ${x+y}`],String(x),['sv-simul']);},
+ ()=>{const x=R(2,7),a=R(2,4),b=R(1,5),y=a*x+b;return O(lns([[a,-1,-b],[1,1,x+y]],x,y),`<b>y = ${a}x + ${b}</b> and <b>x + y = ${x+y}</b>. Find <b>x</b>.`,x,[`x + ${a}x + ${b} = ${x+y}`,`${a+1}x = ${x+y-b}`],String(x),['sv-simul']);}
 ]));
 V('SW',mk([
  ()=>{const a=R(2,5),c=R(2,6),x=R(2,6),y=R(2,6);return O(big('🛒'),`<b>${a}</b> apples and <b>${c}</b> pears cost <b>£${a*x+c*y}</b>. <b>${a}</b> apples and <b>${c+1}</b> pears cost <b>£${a*x+(c+1)*y}</b>. How much is one pear (in £)?`,y,['Subtract the two bills'],'£'+y,['sv-simul','sv-word']);},
@@ -8722,13 +8891,13 @@ V('QP',mk([
  ()=>{const b=R(3,9),h=R(2,5);return O(big('🔺'),`A triangle has base <b>x</b> and height <b>x − ${h}</b>. Its area is <b>${b*(b-h)/2}</b>. Find <b>x</b>.`,b,[`½ x(x − ${h}) = ${b*(b-h)/2}`,`x(x − ${h}) = ${b*(b-h)}`],String(b),['sv-quad','sv-form']);}
 ]));
 V('QG',mk([
- ()=>{const p=R(1,5),q=R(p+1,8);return O(ex(`y = ${qd(-(p+q),p*q)}`),`The graph of <b>y = ${qd(-(p+q),p*q)}</b> crosses the x-axis at two points. What is the <b>larger x-value</b>?`,q,[`Solve ${qd(-(p+q),p*q)} = 0`],String(q),['sv-graph','sv-quad']);},
- ()=>{const b=R(1,6),c=R(1,9);return O(ex(`y = ${qd(b,c)}`),`Where does <b>y = ${qd(b,c)}</b> cross the <b>y-axis</b>? Give the y-value.`,c,['Put x = 0'],String(c),['sv-graph']);},
- ()=>{const p=R(1,5)*2;return O(ex(`y = ${qd(-p,0)}`),`Find the <b>x-coordinate of the turning point</b> of <b>y = ${qd(-p,0)}</b>.`,p/2,['Halfway between the roots 0 and '+p],String(p/2),['sv-graph']);},
- ()=>{const p=R(1,4),c=R(1,9);return O(ex(`y = (x − ${p})² + ${c}`),`The graph of <b>y = (x − ${p})² + ${c}</b> has a minimum point. What is its <b>y-coordinate</b>?`,c,['The square is smallest (0) when x = '+p],String(c),['sv-graph','sv-square']);},
- ()=>{const p=R(1,4),c=R(1,9);return O(ex(`y = (x − ${p})² + ${c}`),`The graph of <b>y = (x − ${p})² + ${c}</b> has a minimum point. What is its <b>x-coordinate</b>?`,p,['The square is 0 when x = '+p],String(p),['sv-graph','sv-square']);},
- ()=>{const x=R(2,5),a=R(1,3),c=R(1,6);return O(ex(`y = ${a}x² + ${c}`),`Work out <b>y</b> when <b>x = ${x}</b> on the graph of <b>y = ${a}x² + ${c}</b>.`,a*x*x+c,[`${a} × ${x*x} + ${c}`],String(a*x*x+c),['sv-graph']);},
- ()=>{const p=R(1,5),q=R(p+1,8);return O(ex(`y = ${qd(-(p+q),p*q)}`),`The graph of <b>y = ${qd(-(p+q),p*q)}</b> crosses the x-axis at <b>${p}</b> and <b>${q}</b>. What is the <b>x-coordinate of its turning point</b>?`,(p+q)/2,['Halfway between the roots'],String((p+q)/2),['sv-graph']);}
+ ()=>{const p=R(1,5),q=R(p+1,8);return O(para(x=>x*x-(p+q)*x+p*q,-1,q+2,-Math.ceil(((q-p)/2)**2)-1,Math.min(p*q+1,10),{roots:[p,q]}),`The graph of <b>y = ${qd(-(p+q),p*q)}</b> crosses the x-axis at two points. What is the <b>larger x-value</b>?`,q,[`Solve ${qd(-(p+q),p*q)} = 0`],String(q),['sv-graph','sv-quad']);},
+ ()=>{const b=R(1,6),c=R(1,9);return O(para(x=>x*x+b*x+c,-b-3,4,-1,c+8,{y0:1}),`Where does <b>y = ${qd(b,c)}</b> cross the <b>y-axis</b>? Give the y-value.`,c,['Put x = 0'],String(c),['sv-graph']);},
+ ()=>{const p=R(1,5)*2;return O(para(x=>x*x-p*x,-1,p+1,-Math.ceil(p*p/4)-1,6,{roots:[0,p]}),`Find the <b>x-coordinate of the turning point</b> of <b>y = ${qd(-p,0)}</b>.`,p/2,['Halfway between the roots 0 and '+p],String(p/2),['sv-graph']);},
+ ()=>{const p=R(1,4),c=R(1,9);return O(para(x=>(x-p)**2+c,-1,2*p+2,-1,c+8),`The graph of <b>y = (x − ${p})² + ${c}</b> has a minimum point. What is its <b>y-coordinate</b>?`,c,['The square is smallest (0) when x = '+p],String(c),['sv-graph','sv-square']);},
+ ()=>{const p=R(1,4),c=R(1,9);return O(para(x=>(x-p)**2+c,-1,2*p+2,-1,c+8),`The graph of <b>y = (x − ${p})² + ${c}</b> has a minimum point. What is its <b>x-coordinate</b>?`,p,['The square is 0 when x = '+p],String(p),['sv-graph','sv-square']);},
+ ()=>{const x=R(2,5),a=R(1,3),c=R(1,6);return O(para(X=>a*X*X+c,-x-1,x+1,-1,Math.min(a*x*x+c+2,30),{x}),`Work out <b>y</b> when <b>x = ${x}</b> on the graph of <b>y = ${a}x² + ${c}</b>.`,a*x*x+c,[`${a} × ${x*x} + ${c}`],String(a*x*x+c),['sv-graph']);},
+ ()=>{const p=R(1,5),q=R(p+1,8);return O(para(x=>x*x-(p+q)*x+p*q,-1,q+2,-Math.ceil(((q-p)/2)**2)-1,Math.min(p*q+1,10),{roots:[p,q]}),`The graph of <b>y = ${qd(-(p+q),p*q)}</b> crosses the x-axis at <b>${p}</b> and <b>${q}</b>. What is the <b>x-coordinate of its turning point</b>?`,(p+q)/2,['Halfway between the roots'],String((p+q)/2),['sv-graph']);}
 ]));
 V('FN',mk([
  ()=>{const a=R(2,6),b=R(1,9),x=R(2,8);return O(ex(`f(x) = ${a}x + ${b}`),`<b>f(x) = ${a}x + ${b}</b>. Find <b>f(${x})</b>.`,a*x+b,[`${a} × ${x} + ${b}`],String(a*x+b),['sv-func']);},
@@ -8755,41 +8924,41 @@ V('FI',mk([
  ()=>{const a=R(2,5),b=R(1,6),x=R(2,6);return O(ex(`f(x) = (x + ${b}) / ${a}`),`<b>f(x) = (x + ${b}) ÷ ${a}</b>. Find <b>f⁻¹(${x})</b>.`,a*x-b,[`x = ${a} × ${x} − ${b}`],sg(a*x-b),['sv-inv']);}
 ]));
 V('LM',mk([
- ()=>{const a=R(1,5)*2,b=R(1,5)*2;return O(ex(`(${a}, 3) and (${a+b}, 9)`),`Find the <b>x-coordinate of the midpoint</b> of <b>(${a}, 3)</b> and <b>(${a+b}, 9)</b>.`,a+b/2,[`(${a} + ${a+b}) ÷ 2`],String(a+b/2),['sv-mid','sv-line']);},
- ()=>{const c=R(1,5)*2,d=R(1,5)*2;return O(ex(`(2, ${c}) and (8, ${c+d})`),`Find the <b>y-coordinate of the midpoint</b> of <b>(2, ${c})</b> and <b>(8, ${c+d})</b>.`,c+d/2,[`(${c} + ${c+d}) ÷ 2`],String(c+d/2),['sv-mid','sv-line']);},
- ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);return O(ex(`(1, 2) and (${1+t[0]}, ${2+t[1]})`),`Find the <b>length</b> of the line from <b>(1, 2)</b> to <b>(${1+t[0]}, ${2+t[1]})</b>.`,t[2],[`Across ${t[0]}, up ${t[1]}`,`√(${t[0]}² + ${t[1]}²) = √${t[0]**2+t[1]**2}`],String(t[2]),['sv-mid','sv-line']);},
- ()=>{const m=R(2,5),x1=R(1,3),y1=R(1,5),dx=R(2,4);return O(ex(`(${x1}, ${y1}) and (${x1+dx}, ${y1+m*dx})`),`Find the <b>gradient</b> of the line through <b>(${x1}, ${y1})</b> and <b>(${x1+dx}, ${y1+m*dx})</b>.`,m,[`${m*dx} ÷ ${dx}`],String(m),['sv-line']);},
- ()=>{const m=R(2,4),c=R(1,6),x1=R(1,3),dx=R(1,3);return O(ex(`(${x1}, ${m*x1+c}) and (${x1+dx}, ${m*(x1+dx)+c})`),`A line passes through <b>(${x1}, ${m*x1+c})</b> and <b>(${x1+dx}, ${m*(x1+dx)+c})</b>. Its equation is <b>y = mx + c</b>. Find <b>c</b>.`,c,[`m = ${m}`,`${m*x1+c} = ${m} × ${x1} + c`],String(c),['sv-line']);},
- ()=>{const m=R(2,5),c=R(1,6),k=R(1,6);return O(ex(`y = ${m}x + ${c}`),`A line is <b>parallel</b> to <b>y = ${m}x + ${c}</b> and passes through <b>(0, ${k})</b>. Its equation is <b>y = mx + ${k}</b>. Find <b>m</b>.`,m,['Parallel lines have the same gradient'],String(m),['sv-line']);},
- ()=>{const m=pick([2,4,5]);return O(ex(`y = ${m}x + 1`),`Find the <b>gradient of a line perpendicular</b> to <b>y = ${m}x + 1</b>. Give it as a decimal.`,r6(-1/m),['Perpendicular gradient = −1 ÷ '+m],String(r6(-1/m)),['sv-line']);},
- ()=>{const m=pick([2,4,5]);return O(ex(`gradients ${m} and ?`),`A line has gradient <b>${m}</b>. A second line is <b>perpendicular</b> to it. What is the <b>product</b> of the two gradients?`,-1,['Perpendicular gradients multiply to −1'],'−1',['sv-line']);}
+ ()=>{const a=R(1,5)*2,b=R(1,5)*2;return O(twoP(a,3,a+b,9,'','').pt(a+b/2,6,'M',FGc.g,'dr').svg(),`Find the <b>x-coordinate of the midpoint</b> of <b>(${a}, 3)</b> and <b>(${a+b}, 9)</b>.`,a+b/2,[`(${a} + ${a+b}) ÷ 2`],String(a+b/2),['sv-mid','sv-line']);},
+ ()=>{const c=R(1,5)*2,d=R(1,5)*2;return O(twoP(2,c,8,c+d,'','').pt(5,c+d/2,'M',FGc.g,'dr').svg(),`Find the <b>y-coordinate of the midpoint</b> of <b>(2, ${c})</b> and <b>(8, ${c+d})</b>.`,c+d/2,[`(${c} + ${c+d}) ÷ 2`],String(c+d/2),['sv-mid','sv-line']);},
+ ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13],[8,15,17]]);return O((()=>{const q=twoP(1,2,1+t[0],2+t[1],'','');q.seg(1,2,1+t[0],2,FGc.b,true).seg(1+t[0],2,1+t[0],2+t[1],FGc.b,true);return q.svg();})(),`Find the <b>length</b> of the line from <b>(1, 2)</b> to <b>(${1+t[0]}, ${2+t[1]})</b>.`,t[2],[`Across ${t[0]}, up ${t[1]}`,`√(${t[0]}² + ${t[1]}²) = √${t[0]**2+t[1]**2}`],String(t[2]),['sv-mid','sv-line']);},
+ ()=>{const m=R(2,5),x1=R(1,3),y1=R(1,5),dx=R(2,4);return O(twoP(x1,y1,x1+dx,y1+m*dx,'','').svg(),`Find the <b>gradient</b> of the line through <b>(${x1}, ${y1})</b> and <b>(${x1+dx}, ${y1+m*dx})</b>.`,m,[`${m*dx} ÷ ${dx}`],String(m),['sv-line']);},
+ ()=>{const m=R(2,4),c=R(1,6),x1=R(1,3),dx=R(1,3);return O((()=>{const q=twoP(x1,m*x1+c,x1+dx,m*(x1+dx)+c,'','');q.line(m,c,FGc.a);return q.svg();})(),`A line passes through <b>(${x1}, ${m*x1+c})</b> and <b>(${x1+dx}, ${m*(x1+dx)+c})</b>. Its equation is <b>y = mx + c</b>. Find <b>c</b>.`,c,[`m = ${m}`,`${m*x1+c} = ${m} × ${x1} + c`],String(c),['sv-line']);},
+ ()=>{const m=R(2,5),c=R(1,6),k=R(1,6);return O((()=>{const q=FG.plane({x0:-2,x1:6,y0:-1,y1:Math.max(c+m*4,k+m*4)+2});q.line(m,c,FGc.a).line(m,k,FGc.b,true).pt(0,k,'',FGc.r);return q.svg();})(),`A line is <b>parallel</b> to <b>y = ${m}x + ${c}</b> and passes through <b>(0, ${k})</b>. Its equation is <b>y = mx + ${k}</b>. Find <b>m</b>.`,m,['Parallel lines have the same gradient'],String(m),['sv-line']);},
+ ()=>{const m=pick([2,4,5]);return O((()=>{const q=FG.plane({x0:-5,x1:5,y0:-5,y1:5});q.line(m>3?1.4:m,1,FGc.a).line(-1/(m>3?1.4:m),1,FGc.b).ra(0,1,0,.4);return q.svg();})(),`Find the <b>gradient of a line perpendicular</b> to <b>y = ${m}x + 1</b>. Give it as a decimal.`,r6(-1/m),['Perpendicular gradient = −1 ÷ '+m],String(r6(-1/m)),['sv-line']);},
+ ()=>{const m=pick([2,4,5]);return O((()=>{const q=FG.plane({x0:-5,x1:5,y0:-5,y1:5});q.line(m>3?1.4:m,0,FGc.a).line(-1/(m>3?1.4:m),0,FGc.b);return q.svg();})(),`A line has gradient <b>${m}</b>. A second line is <b>perpendicular</b> to it. What is the <b>product</b> of the two gradients?`,-1,['Perpendicular gradients multiply to −1'],'−1',['sv-line']);}
 ]));
 V('RG',mk([
- ()=>{const v=R(2,9)*5,t1=R(1,3),t2=t1+R(2,4);return O(ex(`(${t1} h, ${v*t1} km) → (${t2} h, ${v*t2} km)`),`On a distance-time graph the line goes from <b>(${t1} h, ${v*t1} km)</b> to <b>(${t2} h, ${v*t2} km)</b>. What is the <b>speed</b> in km/h?`,v,['Speed = gradient',`${v*(t2-t1)} ÷ ${t2-t1}`],String(v),['sv-real','sv-rate']);},
- ()=>{const d=R(2,6)*10,t=R(2,5);return O(ex(`flat line for ${t} hours`),`A distance-time graph is <b>flat</b> for <b>${t} hours</b>. What is the speed during this time (km/h)?`,0,['A flat line means not moving'],'0',['sv-real']);},
- ()=>{const a=R(2,5),t=R(3,8);return O(ex(`(0 s, 0 m/s) → (${t} s, ${a*t} m/s)`),`On a velocity-time graph the line goes from <b>(0 s, 0 m/s)</b> to <b>(${t} s, ${a*t} m/s)</b>. What is the <b>acceleration</b> in m/s²?`,a,['Acceleration = gradient'],String(a),['sv-real','sv-rate']);},
- ()=>{const v=R(2,6)*2,t=R(3,8);return O(ex(`constant speed ${v} m/s for ${t} s`),`A velocity-time graph is a flat line at <b>${v} m/s</b> for <b>${t} seconds</b>. How far is travelled (in m)? (Area under the graph.)`,v*t,[`${v} × ${t}`],String(v*t),['sv-real','sv-rate']);},
- ()=>{const v=R(2,6)*2,t=R(2,6)*2;return O(ex(`from 0 to ${v} m/s in ${t} s`),`A velocity-time graph goes in a straight line from <b>0</b> to <b>${v} m/s</b> in <b>${t} s</b>. How far is travelled (in m)? (The area is a triangle.)`,v*t/2,[`½ × ${t} × ${v}`],String(v*t/2),['sv-real','sv-rate']);},
+ ()=>{const v=R(2,9)*5,t1=R(1,3),t2=t1+R(2,4);return O((()=>{const q=FG.plane({x0:0,x1:t2+1,y0:0,y1:v*t2+10,step:1,tick:1,xl:'t (h)',yl:'d (km)'});q.seg(t1,v*t1,t2,v*t2).pt(t1,v*t1,'',FGc.r).pt(t2,v*t2,'',FGc.r);return q.svg();})(),`On a distance-time graph the line goes from <b>(${t1} h, ${v*t1} km)</b> to <b>(${t2} h, ${v*t2} km)</b>. What is the <b>speed</b> in km/h?`,v,['Speed = gradient',`${v*(t2-t1)} ÷ ${t2-t1}`],String(v),['sv-real','sv-rate']);},
+ ()=>{const d=R(2,6)*10,t=R(2,5);return O((()=>{const q=FG.plane({x0:0,x1:t+2,y0:0,y1:d+10,xl:'t (h)',yl:'d (km)'});q.seg(1,d,1+t,d);return q.svg();})(),`A distance-time graph is <b>flat</b> for <b>${t} hours</b>. What is the speed during this time (km/h)?`,0,['A flat line means not moving'],'0',['sv-real']);},
+ ()=>{const a=R(2,5),t=R(3,8);return O((()=>{const q=FG.plane({x0:0,x1:t+1,y0:0,y1:a*t+2,xl:'t (s)',yl:'v'});q.seg(0,0,t,a*t).pt(t,a*t,'',FGc.r);return q.svg();})(),`On a velocity-time graph the line goes from <b>(0 s, 0 m/s)</b> to <b>(${t} s, ${a*t} m/s)</b>. What is the <b>acceleration</b> in m/s²?`,a,['Acceleration = gradient'],String(a),['sv-real','sv-rate']);},
+ ()=>{const v=R(2,6)*2,t=R(3,8);return O((()=>{const q=FG.plane({x0:0,x1:t+1,y0:0,y1:v+2,xl:'t (s)',yl:'v'});q.region([[-1,0,0],[0,1,v],[1,0,t]],'#74c0fc').seg(0,v,t,v).seg(t,0,t,v,FGc.a,true);return q.svg();})(),`A velocity-time graph is a flat line at <b>${v} m/s</b> for <b>${t} seconds</b>. How far is travelled (in m)? (Area under the graph.)`,v*t,[`${v} × ${t}`],String(v*t),['sv-real','sv-rate']);},
+ ()=>{const v=R(2,6)*2,t=R(2,6)*2;return O((()=>{const q=FG.plane({x0:0,x1:t+1,y0:0,y1:v+2,xl:'t (s)',yl:'v'});q.region([[-v,t,0],[1,0,t],[0,-1,0]],'#74c0fc').seg(0,0,t,v);return q.svg();})(),`A velocity-time graph goes in a straight line from <b>0</b> to <b>${v} m/s</b> in <b>${t} s</b>. How far is travelled (in m)? (The area is a triangle.)`,v*t/2,[`½ × ${t} × ${v}`],String(v*t/2),['sv-real','sv-rate']);},
  ()=>{const p=R(2,5),f=R(3,9);return O(big('💧'),`A tank is filled so the volume is <b>${p}t</b> litres after <b>t</b> minutes. What is the <b>rate</b> of filling in litres per minute?`,p,['The gradient of the graph'],String(p),['sv-real','sv-rate']);},
  ()=>{const x=R(1,4),m=R(2,5);return O(ex(`y = x²`),`The gradient of <b>y = x²</b> at <b>x = ${x}</b> is <b>2x</b>. What is the gradient at <b>x = ${x}</b>?`,2*x,['This is the rate of change at that point'],String(2*x),['sv-rate']);}
 ]));
 V('QI',mk([
- ()=>{const k=R(2,6);return O(ex(`x² &lt; ${k*k}`),`<b>x</b> is an integer and <b>x² &lt; ${k*k}</b>. How many values can x take?`,2*k-1,[`−${k} &lt; x &lt; ${k}`],String(2*k-1),['sv-ineq']);},
- ()=>{const p=R(1,4),q=R(p+2,p+5);const c=[];for(let x=p+1;x<q;x++)c.push(x);return O(ex(`${qd(-(p+q),p*q)} &lt; 0`),`<b>x</b> is an integer and <b>${qd(-(p+q),p*q)} &lt; 0</b>. How many values can x take?`,c.length,[`(x − ${p})(x − ${q}) &lt; 0`,`${p} &lt; x &lt; ${q}`],String(c.length),['sv-ineq','sv-quad']);},
- ()=>{const k=R(2,5);return O(ex(`x² ≥ ${k*k}`),`<b>x²  ≥ ${k*k}</b> and <b>x &gt; 0</b>. What is the <b>smallest</b> integer x?`,k,[`x ≥ ${k}`],String(k),['sv-ineq']);},
- ()=>{const p=R(1,3),q=R(p+3,p+6);let s=0;for(let x=p+1;x<q;x++)s+=x;return O(ex(`${qd(-(p+q),p*q)} &lt; 0`),`<b>x</b> is an integer and <b>${qd(-(p+q),p*q)} &lt; 0</b>. Find the <b>sum</b> of the possible values.`,s,[`${p} &lt; x &lt; ${q}`],String(s),['sv-ineq','sv-quad']);}
+ ()=>{const k=R(2,6);return O(para(x=>x*x-k*k,-k-2,k+2,-k*k-1,5),`<b>x</b> is an integer and <b>x² &lt; ${k*k}</b>. How many values can x take?`,2*k-1,[`−${k} &lt; x &lt; ${k}`],String(2*k-1),['sv-ineq']);},
+ ()=>{const p=R(1,4),q=R(p+2,p+5);const c=[];for(let x=p+1;x<q;x++)c.push(x);return O(para(x=>x*x-(p+q)*x+p*q,-1,q+2,-Math.ceil(((q-p)/2)**2)-1,Math.min(p*q+1,10),{roots:[p,q]}),`<b>x</b> is an integer and <b>${qd(-(p+q),p*q)} &lt; 0</b>. How many values can x take?`,c.length,[`(x − ${p})(x − ${q}) &lt; 0`,`${p} &lt; x &lt; ${q}`],String(c.length),['sv-ineq','sv-quad']);},
+ ()=>{const k=R(2,5);return O(para(x=>x*x-k*k,-1,k+3,-k*k-1,k*k+3),`<b>x²  ≥ ${k*k}</b> and <b>x &gt; 0</b>. What is the <b>smallest</b> integer x?`,k,[`x ≥ ${k}`],String(k),['sv-ineq']);},
+ ()=>{const p=R(1,3),q=R(p+3,p+6);let s=0;for(let x=p+1;x<q;x++)s+=x;return O(para(x=>x*x-(p+q)*x+p*q,-1,q+2,-Math.ceil(((q-p)/2)**2)-1,Math.min(p*q+1,10),{roots:[p,q]}),`<b>x</b> is an integer and <b>${qd(-(p+q),p*q)} &lt; 0</b>. Find the <b>sum</b> of the possible values.`,s,[`${p} &lt; x &lt; ${q}`],String(s),['sv-ineq','sv-quad']);}
 ]));
 V('CI',mk([
- ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(ex(`x² + y² = ${t[2]**2}`),`A circle has equation <b>x² + y² = ${t[2]**2}</b>. What is its <b>radius</b>?`,t[2],[`r² = ${t[2]**2}`],String(t[2]),['sv-graph']);},
- ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(ex(`x² + y² = ${t[2]**2}`),`The point <b>(${t[0]}, y)</b> is on the circle <b>x² + y² = ${t[2]**2}</b> with y &gt; 0. Find <b>y</b>.`,t[1],[`${t[0]}² + y² = ${t[2]**2}`,`y² = ${t[1]**2}`],String(t[1]),['sv-graph']);},
- ()=>{const r=R(2,9);return O(ex(`radius ${r}`),`A circle with centre the origin has radius <b>${r}</b>. Its equation is <b>x² + y² = k</b>. Find <b>k</b>.`,r*r,['k = r²'],String(r*r),['sv-graph']);},
- ()=>{const t=pick([[3,4,5],[6,8,10]]);return O(ex(`x² + y² = ${t[2]**2}`),`Is the point <b>(${t[0]}, ${t[1]})</b> on <b>x² + y² = ${t[2]**2}</b>? Type <b>1</b> for yes, <b>0</b> for no.`,1,[`${t[0]**2} + ${t[1]**2} = ${t[2]**2}`],'yes (1)',['sv-graph']);}
+ ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13]]);return O((()=>{const R_=t[2],q=FG.plane({x0:-R_-1,x1:R_+1,y0:-R_-1,y1:R_+1,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a);return q.svg();})(),`A circle has equation <b>x² + y² = ${t[2]**2}</b>. What is its <b>radius</b>?`,t[2],[`r² = ${t[2]**2}`],String(t[2]),['sv-graph']);},
+ ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13]]);return O((()=>{const R_=t[2],q=FG.plane({x0:-R_-1,x1:R_+1,y0:-R_-1,y1:R_+1,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a).vline(t[0],'#adb5bd',true).pt(t[0],t[1],'(x, y)',FGc.r);return q.svg();})(),`The point <b>(${t[0]}, y)</b> is on the circle <b>x² + y² = ${t[2]**2}</b> with y &gt; 0. Find <b>y</b>.`,t[1],[`${t[0]}² + y² = ${t[2]**2}`,`y² = ${t[1]**2}`],String(t[1]),['sv-graph']);},
+ ()=>{const r=R(2,9);return O((()=>{const q=FG.plane({x0:-r-1,x1:r+1,y0:-r-1,y1:r+1});q.circle(0,0,r,FGc.a).seg(0,0,r,0,FGc.b).pt(0,0,'O','#343a40','ul');return q.svg();})(),`A circle with centre the origin has radius <b>${r}</b>. Its equation is <b>x² + y² = k</b>. Find <b>k</b>.`,r*r,['k = r²'],String(r*r),['sv-graph']);},
+ ()=>{const t=pick([[3,4,5],[6,8,10]]);return O((()=>{const R_=t[2],q=FG.plane({x0:-R_-1,x1:R_+1,y0:-R_-1,y1:R_+1,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a).pt(t[0],t[1],'',FGc.r);return q.svg();})(),`Is the point <b>(${t[0]}, ${t[1]})</b> on <b>x² + y² = ${t[2]**2}</b>? Type <b>1</b> for yes, <b>0</b> for no.`,1,[`${t[0]**2} + ${t[1]**2} = ${t[2]**2}`],'yes (1)',['sv-graph']);}
 ]));
 V('TG',mk([
- ()=>{const f=R(1,5),c=-R(1,5),x=R(3,8);return O(ex(`y = ${f}x − ${-c}`),`Complete the table for <b>y = ${f}x − ${-c}</b>: find <b>y</b> when <b>x = ${x}</b>.`,f*x+c,[`${f} × ${x} − ${-c}`],String(f*x+c),['sv-line','sv-graph']);},
- ()=>{const x=R(-3,-1),a=R(1,3);return O(ex(`y = x² + ${a}`),`Complete the table for <b>y = x² + ${a}</b>: find <b>y</b> when <b>x = −${-x}</b>.`,x*x+a,[`(−${-x})² = ${x*x}`],String(x*x+a),['sv-graph']);},
- ()=>{const x=R(-3,-1);return O(ex(`y = x² − 2x`),`Complete the table for <b>y = x² − 2x</b>: find <b>y</b> when <b>x = −${-x}</b>.`,x*x-2*x,[`${x*x} − 2 × (−${-x}) = ${x*x} + ${-2*x}`],String(x*x-2*x),['sv-graph']);},
- ()=>{const x=R(2,4);return O(ex(`y = x³ − x`),`Complete the table for <b>y = x³ − x</b>: find <b>y</b> when <b>x = ${x}</b>.`,x**3-x,[`${x**3} − ${x}`],String(x**3-x),['sv-graph']);}
+ ()=>{const f=R(1,5),c=-R(1,5),x=R(3,8);return O((()=>{const q=FG.plane({x0:-1,x1:x+2,y0:-6,y1:f*x+c+3});q.line(f,c,FGc.a).vline(x,'#adb5bd',true);return q.svg();})(),`Complete the table for <b>y = ${f}x − ${-c}</b>: find <b>y</b> when <b>x = ${x}</b>.`,f*x+c,[`${f} × ${x} − ${-c}`],String(f*x+c),['sv-line','sv-graph']);},
+ ()=>{const x=R(-3,-1),a=R(1,3);return O(para(X=>X*X+a,-4,4,-1,12,{x}),`Complete the table for <b>y = x² + ${a}</b>: find <b>y</b> when <b>x = −${-x}</b>.`,x*x+a,[`(−${-x})² = ${x*x}`],String(x*x+a),['sv-graph']);},
+ ()=>{const x=R(-3,-1);return O(para(X=>X*X-2*X,-4,4,-2,12,{x}),`Complete the table for <b>y = x² − 2x</b>: find <b>y</b> when <b>x = −${-x}</b>.`,x*x-2*x,[`${x*x} − 2 × (−${-x}) = ${x*x} + ${-2*x}`],String(x*x-2*x),['sv-graph']);},
+ ()=>{const x=R(2,4);return O(para(X=>X**3-X,-3,x+1,-8,x**3-x+3,{x}),`Complete the table for <b>y = x³ − x</b>: find <b>y</b> when <b>x = ${x}</b>.`,x**3-x,[`${x**3} − ${x}`],String(x**3-x),['sv-graph']);}
 ]));
 V('AF',mk([
  ()=>{const k=R(2,5),a=R(1,4),b=R(1,4);return O(ex(`(${k*a}x + ${k*b}) / ${k}`),`Simplify <b>(${k*a}x + ${k*b}) ÷ ${k}</b> to <b>px + q</b>. Find <b>p + q</b>.`,a+b,[`${a}x + ${b}`],String(a+b),['sv-simul']);},
@@ -8800,10 +8969,10 @@ V('AF',mk([
  ()=>{const x=R(2,9),a=R(2,5);if((a*x+1)%3)return 0;return O(ex(`(${a}x + 1)/3 = ${(a*x+1)/3}`),`Solve <b>(${a}x + 1) ÷ 3 = ${(a*x+1)/3}</b>.`.replace(/(\d+\.\d+)/,m=>m),x,['Multiply by 3'],String(x),['sv-form']);}
 ]));
 V('TF',mk([
- ()=>{const k=R(1,5),x=R(2,6);return O(ex(`y = f(x) + ${k}`),`The graph of <b>y = f(x)</b> passes through <b>(${x}, ${x*2})</b>. The graph is moved up by <b>${k}</b>. What is the new <b>y</b> at <b>x = ${x}</b>?`,2*x+k,[`${2*x} + ${k}`],String(2*x+k),['sv-func','sv-graph']);},
- ()=>{const k=R(1,4),x=R(5,9);return O(ex(`y = f(x − ${k})`),`<b>y = f(x)</b> passes through <b>(${x}, 10)</b>. The graph of <b>y = f(x − ${k})</b> passes through <b>(a, 10)</b>. Find <b>a</b>.`,x+k,['Shift right by '+k],String(x+k),['sv-func','sv-graph']);},
- ()=>{const k=R(1,4),x=R(5,9);return O(ex(`y = f(x + ${k})`),`<b>y = f(x)</b> passes through <b>(${x}, 10)</b>. The graph of <b>y = f(x + ${k})</b> passes through <b>(a, 10)</b>. Find <b>a</b>.`,x-k,['Shift left by '+k],String(x-k),['sv-func','sv-graph']);},
- ()=>{const y=R(2,9);return O(ex(`y = −f(x)`),`<b>y = f(x)</b> passes through <b>(3, ${y})</b>. The graph of <b>y = −f(x)</b> passes through <b>(3, b)</b>. Find <b>b</b>.`,-y,['A reflection in the x-axis'],sg(-y),['sv-func','sv-graph']);}
+ ()=>{const k=R(1,5),x=R(2,6);return O((()=>{const q=FG.plane({x0:0,x1:x+3,y0:0,y1:2*x+k+3});q.pt(x,2*x,'f',FGc.a,'dr').arrow(x,2*x,x,2*x+k-.3,FGc.b,2.5).pt(x,2*x+k,'?',FGc.r);return q.svg();})(),`The graph of <b>y = f(x)</b> passes through <b>(${x}, ${x*2})</b>. The graph is moved up by <b>${k}</b>. What is the new <b>y</b> at <b>x = ${x}</b>?`,2*x+k,[`${2*x} + ${k}`],String(2*x+k),['sv-func','sv-graph']);},
+ ()=>{const k=R(1,4),x=R(5,9);return O((()=>{const q=FG.plane({x0:0,x1:x+k+3,y0:0,y1:13});q.pt(x,10,'f',FGc.a,'dl').arrow(x,10,x+k-.3,10,FGc.b,2.5).pt(x+k,10,'?',FGc.r);return q.svg();})(),`<b>y = f(x)</b> passes through <b>(${x}, 10)</b>. The graph of <b>y = f(x − ${k})</b> passes through <b>(a, 10)</b>. Find <b>a</b>.`,x+k,['Shift right by '+k],String(x+k),['sv-func','sv-graph']);},
+ ()=>{const k=R(1,4),x=R(5,9);return O((()=>{const q=FG.plane({x0:0,x1:x+3,y0:0,y1:13});q.pt(x,10,'f',FGc.a,'dr').arrow(x,10,x-k+.3,10,FGc.b,2.5).pt(x-k,10,'?',FGc.r);return q.svg();})(),`<b>y = f(x)</b> passes through <b>(${x}, 10)</b>. The graph of <b>y = f(x + ${k})</b> passes through <b>(a, 10)</b>. Find <b>a</b>.`,x-k,['Shift left by '+k],String(x-k),['sv-func','sv-graph']);},
+ ()=>{const y=R(2,9);return O((()=>{const q=FG.plane({x0:-1,x1:6,y0:-y-2,y1:y+2});q.pt(3,y,'f',FGc.a).pt(3,-y,'?',FGc.r).seg(3,y,3,-y,'#adb5bd',true);return q.svg();})(),`<b>y = f(x)</b> passes through <b>(3, ${y})</b>. The graph of <b>y = −f(x)</b> passes through <b>(3, b)</b>. Find <b>b</b>.`,-y,['A reflection in the x-axis'],sg(-y),['sv-func','sv-graph']);}
 ]));
 const MIXES={W1:['SA','SW','QF','QM'],W2:['QC','QP','QG','FN','FC','FI'],W3:['LM','RG','QI','SA','QM','FC']};
 Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
@@ -8866,107 +9035,131 @@ const pr=(f,n)=>Array.from({length:n},(_,i)=>f(i+1));
 
 const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
 const mk=arr=>arr.map(g=>()=>int(g));
+
+const FGc=FG.C;
+/* shape pictures: kinds poly(n), rhombus, para, kite, rect, square, trap, eqtri, isotri, pyr4, pyr3, prism3, net */
+const sp=(kind,L)=>{L=L||{};const f=FG.free(240,170),c=[120,85];const lab=(x,y,t,col)=>f.text(x,y,t,col||FGc.k,'middle',13);
+ const P=(pts,fill)=>f.poly(pts,fill||'#e7f5ff');
+ if(kind==='poly'){const n=L.n,pts=[];for(let i=0;i<n;i++)pts.push(FG.pol(c[0],c[1],70,90+360*i/n));P(pts);if(L.mark)pts.forEach((q,i)=>f.tick(q[0],q[1],pts[(i+1)%n][0],pts[(i+1)%n][1],1));}
+ else if(kind==='rhombus'){const v=[[120,15],[200,85],[120,155],[40,85]];P(v);v.forEach((q,i)=>f.tick(q[0],q[1],v[(i+1)%4][0],v[(i+1)%4][1],1));if(L.a)lab(120,138,L.a,FGc.b);if(L.b)lab(176,87,L.b,FGc.g);}
+ else if(kind==='para'){const v=[[50,25],[200,25],[170,145],[20,145]];P(v);f.arrows(v[0][0],v[0][1],v[1][0],v[1][1],1);f.arrows(v[3][0],v[3][1],v[2][0],v[2][1],1);if(L.a)lab(48,130,L.a,FGc.b);if(L.b)lab(166,130,L.b,FGc.g);if(L.c)lab(172,40,L.c,FGc.g);}
+ else if(kind==='kite'){const v=[[120,155],[190,95],[120,15],[50,95]];P(v);f.tick(v[0][0],v[0][1],v[1][0],v[1][1],1).tick(v[0][0],v[0][1],v[3][0],v[3][1],1).tick(v[1][0],v[1][1],v[2][0],v[2][1],2).tick(v[2][0],v[2][1],v[3][0],v[3][1],2);if(L.t)lab(120,40,L.t,FGc.b);if(L.r)lab(172,95,L.r,FGc.g);if(L.l)lab(68,95,L.l,FGc.g);if(L.b)lab(120,133,L.b,FGc.r);}
+ else if(kind==='rect'||kind==='square'){const w=kind==='square'?110:170,h=kind==='square'?110:100;P([[120-w/2,85-h/2],[120+w/2,85-h/2],[120+w/2,85+h/2],[120-w/2,85+h/2]]);}
+ else if(kind==='trap'){P([[60,30],[180,30],[220,140],[20,140]]);f.tick(60,30,20,140,1).tick(180,30,220,140,1);}
+ else if(kind==='eqtri'){P([[30,30],[210,30],[120,150]]);f.tick(30,30,210,30,1).tick(210,30,120,150,1).tick(120,150,30,30,1);}
+ else if(kind==='isotri'){P([[120,150],[30,30],[210,30]]);f.tick(120,150,30,30,1).tick(120,150,210,30,1);if(L.a)lab(120,122,L.a,FGc.b);if(L.b){lab(52,45,L.b,FGc.g);lab(188,45,L.b,FGc.g);}}
+ else if(kind==='pyr4'){f.poly([[40,50],[150,50],[200,25],[90,25]],'#d0ebff');f.poly([[40,50],[150,50],[110,150]],'#e7f5ff');f.poly([[150,50],[200,25],[110,150]],'#a5d8ff');f.seg(40,50,110,150,FGc.a,false);}
+ else if(kind==='pyr3'){f.poly([[40,40],[200,40],[130,15]],'#d0ebff');f.poly([[40,40],[200,40],[110,150]],'#e7f5ff');f.poly([[200,40],[130,15],[110,150]],'#a5d8ff');}
+ else if(kind==='prism3'){f.poly([[30,30],[130,30],[80,100]],'#e7f5ff');f.poly([[30,30],[130,30],[180,50],[80,50]],'#d0ebff');f.poly([[130,30],[180,50],[130,120],[80,100]].map(q=>q),'#a5d8ff');f.poly([[30,30],[80,100],[130,120]].slice(0,0),'#fff');}
+ else if(kind==='net'){const k=40,x=60,y=20;[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]].forEach(q=>f.poly([[x+q[0]*k,y+130-q[1]*k-k+0],[x+q[0]*k+k,y+130-q[1]*k-k],[x+q[0]*k+k,y+130-q[1]*k],[x+q[0]*k,y+130-q[1]*k]],'#e7f5ff'));}
+ return f.svg();};
+const sp3=n=>({cube:()=>FG.cuboid('','',''),cuboid:()=>FG.cuboid('','',''),'triangular pyramid':()=>sp('pyr3'),'square-based pyramid':()=>sp('pyr4'),'triangular prism':()=>sp('prism3')})[n]();
+const cong=(l1,l2)=>{const f=FG.free(300,150);f.poly([[10,30],[110,30],[70,110]],'#d3f9d8','#2f9e44');f.poly([[170,30],[270,30],[230,110]],'#e7f5ff');f.text(60,12,l1,FGc.k,'middle',13);f.text(220,12,l2,FGc.k,'middle',13);return f.svg();};
+const vplane=(w,h)=>FG.plane({x0:-0.5,x1:w+1,y0:-0.5,y1:h+1});
+const rhD=(d1,d2,sd)=>{const f=FG.free(240,170);f.poly([[120,15],[210,85],[120,155],[30,85]]).seg(120,15,120,155,FGc.r,true).seg(30,85,210,85,FGc.r,true).ra(120,85,0,10);if(d1)f.text(130,48,d1,FGc.r,'start',13);if(d2)f.text(75,100,d2,FGc.r,'middle',13);if(sd)f.text(185,40,sd,FGc.k,'start',13);return f.svg();};
+/* two similar triangles (small, large) with one matching side labelled each */
+const sim=(ls,ll,ex1,ex2)=>{const f=FG.free(300,170);f.poly([[10,30],[70,30],[40,75]],'#d3f9d8','#2f9e44');f.poly([[100,30],[244,30],[172,138]],'#e7f5ff');f.text(40,12,ls,FGc.k,'middle',13);f.text(172,12,ll,FGc.k,'middle',13);if(ex1)f.text(64,58,ex1,FGc.k,'start',12);if(ex2)f.text(212,95,ex2,FGc.k,'start',12);return f.svg();};
 const TR=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29]];
 const trip=()=>{const t=pick(TR.slice(0,3)),k=pick([1,1,2,3]);return t.map(x=>x*k);};
 const rt=(a,b,c,h)=>`<svg class="ch-svg sp" viewBox="0 0 200 150"><path d="M30 120h130V30z" fill="#e7f5ff" stroke="#1971c2" stroke-width="3"/><path d="M148 120v-12h12" fill="none" stroke="#1971c2" stroke-width="2"/><text x="95" y="140" font-size="16" text-anchor="middle" font-weight="800">${a}</text><text x="172" y="80" font-size="16" font-weight="800">${b}</text><text x="80" y="64" font-size="16" font-weight="800" text-anchor="middle">${c}</text></svg>`;
 V('PH',mk([
  ()=>{const [a,b,c]=trip();return O(rt(a+' cm',b+' cm','?'),`A right-angled triangle has shorter sides <b>${a} cm</b> and <b>${b} cm</b>. Find the <b>hypotenuse</b> (cm).`,c,[`${a}² + ${b}² = ${a*a} + ${b*b} = ${c*c}`,`√${c*c}`],`${c} cm`,['sh-pyth','sh-hyp']);},
  ()=>{const [a,b,c]=trip();return O(rt(b+' cm',a+' cm','?'),`The two shorter sides of a right-angled triangle are <b>${b} cm</b> and <b>${a} cm</b>. How long is the <b>longest side</b> (cm)?`,c,[`${b*b} + ${a*a} = ${c*c}`],`${c} cm`,['sh-pyth','sh-hyp']);},
- ()=>{const [a,b,c]=trip();return O(big('📱'),`A rectangular screen is <b>${a} cm</b> wide and <b>${b} cm</b> tall. How long is its <b>diagonal</b> (cm)?`,c,[`${a}² + ${b}² = ${c*c}`],`${c} cm`,['sh-pyth','sh-hyp','sh-word']);},
- ()=>{const [a,b,c]=trip();return O(big('🪜'),`A ladder leans against a wall. The foot is <b>${a} m</b> from the wall and the top is <b>${b} m</b> up the wall. How long is the ladder (m)?`,c,[`${a*a} + ${b*b} = ${c*c}`],`${c} m`,['sh-pyth','sh-hyp','sh-word']);},
- ()=>{const [a,b,c]=trip();return O(big('📐'),`A right-angled triangle has shorter sides <b>${a}</b> and <b>${b}</b>. Find the <b>area</b> of the square drawn on the hypotenuse.`,c*c,[`${a}² + ${b}²`],String(c*c),['sh-pyth','sh-hyp']);},
- ()=>{const [a,b,c]=trip();return O(big('🚶'),`Sam walks <b>${a} km</b> east then <b>${b} km</b> north. How far is Sam from the start in a straight line (km)?`,c,[`${a*a} + ${b*b} = ${c*c}`],`${c} km`,['sh-pyth','sh-hyp','sh-word']);}
+ ()=>{const [a,b,c]=trip();return O(FG.rectD(a+' cm',b+' cm','?'),`A rectangular screen is <b>${a} cm</b> wide and <b>${b} cm</b> tall. How long is its <b>diagonal</b> (cm)?`,c,[`${a}² + ${b}² = ${c*c}`],`${c} cm`,['sh-pyth','sh-hyp','sh-word']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri(a+' m',b+' m','?'),`A ladder leans against a wall. The foot is <b>${a} m</b> from the wall and the top is <b>${b} m</b> up the wall. How long is the ladder (m)?`,c,[`${a*a} + ${b*b} = ${c*c}`],`${c} m`,['sh-pyth','sh-hyp','sh-word']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri('','','',[a*a,b*b,'?']),`A right-angled triangle has shorter sides <b>${a}</b> and <b>${b}</b>. Find the <b>area</b> of the square drawn on the hypotenuse.`,c*c,[`${a}² + ${b}²`],String(c*c),['sh-pyth','sh-hyp']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri(a+' km east',b+' km north','?'),`Sam walks <b>${a} km</b> east then <b>${b} km</b> north. How far is Sam from the start in a straight line (km)?`,c,[`${a*a} + ${b*b} = ${c*c}`],`${c} km`,['sh-pyth','sh-hyp','sh-word']);}
 ]));
 V('PS',mk([
  ()=>{const [a,b,c]=trip();return O(rt('?',b+' cm',c+' cm'),`A right-angled triangle has hypotenuse <b>${c} cm</b> and one shorter side <b>${b} cm</b>. Find the other side (cm).`,a,[`${c}² − ${b}² = ${c*c} − ${b*b} = ${a*a}`,`√${a*a}`],`${a} cm`,['sh-pyth','sh-side']);},
  ()=>{const [a,b,c]=trip();return O(rt(a+' cm','?',c+' cm'),`The hypotenuse is <b>${c} cm</b> and one shorter side is <b>${a} cm</b>. How long is the other shorter side (cm)?`,b,[`${c*c} − ${a*a} = ${b*b}`],`${b} cm`,['sh-pyth','sh-side']);},
- ()=>{const [a,b,c]=trip();return O(big('🪜'),`A <b>${c} m</b> ladder reaches <b>${b} m</b> up a wall. How far is its foot from the wall (m)?`,a,[`${c*c} − ${b*b} = ${a*a}`],`${a} m`,['sh-pyth','sh-side','sh-word']);},
- ()=>{const [a,b,c]=trip();return O(big('📺'),`A TV has a diagonal of <b>${c} cm</b> and a width of <b>${a} cm</b>. What is its height (cm)?`,b,[`${c*c} − ${a*a} = ${b*b}`],`${b} cm`,['sh-pyth','sh-side','sh-word']);},
- ()=>{const [a,b,c]=trip();return O(big('✈️'),`A plane flies <b>${c} km</b> in a straight line, <b>${a} km</b> of it horizontally. How high does it climb (km)?`,b,[`${c*c} − ${a*a} = ${b*b}`],`${b} km`,['sh-pyth','sh-side','sh-word']);},
- ()=>{const [a,b,c]=trip();return O(big('📐'),`The square on the hypotenuse has area <b>${c*c}</b>. The square on one shorter side has area <b>${a*a}</b>. Find the <b>area</b> of the square on the other side.`,b*b,[`${c*c} − ${a*a}`],String(b*b),['sh-pyth','sh-side']);}
+ ()=>{const [a,b,c]=trip();return O(FG.rtri('?',b+' m',c+' m'),`A <b>${c} m</b> ladder reaches <b>${b} m</b> up a wall. How far is its foot from the wall (m)?`,a,[`${c*c} − ${b*b} = ${a*a}`],`${a} m`,['sh-pyth','sh-side','sh-word']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri(a+' cm','?',c+' cm'),`A TV has a diagonal of <b>${c} cm</b> and a width of <b>${a} cm</b>. What is its height (cm)?`,b,[`${c*c} − ${a*a} = ${b*b}`],`${b} cm`,['sh-pyth','sh-side','sh-word']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri(a+' km','?',c+' km'),`A plane flies <b>${c} km</b> in a straight line, <b>${a} km</b> of it horizontally. How high does it climb (km)?`,b,[`${c*c} − ${a*a} = ${b*b}`],`${b} km`,['sh-pyth','sh-side','sh-word']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri('','','',[a*a,'?',c*c]),`The square on the hypotenuse has area <b>${c*c}</b>. The square on one shorter side has area <b>${a*a}</b>. Find the <b>area</b> of the square on the other side.`,b*b,[`${c*c} − ${a*a}`],String(b*b),['sh-pyth','sh-side']);}
 ]));
 V('PP',mk([
- ()=>{const [a,b,c]=trip(),x=R(1,5),y=R(1,5);return O(ex(`(${x}, ${y}) and (${x+a}, ${y+b})`),`Find the <b>distance</b> between <b>(${x}, ${y})</b> and <b>(${x+a}, ${y+b})</b>.`,c,[`Across ${a}, up ${b}`,`√(${a*a} + ${b*b})`],String(c),['sh-pyth','sh-coord']);},
- ()=>{const [a,b,c]=trip(),x=R(1,5),y=R(1,5);return O(ex(`(${x+a}, ${y}) and (${x}, ${y+b})`),`Find the <b>distance</b> between <b>(${x+a}, ${y})</b> and <b>(${x}, ${y+b})</b>.`,c,[`Across ${a}, up ${b}`,`${a*a} + ${b*b} = ${c*c}`],String(c),['sh-pyth','sh-coord']);},
- ()=>{const [a,b,c]=trip(),yes=R(0,1);const cc=yes?c:c+1;return O(ex(`${a}, ${b}, ${cc}`),`Is a triangle with sides <b>${a} cm, ${b} cm and ${cc} cm</b> right-angled? Type <b>1</b> for yes, <b>0</b> for no.`,yes,[`${a*a} + ${b*b} = ${a*a+b*b}`,`${cc}² = ${cc*cc}`],yes?'yes (1)':'no (0)',['sh-pyth']);},
- ()=>{const [a,b,c]=trip();return O(big('🔺'),`A right-angled triangle has sides <b>${a}</b>, <b>${b}</b> and <b>${c}</b> cm. What is its <b>perimeter</b> (cm)?`,a+b+c,[`${a} + ${b} + ${c}`],`${a+b+c} cm`,['sh-pyth']);},
- ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,3);const h=t[1]*k,b=t[0]*2*k;return O(big('🔺'),`An <b>isosceles triangle</b> has base <b>${b} cm</b> and equal sides <b>${t[2]*k} cm</b>. Find its <b>height</b> (cm).`,h,[`Half the base = ${b/2}`,`${t[2]*k}² − ${b/2}² = ${h*h}`],`${h} cm`,['sh-pyth','sh-side','sh-tri']);},
- ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,3);return O(big('🔺'),`An isosceles triangle has height <b>${t[1]*k} cm</b> and half-base <b>${t[0]*k} cm</b>. Find the length of an <b>equal side</b> (cm).`,t[2]*k,[`${(t[0]*k)**2} + ${(t[1]*k)**2} = ${(t[2]*k)**2}`],`${t[2]*k} cm`,['sh-pyth','sh-hyp','sh-tri']);},
- ()=>{const [a,b,c]=trip();return O(big('⬛'),`A rectangle <b>${a} cm</b> by <b>${b} cm</b> has a diagonal. Find the diagonal (cm), then add the two sides: what is <b>diagonal + ${a} + ${b}</b>?`,c+a+b,[`Diagonal = ${c}`],String(c+a+b),['sh-pyth','sh-hyp']);},
- ()=>{const x=R(2,5);return O(big('🧊'),`The base of a cuboid is <b>${3*x} cm</b> by <b>${4*x} cm</b>. Find the length of the <b>diagonal of the base</b> (cm).`,5*x,[`${(3*x)**2} + ${(4*x)**2} = ${(5*x)**2}`],`${5*x} cm`,['sh-pyth','sh-hyp']);}
+ ()=>{const [a,b,c]=trip(),x=R(1,5),y=R(1,5);return O((()=>{const p=FG.plane({x0:0,x1:x+a+2,y0:0,y1:y+b+2});p.seg(x,y,x+a,y,FGc.b,true).seg(x+a,y,x+a,y+b,FGc.b,true).seg(x,y,x+a,y+b).pt(x,y,'A').pt(x+a,y+b,'B');return p.svg();})(),`Find the <b>distance</b> between <b>(${x}, ${y})</b> and <b>(${x+a}, ${y+b})</b>.`,c,[`Across ${a}, up ${b}`,`√(${a*a} + ${b*b})`],String(c),['sh-pyth','sh-coord']);},
+ ()=>{const [a,b,c]=trip(),x=R(1,5),y=R(1,5);return O((()=>{const p=FG.plane({x0:0,x1:x+a+2,y0:0,y1:y+b+2});p.seg(x,y+b,x+a,y+b,FGc.b,true).seg(x,y,x,y+b,FGc.b,true).seg(x+a,y,x,y+b).pt(x+a,y,'A').pt(x,y+b,'B');return p.svg();})(),`Find the <b>distance</b> between <b>(${x+a}, ${y})</b> and <b>(${x}, ${y+b})</b>.`,c,[`Across ${a}, up ${b}`,`${a*a} + ${b*b} = ${c*c}`],String(c),['sh-pyth','sh-coord']);},
+ ()=>{const [a,b,c]=trip(),yes=R(0,1);const cc=yes?c:c+1;return O((()=>{const f=FG.free(260,150);f.poly([[20,25],[240,25],[170,125]]);f.text(130,10,a+' cm',FGc.k,'middle',13);f.text(212,84,b+' cm',FGc.k,'start',13);f.text(84,84,cc+' cm',FGc.k,'end',13);return f.svg();})(),`Is a triangle with sides <b>${a} cm, ${b} cm and ${cc} cm</b> right-angled? Type <b>1</b> for yes, <b>0</b> for no.`,yes,[`${a*a} + ${b*b} = ${a*a+b*b}`,`${cc}² = ${cc*cc}`],yes?'yes (1)':'no (0)',['sh-pyth']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rtri(a+' cm',b+' cm',c+' cm'),`A right-angled triangle has sides <b>${a}</b>, <b>${b}</b> and <b>${c}</b> cm. What is its <b>perimeter</b> (cm)?`,a+b+c,[`${a} + ${b} + ${c}`],`${a+b+c} cm`,['sh-pyth']);},
+ ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,3);const h=t[1]*k,b=t[0]*2*k;return O(FG.isos(b+' cm','h',t[2]*k+' cm'),`An <b>isosceles triangle</b> has base <b>${b} cm</b> and equal sides <b>${t[2]*k} cm</b>. Find its <b>height</b> (cm).`,h,[`Half the base = ${b/2}`,`${t[2]*k}² − ${b/2}² = ${h*h}`],`${h} cm`,['sh-pyth','sh-side','sh-tri']);},
+ ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,3);return O(FG.isos(2*t[0]*k+' cm',t[1]*k+' cm','?'),`An isosceles triangle has height <b>${t[1]*k} cm</b> and half-base <b>${t[0]*k} cm</b>. Find the length of an <b>equal side</b> (cm).`,t[2]*k,[`${(t[0]*k)**2} + ${(t[1]*k)**2} = ${(t[2]*k)**2}`],`${t[2]*k} cm`,['sh-pyth','sh-hyp','sh-tri']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rectD(a+' cm',b+' cm','d'),`A rectangle <b>${a} cm</b> by <b>${b} cm</b> has a diagonal. Find the diagonal (cm), then add the two sides: what is <b>diagonal + ${a} + ${b}</b>?`,c+a+b,[`Diagonal = ${c}`],String(c+a+b),['sh-pyth','sh-hyp']);},
+ ()=>{const x=R(2,5);return O(FG.cuboid(3*x+' cm',4*x+' cm','','base'),`The base of a cuboid is <b>${3*x} cm</b> by <b>${4*x} cm</b>. Find the length of the <b>diagonal of the base</b> (cm).`,5*x,[`${(3*x)**2} + ${(4*x)**2} = ${(5*x)**2}`],`${5*x} cm`,['sh-pyth','sh-hyp']);}
 ]));
 V('SS',mk([
- ()=>{const n=R(5,10);const nm={5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon',9:'nonagon',10:'decagon'}[n];return O(big('⬡'),`How many <b>sides</b> does a <b>${nm}</b> have?`,n,['Penta 5, hexa 6, hepta 7, octa 8, nona 9, deca 10'],String(n),['sh-shape','sh-vocab']);},
- ()=>{const n=R(3,10);return O(big('⬡'),`How many <b>lines of symmetry</b> does a <b>regular polygon with ${n} sides</b> have?`,n,['A regular polygon has as many lines of symmetry as sides'],String(n),['sh-sym','sh-shape']);},
- ()=>{const n=R(3,9);return O(big('🔄'),`What is the <b>order of rotational symmetry</b> of a regular polygon with <b>${n}</b> sides?`,n,['It fits on itself '+n+' times in a full turn'],String(n),['sh-sym','sh-shape']);},
- ()=>{const sh=pick([['rectangle',2,2],['rhombus',2,2],['parallelogram',0,2],['kite',1,1],['isosceles trapezium',1,1],['square',4,4]]);return O(big('◇'),`How many <b>lines of symmetry</b> does a <b>${sh[0]}</b> have?`,sh[1],['Think of folding the shape'],String(sh[1]),['sh-sym','sh-quad']);},
- ()=>{const sh=pick([['rectangle',2],['rhombus',2],['parallelogram',2],['kite',1],['square',4],['equilateral triangle',3],['isosceles triangle',1]]);return O(big('🔄'),`What is the <b>order of rotational symmetry</b> of a ${sh[0]==='kite'||sh[0]==='isosceles triangle'?sh[0]:sh[0]}? (Type 1 if there is none.)`,sh[0]==='kite'||sh[0]==='isosceles triangle'?1:sh[1],['How many times does it fit in one full turn?'],String(sh[0]==='kite'||sh[0]==='isosceles triangle'?1:sh[1]),['sh-sym','sh-quad']);},
- ()=>{const a=R(4,8)*10;return O(big('⬦'),`A <b>rhombus</b> has one angle of <b>${a}°</b>. What is the <b>angle next to it</b>?`,180-a,['Angles next to each other add up to 180°'],`${180-a}°`,['sh-quad','sh-shape']);},
- ()=>{const a=R(3,8)*10;return O(big('▱'),`A <b>parallelogram</b> has one angle of <b>${a}°</b>. What is the <b>opposite angle</b>?`,a,['Opposite angles are equal'],`${a}°`,['sh-quad','sh-shape']);},
- ()=>{const x=R(6,10)*10,y=R(8,11)*10,z=360-x-2*y;if(z<20||z>170)return 0;return O(big('🪁'),`A <b>kite</b> has angles <b>${x}°</b>, <b>${y}°</b> and <b>${y}°</b> (two equal). What is the <b>fourth angle</b>?`,z,[`360 − ${x} − ${2*y}`],`${z}°`,['sh-quad','sh-shape']);},
- ()=>{const a=R(3,7)*10;return O(big('🔺'),`An <b>isosceles triangle</b> has an apex angle of <b>${a}°</b>. What is each <b>base angle</b>?`,(180-a)/2,[`(180 − ${a}) ÷ 2`],`${(180-a)/2}°`,['sh-tri']);},
- ()=>{const a=R(2,7)*10;return O(big('🔺'),`An <b>isosceles triangle</b> has a base angle of <b>${a}°</b>. What is the <b>apex angle</b>?`,180-2*a,[`180 − 2 × ${a}`],`${180-2*a}°`,['sh-tri']);}
+ ()=>{const n=R(5,10);const nm={5:'pentagon',6:'hexagon',7:'heptagon',8:'octagon',9:'nonagon',10:'decagon'}[n];return O(sp('poly',{n}),`How many <b>sides</b> does a <b>${nm}</b> have?`,n,['Penta 5, hexa 6, hepta 7, octa 8, nona 9, deca 10'],String(n),['sh-shape','sh-vocab']);},
+ ()=>{const n=R(3,10);return O(sp('poly',{n,mark:1}),`How many <b>lines of symmetry</b> does a <b>regular polygon with ${n} sides</b> have?`,n,['A regular polygon has as many lines of symmetry as sides'],String(n),['sh-sym','sh-shape']);},
+ ()=>{const n=R(3,9);return O(sp('poly',{n,mark:1}),`What is the <b>order of rotational symmetry</b> of a regular polygon with <b>${n}</b> sides?`,n,['It fits on itself '+n+' times in a full turn'],String(n),['sh-sym','sh-shape']);},
+ ()=>{const sh=pick([['rectangle',2,2],['rhombus',2,2],['parallelogram',0,2],['kite',1,1],['isosceles trapezium',1,1],['square',4,4]]);return O(sp({rectangle:'rect',rhombus:'rhombus',parallelogram:'para',kite:'kite','isosceles trapezium':'trap',square:'square'}[sh[0]]),`How many <b>lines of symmetry</b> does a <b>${sh[0]}</b> have?`,sh[1],['Think of folding the shape'],String(sh[1]),['sh-sym','sh-quad']);},
+ ()=>{const sh=pick([['rectangle',2],['rhombus',2],['parallelogram',2],['kite',1],['square',4],['equilateral triangle',3],['isosceles triangle',1]]);return O(sp({rectangle:'rect',rhombus:'rhombus',parallelogram:'para',kite:'kite',square:'square','equilateral triangle':'eqtri','isosceles triangle':'isotri'}[sh[0]]),`What is the <b>order of rotational symmetry</b> of a ${sh[0]==='kite'||sh[0]==='isosceles triangle'?sh[0]:sh[0]}? (Type 1 if there is none.)`,sh[0]==='kite'||sh[0]==='isosceles triangle'?1:sh[1],['How many times does it fit in one full turn?'],String(sh[0]==='kite'||sh[0]==='isosceles triangle'?1:sh[1]),['sh-sym','sh-quad']);},
+ ()=>{const a=R(4,8)*10;return O(sp('rhombus',{a:a+'°',b:'?'}),`A <b>rhombus</b> has one angle of <b>${a}°</b>. What is the <b>angle next to it</b>?`,180-a,['Angles next to each other add up to 180°'],`${180-a}°`,['sh-quad','sh-shape']);},
+ ()=>{const a=R(3,8)*10;return O(sp('para',{a:a+'°',b:'?'}),`A <b>parallelogram</b> has one angle of <b>${a}°</b>. What is the <b>opposite angle</b>?`,a,['Opposite angles are equal'],`${a}°`,['sh-quad','sh-shape']);},
+ ()=>{const x=R(6,10)*10,y=R(8,11)*10,z=360-x-2*y;if(z<20||z>170)return 0;return O(sp('kite',{t:x+'°',l:y+'°',r:y+'°',b:'?'}),`A <b>kite</b> has angles <b>${x}°</b>, <b>${y}°</b> and <b>${y}°</b> (two equal). What is the <b>fourth angle</b>?`,z,[`360 − ${x} − ${2*y}`],`${z}°`,['sh-quad','sh-shape']);},
+ ()=>{const a=R(3,7)*10;return O(sp('isotri',{a:a+'°',b:'?'}),`An <b>isosceles triangle</b> has an apex angle of <b>${a}°</b>. What is each <b>base angle</b>?`,(180-a)/2,[`(180 − ${a}) ÷ 2`],`${(180-a)/2}°`,['sh-tri']);},
+ ()=>{const a=R(2,7)*10;return O(sp('isotri',{a:'?',b:a+'°'}),`An <b>isosceles triangle</b> has a base angle of <b>${a}°</b>. What is the <b>apex angle</b>?`,180-2*a,[`180 − 2 × ${a}`],`${180-2*a}°`,['sh-tri']);}
 ]));
 V('SD',mk([
- ()=>{const k=pick([['cube',6],['triangular pyramid',4],['square-based pyramid',5],['triangular prism',5],['cuboid',6]]);return O(big('🧊'),`How many <b>faces</b> does a <b>${k[0]}</b> have?`,k[1],['Count the flat surfaces'],String(k[1]),['sh-3d','sh-shape']);},
- ()=>{const k=pick([['cube',12],['cuboid',12],['triangular prism',9],['square-based pyramid',8],['triangular pyramid',6]]);return O(big('🧊'),`How many <b>edges</b> does a <b>${k[0]}</b> have?`,k[1],['Count where two faces meet'],String(k[1]),['sh-3d']);},
- ()=>{const k=pick([['cube',8],['cuboid',8],['triangular prism',6],['square-based pyramid',5],['triangular pyramid',4]]);return O(big('🧊'),`How many <b>vertices</b> (corners) does a <b>${k[0]}</b> have?`,k[1],['Count the corners'],String(k[1]),['sh-3d']);},
+ ()=>{const k=pick([['cube',6],['triangular pyramid',4],['square-based pyramid',5],['triangular prism',5],['cuboid',6]]);return O(sp3(k[0]),`How many <b>faces</b> does a <b>${k[0]}</b> have?`,k[1],['Count the flat surfaces'],String(k[1]),['sh-3d','sh-shape']);},
+ ()=>{const k=pick([['cube',12],['cuboid',12],['triangular prism',9],['square-based pyramid',8],['triangular pyramid',6]]);return O(sp3(k[0]),`How many <b>edges</b> does a <b>${k[0]}</b> have?`,k[1],['Count where two faces meet'],String(k[1]),['sh-3d']);},
+ ()=>{const k=pick([['cube',8],['cuboid',8],['triangular prism',6],['square-based pyramid',5],['triangular pyramid',4]]);return O(sp3(k[0]),`How many <b>vertices</b> (corners) does a <b>${k[0]}</b> have?`,k[1],['Count the corners'],String(k[1]),['sh-3d']);},
  ()=>{const V_=R(5,12),F=R(5,10);return O(ex('V − E + F = 2'),`A solid has <b>${V_}</b> vertices and <b>${F}</b> faces. Use <b>V − E + F = 2</b> to find the number of <b>edges</b>.`,V_+F-2,[`${V_} − E + ${F} = 2`,`E = ${V_} + ${F} − 2`],String(V_+F-2),['sh-3d']);},
- ()=>{const n=R(3,8);return O(big('🔷'),`A <b>prism</b> has a base with <b>${n}</b> sides. How many <b>faces</b> does it have?`,n+2,[`${n} rectangles + 2 bases`],String(n+2),['sh-3d']);},
- ()=>{const n=R(3,8);return O(big('🔷'),`A <b>pyramid</b> has a base with <b>${n}</b> sides. How many <b>faces</b> does it have?`,n+1,[`${n} triangles + 1 base`],String(n+1),['sh-3d']);},
- ()=>{return O(big('📦'),`How many <b>squares</b> make up the <b>net of a cube</b>?`,6,['A cube has 6 faces'],'6',['sh-net','sh-3d']);},
- ()=>{const a=R(2,5),b=R(2,5);return O(big('🧊'),`A cuboid is <b>${a} cm</b> by <b>${b} cm</b> by <b>3 cm</b>. From the <b>front</b> you see its ${a} by 3 face. What is the <b>area of the front elevation</b> (cm²)?`,a*3,[`${a} × 3`],`${a*3} cm²`,['sh-net','sh-3d']);},
- ()=>{const a=R(2,5),b=R(2,5);return O(big('🧊'),`A cuboid is <b>${a} cm</b> long, <b>${b} cm</b> wide and <b>3 cm</b> tall. What is the <b>area of its plan view</b> (from above) in cm²?`,a*b,[`${a} × ${b}`],`${a*b} cm²`,['sh-net','sh-3d']);}
+ ()=>{const n=R(3,8);return O(sp('poly',{n}),`A <b>prism</b> has a base with <b>${n}</b> sides. How many <b>faces</b> does it have?`,n+2,[`${n} rectangles + 2 bases`],String(n+2),['sh-3d']);},
+ ()=>{const n=R(3,8);return O(sp('poly',{n}),`A <b>pyramid</b> has a base with <b>${n}</b> sides. How many <b>faces</b> does it have?`,n+1,[`${n} triangles + 1 base`],String(n+1),['sh-3d']);},
+ ()=>{return O(sp('net'),`How many <b>squares</b> make up the <b>net of a cube</b>?`,6,['A cube has 6 faces'],'6',['sh-net','sh-3d']);},
+ ()=>{const a=R(2,5),b=R(2,5);return O(FG.cuboid(a+' cm',b+' cm','3 cm'),`A cuboid is <b>${a} cm</b> by <b>${b} cm</b> by <b>3 cm</b>. From the <b>front</b> you see its ${a} by 3 face. What is the <b>area of the front elevation</b> (cm²)?`,a*3,[`${a} × 3`],`${a*3} cm²`,['sh-net','sh-3d']);},
+ ()=>{const a=R(2,5),b=R(2,5);return O(FG.cuboid(a+' cm',b+' cm','3 cm'),`A cuboid is <b>${a} cm</b> long, <b>${b} cm</b> wide and <b>3 cm</b> tall. What is the <b>area of its plan view</b> (from above) in cm²?`,a*b,[`${a} × ${b}`],`${a*b} cm²`,['sh-net','sh-3d']);}
 ]));
 V('CG',mk([
- ()=>{const a=R(3,9),b=R(3,9),c=R(5,12);return O(ex(`${a}, ${b}, ${c}`),`Two triangles are <b>congruent</b>. The first has sides <b>${a}, ${b}, ${c}</b> cm. The second has sides <b>${a}, x, ${c}</b> cm. Find <b>x</b>.`,b,['Congruent shapes have the same side lengths'],`${b} cm`,['sh-cong']);},
- ()=>{const a=R(30,80);return O(big('△'),`Two triangles are congruent. One has an angle of <b>${a}°</b>. The matching angle in the other is <b>x°</b>. Find <b>x</b>.`,a,['Matching angles are equal'],`${a}°`,['sh-cong']);},
- ()=>{const n=R(3,4);return O(big('△'),`To prove two triangles congruent with SSS you need <b>how many</b> matching sides?`,3,['SSS: three sides'],'3',['sh-cong']);},
- ()=>{const a=R(20,70),b=R(30,80);return O(ex(`${a}°, ${b}°`),`Two congruent triangles. The first has angles <b>${a}°</b> and <b>${b}°</b>. What is the <b>third angle</b> of the second triangle?`,180-a-b,[`180 − ${a} − ${b}`],`${180-a-b}°`,['sh-cong']);}
+ ()=>{const a=R(3,9),b=R(3,9),c=R(5,12);return O(cong(a+', '+b+', '+c,a+', x, '+c),`Two triangles are <b>congruent</b>. The first has sides <b>${a}, ${b}, ${c}</b> cm. The second has sides <b>${a}, x, ${c}</b> cm. Find <b>x</b>.`,b,['Congruent shapes have the same side lengths'],`${b} cm`,['sh-cong']);},
+ ()=>{const a=R(30,80);return O(cong(a+'°','x°'),`Two triangles are congruent. One has an angle of <b>${a}°</b>. The matching angle in the other is <b>x°</b>. Find <b>x</b>.`,a,['Matching angles are equal'],`${a}°`,['sh-cong']);},
+ ()=>{const n=R(3,4);return O(cong('3 sides','3 sides'),`To prove two triangles congruent with SSS you need <b>how many</b> matching sides?`,3,['SSS: three sides'],'3',['sh-cong']);},
+ ()=>{const a=R(20,70),b=R(30,80);return O(cong(a+'°, '+b+'°','?'),`Two congruent triangles. The first has angles <b>${a}°</b> and <b>${b}°</b>. What is the <b>third angle</b> of the second triangle?`,180-a-b,[`180 − ${a} − ${b}`],`${180-a-b}°`,['sh-cong']);}
 ]));
 V('SM',mk([
- ()=>{const k=R(2,4),a=R(2,6),b=R(2,6);return O(ex(`${a} cm → ${a*k} cm`),`Two similar shapes: a side of <b>${a} cm</b> matches a side of <b>${a*k} cm</b>. A side of <b>${b} cm</b> in the small shape matches what side (cm) in the large shape?`,b*k,[`Scale factor ${a*k} ÷ ${a} = ${k}`,`${b} × ${k}`],`${b*k} cm`,['sh-sim']);},
- ()=>{const k=R(2,4),a=R(2,6),b=R(2,6);return O(ex(`${a} cm → ${a*k} cm`),`Two similar shapes: a side of <b>${a} cm</b> matches a side of <b>${a*k} cm</b>. A side of <b>${b*k} cm</b> in the large shape matches what side (cm) in the small shape?`,b,[`${b*k} ÷ ${k}`],`${b} cm`,['sh-sim']);},
- ()=>{const k=R(2,5);return O(ex(`scale factor ${k}`),`Two similar shapes have a length scale factor of <b>${k}</b>. The small shape has area <b>${R(2,6)}</b> cm². The scale factor for area is...?`,k*k,['Area scale factor = (length scale factor)²'],String(k*k),['sh-sim']);},
- ()=>{const k=R(2,4),A=R(2,6);return O(ex(`scale factor ${k}`),`Two similar shapes have a length scale factor of <b>${k}</b>. The small shape has area <b>${A} cm²</b>. Find the area of the large shape (cm²).`,A*k*k,[`${A} × ${k}² = ${A} × ${k*k}`],`${A*k*k} cm²`,['sh-sim']);},
- ()=>{const k=R(2,3),V_=R(2,6);return O(ex(`scale factor ${k}`),`Two similar solids have a length scale factor of <b>${k}</b>. The small solid has volume <b>${V_} cm³</b>. Find the volume of the large solid (cm³).`,V_*k**3,[`${V_} × ${k}³ = ${V_} × ${k**3}`],`${V_*k**3} cm³`,['sh-sim']);},
- ()=>{const k=R(2,4),a=R(2,6);return O(ex(`areas ${a} and ${a*k*k}`),`Two similar shapes have areas <b>${a} cm²</b> and <b>${a*k*k} cm²</b>. What is the <b>length scale factor</b>?`,k,[`√(${a*k*k} ÷ ${a}) = √${k*k}`],String(k),['sh-sim']);},
- ()=>{const k=R(2,3),a=R(2,5);return O(ex(`volumes ${a} and ${a*k**3}`),`Two similar solids have volumes <b>${a} cm³</b> and <b>${a*k**3} cm³</b>. What is the <b>length scale factor</b>?`,k,[`∛(${a*k**3} ÷ ${a}) = ∛${k**3}`],String(k),['sh-sim']);},
- ()=>{const a=R(3,6),b=R(2,5),k=R(2,3);return O(big('△'),`Triangle ABC has a side of <b>${a} cm</b> and triangle ADE (similar, enlarged) has the matching side <b>${a*k} cm</b>. A second side in ABC is <b>${b} cm</b>. How long is it in ADE (cm)?`,b*k,[`Scale factor ${k}`],`${b*k} cm`,['sh-sim']);}
+ ()=>{const k=R(2,4),a=R(2,6),b=R(2,6);return O(sim(a+' cm',a*k+' cm',b+' cm','?'),`Two similar shapes: a side of <b>${a} cm</b> matches a side of <b>${a*k} cm</b>. A side of <b>${b} cm</b> in the small shape matches what side (cm) in the large shape?`,b*k,[`Scale factor ${a*k} ÷ ${a} = ${k}`,`${b} × ${k}`],`${b*k} cm`,['sh-sim']);},
+ ()=>{const k=R(2,4),a=R(2,6),b=R(2,6);return O(sim(a+' cm',a*k+' cm','?',b*k+' cm'),`Two similar shapes: a side of <b>${a} cm</b> matches a side of <b>${a*k} cm</b>. A side of <b>${b*k} cm</b> in the large shape matches what side (cm) in the small shape?`,b,[`${b*k} ÷ ${k}`],`${b} cm`,['sh-sim']);},
+ ()=>{const k=R(2,5);return O(sim('','×'+k),`Two similar shapes have a length scale factor of <b>${k}</b>. The small shape has area <b>${R(2,6)}</b> cm². The scale factor for area is...?`,k*k,['Area scale factor = (length scale factor)²'],String(k*k),['sh-sim']);},
+ ()=>{const k=R(2,4),A=R(2,6);return O(sim(A+' cm²','?'),`Two similar shapes have a length scale factor of <b>${k}</b>. The small shape has area <b>${A} cm²</b>. Find the area of the large shape (cm²).`,A*k*k,[`${A} × ${k}² = ${A} × ${k*k}`],`${A*k*k} cm²`,['sh-sim']);},
+ ()=>{const k=R(2,3),V_=R(2,6);return O(sim(V_+' cm³','?'),`Two similar solids have a length scale factor of <b>${k}</b>. The small solid has volume <b>${V_} cm³</b>. Find the volume of the large solid (cm³).`,V_*k**3,[`${V_} × ${k}³ = ${V_} × ${k**3}`],`${V_*k**3} cm³`,['sh-sim']);},
+ ()=>{const k=R(2,4),a=R(2,6);return O(sim(a+' cm²',a*k*k+' cm²'),`Two similar shapes have areas <b>${a} cm²</b> and <b>${a*k*k} cm²</b>. What is the <b>length scale factor</b>?`,k,[`√(${a*k*k} ÷ ${a}) = √${k*k}`],String(k),['sh-sim']);},
+ ()=>{const k=R(2,3),a=R(2,5);return O(sim(a+' cm³',a*k**3+' cm³'),`Two similar solids have volumes <b>${a} cm³</b> and <b>${a*k**3} cm³</b>. What is the <b>length scale factor</b>?`,k,[`∛(${a*k**3} ÷ ${a}) = ∛${k**3}`],String(k),['sh-sim']);},
+ ()=>{const a=R(3,6),b=R(2,5),k=R(2,3);return O(sim(a+' cm',a*k+' cm',b+' cm','?'),`Triangle ABC has a side of <b>${a} cm</b> and triangle ADE (similar, enlarged) has the matching side <b>${a*k} cm</b>. A second side in ABC is <b>${b} cm</b>. How long is it in ADE (cm)?`,b*k,[`Scale factor ${k}`],`${b*k} cm`,['sh-sim']);}
 ]));
 V('VC',mk([
- ()=>{const a=R(1,6),b=R(1,6),c=R(1,6),d=R(1,6);return O(ex(`(${a} ${b}) + (${c} ${d})`),`<b>a</b> = (${a}, ${b}) and <b>b</b> = (${c}, ${d}) are column vectors (top, bottom). Find the <b>top number</b> of <b>a + b</b>.`,a+c,[`${a} + ${c}`],String(a+c),['sh-vec']);},
- ()=>{const a=R(1,6),b=R(1,6),c=R(1,6),d=R(1,6);return O(ex(`(${a} ${b}) + (${c} ${d})`),`<b>a</b> = (${a}, ${b}) and <b>b</b> = (${c}, ${d}) (top, bottom). Find the <b>bottom number</b> of <b>a + b</b>.`,b+d,[`${b} + ${d}`],String(b+d),['sh-vec']);},
- ()=>{const a=R(5,9),b=R(5,9),c=R(1,4),d=R(1,4);return O(ex(`(${a} ${b}) − (${c} ${d})`),`<b>a</b> = (${a}, ${b}) and <b>b</b> = (${c}, ${d}). Find the <b>top number</b> of <b>a − b</b>.`,a-c,[`${a} − ${c}`],String(a-c),['sh-vec']);},
- ()=>{const k=R(2,5),a=R(1,5),b=R(1,5);return O(ex(`${k}(${a} ${b})`),`<b>a</b> = (${a}, ${b}). Find the <b>bottom number</b> of <b>${k}a</b>.`,k*b,[`${k} × ${b}`],String(k*b),['sh-vec']);},
- ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(ex(`(${t[0]} ${t[1]})`),`Find the <b>length</b> (magnitude) of the vector <b>(${t[0]}, ${t[1]})</b>.`,t[2],[`√(${t[0]}² + ${t[1]}²)`],String(t[2]),['sh-vec','sh-pyth']);},
- ()=>{const x=R(2,6),y=R(2,6),a=R(1,4),b=R(1,4);return O(ex(`A(${x}, ${y}), B(${x+a}, ${y+b})`),`Find the <b>top number</b> of the vector <b>AB</b> from <b>A(${x}, ${y})</b> to <b>B(${x+a}, ${y+b})</b>.`,a,[`${x+a} − ${x}`],String(a),['sh-vec']);},
- ()=>{const a=R(2,6),b=R(2,6),k=R(2,3);return O(ex(`2a + b`),`<b>a</b> = (${a}, 1) and <b>b</b> = (${b}, 2). Find the <b>top number</b> of <b>${k}a + b</b>.`,k*a+b,[`${k} × ${a} + ${b}`],String(k*a+b),['sh-vec']);},
- ()=>{const a=R(2,5),b=R(2,5);return O(ex(`M midpoint of AB`),`<b>AB</b> = (${2*a}, ${2*b}) and M is the <b>midpoint</b> of AB. Find the <b>top number</b> of the vector <b>AM</b>.`,a,['AM is half of AB'],String(a),['sh-vec']);}
+ ()=>{const a=R(1,6),b=R(1,6),c=R(1,6),d=R(1,6);return O(vplane(a+c,b+d).arrow(0,0,a,b,FGc.a).arrow(a,b,a+c,b+d,FGc.g).arrow(0,0,a+c,b+d,FGc.r).text(a/2-.3,b/2+.4,'a',FGc.a).text(a+c/2+.3,b+d/2-.4,'b',FGc.g).svg(),`<b>a</b> = (${a}, ${b}) and <b>b</b> = (${c}, ${d}) are column vectors (top, bottom). Find the <b>top number</b> of <b>a + b</b>.`,a+c,[`${a} + ${c}`],String(a+c),['sh-vec']);},
+ ()=>{const a=R(1,6),b=R(1,6),c=R(1,6),d=R(1,6);return O(vplane(a+c,b+d).arrow(0,0,a,b,FGc.a).arrow(a,b,a+c,b+d,FGc.g).arrow(0,0,a+c,b+d,FGc.r).text(a/2-.3,b/2+.4,'a',FGc.a).text(a+c/2+.3,b+d/2-.4,'b',FGc.g).svg(),`<b>a</b> = (${a}, ${b}) and <b>b</b> = (${c}, ${d}) (top, bottom). Find the <b>bottom number</b> of <b>a + b</b>.`,b+d,[`${b} + ${d}`],String(b+d),['sh-vec']);},
+ ()=>{const a=R(5,9),b=R(5,9),c=R(1,4),d=R(1,4);return O(vplane(a,b).arrow(0,0,a,b,FGc.a).arrow(0,0,c,d,FGc.g).text(a/2-.3,b/2+.4,'a',FGc.a).text(c/2+.3,d/2-.5,'b',FGc.g).svg(),`<b>a</b> = (${a}, ${b}) and <b>b</b> = (${c}, ${d}). Find the <b>top number</b> of <b>a − b</b>.`,a-c,[`${a} − ${c}`],String(a-c),['sh-vec']);},
+ ()=>{const k=R(2,5),a=R(1,5),b=R(1,5);return O(vplane(k*a,k*b).arrow(0,0,a,b,FGc.a).arrow(0,0,k*a,k*b,FGc.r).text(a/2+.4,b/2-.4,'a',FGc.a).text(k*a-.4,k*b+.2,k+'a',FGc.r).svg(),`<b>a</b> = (${a}, ${b}). Find the <b>bottom number</b> of <b>${k}a</b>.`,k*b,[`${k} × ${b}`],String(k*b),['sh-vec']);},
+ ()=>{const t=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(vplane(t[0],t[1]).seg(0,0,t[0],0,FGc.b,true).seg(t[0],0,t[0],t[1],FGc.b,true).arrow(0,0,t[0],t[1],FGc.a).svg(),`Find the <b>length</b> (magnitude) of the vector <b>(${t[0]}, ${t[1]})</b>.`,t[2],[`√(${t[0]}² + ${t[1]}²)`],String(t[2]),['sh-vec','sh-pyth']);},
+ ()=>{const x=R(2,6),y=R(2,6),a=R(1,4),b=R(1,4);return O(vplane(x+a,y+b).pt(x,y,'A').pt(x+a,y+b,'B','#e03131').arrow(x,y,x+a,y+b,FGc.a).svg(),`Find the <b>top number</b> of the vector <b>AB</b> from <b>A(${x}, ${y})</b> to <b>B(${x+a}, ${y+b})</b>.`,a,[`${x+a} − ${x}`],String(a),['sh-vec']);},
+ ()=>{const a=R(2,6),b=R(2,6),k=R(2,3);return O(vplane(k*a+b,k+2).arrow(0,0,a,1,FGc.a).arrow(0,0,b,2,FGc.g).text(a/2,.1,'a',FGc.a).text(b/2-.3,1.2,'b',FGc.g).svg(),`<b>a</b> = (${a}, 1) and <b>b</b> = (${b}, 2). Find the <b>top number</b> of <b>${k}a + b</b>.`,k*a+b,[`${k} × ${a} + ${b}`],String(k*a+b),['sh-vec']);},
+ ()=>{const a=R(2,5),b=R(2,5);return O(vplane(2*a,2*b).pt(0,0,'A').pt(2*a,2*b,'B').pt(a,b,'M','#2f9e44','dr').arrow(0,0,2*a,2*b,FGc.a).svg(),`<b>AB</b> = (${2*a}, ${2*b}) and M is the <b>midpoint</b> of AB. Find the <b>top number</b> of the vector <b>AM</b>.`,a,['AM is half of AB'],String(a),['sh-vec']);}
 ]));
 V('CT',mk([
- ()=>{const a=R(20,70);return O(big('⭕'),`A tangent meets a radius at a point. A triangle formed has one angle <b>${a}°</b> and a right angle at the tangent. Find the <b>third angle</b>.`,90-a,['A tangent is perpendicular to the radius','Angles in a triangle add up to 180°'],`${90-a}°`,['sh-circ']);},
- ()=>{const a=R(2,8)*10;return O(big('⭕'),`The angle at the <b>centre</b> of a circle is <b>${2*a}°</b>. What is the angle at the <b>circumference</b> on the same arc?`,a,['Angle at centre = 2 × angle at circumference'],`${a}°`,['sh-circ']);},
- ()=>{return O(big('⭕'),`What is the angle in a <b>semicircle</b> (in degrees)?`,90,['The angle in a semicircle is a right angle'],'90°',['sh-circ']);},
- ()=>{const a=R(5,9)*10;return O(big('⭕'),`Opposite angles in a <b>cyclic quadrilateral</b> add up to 180°. One angle is <b>${a}°</b>. Find the <b>opposite</b> angle.`,180-a,[`180 − ${a}`],`${180-a}°`,['sh-circ']);},
- ()=>{const t=pick([[3,4,5],[5,12,13],[6,8,10]]);return O(big('⭕'),`A circle has radius <b>${t[2]} cm</b>. A chord is <b>${2*t[0]} cm</b> long. How far is the chord from the <b>centre</b> (cm)?`,t[1],[`Half the chord = ${t[0]}`,`${t[2]}² − ${t[0]}² = ${t[1]**2}`],`${t[1]} cm`,['sh-circ','sh-pyth']);},
- ()=>{const t=pick([[3,4,5],[5,12,13],[6,8,10]]);return O(big('⭕'),`A tangent of length <b>${t[0]} cm</b> is drawn from a point to a circle of radius <b>${t[1]} cm</b>. How far is the point from the <b>centre</b> (cm)?`,t[2],[`Tangent ⟂ radius`,`${t[0]}² + ${t[1]}² = ${t[2]**2}`],`${t[2]} cm`,['sh-circ','sh-pyth']);},
- ()=>{const a=R(3,8)*10;return O(big('⭕'),`In the <b>alternate segment theorem</b>, the angle between a tangent and a chord is <b>${a}°</b>. What is the angle in the alternate segment?`,a,['They are equal'],`${a}°`,['sh-circ']);},
- ()=>{const a=R(3,6)*10;return O(big('⭕'),`Two tangents from a point P touch a circle at A and B. Triangle PAB is isosceles. The angle at P is <b>${a}°</b>. Find angle <b>PAB</b>.`,(180-a)/2,[`Base angles are equal: (180 − ${a}) ÷ 2`],`${(180-a)/2}°`,['sh-circ']);},
- ()=>{const a=R(2,8)*10;return O(big('⭕'),`Two angles in the <b>same segment</b> of a circle are equal. One is <b>${a}°</b>. What is the other?`,a,['Angles in the same segment are equal'],`${a}°`,['sh-circ']);}
+ ()=>{const a=R(20,70);return O(FG.circ('tan',{p:a+'°',o:'?'}),`A tangent meets a radius at a point. A triangle formed has one angle <b>${a}°</b> and a right angle at the tangent. Find the <b>third angle</b>.`,90-a,['A tangent is perpendicular to the radius','Angles in a triangle add up to 180°'],`${90-a}°`,['sh-circ']);},
+ ()=>{const a=R(2,8)*10;return O(FG.circ('centre',{o:2*a+'°',p:'?'}),`The angle at the <b>centre</b> of a circle is <b>${2*a}°</b>. What is the angle at the <b>circumference</b> on the same arc?`,a,['Angle at centre = 2 × angle at circumference'],`${a}°`,['sh-circ']);},
+ ()=>{return O(FG.circ('semi',{p:'?'}),`What is the angle in a <b>semicircle</b> (in degrees)?`,90,['The angle in a semicircle is a right angle'],'90°',['sh-circ']);},
+ ()=>{const a=R(5,9)*10;return O(FG.circ('cyc',{b:a+'°',d:'?'}),`Opposite angles in a <b>cyclic quadrilateral</b> add up to 180°. One angle is <b>${a}°</b>. Find the <b>opposite</b> angle.`,180-a,[`180 − ${a}`],`${180-a}°`,['sh-circ']);},
+ ()=>{const t=pick([[3,4,5],[5,12,13],[6,8,10]]);return O(FG.circ('chord',{r:t[2]+' cm',c:'',h:t[0]+' cm',d:'?'}),`A circle has radius <b>${t[2]} cm</b>. A chord is <b>${2*t[0]} cm</b> long. How far is the chord from the <b>centre</b> (cm)?`,t[1],[`Half the chord = ${t[0]}`,`${t[2]}² − ${t[0]}² = ${t[1]**2}`],`${t[1]} cm`,['sh-circ','sh-pyth']);},
+ ()=>{const t=pick([[3,4,5],[5,12,13],[6,8,10]]);return O(FG.circ('tan',{r:t[1]+' cm',t:t[0]+' cm',d:'?'}),`A tangent of length <b>${t[0]} cm</b> is drawn from a point to a circle of radius <b>${t[1]} cm</b>. How far is the point from the <b>centre</b> (cm)?`,t[2],[`Tangent ⟂ radius`,`${t[0]}² + ${t[1]}² = ${t[2]**2}`],`${t[2]} cm`,['sh-circ','sh-pyth']);},
+ ()=>{const a=R(3,8)*10;return O(FG.circ('alt',{t:a+'°',c:'?'}),`In the <b>alternate segment theorem</b>, the angle between a tangent and a chord is <b>${a}°</b>. What is the angle in the alternate segment?`,a,['They are equal'],`${a}°`,['sh-circ']);},
+ ()=>{const a=R(3,6)*10;return O(FG.circ('twotan',{p:a+'°',a:'?'}),`Two tangents from a point P touch a circle at A and B. Triangle PAB is isosceles. The angle at P is <b>${a}°</b>. Find angle <b>PAB</b>.`,(180-a)/2,[`Base angles are equal: (180 − ${a}) ÷ 2`],`${(180-a)/2}°`,['sh-circ']);},
+ ()=>{const a=R(2,8)*10;return O(FG.circ('same',{x:a+'°',y:'?'}),`Two angles in the <b>same segment</b> of a circle are equal. One is <b>${a}°</b>. What is the other?`,a,['Angles in the same segment are equal'],`${a}°`,['sh-circ']);}
 ]));
 V('EF',mk([
- ()=>{const x=R(1,4)*2,y=R(1,4)*2;return O(ex(`(${x}, ${y})`),`Enlarge the point <b>(${x}, ${y})</b> by scale factor <b>½</b> about the <b>origin</b>. What is the new <b>x</b>-coordinate?`,x/2,['Halve both coordinates'],String(x/2),['sh-trans']);},
- ()=>{const x=R(1,4),y=R(1,4);return O(ex(`(${x}, ${y})`),`Enlarge <b>(${x}, ${y})</b> by scale factor <b>−2</b> about the <b>origin</b>. What is the new <b>x</b>-coordinate?`,-2*x,['Multiply by −2'],sg(-2*x),['sh-trans']);},
- ()=>{const x=R(1,4),y=R(1,4);return O(ex(`(${x}, ${y})`),`Enlarge <b>(${x}, ${y})</b> by scale factor <b>−3</b> about the <b>origin</b>. What is the new <b>y</b>-coordinate?`,-3*y,['Multiply by −3'],sg(-3*y),['sh-trans']);},
- ()=>{const a=R(1,3);return O(big('🔍'),`A shape with a side of <b>${a*6} cm</b> is enlarged by scale factor <b>1/3</b>. What is the new side length (cm)?`,a*2,[`${a*6} ÷ 3`],`${a*2} cm`,['sh-trans']);}
+ ()=>{const x=R(1,4)*2,y=R(1,4)*2;return O(vplane(x,y).pt(0,0,'O','#343a40','dl').pt(x,y,'P').pt(x/2,y/2,'P′','#2f9e44','dr').seg(0,0,x,y,'#adb5bd',true).svg(),`Enlarge the point <b>(${x}, ${y})</b> by scale factor <b>½</b> about the <b>origin</b>. What is the new <b>x</b>-coordinate?`,x/2,['Halve both coordinates'],String(x/2),['sh-trans']);},
+ ()=>{const x=R(1,4),y=R(1,4);return O(FG.plane({x0:-2*x-1,x1:x+1,y0:-2*y-1,y1:y+1}).pt(0,0,'O','#343a40','ur').pt(x,y,'P').pt(-2*x,-2*y,'P′','#2f9e44','dr').seg(x,y,-2*x,-2*y,'#adb5bd',true).svg(),`Enlarge <b>(${x}, ${y})</b> by scale factor <b>−2</b> about the <b>origin</b>. What is the new <b>x</b>-coordinate?`,-2*x,['Multiply by −2'],sg(-2*x),['sh-trans']);},
+ ()=>{const x=R(1,4),y=R(1,4);return O(FG.plane({x0:-3*x-1,x1:x+1,y0:-3*y-1,y1:y+1}).pt(0,0,'O','#343a40','ur').pt(x,y,'P').pt(-3*x,-3*y,'P′','#2f9e44','dr').seg(x,y,-3*x,-3*y,'#adb5bd',true).svg(),`Enlarge <b>(${x}, ${y})</b> by scale factor <b>−3</b> about the <b>origin</b>. What is the new <b>y</b>-coordinate?`,-3*y,['Multiply by −3'],sg(-3*y),['sh-trans']);},
+ ()=>{const a=R(1,3);return O(sim('?',a*6+' cm'),`A shape with a side of <b>${a*6} cm</b> is enlarged by scale factor <b>1/3</b>. What is the new side length (cm)?`,a*2,[`${a*6} ÷ 3`],`${a*2} cm`,['sh-trans']);}
 ]));
 V('LS',mk([
- ()=>{const t=pick([[3,4,5],[5,12,13]]);const k=R(1,2);const d=t[0]*2*k,r=t[2]*k;return O(big('📍'),`Points A and B are <b>${d} cm</b> apart. A point is exactly <b>${r} cm</b> from both A and B. How far is it from the <b>midpoint</b> of AB (cm)?`,t[1]*k,[`Half of AB = ${d/2}`,`${r}² − ${d/2}² = ${(t[1]*k)**2}`],`${t[1]*k} cm`,['sh-loci','sh-pyth']);},
- ()=>{const r=R(2,9);return O(big('🐐'),`A goat is tied to a post with a <b>${r} m</b> rope. What is the <b>greatest distance</b> between two points the goat can reach (m)?`,2*r,['A circle: the longest distance is the diameter'],`${2*r} m`,['sh-loci']);},
- ()=>{const r=R(2,6);return O(big('📍'),`The locus of points <b>${r} cm</b> from a fixed point is a circle. What is the <b>diameter</b> of this circle (cm)?`,2*r,[`2 × ${r}`],`${2*r} cm`,['sh-loci']);},
- ()=>{const r=R(2,6),L=R(4,9);return O(big('📏'),`The locus of points exactly <b>${r} cm</b> from a straight line is a pair of parallel lines. How far apart are these two lines (cm)?`,2*r,['One each side of the line'],`${2*r} cm`,['sh-loci']);},
- ()=>{const a=R(2,9);return O(big('📏'),`The locus of points equidistant from A and B is the perpendicular bisector. A and B are <b>${2*a} cm</b> apart. How far is the bisector from A (cm)?`,a,['It passes through the midpoint'],`${a} cm`,['sh-loci']);}
+ ()=>{const t=pick([[3,4,5],[5,12,13]]);const k=R(1,2);const d=t[0]*2*k,r=t[2]*k;return O((()=>{const f=FG.free(260,170);f.pt(40,70,'A','#e03131','dl').pt(220,70,'B','#e03131','dr').pt(130,140,'P','#2f9e44','u').seg(130,10,130,160,FGc.b,true).seg(40,70,130,140,FGc.a).seg(220,70,130,140,FGc.a).seg(40,70,220,70,'#adb5bd').text(85,115,r+' cm',FGc.a,'end',13).text(40,150,'AB = '+d+' cm',FGc.k,'start',12);return f.svg();})(),`Points A and B are <b>${d} cm</b> apart. A point is exactly <b>${r} cm</b> from both A and B. How far is it from the <b>midpoint</b> of AB (cm)?`,t[1]*k,[`Half of AB = ${d/2}`,`${r}² − ${d/2}² = ${(t[1]*k)**2}`],`${t[1]*k} cm`,['sh-loci','sh-pyth']);},
+ ()=>{const r=R(2,9);return O((()=>{const f=FG.free(240,170);f.circle(120,85,65,FGc.g,'#ebfbee',true).pt(120,85,'post','#343a40','d').seg(120,85,185,85,FGc.b).text(152,98,r+' m',FGc.b,'middle',13);return f.svg();})(),`A goat is tied to a post with a <b>${r} m</b> rope. What is the <b>greatest distance</b> between two points the goat can reach (m)?`,2*r,['A circle: the longest distance is the diameter'],`${2*r} m`,['sh-loci']);},
+ ()=>{const r=R(2,6);return O((()=>{const f=FG.free(240,170);f.circle(120,85,65,FGc.g,'#ebfbee',true).pt(120,85,'','#343a40').seg(120,85,185,85,FGc.b).text(152,98,r+' cm',FGc.b,'middle',13);return f.svg();})(),`The locus of points <b>${r} cm</b> from a fixed point is a circle. What is the <b>diameter</b> of this circle (cm)?`,2*r,[`2 × ${r}`],`${2*r} cm`,['sh-loci']);},
+ ()=>{const r=R(2,6),L=R(4,9);return O((()=>{const f=FG.free(260,150);f.seg(15,75,245,75,FGc.k).seg(15,110,245,110,FGc.g,true).seg(15,40,245,40,FGc.g,true).seg(60,75,60,110,FGc.b).seg(60,75,60,40,FGc.b).text(72,92,r+' cm',FGc.b,'start',12).text(72,58,r+' cm',FGc.b,'start',12);return f.svg();})(),`The locus of points exactly <b>${r} cm</b> from a straight line is a pair of parallel lines. How far apart are these two lines (cm)?`,2*r,['One each side of the line'],`${2*r} cm`,['sh-loci']);},
+ ()=>{const a=R(2,9);return O((()=>{const f=FG.free(260,150);f.pt(40,75,'A','#e03131','l').pt(220,75,'B','#e03131','r').seg(40,75,220,75,'#adb5bd').seg(130,10,130,140,FGc.b,true).text(85,64,a+' cm',FGc.k,'middle',12);return f.svg();})(),`The locus of points equidistant from A and B is the perpendicular bisector. A and B are <b>${2*a} cm</b> apart. How far is the bisector from A (cm)?`,a,['It passes through the midpoint'],`${a} cm`,['sh-loci']);}
 ]));
 V('SC',mk([
  ()=>{const s=R(2,5)*10,c=R(3,9);return O(ex(`1 cm : ${s} m`),`A scale drawing uses <b>1 cm</b> for <b>${s} m</b>. A wall is <b>${c} cm</b> on the drawing. How long is it really (m)?`,s*c,[`${c} × ${s}`],`${s*c} m`,['sh-scale']);},
@@ -8981,22 +9174,22 @@ V('VO',mk([
  ()=>{const d=R(2,9);return O(big('📏'),`A circle has <b>diameter ${2*d} cm</b>. What is its <b>radius</b> (cm)?`,d,['Radius is half the diameter'],`${d} cm`,['sh-vocab']);}
 ]));
 V('TA',mk([
- ()=>{const [a,b,c]=trip();return O(rt(a+' cm','?',c+' cm'),`A right-angled triangle has hypotenuse <b>${c} cm</b> and a shorter side <b>${a} cm</b>. Find its <b>area</b> (cm²).`,a*b/2,[`Other side = ${b}`,`½ × ${a} × ${b}`],`${a*b/2} cm²`,['sh-pyth','sh-side']);},
- ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,2);const b=t[0]*2*k,h=t[1]*k;return O(big('🔺'),`An isosceles triangle has base <b>${b} cm</b> and equal sides <b>${t[2]*k} cm</b>. Find its <b>area</b> (cm²).`,b*h/2,[`Height ${h}`,`½ × ${b} × ${h}`],`${b*h/2} cm²`,['sh-pyth','sh-tri']);},
- ()=>{const [a,b,c]=trip();return O(big('⬛'),`A rectangle has a diagonal of <b>${c} cm</b> and a side of <b>${a} cm</b>. Find its <b>area</b> (cm²).`,a*b,[`Other side ${b}`,`${a} × ${b}`],`${a*b} cm²`,['sh-pyth','sh-side']);},
- ()=>{const [a,b,c]=trip();return O(big('⬛'),`A rectangle has a diagonal of <b>${c} cm</b> and a side of <b>${a} cm</b>. Find its <b>perimeter</b> (cm).`,2*(a+b),[`Other side ${b}`,`2 × (${a} + ${b})`],`${2*(a+b)} cm`,['sh-pyth','sh-side']);}
+ ()=>{const [a,b,c]=trip();return O(FG.rtri(a+' cm','?',c+' cm'),`A right-angled triangle has hypotenuse <b>${c} cm</b> and a shorter side <b>${a} cm</b>. Find its <b>area</b> (cm²).`,a*b/2,[`Other side = ${b}`,`½ × ${a} × ${b}`],`${a*b/2} cm²`,['sh-pyth','sh-side']);},
+ ()=>{const t=pick([[3,4,5],[5,12,13],[8,15,17]]),k=R(1,2);const b=t[0]*2*k,h=t[1]*k;return O(FG.isos(b+' cm','',t[2]*k+' cm'),`An isosceles triangle has base <b>${b} cm</b> and equal sides <b>${t[2]*k} cm</b>. Find its <b>area</b> (cm²).`,b*h/2,[`Height ${h}`,`½ × ${b} × ${h}`],`${b*h/2} cm²`,['sh-pyth','sh-tri']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rectD(a+' cm','?',c+' cm'),`A rectangle has a diagonal of <b>${c} cm</b> and a side of <b>${a} cm</b>. Find its <b>area</b> (cm²).`,a*b,[`Other side ${b}`,`${a} × ${b}`],`${a*b} cm²`,['sh-pyth','sh-side']);},
+ ()=>{const [a,b,c]=trip();return O(FG.rectD(a+' cm','?',c+' cm'),`A rectangle has a diagonal of <b>${c} cm</b> and a side of <b>${a} cm</b>. Find its <b>perimeter</b> (cm).`,2*(a+b),[`Other side ${b}`,`2 × (${a} + ${b})`],`${2*(a+b)} cm`,['sh-pyth','sh-side']);}
 ]));
 V('RB',mk([
- ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(big('◇'),`A <b>rhombus</b> has diagonals <b>${2*a} cm</b> and <b>${2*b} cm</b>. Find the length of <b>one side</b> (cm).`,c,[`Half-diagonals ${a} and ${b}`,`${a*a} + ${b*b} = ${c*c}`],`${c} cm`,['sh-pyth','sh-quad']);},
- ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(big('◇'),`A <b>rhombus</b> has diagonals <b>${2*a} cm</b> and <b>${2*b} cm</b>. Find its <b>perimeter</b> (cm).`,4*c,[`Side = ${c}`,`4 × ${c}`],`${4*c} cm`,['sh-pyth','sh-quad']);},
- ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(big('◇'),`A <b>rhombus</b> has side <b>${c} cm</b> and one diagonal <b>${2*a} cm</b>. Find the <b>other diagonal</b> (cm).`,2*b,[`Half-diagonal ${b}`,`${c*c} − ${a*a} = ${b*b}`],`${2*b} cm`,['sh-pyth','sh-quad']);},
- ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(big('◇'),`A <b>kite</b> has diagonals that cross at right angles, <b>${a}</b> and <b>${b}</b> cm from the crossing point along one side. Find that side (cm).`,c,[`${a*a} + ${b*b} = ${c*c}`],`${c} cm`,['sh-pyth','sh-quad']);}
+ ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(rhD(2*a+' cm',2*b+' cm','?'),`A <b>rhombus</b> has diagonals <b>${2*a} cm</b> and <b>${2*b} cm</b>. Find the length of <b>one side</b> (cm).`,c,[`Half-diagonals ${a} and ${b}`,`${a*a} + ${b*b} = ${c*c}`],`${c} cm`,['sh-pyth','sh-quad']);},
+ ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(rhD(2*a+' cm',2*b+' cm',''),`A <b>rhombus</b> has diagonals <b>${2*a} cm</b> and <b>${2*b} cm</b>. Find its <b>perimeter</b> (cm).`,4*c,[`Side = ${c}`,`4 × ${c}`],`${4*c} cm`,['sh-pyth','sh-quad']);},
+ ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(rhD('?',2*a+' cm',c+' cm'),`A <b>rhombus</b> has side <b>${c} cm</b> and one diagonal <b>${2*a} cm</b>. Find the <b>other diagonal</b> (cm).`,2*b,[`Half-diagonal ${b}`,`${c*c} − ${a*a} = ${b*b}`],`${2*b} cm`,['sh-pyth','sh-quad']);},
+ ()=>{const [a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return O(sp('kite',{}),`A <b>kite</b> has diagonals that cross at right angles, <b>${a}</b> and <b>${b}</b> cm from the crossing point along one side. Find that side (cm).`,c,[`${a*a} + ${b*b} = ${c*c}`],`${c} cm`,['sh-pyth','sh-quad']);}
 ]));
 V('MT',mk([
- ()=>{const [a,b,c]=pick(TR);return O(ex(`${a}, ?, ${c}`),`<b>${a}, x, ${c}</b> is a Pythagorean triple with <b>${c}</b> the largest. Find <b>x</b>.`,b,[`${c*c} − ${a*a} = ${b*b}`],String(b),['sh-pyth','sh-side']);},
- ()=>{const [a,b,c]=pick(TR);return O(ex(`${a}, ${b}, ?`),`<b>${a}, ${b}, x</b> is a Pythagorean triple. Find <b>x</b>.`,c,[`${a*a} + ${b*b} = ${c*c}`],String(c),['sh-pyth','sh-hyp']);},
- ()=>{const k=R(2,5);return O(ex(`3, 4, 5 → ${3*k}, ${4*k}, ?`),`<b>3, 4, 5</b> is a Pythagorean triple. Multiply each by <b>${k}</b>: <b>${3*k}, ${4*k}, x</b>. Find <b>x</b>.`,5*k,['Scaled triples still work'],String(5*k),['sh-pyth','sh-hyp']);},
- ()=>{const x=R(1,4),y=R(1,4);return O(big('🟦'),`On a square grid a line goes <b>${3*x}</b> squares across and <b>${4*x}</b> squares up. How many squares long is the line?`,5*x,[`${(3*x)**2} + ${(4*x)**2} = ${(5*x)**2}`],String(5*x),['sh-pyth','sh-coord']);}
+ ()=>{const [a,b,c]=pick(TR);return O(FG.rtri(a,'x',c),`<b>${a}, x, ${c}</b> is a Pythagorean triple with <b>${c}</b> the largest. Find <b>x</b>.`,b,[`${c*c} − ${a*a} = ${b*b}`],String(b),['sh-pyth','sh-side']);},
+ ()=>{const [a,b,c]=pick(TR);return O(FG.rtri(a,b,'x'),`<b>${a}, ${b}, x</b> is a Pythagorean triple. Find <b>x</b>.`,c,[`${a*a} + ${b*b} = ${c*c}`],String(c),['sh-pyth','sh-hyp']);},
+ ()=>{const k=R(2,5);return O(FG.rtri(3*k,4*k,'x'),`<b>3, 4, 5</b> is a Pythagorean triple. Multiply each by <b>${k}</b>: <b>${3*k}, ${4*k}, x</b>. Find <b>x</b>.`,5*k,['Scaled triples still work'],String(5*k),['sh-pyth','sh-hyp']);},
+ ()=>{const x=R(1,4),y=R(1,4);return O(vplane(3*x,4*x).seg(0,0,3*x,0,FGc.b,true).seg(3*x,0,3*x,4*x,FGc.b,true).seg(0,0,3*x,4*x).svg(),`On a square grid a line goes <b>${3*x}</b> squares across and <b>${4*x}</b> squares up. How many squares long is the line?`,5*x,[`${(3*x)**2} + ${(4*x)**2} = ${(5*x)**2}`],String(5*x),['sh-pyth','sh-coord']);}
 ]));
 const MIXES={H1:['PH','PS','SS','SD'],H2:['PP','CG','SM','VC'],H3:['CT','EF','LS','SC','VO','SM','VC']};
 Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
@@ -9057,6 +9250,7 @@ const pr=(f,n)=>Array.from({length:n},(_,i)=>f(i+1));
 
 
 
+const FGc=FG.C;const {lns,para,twoP}=FG;const dg=x=>x+'°';
 const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
 const mk=arr=>arr.map(g=>()=>int(g));
 const frac=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
@@ -9143,56 +9337,56 @@ V('IT',mk([
  ()=>{const x0=R(1,3);const x1=r6((x0*x0+6)/2);return O(ex(`x<sub>n+1</sub> = (x<sub>n</sub>² + 6)/2, x<sub>0</sub> = ${x0}`),`<b>x<sub>n+1</sub> = (x<sub>n</sub>² + 6) ÷ 2</b> and <b>x<sub>0</sub> = ${x0}</b>. Find <b>x<sub>1</sub></b>.`,x1,[`(${x0*x0} + 6) ÷ 2`],String(x1),['gp-iter']);}
 ]));
 V('SG',mk([
- ()=>{const m=R(1,3),c=R(1,3),n=R(1,3);const x=(n-c)/(m-1);if(m===1)return 0;return O(ex(`y = ${m}x + ${c}<br>y = x + ${n}`),`The graphs of <b>y = ${m}x + ${c}</b> and <b>y = x + ${n}</b> cross. Find the <b>x-coordinate</b> of the crossing point.`,x,[`${m}x + ${c} = x + ${n}`],String(x),['gp-simgraph']);},
- ()=>{const x=R(1,5),y=R(2,9);return O(ex(`x = ${x}<br>y = ${y}`),`Two lines <b>x = ${x}</b> and <b>y = ${y}</b> cross. What is <b>x + y</b> at the crossing point?`,x+y,[`The point is (${x}, ${y})`],String(x+y),['gp-simgraph']);},
- ()=>{const x=R(2,5),m=R(2,3);return O(ex(`y = ${m}x<br>y = ${m*x}`),`The lines <b>y = ${m}x</b> and <b>y = ${m*x}</b> cross. Find the <b>x-coordinate</b>.`,x,[`${m}x = ${m*x}`],String(x),['gp-simgraph']);},
- ()=>{const x=R(2,5);return O(ex(`y = x + 1<br>y = 11 − x`),`The lines <b>y = x + 1</b> and <b>y = ${2*x+1} − x</b> cross at x = ?`,x,[`x + 1 = ${2*x+1} − x`],String(x),['gp-simgraph']);}
+ ()=>{const m=R(1,3),c=R(1,3),n=R(1,3);const x=(n-c)/(m-1);if(m===1)return 0;return O(FG.plane({x0:-2,x1:6,y0:-1,y1:10}).line(m,c,FGc.a).line(1,n,FGc.b).svg(),`The graphs of <b>y = ${m}x + ${c}</b> and <b>y = x + ${n}</b> cross. Find the <b>x-coordinate</b> of the crossing point.`,x,[`${m}x + ${c} = x + ${n}`],String(x),['gp-simgraph']);},
+ ()=>{const x=R(1,5),y=R(2,9);return O(FG.plane({x0:-1,x1:x+3,y0:-1,y1:y+3}).vline(x,FGc.a).hline(y,FGc.b).svg(),`Two lines <b>x = ${x}</b> and <b>y = ${y}</b> cross. What is <b>x + y</b> at the crossing point?`,x+y,[`The point is (${x}, ${y})`],String(x+y),['gp-simgraph']);},
+ ()=>{const x=R(2,5),m=R(2,3);return O(FG.plane({x0:-1,x1:x+3,y0:-1,y1:m*x+3}).line(m,0,FGc.a).hline(m*x,FGc.b).svg(),`The lines <b>y = ${m}x</b> and <b>y = ${m*x}</b> cross. Find the <b>x-coordinate</b>.`,x,[`${m}x = ${m*x}`],String(x),['gp-simgraph']);},
+ ()=>{const x=R(2,5);return O(FG.plane({x0:-1,x1:2*x+2,y0:-1,y1:2*x+3}).line(1,1,FGc.a).line(-1,2*x+1,FGc.b).svg(),`The lines <b>y = x + 1</b> and <b>y = ${2*x+1} − x</b> cross at x = ?`,x,[`x + 1 = ${2*x+1} − x`],String(x),['gp-simgraph']);}
 ]));
 V('SQ',mk([
- ()=>{const x=R(2,5);return O(ex(`y = x²<br>y = ${x}x`),`Solve <b>y = x²</b> and <b>y = ${x}x</b>. What is the <b>non-zero</b> x?`,x,[`x² = ${x}x`,`x = ${x}`],String(x),['gp-simquad']);},
- ()=>{const k=R(2,5),c=R(1,6);const x=k+c;return O(ex(`y = x²<br>y = ${2*x}x − ${x*x}`),`The line <b>y = ${2*x}x − ${x*x}</b> touches <b>y = x²</b>. Find the <b>x-coordinate</b> of the touching point.`,x,[`x² − ${2*x}x + ${x*x} = 0`,`(x − ${x})² = 0`],String(x),['gp-simquad']);},
- ()=>{const p=R(1,3),q=R(p+1,5);return O(ex(`y = x²<br>y = ${p+q}x − ${p*q}`),`The line <b>y = ${p+q}x − ${p*q}</b> crosses <b>y = x²</b> twice. What is the <b>larger x</b>?`,q,[`x² − ${p+q}x + ${p*q} = 0`],String(q),['gp-simquad']);},
+ ()=>{const x=R(2,5);return O(FG.plane({x0:-2,x1:x+2,y0:-2,y1:x*x+3}).curve(X=>X*X).line(x,0,FGc.b).svg(),`Solve <b>y = x²</b> and <b>y = ${x}x</b>. What is the <b>non-zero</b> x?`,x,[`x² = ${x}x`,`x = ${x}`],String(x),['gp-simquad']);},
+ ()=>{const k=R(2,5),c=R(1,6);const x=k+c;return O(FG.plane({x0:-1,x1:2*x+1,y0:-2,y1:x*x+6}).curve(X=>X*X).line(2*x,-x*x,FGc.b).svg(),`The line <b>y = ${2*x}x − ${x*x}</b> touches <b>y = x²</b>. Find the <b>x-coordinate</b> of the touching point.`,x,[`x² − ${2*x}x + ${x*x} = 0`,`(x − ${x})² = 0`],String(x),['gp-simquad']);},
+ ()=>{const p=R(1,3),q=R(p+1,5);return O(FG.plane({x0:-2,x1:q+2,y0:-2,y1:q*q+3}).curve(X=>X*X).line(p+q,-p*q,FGc.b).svg(),`The line <b>y = ${p+q}x − ${p*q}</b> crosses <b>y = x²</b> twice. What is the <b>larger x</b>?`,q,[`x² − ${p+q}x + ${p*q} = 0`],String(q),['gp-simquad']);},
  ()=>{const x=R(2,5);return O(ex(`x² + y² = ${2*x*x}<br>y = x`),`Solve <b>x² + y² = ${2*x*x}</b> and <b>y = x</b>. What is the <b>positive</b> x?`,x,[`2x² = ${2*x*x}`],String(x),['gp-simquad']);}
 ]));
 V('GQ',mk([
- ()=>{const x=R(2,5);return O(ex(`y = x²`),`From the graph of <b>y = x²</b>, solve <b>x² = ${x*x}</b>. Give the <b>positive</b> solution.`,x,['Read across at y = '+x*x+' and down'],String(x),['gp-quadgraph']);},
- ()=>{const p=R(1,4),q=R(p+1,7);return O(ex(`y = ${'x² − '+(p+q)+'x + '+p*q}`),`The graph of <b>y = x² − ${p+q}x + ${p*q}</b> crosses the x-axis at <b>${p}</b> and <b>${q}</b>. What is the <b>larger solution</b> of <b>x² − ${p+q}x + ${p*q} = 0</b>?`,q,['Solutions are where the graph meets y = 0'],String(q),['gp-quadgraph']);},
- ()=>{const x=R(2,4),c=R(1,5);return O(ex(`y = x² − ${c}`),`From the graph of <b>y = x² − ${c}</b>, solve <b>x² − ${c} = ${x*x-c}</b>. Give the <b>positive</b> x.`,x,[`Read where y = ${x*x-c}`],String(x),['gp-quadgraph']);},
- ()=>{const p=R(2,5);return O(ex(`y = x² − ${p*p}`),`The graph of <b>y = x² − ${p*p}</b> crosses the x-axis at two points. How far apart are they?`,2*p,[`x = ±${p}`],String(2*p),['gp-quadgraph']);}
+ ()=>{const x=R(2,5);return O(para(X=>X*X,-x-1,x+1,-1,x*x+3,{}),`From the graph of <b>y = x²</b>, solve <b>x² = ${x*x}</b>. Give the <b>positive</b> solution.`,x,['Read across at y = '+x*x+' and down'],String(x),['gp-quadgraph']);},
+ ()=>{const p=R(1,4),q=R(p+1,7);return O(para(X=>X*X-(p+q)*X+p*q,-1,q+2,-Math.ceil(((q-p)/2)**2)-1,Math.min(p*q+1,10),{roots:[p,q]}),`The graph of <b>y = x² − ${p+q}x + ${p*q}</b> crosses the x-axis at <b>${p}</b> and <b>${q}</b>. What is the <b>larger solution</b> of <b>x² − ${p+q}x + ${p*q} = 0</b>?`,q,['Solutions are where the graph meets y = 0'],String(q),['gp-quadgraph']);},
+ ()=>{const x=R(2,4),c=R(1,5);return O(para(X=>X*X-c,-x-1,x+1,-c-1,x*x+1,{}),`From the graph of <b>y = x² − ${c}</b>, solve <b>x² − ${c} = ${x*x-c}</b>. Give the <b>positive</b> x.`,x,[`Read where y = ${x*x-c}`],String(x),['gp-quadgraph']);},
+ ()=>{const p=R(2,5);return O(para(X=>X*X-p*p,-p-2,p+2,-p*p-2,6,{roots:[-p,p]}),`The graph of <b>y = x² − ${p*p}</b> crosses the x-axis at two points. How far apart are they?`,2*p,[`x = ±${p}`],String(2*p),['gp-quadgraph']);}
 ]));
 V('RG',mk([
- ()=>{const a=R(1,4),b=R(1,4);return O(ex(`y &gt; x + ${a}`),`Is the point <b>(1, ${a+1+b})</b> in the region <b>y &gt; x + ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a+1+b} &gt; 1 + ${a}`],'yes (1)',['gp-region']);},
- ()=>{const a=R(2,5);return O(ex(`y &lt; ${a}`),`Is the point <b>(3, ${a+1})</b> in the region <b>y &lt; ${a}</b>? Type 1 for yes, 0 for no.`,0,[`${a+1} is not less than ${a}`],'no (0)',['gp-region']);},
- ()=>{const a=R(3,6);return O(ex(`x + y ≤ ${a}`),`Is the point <b>(${a-1}, 1)</b> in the region <b>x + y ≤ ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a-1} + 1 = ${a}`],'yes (1)',['gp-region']);},
- ()=>{const a=R(2,4);return O(ex(`x &gt; ${a}`),`How many <b>whole-number</b> x-values from 1 to 10 satisfy <b>x &gt; ${a}</b>?`,10-a,[`x = ${a+1}, …, 10`],String(10-a),['gp-region']);}
+ ()=>{const a=R(1,4),b=R(1,4);return O(FG.plane({x0:-1,x1:6,y0:-1,y1:9}).region([[1,-1,-a]],'#74c0fc').line(1,a,FGc.a,true).pt(1,a+1+b,'P',FGc.r).svg(),`Is the point <b>(1, ${a+1+b})</b> in the region <b>y &gt; x + ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a+1+b} &gt; 1 + ${a}`],'yes (1)',['gp-region']);},
+ ()=>{const a=R(2,5);return O(FG.plane({x0:-1,x1:6,y0:-1,y1:8}).region([[0,1,a]],'#74c0fc').hline(a,FGc.a,true).pt(3,a+1,'P',FGc.r).svg(),`Is the point <b>(3, ${a+1})</b> in the region <b>y &lt; ${a}</b>? Type 1 for yes, 0 for no.`,0,[`${a+1} is not less than ${a}`],'no (0)',['gp-region']);},
+ ()=>{const a=R(3,6);return O(FG.plane({x0:-1,x1:a+3,y0:-1,y1:a+3}).region([[1,1,a]],'#74c0fc').line(-1,a,FGc.a).pt(a-1,1,'P',FGc.r).svg(),`Is the point <b>(${a-1}, 1)</b> in the region <b>x + y ≤ ${a}</b>? Type 1 for yes, 0 for no.`,1,[`${a-1} + 1 = ${a}`],'yes (1)',['gp-region']);},
+ ()=>{const a=R(2,4);return O(FG.plane({x0:-1,x1:11,y0:-1,y1:3}).region([[-1,0,-a]],'#74c0fc').vline(a,FGc.a,true).svg(),`How many <b>whole-number</b> x-values from 1 to 10 satisfy <b>x &gt; ${a}</b>?`,10-a,[`x = ${a+1}, …, 10`],String(10-a),['gp-region']);}
 ]));
 V('CO',mk([
- ()=>{const x=R(1,6),y=-R(1,6);return O(ex(`(${x}, −${-y})`),`Reflect <b>(${x}, −${-y})</b> in the <b>x-axis</b>. What is the new <b>y</b>-coordinate?`,-y,['The y-coordinate changes sign'],String(-y),['gp-coord']);},
- ()=>{const x=-R(1,6),y=R(1,6);return O(ex(`(−${-x}, ${y})`),`Reflect <b>(−${-x}, ${y})</b> in the <b>y-axis</b>. What is the new <b>x</b>-coordinate?`,-x,['The x-coordinate changes sign'],String(-x),['gp-coord']);},
- ()=>{const a=R(1,4)*2,b=R(1,4)*2;return O(ex(`(−${a}, −${b}) and (${a}, ${b})`),`Find the <b>x-coordinate of the midpoint</b> of <b>(−${a}, −${b})</b> and <b>(${a}, ${b})</b>.`,0,[`(−${a} + ${a}) ÷ 2`],'0',['gp-coord']);},
- ()=>{const a=R(1,5),b=R(1,5);return O(ex(`(−${a}, ${b})`),`Which quadrant is <b>(−${a}, ${b})</b> in? Type 1, 2, 3 or 4 (1 = top right, going anticlockwise).`,2,['Negative x, positive y: top left'],'2',['gp-coord']);}
+ ()=>{const x=R(1,6),y=-R(1,6);return O(FG.plane({x0:-1,x1:7,y0:-7,y1:7,sq:1}).pt(x,y,'P',FGc.a,'ur').pt(x,-y,'?',FGc.r,'dr').seg(x,y,x,-y,'#adb5bd',true).svg(),`Reflect <b>(${x}, −${-y})</b> in the <b>x-axis</b>. What is the new <b>y</b>-coordinate?`,-y,['The y-coordinate changes sign'],String(-y),['gp-coord']);},
+ ()=>{const x=-R(1,6),y=R(1,6);return O(FG.plane({x0:-7,x1:7,y0:-1,y1:7,sq:1}).pt(x,y,'P',FGc.a,'ul').pt(-x,y,'?',FGc.r,'ur').seg(x,y,-x,y,'#adb5bd',true).svg(),`Reflect <b>(−${-x}, ${y})</b> in the <b>y-axis</b>. What is the new <b>x</b>-coordinate?`,-x,['The x-coordinate changes sign'],String(-x),['gp-coord']);},
+ ()=>{const a=R(1,4)*2,b=R(1,4)*2;return O(FG.plane({x0:-a-1,x1:a+1,y0:-b-1,y1:b+1,tick:2}).pt(-a,-b,'',FGc.a).pt(a,b,'',FGc.a).seg(-a,-b,a,b,'#adb5bd',true).pt(0,0,'M',FGc.g,'ur').svg(),`Find the <b>x-coordinate of the midpoint</b> of <b>(−${a}, −${b})</b> and <b>(${a}, ${b})</b>.`,0,[`(−${a} + ${a}) ÷ 2`],'0',['gp-coord']);},
+ ()=>{const a=R(1,5),b=R(1,5);return O(FG.plane({x0:-6,x1:6,y0:-6,y1:6}).pt(-a,b,'P',FGc.r).text(4,5,'1','#adb5bd','middle',18).text(-4,5,'2','#adb5bd','middle',18).text(-4,-5,'3','#adb5bd','middle',18).text(4,-5,'4','#adb5bd','middle',18).svg(),`Which quadrant is <b>(−${a}, ${b})</b> in? Type 1, 2, 3 or 4 (1 = top right, going anticlockwise).`,2,['Negative x, positive y: top left'],'2',['gp-coord']);}
 ]));
 V('CV',mk([
- ()=>{const x=R(2,4);return O(ex(`y = 2<sup>x</sup>`),`Work out <b>y</b> on the graph of <b>y = 2<sup>x</sup></b> when <b>x = ${x+2}</b>.`,2**(x+2),[`2<sup>${x+2}</sup>`],String(2**(x+2)),['gp-curves']);},
- ()=>{const k=pick([2,4,5,10]);return O(ex(`y = 1/x`),`Work out <b>y</b> on the graph of <b>y = 1/x</b> when <b>x = ${k}</b>.`,1/k,[`1 ÷ ${k}`],String(r6(1/k)),['gp-curves']);},
- ()=>{const x=-R(1,3);return O(ex(`y = x³`),`Work out <b>y</b> on the graph of <b>y = x³</b> when <b>x = −${-x}</b>.`,x**3,[`(−${-x})³`],sg(x**3),['gp-curves']);},
- ()=>{const x=R(2,4);return O(ex(`y = 3<sup>x</sup>`),`Work out <b>y</b> on the graph of <b>y = 3<sup>x</sup></b> when <b>x = ${x}</b>.`,3**x,[`3<sup>${x}</sup>`],String(3**x),['gp-curves']);}
+ ()=>{const x=R(2,4);return O(para(X=>2**X,-2,x+3,-1,2**(x+2)+4,{x:x+2}),`Work out <b>y</b> on the graph of <b>y = 2<sup>x</sup></b> when <b>x = ${x+2}</b>.`,2**(x+2),[`2<sup>${x+2}</sup>`],String(2**(x+2)),['gp-curves']);},
+ ()=>{const k=pick([2,4,5,10]);return O(para(X=>1/X,-k-1,k+1,-1.5,1.5,{x:k}),`Work out <b>y</b> on the graph of <b>y = 1/x</b> when <b>x = ${k}</b>.`,1/k,[`1 ÷ ${k}`],String(r6(1/k)),['gp-curves']);},
+ ()=>{const x=-R(1,3);return O(para(X=>X**3,-4,4,-30,30,{x}),`Work out <b>y</b> on the graph of <b>y = x³</b> when <b>x = −${-x}</b>.`,x**3,[`(−${-x})³`],sg(x**3),['gp-curves']);},
+ ()=>{const x=R(2,4);return O(para(X=>3**X,-2,x+1,-1,3**x+4,{x}),`Work out <b>y</b> on the graph of <b>y = 3<sup>x</sup></b> when <b>x = ${x}</b>.`,3**x,[`3<sup>${x}</sup>`],String(3**x),['gp-curves']);}
 ]));
 V('TC',mk([
- ()=>{const t=pick([[3,4],[6,8],[9,12]]);return O(ex(`x² + y² = ${t[0]**2+t[1]**2}`),`The point <b>(${t[0]}, ${t[1]})</b> is on <b>x² + y² = ${t[0]**2+t[1]**2}</b>. The gradient of the radius to this point is ${t[1]}/${t[0]}. The tangent is perpendicular. Find its gradient as a decimal.`,r6(-t[0]/t[1]),[`−${t[0]}/${t[1]}`],String(r6(-t[0]/t[1])),['gp-tangent']);},
- ()=>{const t=pick([[3,4],[6,8]]);return O(ex(`x² + y² = ${t[0]**2+t[1]**2}`),`The point <b>(${t[0]}, ${t[1]})</b> is on a circle with centre the origin. The gradient of the <b>radius</b> is ${t[1]}/${t[0]}. What is the <b>product</b> of the radius gradient and the tangent gradient?`,-1,['Perpendicular gradients multiply to −1'],'−1',['gp-tangent']);}
+ ()=>{const t=pick([[3,4],[6,8],[9,12]]);return O((()=>{const R_=Math.hypot(t[0],t[1]),q=FG.plane({x0:-R_-2,x1:R_+2,y0:-R_-2,y1:R_+2,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a).seg(0,0,t[0],t[1],FGc.b).line(-t[0]/t[1],R_*R_/t[1],FGc.g).pt(t[0],t[1],'P',FGc.r);return q.svg();})(),`The point <b>(${t[0]}, ${t[1]})</b> is on <b>x² + y² = ${t[0]**2+t[1]**2}</b>. The gradient of the radius to this point is ${t[1]}/${t[0]}. The tangent is perpendicular. Find its gradient as a decimal.`,r6(-t[0]/t[1]),[`−${t[0]}/${t[1]}`],String(r6(-t[0]/t[1])),['gp-tangent']);},
+ ()=>{const t=pick([[3,4],[6,8]]);return O((()=>{const R_=Math.hypot(t[0],t[1]),q=FG.plane({x0:-R_-2,x1:R_+2,y0:-R_-2,y1:R_+2,tick:Math.ceil(R_/6)});q.circle(0,0,R_,FGc.a).seg(0,0,t[0],t[1],FGc.b).line(-t[0]/t[1],R_*R_/t[1],FGc.g).pt(t[0],t[1],'P',FGc.r);return q.svg();})(),`The point <b>(${t[0]}, ${t[1]})</b> is on a circle with centre the origin. The gradient of the <b>radius</b> is ${t[1]}/${t[0]}. What is the <b>product</b> of the radius gradient and the tangent gradient?`,-1,['Perpendicular gradients multiply to −1'],'−1',['gp-tangent']);}
 ]));
 V('PT',mk([
- ()=>{const a=R(2,6)*10;return O(big('📐'),`An angle reads <b>${a}°</b> on the <b>inner scale</b> of a protractor. What does the <b>outer scale</b> read?`,180-a,['The scales add up to 180°'],`${180-a}°`,['gp-protractor']);},
- ()=>{const a=R(3,8)*10;return O(big('📐'),`A line sits at <b>${a}°</b> and another at <b>${a+40}°</b> on the same scale. What is the <b>angle between</b> them?`,40,[`${a+40} − ${a}`],'40°',['gp-protractor']);},
- ()=>{const a=R(2,8)*10;return O(big('📐'),`A line is at <b>${a}°</b> from the <b>left</b> end of a protractor baseline. How many degrees is it from the <b>right</b> end?`,180-a,['The two readings add up to 180°'],`${180-a}°`,['gp-protractor']);},
- ()=>{const a=R(1,3)*10;return O(big('📐'),`Using a protractor, an angle starting at 0° ends at <b>${a+90}°</b>. How many degrees <b>more than a right angle</b> is it?`,a,[`${a+90} − 90`],`${a}°`,['gp-protractor']);}
+ ()=>{const a=R(2,6)*10;return O(FG.protractor([180-a]),`An angle reads <b>${a}°</b> on the <b>inner scale</b> of a protractor. What does the <b>outer scale</b> read?`,180-a,['The scales add up to 180°'],`${180-a}°`,['gp-protractor']);},
+ ()=>{const a=R(3,8)*10;return O(FG.protractor([a,a+40]),`A line sits at <b>${a}°</b> and another at <b>${a+40}°</b> on the same scale. What is the <b>angle between</b> them?`,40,[`${a+40} − ${a}`],'40°',['gp-protractor']);},
+ ()=>{const a=R(2,8)*10;return O(FG.protractor([180-a]),`A line is at <b>${a}°</b> from the <b>left</b> end of a protractor baseline. How many degrees is it from the <b>right</b> end?`,180-a,['The two readings add up to 180°'],`${180-a}°`,['gp-protractor']);},
+ ()=>{const a=R(1,3)*10;return O(FG.protractor([a+90]),`Using a protractor, an angle starting at 0° ends at <b>${a+90}°</b>. How many degrees <b>more than a right angle</b> is it?`,a,[`${a+90} − 90`],`${a}°`,['gp-protractor']);}
 ]));
 V('CB',mk([
- ()=>{const a=R(1,4),b=a+R(1,4);return O(ex(`x = ${a}, x = ${b}`),`Reflect a shape in the line <b>x = ${a}</b> and then in the line <b>x = ${b}</b>. This is the same as a translation. How far does it move?`,2*(b-a),['Distance = 2 × the gap between the mirror lines'],String(2*(b-a)),['gp-combine']);},
- ()=>{const a=R(10,40),b=R(10,40);return O(ex(`rotate ${a}° then ${b}°`),`Rotate a shape <b>${a}°</b> anticlockwise about a point, then <b>${b}°</b> anticlockwise about the <b>same</b> point. What single rotation (degrees) is this?`,a+b,[`${a} + ${b}`],`${a+b}°`,['gp-combine']);},
- ()=>{const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5);return O(ex(`translate (${a}, ${b}) then (${c}, ${d})`),`Translate a shape by <b>(${a}, ${b})</b> then by <b>(${c}, ${d})</b>. What is the <b>top number</b> of the single translation?`,a+c,[`${a} + ${c}`],String(a+c),['gp-combine']);},
- ()=>{const k=R(2,3),m=R(2,3);return O(ex(`enlarge ×${k} then ×${m}`),`Enlarge a shape by scale factor <b>${k}</b>, then enlarge the result by scale factor <b>${m}</b> (same centre). What is the single scale factor?`,k*m,[`${k} × ${m}`],String(k*m),['gp-combine']);}
+ ()=>{const a=R(1,4),b=a+R(1,4);return O(FG.plane({x0:-1,x1:b+a+3,y0:-1,y1:5}).poly([[a-1.5,1],[a-.5,1],[a-1.5,3]],'#d3f9d8','#2f9e44').vline(a,FGc.a,true).vline(b,FGc.b,true).svg(),`Reflect a shape in the line <b>x = ${a}</b> and then in the line <b>x = ${b}</b>. This is the same as a translation. How far does it move?`,2*(b-a),['Distance = 2 × the gap between the mirror lines'],String(2*(b-a)),['gp-combine']);},
+ ()=>{const a=R(10,40),b=R(10,40);return O(FG.rays([0,a,a+b],[dg(a),dg(b)],{dash:[1]}),`Rotate a shape <b>${a}°</b> anticlockwise about a point, then <b>${b}°</b> anticlockwise about the <b>same</b> point. What single rotation (degrees) is this?`,a+b,[`${a} + ${b}`],`${a+b}°`,['gp-combine']);},
+ ()=>{const a=R(1,5),b=R(1,5),c=R(1,5),d=R(1,5);return O(FG.plane({x0:-1,x1:a+c+1,y0:-1,y1:b+d+1}).arrow(0,0,a,b,FGc.a).arrow(a,b,a+c,b+d,FGc.g).svg(),`Translate a shape by <b>(${a}, ${b})</b> then by <b>(${c}, ${d})</b>. What is the <b>top number</b> of the single translation?`,a+c,[`${a} + ${c}`],String(a+c),['gp-combine']);},
+ ()=>{const k=R(2,3),m=R(2,3);return O((()=>{const f=FG.free(220,200),q=(n,fill,st)=>f.poly([[15,15],[15+n,15],[15+n,15+n],[15,15+n]],fill,st);q(20*k*m,'#fff3bf','#f59f00');q(20*k,'#e7f5ff',FGc.a);q(20,'#d3f9d8','#2f9e44');f.text(15+20*k*m-6,15+20*k*m+14,'?',FGc.k,'end',12);return f.svg();})(),`Enlarge a shape by scale factor <b>${k}</b>, then enlarge the result by scale factor <b>${m}</b> (same centre). What is the single scale factor?`,k*m,[`${k} × ${m}`],String(k*m),['gp-combine']);}
 ]));
 V('RF',mk([
  ()=>{const n=R(2,6)*100,s=R(1,4)*10+n/6|0;const six=n/5;return O(big('🎲'),`A dice is rolled <b>${n}</b> times and lands on a six <b>${six}</b> times. What is the <b>relative frequency</b> of a six (decimal)?`,r6(six/n),[`${six} ÷ ${n}`],String(r6(six/n)),['gp-freq']);},
@@ -9292,92 +9486,93 @@ const AR=['Angles on a straight line add to 180°','Angles around a point add to
 const CR=['The angle at the centre is twice the angle at the circumference','The angle in a semicircle is 90°','Angles in the same segment are equal','Opposite angles of a cyclic quadrilateral add to 180°','A tangent is perpendicular to the radius','The angle between a tangent and a chord equals the angle in the alternate segment'];
 const list=a=>'<ol class="rs-list">'+a.map(t=>`<li>${t}</li>`).join('')+'</ol>';
 const listTxt=a=>a.map((t,i)=>`${i+1}. ${t}`).join('; ');
+const dg=x=>x+'°';
 const rsn=(k,val,desc,vis)=>O(vis||big('📐'),`${desc}<br>Which <b>reason</b> gives this? Type its number.<br><small>${listTxt(AR)}</small>`,k+1,[`Reason ${k+1}: ${AR[k]}`],`${k+1}: ${AR[k]}`,['rs-reason','rs-angle']);
 V('RA',mk([
- ()=>{const a=R(3,15)*10;return rsn(0,0,`Two angles on a straight line: one is ${a}°, so the other is ${180-a}°.`);},
- ()=>{const a=R(3,9)*10,b=R(3,9)*10,c=360-a-b-R(4,8)*10;const d=360-a-b-c;return rsn(1,0,`Angles meeting at a point are ${a}°, ${b}°, ${c}° and ${d}°.`);},
- ()=>{const a=R(3,9)*10,b=R(3,9)*10;return rsn(2,0,`A triangle has angles ${a}° and ${b}°, so the third angle is ${180-a-b}°.`);},
- ()=>{const a=R(3,15)*10;return rsn(3,0,`Two straight lines cross. One angle is ${a}° and the angle directly opposite it is also ${a}°.`);},
- ()=>{const a=R(3,15)*10;return rsn(4,0,`Two parallel lines are crossed by a transversal. The angles are ${a}° and ${a}° on opposite sides in a Z shape.`);},
- ()=>{const a=R(3,15)*10;return rsn(5,0,`Two parallel lines are crossed by a transversal. The angles are ${a}° and ${a}° in matching positions in an F shape.`);},
- ()=>{const a=R(3,15)*10;return rsn(6,0,`Two parallel lines are crossed by a transversal. The angles are ${a}° and ${180-a}° on the same side in a C shape.`);},
- ()=>{const a=R(3,7)*10;return rsn(7,0,`An isosceles triangle has two equal sides, so its base angles are both ${a}°.`);},
- ()=>{const a=R(6,10)*10,b=R(6,10)*10,c=R(6,10)*10;return rsn(8,0,`A quadrilateral has angles ${a}°, ${b}°, ${c}° and ${360-a-b-c}°.`);}
+ ()=>{const a=R(3,15)*10;return rsn(0,0,`Two angles on a straight line: one is ${a}°, so the other is ${180-a}°.`,FG.rays([0,a,180],[dg(a),dg(180-a),null]));},
+ ()=>{const a=R(3,9)*10,b=R(3,9)*10,c=360-a-b-R(4,8)*10;const d=360-a-b-c;return rsn(1,0,`Angles meeting at a point are ${a}°, ${b}°, ${c}° and ${d}°.`,FG.rays([0,a,a+b,a+b+c],[dg(a),dg(b),dg(c),dg(d)]));},
+ ()=>{const a=R(3,9)*10,b=R(3,9)*10;return rsn(2,0,`A triangle has angles ${a}° and ${b}°, so the third angle is ${180-a-b}°.`,FG.polya(FG.TRI,[dg(a),dg(b),dg(180-a-b)]));},
+ ()=>{const a=R(3,15)*10;return rsn(3,0,`Two straight lines cross. One angle is ${a}° and the angle directly opposite it is also ${a}°.`,FG.rays([0,a,180,180+a],[dg(a),'',dg(a),'']));},
+ ()=>{const a=R(3,15)*10;return rsn(4,0,`Two parallel lines are crossed by a transversal. The angles are ${a}° and ${a}° on opposite sides in a Z shape.`,FG.par([{q:'ul',l:dg(a)},{q:'dr',at:1,l:dg(a)}]));},
+ ()=>{const a=R(3,15)*10;return rsn(5,0,`Two parallel lines are crossed by a transversal. The angles are ${a}° and ${a}° in matching positions in an F shape.`,FG.par([{q:'ur',l:dg(a)},{q:'ur',at:1,l:dg(a)}]));},
+ ()=>{const a=R(3,15)*10;return rsn(6,0,`Two parallel lines are crossed by a transversal. The angles are ${a}° and ${180-a}° on the same side in a C shape.`,FG.par([{q:'ul',l:dg(a)},{q:'dl',at:1,l:dg(180-a)}]));},
+ ()=>{const a=R(3,7)*10;return rsn(7,0,`An isosceles triangle has two equal sides, so its base angles are both ${a}°.`,FG.polya([[30,30],[230,30],[130,140]],[dg(a),dg(a),''],{eq:[[1,2],[2,0]]}));},
+ ()=>{const a=R(6,10)*10,b=R(6,10)*10,c=R(6,10)*10;return rsn(8,0,`A quadrilateral has angles ${a}°, ${b}°, ${c}° and ${360-a-b-c}°.`,FG.polya(FG.QD,[dg(a),dg(b),dg(c),dg(360-a-b-c)]));}
 ]));
 V('RV',mk([
- ()=>{const a=R(3,15)*10;return O(big('📏'),`Angles on a straight line: one is <b>${a}°</b>. Find the other (°).`,180-a,[`180 − ${a}`],`${180-a}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(3,9)*10,b=R(3,9)*10;return O(big('△'),`A triangle has angles <b>${a}°</b> and <b>${b}°</b>. Find the third angle (°).`,180-a-b,[`180 − ${a} − ${b}`],`${180-a-b}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(3,15)*10;return O(big('✖️'),`Two straight lines cross. One angle is <b>${a}°</b>. Find the angle <b>next to it</b> (°).`,180-a,[`Angles on a line: 180 − ${a}`],`${180-a}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(3,7)*10;return O(big('△'),`An isosceles triangle has base angles of <b>${a}°</b>. Find the apex angle (°).`,180-2*a,[`180 − 2 × ${a}`],`${180-2*a}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(3,15)*10;return O(big('🔀'),`Two parallel lines: an angle is <b>${a}°</b>. Its <b>alternate</b> angle is... (°)`,a,['Alternate angles are equal'],`${a}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(3,15)*10;return O(big('🔀'),`Two parallel lines: an angle is <b>${a}°</b>. Its <b>co-interior</b> angle is... (°)`,180-a,['Co-interior angles add to 180°'],`${180-a}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(6,10)*10,b=R(6,10)*10,c=R(6,10)*10;return O(big('▱'),`A quadrilateral has angles <b>${a}°</b>, <b>${b}°</b> and <b>${c}°</b>. Find the fourth angle (°).`,360-a-b-c,[`360 − ${a} − ${b} − ${c}`],`${360-a-b-c}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(6,10)*10,b=R(6,9)*10;return O(big('⭕'),`Three angles around a point are <b>${a}°</b>, <b>${b}°</b> and <b>x</b>°. Find x.`,360-a-b-90,[`Angles around a point: 360 − ${a} − ${b} − 90 (one more angle of 90°)`],`${360-a-b-90}°`,['rs-reason','rs-angle']);},
- ()=>{const a=R(3,8)*10;return O(big('🔀'),`Two parallel lines: an angle is <b>${a}°</b>. Its <b>corresponding</b> angle is... (°)`,a,['Corresponding angles are equal'],`${a}°`,['rs-reason','rs-angle']);}
+ ()=>{const a=R(3,15)*10;return O(FG.rays([0,a,180],[dg(a),'?',null]),`Angles on a straight line: one is <b>${a}°</b>. Find the other (°).`,180-a,[`180 − ${a}`],`${180-a}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(3,9)*10,b=R(3,9)*10;return O(FG.polya(FG.TRI,[dg(a),dg(b),'?']),`A triangle has angles <b>${a}°</b> and <b>${b}°</b>. Find the third angle (°).`,180-a-b,[`180 − ${a} − ${b}`],`${180-a-b}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(3,15)*10;return O(FG.rays([0,a,180,180+a],[dg(a),'?','','']),`Two straight lines cross. One angle is <b>${a}°</b>. Find the angle <b>next to it</b> (°).`,180-a,[`Angles on a line: 180 − ${a}`],`${180-a}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(3,7)*10;return O(FG.polya([[30,30],[230,30],[130,140]],[dg(a),dg(a),'?'],{eq:[[1,2],[2,0]]}),`An isosceles triangle has base angles of <b>${a}°</b>. Find the apex angle (°).`,180-2*a,[`180 − 2 × ${a}`],`${180-2*a}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(3,15)*10;return O(FG.par([{q:'ul',l:dg(a)},{q:'dr',at:1,l:'?'}]),`Two parallel lines: an angle is <b>${a}°</b>. Its <b>alternate</b> angle is... (°)`,a,['Alternate angles are equal'],`${a}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(3,15)*10;return O(FG.par([{q:'ul',l:dg(a)},{q:'dl',at:1,l:'?'}]),`Two parallel lines: an angle is <b>${a}°</b>. Its <b>co-interior</b> angle is... (°)`,180-a,['Co-interior angles add to 180°'],`${180-a}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(6,10)*10,b=R(6,10)*10,c=R(6,10)*10;return O(FG.polya(FG.QD,[dg(a),dg(b),dg(c),'?']),`A quadrilateral has angles <b>${a}°</b>, <b>${b}°</b> and <b>${c}°</b>. Find the fourth angle (°).`,360-a-b-c,[`360 − ${a} − ${b} − ${c}`],`${360-a-b-c}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(6,10)*10,b=R(6,9)*10;return O(FG.rays([0,a,a+b,a+b+90],[dg(a),dg(b),'x',dg(90)]),`Three angles around a point are <b>${a}°</b>, <b>${b}°</b> and <b>x</b>°. Find x.`,360-a-b-90,[`Angles around a point: 360 − ${a} − ${b} − 90 (one more angle of 90°)`],`${360-a-b-90}°`,['rs-reason','rs-angle']);},
+ ()=>{const a=R(3,8)*10;return O(FG.par([{q:'ur',l:dg(a)},{q:'ur',at:1,l:'?'}]),`Two parallel lines: an angle is <b>${a}°</b>. Its <b>corresponding</b> angle is... (°)`,a,['Corresponding angles are equal'],`${a}°`,['rs-reason','rs-angle']);}
 ]));
 V('AX',mk([
- ()=>{const x=R(10,30),a=R(2,4),b=R(1,3);const t=(a+b)*x+R(0,0);const c=180-t;if(c<5||c>80)return 0;return O(big('📏'),`Angles on a straight line are <b>${a}x°</b>, <b>${b}x°</b> and <b>${c}°</b>. Find <b>x</b>.`,x,[`${a}x + ${b}x + ${c} = 180`,`${a+b}x = ${180-c}`],String(x),['rs-alg','rs-reason']);},
- ()=>{const x=R(10,30);return O(big('📏'),`Angles on a straight line are <b>2x°</b> and <b>${180-2*x}°</b>. Find <b>x</b>.`,x,[`2x + ${180-2*x} = 180`],String(x),['rs-alg','rs-reason']);},
- ()=>{const x=R(10,25);return O(big('△'),`A triangle has angles <b>x°</b>, <b>2x°</b> and <b>${180-3*x}°</b>. Find <b>x</b>.`,x,[`3x + ${180-3*x} = 180`],String(x),['rs-alg','rs-reason']);},
- ()=>{const x=R(15,40);return O(big('✖️'),`Two straight lines cross. Vertically opposite angles are <b>(2x + 10)°</b> and <b>${2*x+10}°</b>. Find <b>x</b>.`,x,['Vertically opposite angles are equal',`2x + 10 = ${2*x+10}`],String(x),['rs-alg','rs-reason']);},
- ()=>{const x=R(10,40);return O(big('🔀'),`Co-interior angles (parallel lines) are <b>x°</b> and <b>${180-x}°</b>. If the first is <b>${x}°</b>, find the other (°).`,180-x,['Co-interior angles add to 180°'],`${180-x}°`,['rs-alg','rs-reason']);},
- ()=>{const x=R(10,30);return O(big('▱'),`A quadrilateral has angles <b>x°</b>, <b>2x°</b>, <b>3x°</b> and <b>${360-6*x}°</b>. Find <b>x</b>.`,x,[`6x + ${360-6*x} = 360`],String(x),['rs-alg','rs-reason']);},
- ()=>{const x=R(10,25);return O(big('△'),`An isosceles triangle has base angles <b>(2x + 5)°</b> each and apex angle <b>${180-2*(2*x+5)}°</b>. Find <b>x</b>.`,x,[`4x + 10 + ${180-2*(2*x+5)} = 180`],String(x),['rs-alg']);}
+ ()=>{const x=R(10,30),a=R(2,4),b=R(1,3);const t=(a+b)*x+R(0,0);const c=180-t;if(c<5||c>80)return 0;return O(FG.rays([0,60,120,180],[a+'x°',b+'x°',dg(c),null]),`Angles on a straight line are <b>${a}x°</b>, <b>${b}x°</b> and <b>${c}°</b>. Find <b>x</b>.`,x,[`${a}x + ${b}x + ${c} = 180`,`${a+b}x = ${180-c}`],String(x),['rs-alg','rs-reason']);},
+ ()=>{const x=R(10,30);return O(FG.rays([0,70,180],['2x°',dg(180-2*x),null]),`Angles on a straight line are <b>2x°</b> and <b>${180-2*x}°</b>. Find <b>x</b>.`,x,[`2x + ${180-2*x} = 180`],String(x),['rs-alg','rs-reason']);},
+ ()=>{const x=R(10,25);return O(FG.polya(FG.TRI,['x°','2x°',dg(180-3*x)]),`A triangle has angles <b>x°</b>, <b>2x°</b> and <b>${180-3*x}°</b>. Find <b>x</b>.`,x,[`3x + ${180-3*x} = 180`],String(x),['rs-alg','rs-reason']);},
+ ()=>{const x=R(15,40);return O(FG.rays([0,70,180,250],['(2x + 10)°','',dg(2*x+10),'']),`Two straight lines cross. Vertically opposite angles are <b>(2x + 10)°</b> and <b>${2*x+10}°</b>. Find <b>x</b>.`,x,['Vertically opposite angles are equal',`2x + 10 = ${2*x+10}`],String(x),['rs-alg','rs-reason']);},
+ ()=>{const x=R(10,40);return O(FG.par([{q:'ul',l:'x°'},{q:'dl',at:1,l:dg(180-x)}]),`Co-interior angles (parallel lines) are <b>x°</b> and <b>${180-x}°</b>. If the first is <b>${x}°</b>, find the other (°).`,180-x,['Co-interior angles add to 180°'],`${180-x}°`,['rs-alg','rs-reason']);},
+ ()=>{const x=R(10,30);return O(FG.polya(FG.QD,['x°','2x°','3x°',dg(360-6*x)]),`A quadrilateral has angles <b>x°</b>, <b>2x°</b>, <b>3x°</b> and <b>${360-6*x}°</b>. Find <b>x</b>.`,x,[`6x + ${360-6*x} = 360`],String(x),['rs-alg','rs-reason']);},
+ ()=>{const x=R(10,25);return O(FG.polya([[30,30],[230,30],[130,140]],['(2x+5)°','(2x+5)°',dg(180-2*(2*x+5))],{eq:[[1,2],[2,0]],r:30}),`An isosceles triangle has base angles <b>(2x + 5)°</b> each and apex angle <b>${180-2*(2*x+5)}°</b>. Find <b>x</b>.`,x,[`4x + 10 + ${180-2*(2*x+5)} = 180`],String(x),['rs-alg']);}
 ]));
 V('CC',mk([
- ()=>{const a=R(2,8)*10;return O(big('⭕'),`The angle at the centre is <b>${2*a}°</b>, so the angle at the circumference on the same arc is <b>${a}°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,1,[CR[0]],'1: '+CR[0],['rs-circle','rs-reason']);},
- ()=>{return O(big('⭕'),`Triangle ABC is inside a circle and AB is a <b>diameter</b>. Angle ACB is <b>90°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,2,[CR[1]],'2: '+CR[1],['rs-circle','rs-reason']);},
- ()=>{const a=R(3,8)*10;return O(big('⭕'),`Angles ACB and ADB are both <b>${a}°</b> and are on the same side of chord AB.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,3,[CR[2]],'3: '+CR[2],['rs-circle','rs-reason']);},
- ()=>{const a=R(6,10)*10;return O(big('⭕'),`A cyclic quadrilateral has opposite angles <b>${a}°</b> and <b>${180-a}°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,4,[CR[3]],'4: '+CR[3],['rs-circle','rs-reason']);},
- ()=>{return O(big('⭕'),`A tangent touches a circle at A and OA is a radius. Angle OAT is <b>90°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,5,[CR[4]],'5: '+CR[4],['rs-circle','rs-reason']);},
- ()=>{const a=R(3,8)*10;return O(big('⭕'),`The angle between a tangent and a chord is <b>${a}°</b> and the angle in the alternate segment is also <b>${a}°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,6,[CR[5]],'6: '+CR[5],['rs-circle','rs-reason']);},
- ()=>{const a=R(2,8)*10;return O(big('⭕'),`The angle at the circumference is <b>${a}°</b>. Find the angle at the <b>centre</b> on the same arc (°).`,2*a,['Angle at centre = 2 × circumference angle'],`${2*a}°`,['rs-circle']);},
- ()=>{const a=R(3,8)*10;return O(big('⭕'),`In a cyclic quadrilateral, one angle is <b>${a+20}°</b>. Find the opposite angle (°).`,160-a,[`180 − ${a+20}`],`${160-a}°`,['rs-circle']);},
- ()=>{const a=R(2,7)*10;return O(big('⭕'),`The angle between a tangent and a chord is <b>${a}°</b>. Find the angle in the alternate segment (°).`,a,['They are equal'],`${a}°`,['rs-circle']);},
- ()=>{const a=R(2,7)*10;return O(big('⭕'),`A tangent touches a circle at A. O is the centre and B is another point on the circle with angle <b>OAB = ${a}°</b>. Find the angle between the tangent and the chord AB (°).`,90-a,['Tangent ⟂ radius: 90° − '+a],`${90-a}°`,['rs-circle']);}
+ ()=>{const a=R(2,8)*10;return O(FG.circ('centre',{o:dg(2*a),p:dg(a)}),`The angle at the centre is <b>${2*a}°</b>, so the angle at the circumference on the same arc is <b>${a}°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,1,[CR[0]],'1: '+CR[0],['rs-circle','rs-reason']);},
+ ()=>{return O(FG.circ('semi',{p:dg(90)}),`Triangle ABC is inside a circle and AB is a <b>diameter</b>. Angle ACB is <b>90°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,2,[CR[1]],'2: '+CR[1],['rs-circle','rs-reason']);},
+ ()=>{const a=R(3,8)*10;return O(FG.circ('same',{x:dg(a),y:dg(a)}),`Angles ACB and ADB are both <b>${a}°</b> and are on the same side of chord AB.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,3,[CR[2]],'3: '+CR[2],['rs-circle','rs-reason']);},
+ ()=>{const a=R(6,10)*10;return O(FG.circ('cyc',{b:dg(a),d:dg(180-a)}),`A cyclic quadrilateral has opposite angles <b>${a}°</b> and <b>${180-a}°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,4,[CR[3]],'4: '+CR[3],['rs-circle','rs-reason']);},
+ ()=>{return O(FG.circ('tan',{o:'',p:'',r:'radius',a:''}),`A tangent touches a circle at A and OA is a radius. Angle OAT is <b>90°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,5,[CR[4]],'5: '+CR[4],['rs-circle','rs-reason']);},
+ ()=>{const a=R(3,8)*10;return O(FG.circ('alt',{t:dg(a),c:dg(a)}),`The angle between a tangent and a chord is <b>${a}°</b> and the angle in the alternate segment is also <b>${a}°</b>.<br>Which <b>reason</b>? Type its number.<br><small>${listTxt(CR)}</small>`,6,[CR[5]],'6: '+CR[5],['rs-circle','rs-reason']);},
+ ()=>{const a=R(2,8)*10;return O(FG.circ('centre',{o:'?',p:dg(a)}),`The angle at the circumference is <b>${a}°</b>. Find the angle at the <b>centre</b> on the same arc (°).`,2*a,['Angle at centre = 2 × circumference angle'],`${2*a}°`,['rs-circle']);},
+ ()=>{const a=R(3,8)*10;return O(FG.circ('cyc',{b:dg(a+20),d:'?'}),`In a cyclic quadrilateral, one angle is <b>${a+20}°</b>. Find the opposite angle (°).`,160-a,[`180 − ${a+20}`],`${160-a}°`,['rs-circle']);},
+ ()=>{const a=R(2,7)*10;return O(FG.circ('alt',{t:dg(a),c:'?'}),`The angle between a tangent and a chord is <b>${a}°</b>. Find the angle in the alternate segment (°).`,a,['They are equal'],`${a}°`,['rs-circle']);},
+ ()=>{const a=R(2,7)*10;return O(FG.circ('tchord',{o:dg(a),t:'?'}),`A tangent touches a circle at A. O is the centre and B is another point on the circle with angle <b>OAB = ${a}°</b>. Find the angle between the tangent and the chord AB (°).`,90-a,['Tangent ⟂ radius: 90° − '+a],`${90-a}°`,['rs-circle']);}
 ]));
 V('PC',mk([
- ()=>{const c=R(5,17)*10;return O(big('⭕'),`<b>O</b> is the centre of a circle. <b>OA = OB</b> (radii) and angle <b>AOB = ${2*c}°</b>. Find angle <b>OAB</b> (°).`,90-c,[`Triangle OAB is isosceles`,`(180 − ${2*c}) ÷ 2`],`${90-c}°`,['rs-proof','rs-circle']);},
- ()=>{const a=R(2,8)*10;return O(big('⭕'),`<b>O</b> is the centre. Triangle <b>OAC</b> is isosceles with angle <b>OAC = ${a}°</b>. Find angle <b>AOC</b> (°).`,180-2*a,[`Base angles are equal: 180 − 2 × ${a}`],`${180-2*a}°`,['rs-proof']);},
- ()=>{const a=R(2,6)*10,b=R(2,6)*10;return O(big('⭕'),`<b>AB</b> is a diameter and <b>C</b> is on the circle. Angle <b>CAB = ${a}°</b>. Find angle <b>CBA</b> (°).`,90-a,[`Angle ACB = 90° (semicircle)`,`180 − 90 − ${a}`],`${90-a}°`,['rs-proof','rs-circle']);},
- ()=>{const a=R(2,6)*10;return O(big('⭕'),`Two tangents from <b>P</b> touch a circle at <b>A</b> and <b>B</b>. Angle <b>APB = ${a*2}°</b>. Find angle <b>PAB</b> (°).`,90-a,[`PA = PB, so triangle PAB is isosceles`,`(180 − ${2*a}) ÷ 2`],`${90-a}°`,['rs-proof']);},
- ()=>{const a=R(3,7)*10;return O(big('⭕'),`<b>O</b> is the centre. Angle <b>ACB = ${a}°</b> at the circumference. Using isosceles triangles, angle <b>AOB</b> at the centre is... (°)`,2*a,['The angle at the centre is twice the angle at the circumference'],`${2*a}°`,['rs-proof','rs-circle']);},
- ()=>{const a=R(2,6)*10,b=R(2,6)*10;return O(big('⭕'),`<b>O</b> is the centre. Triangles OAB and OBC are isosceles. Angle <b>OAB = ${a}°</b> and angle <b>OBC = ${b}°</b>. Find angle <b>AOB</b> + angle <b>BOC</b> (°).`,360-2*(a+b),[`AOB = 180 − 2 × ${a}`,`BOC = 180 − 2 × ${b}`,`Add`],String(360-2*(a+b)),['rs-proof']);},
- ()=>{const a=R(2,7)*10;return O(big('⭕'),`The tangent at A makes <b>${a}°</b> with the chord AB. By the alternate segment theorem, angle <b>ACB</b> in the alternate segment is <b>x°</b>. Find <b>x</b>.`,a,['Alternate segment theorem'],String(a),['rs-proof','rs-circle']);},
- ()=>{const a=R(3,8)*10;return O(big('⭕'),`<b>ABCD</b> is a cyclic quadrilateral. Angle <b>A = ${a+10}°</b>. Find angle <b>C</b> (°).`,170-a,[`180 − ${a+10}`],`${170-a}°`,['rs-proof','rs-circle']);}
+ ()=>{const c=R(5,17)*10;return O(FG.circ('oab',{o:dg(2*c),a:'?'}),`<b>O</b> is the centre of a circle. <b>OA = OB</b> (radii) and angle <b>AOB = ${2*c}°</b>. Find angle <b>OAB</b> (°).`,90-c,[`Triangle OAB is isosceles`,`(180 − ${2*c}) ÷ 2`],`${90-c}°`,['rs-proof','rs-circle']);},
+ ()=>{const a=R(2,8)*10;return O(FG.circ('oab',{o:'?',a:dg(a)}),`<b>O</b> is the centre. Triangle <b>OAC</b> is isosceles with angle <b>OAC = ${a}°</b>. Find angle <b>AOC</b> (°).`,180-2*a,[`Base angles are equal: 180 − 2 × ${a}`],`${180-2*a}°`,['rs-proof']);},
+ ()=>{const a=R(2,6)*10,b=R(2,6)*10;return O(FG.circ('semi',{p:dg(90),pa:65}),`<b>AB</b> is a diameter and <b>C</b> is on the circle. Angle <b>CAB = ${a}°</b>. Find angle <b>CBA</b> (°).`,90-a,[`Angle ACB = 90° (semicircle)`,`180 − 90 − ${a}`],`${90-a}°`,['rs-proof','rs-circle']);},
+ ()=>{const a=R(2,6)*10;return O(FG.circ('twotan',{p:dg(a*2),a:'?'}),`Two tangents from <b>P</b> touch a circle at <b>A</b> and <b>B</b>. Angle <b>APB = ${a*2}°</b>. Find angle <b>PAB</b> (°).`,90-a,[`PA = PB, so triangle PAB is isosceles`,`(180 − ${2*a}) ÷ 2`],`${90-a}°`,['rs-proof']);},
+ ()=>{const a=R(3,7)*10;return O(FG.circ('centre',{o:'?',p:dg(a)}),`<b>O</b> is the centre. Angle <b>ACB = ${a}°</b> at the circumference. Using isosceles triangles, angle <b>AOB</b> at the centre is... (°)`,2*a,['The angle at the centre is twice the angle at the circumference'],`${2*a}°`,['rs-proof','rs-circle']);},
+ ()=>{const a=R(2,6)*10,b=R(2,6)*10;return O(FG.circ('oabc',{a:dg(a),b:dg(b)}),`<b>O</b> is the centre. Triangles OAB and OBC are isosceles. Angle <b>OAB = ${a}°</b> and angle <b>OBC = ${b}°</b>. Find angle <b>AOB</b> + angle <b>BOC</b> (°).`,360-2*(a+b),[`AOB = 180 − 2 × ${a}`,`BOC = 180 − 2 × ${b}`,`Add`],String(360-2*(a+b)),['rs-proof']);},
+ ()=>{const a=R(2,7)*10;return O(FG.circ('alt',{t:dg(a),c:'x°'}),`The tangent at A makes <b>${a}°</b> with the chord AB. By the alternate segment theorem, angle <b>ACB</b> in the alternate segment is <b>x°</b>. Find <b>x</b>.`,a,['Alternate segment theorem'],String(a),['rs-proof','rs-circle']);},
+ ()=>{const a=R(3,8)*10;return O(FG.circ('cyc',{b:dg(a+10),d:'?'}),`<b>ABCD</b> is a cyclic quadrilateral. Angle <b>A = ${a+10}°</b>. Find angle <b>C</b> (°).`,170-a,[`180 − ${a+10}`],`${170-a}°`,['rs-proof','rs-circle']);}
 ]));
 V('BI',mk([
- ()=>{const a=R(3,8)*10;return O(big('📐'),`You <b>bisect</b> an angle of <b>${2*a}°</b>. How big is each new angle (°)?`,a,['Bisect = cut in half'],`${a}°`,['rs-constr','rs-bisect']);},
- ()=>{const a=R(2,9)*10;return O(big('📐'),`You <b>bisect</b> a line of length <b>${2*a} cm</b>. How far is the midpoint from each end (cm)?`,a,['Half the length'],`${a} cm`,['rs-constr','rs-bisect']);},
- ()=>{const a=R(3,8)*10;return O(big('📐'),`You <b>bisect</b> an angle of <b>${a}°</b>, then <b>bisect</b> one of the new angles. How big is the smallest angle now (°)?`,a/2/2,['Halve twice'],`${a/4}°`,['rs-constr','rs-bisect']);},
- ()=>{const r=R(3,9);return O(big('📏'),`To bisect a line <b>AB</b> that is <b>${2*r} cm</b> long, the compass must be set to <b>more than half</b> its length. What is the <b>smallest whole number</b> of cm you could use?`,r+1,[`Half is ${r} cm, so use more than ${r}`],`${r+1} cm`,['rs-constr','rs-bisect']);},
- ()=>{const a=R(3,9);return O(big('📏'),`A point on the <b>perpendicular bisector</b> of AB is <b>${a} cm</b> from A. How far is it from B (cm)?`,a,['Points on the perpendicular bisector are equidistant from both ends'],`${a} cm`,['rs-constr','rs-bisect','rs-loci']);},
- ()=>{const a=R(3,9);return O(big('📐'),`A point on the <b>angle bisector</b> is <b>${a} cm</b> from one arm of the angle. How far is it from the other arm (cm)?`,a,['Points on the angle bisector are equidistant from both arms'],`${a} cm`,['rs-constr','rs-bisect','rs-loci']);},
- ()=>{return O(big('📐'),`You bisect a <b>90°</b> angle, then bisect one half. What is the size of the <b>smallest</b> angle (°)?`,22.5,['90 → 45 → 22.5'],'22.5°',['rs-constr','rs-bisect']);},
- ()=>{const a=R(2,6)*20;return O(big('📏'),`The perpendicular bisector of a <b>${a} cm</b> line crosses it at the midpoint. How far from each end (cm)?`,a/2,['Half the length'],`${a/2} cm`,['rs-constr','rs-bisect']);}
+ ()=>{const a=R(3,8)*10;return O(FG.rays([0,a,2*a],['?','?'],{dash:[1]}),`You <b>bisect</b> an angle of <b>${2*a}°</b>. How big is each new angle (°)?`,a,['Bisect = cut in half'],`${a}°`,['rs-constr','rs-bisect']);},
+ ()=>{const a=R(2,9)*10;return O(FG.seg2(2*a+' cm',{mid:1,bis:1}),`You <b>bisect</b> a line of length <b>${2*a} cm</b>. How far is the midpoint from each end (cm)?`,a,['Half the length'],`${a} cm`,['rs-constr','rs-bisect']);},
+ ()=>{const a=R(3,8)*10;return O(FG.rays([0,a/2,a],['?','?'],{dash:[1]}),`You <b>bisect</b> an angle of <b>${a}°</b>, then <b>bisect</b> one of the new angles. How big is the smallest angle now (°)?`,a/2/2,['Halve twice'],`${a/4}°`,['rs-constr','rs-bisect']);},
+ ()=>{const r=R(3,9);return O(FG.seg2(2*r+' cm',{arcs:[75,75]}),`To bisect a line <b>AB</b> that is <b>${2*r} cm</b> long, the compass must be set to <b>more than half</b> its length. What is the <b>smallest whole number</b> of cm you could use?`,r+1,[`Half is ${r} cm, so use more than ${r}`],`${r+1} cm`,['rs-constr','rs-bisect']);},
+ ()=>{const a=R(3,9);return O(FG.seg2('',{bis:1,p:1,dl:a+' cm',dr:'?'}),`A point on the <b>perpendicular bisector</b> of AB is <b>${a} cm</b> from A. How far is it from B (cm)?`,a,['Points on the perpendicular bisector are equidistant from both ends'],`${a} cm`,['rs-constr','rs-bisect','rs-loci']);},
+ ()=>{const a=R(3,9);return O(FG.rays([0,30,60],['','',''],{dash:[1]}),`A point on the <b>angle bisector</b> is <b>${a} cm</b> from one arm of the angle. How far is it from the other arm (cm)?`,a,['Points on the angle bisector are equidistant from both arms'],`${a} cm`,['rs-constr','rs-bisect','rs-loci']);},
+ ()=>{return O(FG.rays([0,90],['90°']),`You bisect a <b>90°</b> angle, then bisect one half. What is the size of the <b>smallest</b> angle (°)?`,22.5,['90 → 45 → 22.5'],'22.5°',['rs-constr','rs-bisect']);},
+ ()=>{const a=R(2,6)*20;return O(FG.seg2(a+' cm',{mid:1,bis:1}),`The perpendicular bisector of a <b>${a} cm</b> line crosses it at the midpoint. How far from each end (cm)?`,a/2,['Half the length'],`${a/2} cm`,['rs-constr','rs-bisect']);}
 ]));
 V('PD',mk([
- ()=>{return O(big('📐'),`You construct a <b>perpendicular</b> to a line. What angle (°) does it make with the line?`,90,['Perpendicular = at right angles'],'90°',['rs-constr','rs-perp']);},
- ()=>{const a=R(2,6)*10;return O(big('📐'),`A perpendicular is drawn from a point to a line. The point is <b>${a} mm</b> from the line when measured along the perpendicular. What is the <b>shortest</b> distance from the point to the line (mm)?`,a,['The perpendicular is the shortest distance'],`${a} mm`,['rs-constr','rs-perp']);},
- ()=>{const a=R(3,7)*10;return O(big('📐'),`You construct a perpendicular at a point on a line, then bisect the right angle. What size (°) is each part?`,45,['90 ÷ 2'],'45°',['rs-constr','rs-perp','rs-bisect']);},
- ()=>{const a=R(3,6);return O(big('📏'),`A perpendicular bisector of AB is also a locus: all points equidistant from A and B. A and B are <b>${2*a} cm</b> apart. The bisector passes through the midpoint. How far is the midpoint from A (cm)?`,a,['Half of AB'],`${a} cm`,['rs-constr','rs-perp','rs-loci']);}
+ ()=>{return O(FG.rays([0,90],['?'],{line:1,len:70}),`You construct a <b>perpendicular</b> to a line. What angle (°) does it make with the line?`,90,['Perpendicular = at right angles'],'90°',['rs-constr','rs-perp']);},
+ ()=>{const a=R(2,6)*10;return O(FG.seg2('',{}),`A perpendicular is drawn from a point to a line. The point is <b>${a} mm</b> from the line when measured along the perpendicular. What is the <b>shortest</b> distance from the point to the line (mm)?`,a,['The perpendicular is the shortest distance'],`${a} mm`,['rs-constr','rs-perp']);},
+ ()=>{const a=R(3,7)*10;return O(FG.rays([0,45,90],['?','?'],{dash:[1],line:1}),`You construct a perpendicular at a point on a line, then bisect the right angle. What size (°) is each part?`,45,['90 ÷ 2'],'45°',['rs-constr','rs-perp','rs-bisect']);},
+ ()=>{const a=R(3,6);return O(FG.seg2(2*a+' cm',{mid:1,bis:1}),`A perpendicular bisector of AB is also a locus: all points equidistant from A and B. A and B are <b>${2*a} cm</b> apart. The bisector passes through the midpoint. How far is the midpoint from A (cm)?`,a,['Half of AB'],`${a} cm`,['rs-constr','rs-perp','rs-loci']);}
 ]));
 V('TC',mk([
- ()=>{const a=R(4,9);return O(big('△'),`You construct an <b>equilateral triangle</b> with side <b>${a} cm</b> using arcs. What radius (cm) do you set on the compasses?`,a,['All sides equal'],`${a} cm`,['rs-constr','rs-tri']);},
- ()=>{return O(big('△'),`You construct an <b>equilateral triangle</b> using arcs. What is each angle (°)?`,60,['180 ÷ 3'],'60°',['rs-constr','rs-tri']);},
- ()=>{const a=R(5,8),b=R(5,8),c=R(a+b-3,a+b-1);return O(big('△'),`You construct a triangle with sides <b>${a} cm</b>, <b>${b} cm</b> and <b>${c} cm</b> (SSS). The base is the ${c} cm side. What radius do you set for the arc from the <b>left end</b> if the left side is ${a} cm?`,a,[`The arc from the left end has radius equal to the left side: ${a} cm`],`${a} cm`,['rs-constr','rs-tri']);},
- ()=>{const a=R(5,8),b=R(5,8),c=R(a+b-3,a+b-1);return O(big('△'),`You construct a triangle with sides <b>${a} cm</b>, <b>${b} cm</b> and <b>${c} cm</b>. The base is ${c} cm. What radius for the arc from the <b>right end</b> if the right side is ${b} cm?`,b,['Arc radius = the side from that end'],`${b} cm`,['rs-constr','rs-tri']);},
+ ()=>{const a=R(4,9);return O(FG.trisides(a,a,a),`You construct an <b>equilateral triangle</b> with side <b>${a} cm</b> using arcs. What radius (cm) do you set on the compasses?`,a,['All sides equal'],`${a} cm`,['rs-constr','rs-tri']);},
+ ()=>{return O(FG.polya([[25,30],[235,30],[130,140]],['?','?','?'],{eq:[[0,1],[1,2],[2,0]]}),`You construct an <b>equilateral triangle</b> using arcs. What is each angle (°)?`,60,['180 ÷ 3'],'60°',['rs-constr','rs-tri']);},
+ ()=>{const a=R(5,8),b=R(5,8),c=R(a+b-3,a+b-1);return O(FG.trisides(a,b,c),`You construct a triangle with sides <b>${a} cm</b>, <b>${b} cm</b> and <b>${c} cm</b> (SSS). The base is the ${c} cm side. What radius do you set for the arc from the <b>left end</b> if the left side is ${a} cm?`,a,[`The arc from the left end has radius equal to the left side: ${a} cm`],`${a} cm`,['rs-constr','rs-tri']);},
+ ()=>{const a=R(5,8),b=R(5,8),c=R(a+b-3,a+b-1);return O(FG.trisides(a,b,c),`You construct a triangle with sides <b>${a} cm</b>, <b>${b} cm</b> and <b>${c} cm</b>. The base is ${c} cm. What radius for the arc from the <b>right end</b> if the right side is ${b} cm?`,b,['Arc radius = the side from that end'],`${b} cm`,['rs-constr','rs-tri']);},
  ()=>{const a=R(3,6),b=R(3,6),c=a+b+R(1,3);return O(big('🚫'),`Can a triangle have sides <b>${a} cm</b>, <b>${b} cm</b> and <b>${c} cm</b>? (The two shorter sides must add to more than the longest.) Type 1 for yes, 0 for no.`,0,[`${a} + ${b} = ${a+b} is less than ${c}`],'no (0)',['rs-constr','rs-tri']);},
  ()=>{const a=R(3,6),b=R(3,6),c=Math.abs(a-b)+R(1,3);return O(big('✅'),`Can a triangle have sides <b>${a} cm</b>, <b>${b} cm</b> and <b>${c} cm</b>? (The two shorter sides must add to more than the longest.) Type 1 for yes, 0 for no.`,(Math.min(a,b,c)+(a+b+c-Math.min(a,b,c)-Math.max(a,b,c))>Math.max(a,b,c))?1:0,[`Check the two shorter sides`],(a+b+c-Math.max(a,b,c)>Math.max(a,b,c))?'yes (1)':'no (0)',['rs-constr','rs-tri']);},
- ()=>{const a=R(3,9)*10;return O(big('📐'),`You construct a triangle with base angles <b>${a}°</b> and <b>${a}°</b> (ASA). What is the apex angle (°)?`,180-2*a,[`180 − 2 × ${a}`],`${180-2*a}°`,['rs-constr','rs-tri']);},
- ()=>{return O(big('📐'),`To construct a <b>30° angle</b> you can construct 60° and then bisect it. What do you get (°)?`,30,['60 ÷ 2'],'30°',['rs-constr','rs-bisect']);}
+ ()=>{const a=R(3,8)*10;return O(FG.polya([[30,30],[230,30],[130,140]],[dg(a),dg(a),'?']),`You construct a triangle with base angles <b>${a}°</b> and <b>${a}°</b> (ASA). What is the apex angle (°)?`,180-2*a,[`180 − 2 × ${a}`],`${180-2*a}°`,['rs-constr','rs-tri']);},
+ ()=>{return O(FG.rays([0,30,60],['','?'],{dash:[2]}),`To construct a <b>30° angle</b> you can construct 60° and then bisect it. What do you get (°)?`,30,['60 ÷ 2'],'30°',['rs-constr','rs-bisect']);}
 ]));
 V('LC',mk([
- ()=>{const r=R(2,6);return O(big('📍'),`A point moves so it is always <b>${r} cm</b> from a fixed point P. What is the <b>diameter</b> of the circle it traces (cm)?`,2*r,[`2 × ${r}`],`${2*r} cm`,['rs-loci']);},
- ()=>{const a=R(4,9)*2,r=pick([5,6,7,8,9,10]);if(r<=a/2)return 0;return O(big('📍'),`Points are exactly <b>${r} cm</b> from both A and B, which are <b>${a} cm</b> apart. How far from the <b>midpoint</b> of AB does each such point lie? (Round to the nearest whole cm.)`,Math.round(Math.sqrt(r*r-a*a/4)),[`√(${r}² − ${a/2}²)`],String(Math.round(Math.sqrt(r*r-a*a/4))),['rs-loci','rs-constr']);},
- ()=>{const d=R(3,8);return O(big('🛣️'),`A path is <b>${2*d} m</b> wide. The locus of points <b>${d} m</b> from the path's centre line is the path's edge. How wide is the path (m)?`,2*d,['Both edges'],`${2*d} m`,['rs-loci']);},
- ()=>{const r=R(2,5);return O(big('🔦'),`A floodlight lights everything within <b>${r} m</b> of a post. What is the greatest distance (m) between two lit points?`,2*r,['The diameter'],`${2*r} m`,['rs-loci']);},
- ()=>{const a=R(3,8)*10;return O(big('📐'),`The locus of points equidistant from two lines that meet at <b>${a}°</b> is the angle bisector. What angle (°) does it make with each line?`,a/2,[`${a} ÷ 2`],`${a/2}°`,['rs-loci','rs-bisect']);}
+ ()=>{const r=R(2,6);return O((()=>{const f=FG.free(240,170);f.circle(120,85,65,FG.C.g,'#ebfbee',true).pt(120,85,'P','#343a40','d').seg(120,85,185,85,FG.C.b).text(152,98,r+' cm',FG.C.b,'middle',13);return f.svg();})(),`A point moves so it is always <b>${r} cm</b> from a fixed point P. What is the <b>diameter</b> of the circle it traces (cm)?`,2*r,[`2 × ${r}`],`${2*r} cm`,['rs-loci']);},
+ ()=>{const a=R(4,9)*2,r=pick([5,6,7,8,9,10]);if(r<=a/2)return 0;return O((()=>{const f=FG.free(260,170);f.pt(40,70,'A','#e03131','dl').pt(220,70,'B','#e03131','dr').pt(130,140,'','#2f9e44').seg(130,10,130,160,FG.C.b,true).seg(40,70,130,140,FG.C.a).seg(220,70,130,140,FG.C.a).seg(40,70,220,70,'#adb5bd').text(80,112,r+' cm',FG.C.a,'end',13).text(130,60,'M',FG.C.k,'middle',12);return f.svg();})(),`Points are exactly <b>${r} cm</b> from both A and B, which are <b>${a} cm</b> apart. How far from the <b>midpoint</b> of AB does each such point lie? (Round to the nearest whole cm.)`,Math.round(Math.sqrt(r*r-a*a/4)),[`√(${r}² − ${a/2}²)`],String(Math.round(Math.sqrt(r*r-a*a/4))),['rs-loci','rs-constr']);},
+ ()=>{const d=R(3,8);return O(FG.seg2('',{}),`A path is <b>${2*d} m</b> wide. The locus of points <b>${d} m</b> from the path's centre line is the path's edge. How wide is the path (m)?`,2*d,['Both edges'],`${2*d} m`,['rs-loci']);},
+ ()=>{const r=R(2,5);return O((()=>{const f=FG.free(240,170);f.circle(120,85,65,FG.C.g,'#ebfbee',true).pt(120,85,'post','#343a40','d').seg(120,85,185,85,FG.C.b).text(152,98,r+' m',FG.C.b,'middle',13);return f.svg();})(),`A floodlight lights everything within <b>${r} m</b> of a post. What is the greatest distance (m) between two lit points?`,2*r,['The diameter'],`${2*r} m`,['rs-loci']);},
+ ()=>{const a=R(3,8)*10;return O(FG.rays([0,a],[dg(a/2)],{}),`The locus of points equidistant from two lines that meet at <b>${a}°</b> is the angle bisector. What angle (°) does it make with each line?`,a/2,[`${a} ÷ 2`],`${a/2}°`,['rs-loci','rs-bisect']);}
 ]));
 V('QU',mk([
  ()=>{const p=pick([['Don\'t you agree that the park is great?','How would you rate the park?',2],['Everyone loves pizza, don\'t they?','What is your favourite food?',2],['Do you like our excellent library?','How often do you visit the library?',2]]);return O(big('📋'),`Which is the <b>better</b> (unbiased) question? 1: “${p[0]}” 2: “${p[1]}”. Type 1 or 2.`,p[2],['A good question is not leading'],'question '+p[2],['rs-survey']);},
@@ -9390,20 +9585,20 @@ V('QU',mk([
  ()=>{const n=R(2,4)*25;return O(big('📋'),`You survey <b>${n}</b> people in a town centre on a Monday morning. Is this a fair sample of the whole town? Type 1 for yes, 0 for no.`,0,['Only people there at that time are asked: biased'],'no (0)',['rs-survey']);}
 ]));
 V('PL',mk([
- ()=>{const a=R(3,7)*10;return O(big('🔀'),`Two parallel lines. Angle <b>a = ${a}°</b>. The <b>alternate</b> angle <b>b</b> is...? Type its size (°).`,a,['Alternate angles are equal'],`${a}°`,['rs-angle','rs-reason']);},
- ()=>{const a=R(3,7)*10;return O(big('🔀'),`Two parallel lines. Angle <b>a = ${a}°</b>. The <b>corresponding</b> angle <b>b</b> is...? Type its size (°).`,a,['Corresponding angles are equal'],`${a}°`,['rs-angle','rs-reason']);},
- ()=>{const a=R(3,7)*10;return O(big('🔀'),`Two parallel lines. Angle <b>a = ${a}°</b>. The <b>co-interior</b> angle <b>b</b> is...? Type its size (°).`,180-a,['Co-interior angles add to 180°'],`${180-a}°`,['rs-angle','rs-reason']);},
- ()=>{const a=R(3,7)*10,b=R(2,6)*10;return O(big('🔀'),`Two parallel lines. Alternate angles are <b>${a}°</b> and <b>x°</b>. In a triangle the other angles are <b>${b}°</b> and <b>${a}°</b>. Find the third angle (°).`,180-a-b,[`180 − ${a} − ${b}`],`${180-a-b}°`,['rs-angle']);},
- ()=>{const x=R(20,50);return O(big('🔀'),`Two parallel lines. Alternate angles are <b>(x + 10)°</b> and <b>${x+10}°</b>. Find <b>x</b>.`,x,['Alternate angles are equal'],String(x),['rs-alg','rs-reason']);},
- ()=>{const x=R(15,40);return O(big('🔀'),`Two parallel lines. Co-interior angles are <b>(2x)°</b> and <b>${180-2*x}°</b>. Find <b>x</b>.`,x,[`2x + ${180-2*x} = 180`],String(x),['rs-alg','rs-reason']);}
+ ()=>{const a=R(3,7)*10;return O(FG.par([{q:'ul',l:dg(a)},{q:'dr',at:1,l:'b'}]),`Two parallel lines. Angle <b>a = ${a}°</b>. The <b>alternate</b> angle <b>b</b> is...? Type its size (°).`,a,['Alternate angles are equal'],`${a}°`,['rs-angle','rs-reason']);},
+ ()=>{const a=R(3,7)*10;return O(FG.par([{q:'ur',l:dg(a)},{q:'ur',at:1,l:'b'}]),`Two parallel lines. Angle <b>a = ${a}°</b>. The <b>corresponding</b> angle <b>b</b> is...? Type its size (°).`,a,['Corresponding angles are equal'],`${a}°`,['rs-angle','rs-reason']);},
+ ()=>{const a=R(3,7)*10;return O(FG.par([{q:'ul',l:dg(a)},{q:'dl',at:1,l:'b'}]),`Two parallel lines. Angle <b>a = ${a}°</b>. The <b>co-interior</b> angle <b>b</b> is...? Type its size (°).`,180-a,['Co-interior angles add to 180°'],`${180-a}°`,['rs-angle','rs-reason']);},
+ ()=>{const a=R(3,7)*10,b=R(2,6)*10;return O(FG.par([{q:'ul',l:dg(a)},{q:'dr',at:1,l:'x°'}]),`Two parallel lines. Alternate angles are <b>${a}°</b> and <b>x°</b>. In a triangle the other angles are <b>${b}°</b> and <b>${a}°</b>. Find the third angle (°).`,180-a-b,[`180 − ${a} − ${b}`],`${180-a-b}°`,['rs-angle']);},
+ ()=>{const x=R(20,50);return O(FG.par([{q:'ul',l:'(x+10)°'},{q:'dr',at:1,l:dg(x+10)}],{}),`Two parallel lines. Alternate angles are <b>(x + 10)°</b> and <b>${x+10}°</b>. Find <b>x</b>.`,x,['Alternate angles are equal'],String(x),['rs-alg','rs-reason']);},
+ ()=>{const x=R(15,40);return O(FG.par([{q:'ul',l:'2x°'},{q:'dl',at:1,l:dg(180-2*x)}]),`Two parallel lines. Co-interior angles are <b>(2x)°</b> and <b>${180-2*x}°</b>. Find <b>x</b>.`,x,[`2x + ${180-2*x} = 180`],String(x),['rs-alg','rs-reason']);}
 ]));
 V('RP',mk([
- ()=>{const n=pick([5,6,8,9,10]);return O(big('⬡'),`A regular polygon has <b>${n}</b> sides. Each <b>exterior</b> angle is 360° ÷ ${n}. What is it (°)?`,360/n,[`360 ÷ ${n}`],`${360/n}°`,['rs-angle','rs-reason']);},
- ()=>{const n=pick([5,6,8,9,10]);return O(big('⬡'),`A regular polygon has <b>${n}</b> sides. Each <b>interior</b> angle is 180° − the exterior angle. What is it (°)?`,180-360/n,[`180 − ${360/n}`],`${180-360/n}°`,['rs-angle','rs-reason']);},
- ()=>{const e=pick([30,36,40,45,60,72]);return O(big('⬡'),`Each exterior angle of a regular polygon is <b>${e}°</b>. How many sides does it have?`,360/e,[`360 ÷ ${e}`],String(360/e),['rs-angle','rs-reason']);},
- ()=>{const n=pick([5,6,7,8,9,10]);return O(big('⬡'),`The interior angles of a ${n}-sided polygon add up to (n − 2) × 180°. What is the sum (°)?`,(n-2)*180,[`${n-2} × 180`],`${(n-2)*180}°`,['rs-angle','rs-reason']);},
+ ()=>{const n=pick([5,6,8,9,10]);return O(FG.rpoly(n,'?'),`A regular polygon has <b>${n}</b> sides. Each <b>exterior</b> angle is 360° ÷ ${n}. What is it (°)?`,360/n,[`360 ÷ ${n}`],`${360/n}°`,['rs-angle','rs-reason']);},
+ ()=>{const n=pick([5,6,8,9,10]);return O(FG.rpoly(n,null),`A regular polygon has <b>${n}</b> sides. Each <b>interior</b> angle is 180° − the exterior angle. What is it (°)?`,180-360/n,[`180 − ${360/n}`],`${180-360/n}°`,['rs-angle','rs-reason']);},
+ ()=>{const e=pick([30,36,40,45,60,72]);return O(FG.rpoly(360/e,dg(e)),`Each exterior angle of a regular polygon is <b>${e}°</b>. How many sides does it have?`,360/e,[`360 ÷ ${e}`],String(360/e),['rs-angle','rs-reason']);},
+ ()=>{const n=pick([5,6,7,8,9,10]);return O(FG.rpoly(n,null),`The interior angles of a ${n}-sided polygon add up to (n − 2) × 180°. What is the sum (°)?`,(n-2)*180,[`${n-2} × 180`],`${(n-2)*180}°`,['rs-angle','rs-reason']);},
  ()=>{const n=pick([5,6,8,10]);return O(big('⬡'),`Which reason gives “exterior angles of any polygon add to 360°”? Type the sum (°).`,360,['A full turn'],'360°',['rs-angle']);},
- ()=>{const i=pick([108,120,135,140,144,150]);return O(big('⬡'),`Each interior angle of a regular polygon is <b>${i}°</b>. How many sides does it have?`,360/(180-i),[`Exterior angle ${180-i}°`,`360 ÷ ${180-i}`],String(360/(180-i)),['rs-angle','rs-reason']);}
+ ()=>{const i=pick([108,120,135,140,144,150]);return O(FG.rpoly(360/(180-i),'?'),`Each interior angle of a regular polygon is <b>${i}°</b>. How many sides does it have?`,360/(180-i),[`Exterior angle ${180-i}°`,`360 ÷ ${180-i}`],String(360/(180-i)),['rs-angle','rs-reason']);}
 ]));
 V('TF',mk([
  ()=>{const k=pick([['Angles in a triangle always add to 180°.',1],['Angles on a straight line add to 360°.',0],['The angle in a semicircle is 90°.',1],['Co-interior angles are always equal.',0],['A tangent is parallel to the radius.',0],['Vertically opposite angles are equal.',1]]);return O(big('✅'),`True or false: “${k[0]}” Type 1 for true, 0 for false.`,k[1],['Check the angle fact'],k[1]?'true (1)':'false (0)',['rs-reason','rs-angle']);},
