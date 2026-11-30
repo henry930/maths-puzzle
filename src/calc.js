@@ -5,8 +5,8 @@
    - Calc.plain / Calc.canon / Calc.fmt   helpers
    Turn it on in a quiz with  mountQuiz(root,ctx,{…,calc:true})  or  numpad(onKey,{calc:true}). */
 const Calc=(()=>{
-  const FUNCS=[['sin⁻¹(','asin'],['cos⁻¹(','acos'],['tan⁻¹(','atan'],['sin(','sin'],['cos(','cos'],['tan(','tan'],['√(','sqrt']];
-  const KEYFN={sin:'sin(',cos:'cos(',tan:'tan(',asin:'sin⁻¹(',acos:'cos⁻¹(',atan:'tan⁻¹(',sqrt:'√('};
+  const FUNCS=[['sin⁻¹','asin'],['cos⁻¹','acos'],['tan⁻¹','atan'],['sin','sin'],['cos','cos'],['tan','tan'],['√','sqrt']];   /* a function takes the number that follows it: sin 35, or a bracket: sin(30+5) */
+  const KEYFN={sin:'sin',cos:'cos',tan:'tan',asin:'sin⁻¹',acos:'cos⁻¹',atan:'tan⁻¹',sqrt:'√'};
   const OPS={'+':'+','-':'−','−':'−','*':'×','×':'×','/':'÷','÷':'÷','^':'^'};
   const RE_PLAIN=/^[−-]?(\d+\.?\d*|\.\d+)$/;
   const clean=v=>Math.abs(v)<1e-12?0:+v.toPrecision(12);
@@ -20,7 +20,7 @@ const Calc=(()=>{
       const rest=s.slice(i);let m;
       if((m=/^(\d+\.?\d*|\.\d+)/.exec(rest))){T.push({t:'n',v:parseFloat(m[1])});i+=m[1].length;continue;}
       const f=FUNCS.find(x=>rest.startsWith(x[0]));
-      if(f){T.push({t:'f',v:f[1]});T.push({t:'('});i+=f[0].length;continue;}
+      if(f){T.push({t:'f',v:f[1]});i+=f[0].length;continue;}
       if(rest.startsWith('Ans')){T.push({t:'n',v:ans});i+=3;continue;}
       const c=rest[0];
       if(c==='π'){T.push({t:'n',v:Math.PI});i++;continue;}
@@ -43,7 +43,10 @@ const Calc=(()=>{
       const t=eat();if(!t)fail('Syntax error');
       if(t.t==='n')return t.v;
       if(t.t==='('){const v=expr();if(peek()&&peek().t===')')eat();return v;}            /* a missing ) at the end is closed for you, like a real calculator */
-      if(t.t==='f'){eat();const a=expr();if(peek()&&peek().t===')')eat();return fn(t.v,a);}  /* eat the '(' token that follows every function name */
+      if(t.t==='f'){const n=peek();
+        if(n&&n.t==='('){eat();const a=expr();if(peek()&&peek().t===')')eat();return fn(t.v,a);}   /* sin(30+5) */
+        let neg=1;if(n&&n.t==='o'&&n.v==='−'){eat();neg=-1;}
+        const a=neg*primary();return fn(t.v,a);}                                                    /* sin 35 : just the number */
       fail('Syntax error');
     }
     const R=Math.PI/180;
@@ -75,7 +78,7 @@ const Calc=(()=>{
   const lastNum=b=>{const m=/(\d*\.?\d*)$/.exec(b);return m?m[1]:'';};
   const open=b=>(b.match(/\(/g)||[]).length-(b.match(/\)/g)||[]).length;
   const endsOp=b=>/[+−×÷^]$/.test(b);
-  const DEL=/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|Ans|[\s\S])$/;
+  const DEL=/(sin⁻¹|cos⁻¹|tan⁻¹|sin|cos|tan|√|Ans|[\s\S])$/;
   function key(st,k,o={}){
     st.err='';
     const fresh=st.fresh;
@@ -90,7 +93,7 @@ const Calc=(()=>{
       st.buf+=op;return;}
     if(KEYFN[k]){startNew();st.buf+=KEYFN[k];return;}
     if(k==='('){startNew();st.buf+='(';return;}
-    if(k===')'){if(open(st.buf)>0&&!/[(+−×÷^]$/.test(st.buf))st.buf+=')';return;}
+    if(k===')'){if(open(st.buf)>0&&!/([(+−×÷^√]|sin|cos|tan|⁻¹)$/.test(st.buf))st.buf+=')';return;}
     if(k==='sq'){if(st.fresh){st.fresh=false;st.hist='';}if(/[\d)π²s]$/.test(st.buf))st.buf+='²';return;}
     if(k==='pi'){startNew();st.buf+='π';return;}
     if(k==='ans'){startNew();st.buf+='Ans';return;}

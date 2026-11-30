@@ -22,12 +22,14 @@ function mountQuiz(root,ctx,o){
   /* calculator mode: the answer box is the calculator line: the last sum (small) above what you are typing */
   function calcLine(pop){const h=cst.hist?`<span class="cx-h">${esc(cst.hist)} =</span>`:'',e=cst.err?`<span class="cx-e">${esc(cst.err)}</span>`:'';
     return h+(buf?`<span class="cx-b ${buf.length>14?'sm':''}">${esc(buf)}</span>`:(pop&&!e?'<span class="ph">Tap here to type or use the calculator 🧮</span>':'&nbsp;'))+e;}
+  /* update just the calculator lines in place (redrawing the whole pad on every key made it flash) */
+  function calcRefresh(msg){const c=$('#chin'),m=root.querySelector('.cxs');if(!c||!m){draw(msg);return;}c.innerHTML=calcLine(true);m.innerHTML=calcLine(false);const mm=root.querySelector('.msg');if(mm)mm.innerHTML=msg||'&nbsp;';}
   /* multi-part answers (e.g. 6x⁵): one slot per part, ✓ moves to the next slot and submits after the last */
   function pslots(ok){return cur.pshow(cur.parts.map((p,i)=>{const t=answered?(pv[i]!=null?pv[i]:'?'):i<pi?pv[i]:i===pi?(buf||'?'):'?';return `<span class="ps${i===pi&&!answered?' on':''}">${t}</span>`;}));}
   function nextPart(){const p=o.parse(buf);if(!p){draw('Type the '+cur.parts[pi].lab+' first');return;}pv[pi]=p.v;if(pi<cur.parts.length-1){pi++;buf='';draw();return;}submit();}
   function press(k){
     if(answered||(cur.nopad&&k!=='ok'))return;
-    if(isCalc()){cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();draw(r==='eval'?'🧮 '+buf+' · round it if the question asks, then press ✓':'');return;}
+    if(isCalc()){cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();calcRefresh(r==='eval'?'🧮 '+buf+' · round it if the question asks, then press ✓':'');return;}
     if(k==='del'){if(cur.parts&&buf===''&&pi>0){pi--;buf=String(pv[pi]);pv.length=pi;}else buf=buf.slice(0,-1);}else if(k==='ok')return cur.parts?nextPart():submit();else if(buf.length<12)buf+=k;
     draw();
   }
