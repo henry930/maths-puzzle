@@ -1,5 +1,8 @@
 /* Menu card pictures: one hand-drawn SVG scene per game, shown on a tall card with the title top-left.
    CARDART[id] = {bg: CSS background, ink: title colour, svg: picture (viewBox 0 0 200 150)} */
+/* an original tuxedo-cat face, drawn in SVG (used by Petdoku) */
+const PET_CAT='<svg class="pd-cat" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 20L9 4l13 8zM41 20L39 4 26 12z" fill="#2b2b33"/><path d="M10 9l1 6 5-3zM38 9l-1 6-5-3z" fill="#f4a9b8"/><ellipse cx="24" cy="28" rx="19" ry="16" fill="#2b2b33"/><path d="M24 12c-5 5-5 12-5 17h10c0-5 0-12-5-17z" fill="#fff"/><ellipse cx="24" cy="35" rx="9" ry="7" fill="#fff"/><ellipse cx="16" cy="26" rx="5" ry="5.6" fill="#fff"/><ellipse cx="32" cy="26" rx="5" ry="5.6" fill="#fff"/><circle cx="16.5" cy="26.5" r="3.1" fill="#1b1b22"/><circle cx="31.5" cy="26.5" r="3.1" fill="#1b1b22"/><circle cx="17.6" cy="25.2" r="1.1" fill="#fff"/><circle cx="32.6" cy="25.2" r="1.1" fill="#fff"/><path d="M21.5 32h5l-2.5 3z" fill="#f08aa0"/><path d="M24 35v2m0 0q-3 3-6 1m6-1q3 3 6 1" stroke="#2b2b33" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12 33l-9-1.5M12 36l-9 2M36 33l9-1.5M36 36l9 2" stroke="#ffffffcc" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const PD_CAT=PET_CAT.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 const CARDART=(()=>{
 const S=s=>'<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+s+'</svg>';
 const T=(x,y,t,sz,f,w)=>`<text x="${x}" y="${y}" font-size="${sz||20}" font-weight="${w||900}" fill="${f||'#fff'}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif">${t}</text>`;
@@ -65,6 +68,6 @@ A.sudoku={bg:'linear-gradient(160deg,#a5d8ff,#4c6ef5)',ink:'#1c3d99',svg:S(
 A.transform={bg:'linear-gradient(160deg,#c3fae8,#20c997)',ink:'#087f5b',svg:S(
  `<path d="M100 8v120" stroke="#087f5b" stroke-width="4" stroke-dasharray="7 6"/><path d="M30 110l22-72 30 72z" fill="#fff"/><path d="M170 110l-22-72-30 72z" fill="#ffd43b" opacity=".95"/><path d="M82 120h36" stroke="#087f5b" stroke-width="4" stroke-linecap="round" fill="none"/>`+`<path d="M92 122l-10-3 10-4M108 122l10-3-10-4" stroke="#087f5b" stroke-width="3" fill="none"/>`)};
 A.petdoku={bg:'linear-gradient(160deg,#ffe3d6,#f4a99c)',ink:'#b4375a',svg:S(
- grid(4,36,6,30,4,(i,j,x,y,s)=>R(x,y,s,s,['#5cb56b','#56b0dc','#f0a068','#e28bb0'][[[0,0,1,1],[0,2,1,1],[2,2,3,1],[2,2,3,3]][i][j]],8)+((i==0&&j==1)||(i==1&&j==3)||(i==2&&j==0)||(i==3&&j==2)?T(x+15,y+23,'🐱',22):(i==1&&j==1)||(i==3&&j==0)?T(x+15,y+22,'✕',18,'#ffffffcc'):'')))};
+ grid(4,36,6,30,4,(i,j,x,y,s)=>R(x,y,s,s,['#5cb56b','#56b0dc','#f0a068','#e28bb0'][[[0,0,1,1],[0,2,1,1],[2,2,3,1],[2,2,3,3]][i][j]],8)+((i==0&&j==1)||(i==1&&j==3)||(i==2&&j==0)||(i==3&&j==2)?'<svg x="'+(x+3)+'" y="'+(y+3)+'" width="24" height="24" viewBox="0 0 48 48">'+PD_CAT+'</svg>':(i==1&&j==1)||(i==3&&j==0)?T(x+15,y+22,'✕',18,'#ffffffcc'):'')))};
 return A;
 })();

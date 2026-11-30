@@ -621,8 +621,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .pd-pills{display:flex;justify-content:center;gap:28px;margin:12px 0 10px}.pd-pill{display:flex;gap:6px;align-items:center;background:#fff;border-radius:20px;padding:5px 14px;font-weight:900;font-size:20px;color:#2e9e4f}.pd-pill em{font-style:normal;font-size:22px}.pd-pill em.lost{filter:grayscale(1);opacity:.3}
 .pd-rules{display:flex;gap:6px;margin-bottom:12px}.pd-rules span{flex:1;background:#f3e0d3;color:#7b4a45;border-radius:10px;padding:8px 6px;font-size:12.5px;text-align:center;line-height:1.2}
 .pd-board{display:grid;gap:3px;max-width:430px;margin:0 auto}
-.pd-c{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,5.2vw,30px);color:#ffffffcc;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.pd-c.cat{color:#000}.pd-c.bad{animation:pdbad .45s}.pd-c.hint{box-shadow:0 0 0 3px #ffd43b inset}
+.pd-board{touch-action:none;user-select:none;-webkit-user-select:none}.pd-c{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,5.2vw,30px);color:#ffffffcc;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pd-c.cat{color:#000}.pd-cat{width:86%;height:86%;animation:pdpop .22s}@keyframes pdpop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}.pd-pill em svg{width:30px;height:30px;display:block}.pd-snd{right:auto;left:2px;font-size:20px}.pdart svg{width:88px;height:88px}.pd-c.bad{animation:pdbad .45s}.pd-c.hint{box-shadow:0 0 0 3px #ffd43b inset}
 @keyframes pdbad{25%{transform:translateX(-4px);background:#e03131!important}75%{transform:translateX(4px)}}
 .pd-msg{color:#7b4a45;min-height:22px}.pd .ws-rb{color:#5d4a4a}.pd .ws-rb i{background:#2b2d3a}.pd .ws-rb.gold{color:#f5a300}.pd .ws-rb.gold i{background:#ffc107}.pd .ws-rb u{text-decoration:none;font-size:12px;background:#fff;border-radius:99px;padding:1px 7px;color:#333;margin-left:3px}
 .pdart{font-size:60px}

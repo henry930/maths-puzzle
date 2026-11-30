@@ -73,17 +73,17 @@ REG.push({id:'watersort',name:'Water Sort',emoji:'🧪',color:'#2b8af0',cat:'Log
   }
   function tap(i){
     if(over)return;
-    if(sel===null){if(!ts[i].length)return;sel=i;draw();return;}
+    if(sel===null){if(!ts[i].length)return;sel=i;draw();SFX.play('tap');return;}
     if(sel===i){sel=null;draw();return;}
-    if(!canPour(ts[sel],ts[i])){if(ts[i].length){sel=i;draw();}else{sel=null;draw();}msg('Water only goes onto the same colour, or into an empty tube with room.');return;}
-    hist.push(ts.map(t=>t.slice()));pour(ts[sel],ts[i]);moves++;sel=null;draw();msg('');
-    if(solved(ts)){over=true;setTimeout(()=>ctx.win('All sorted! 🧪',moves+' moves'+(moves<=L.par?' — brilliant!':' (a solver did it in '+L.par+')'),reset,'Play again'),450);}
+    if(!canPour(ts[sel],ts[i])){if(ts[i].length){sel=i;draw();}else{sel=null;draw();}msg('Water only goes onto the same colour, or into an empty tube with room.');SFX.play('bad');return;}
+    hist.push(ts.map(t=>t.slice()));pour(ts[sel],ts[i]);moves++;SFX.play('pour');sel=null;draw();msg('');
+    if(solved(ts)){over=true;SFX.play('win');setTimeout(()=>ctx.win('All sorted! 🧪',moves+' moves'+(moves<=L.par?' — brilliant!':' (a solver did it in '+L.par+')'),reset,'Play again'),450);}
     else if(!ts.some((a,x)=>ts.some((b,y)=>x!==y&&canPour(a,b))))msg('No pours left — press Undo or Restart.');
   }
-  $('#wu').onclick=()=>{if(over||!hist.length)return;const h=hist.pop();if(h===null){ts.pop();spare=1;sel=null;draw();msg('');return;}ts=h;moves=Math.max(0,moves-1);sel=null;draw();msg('');};
+  $('#wu').onclick=()=>{if(over||!hist.length)return;const h=hist.pop();if(h===null){ts.pop();spare=1;sel=null;draw();msg('');return;}ts=h;SFX.play('undo');moves=Math.max(0,moves-1);sel=null;draw();msg('');};
   $('#wa').onclick=()=>{if(over||spare<1)return;spare--;ts.push([]);hist.push(null);sel=null;draw();msg('Extra tube added.');};
   $('#wr').onclick=reset;
-  $('#wh').onclick=()=>{if(over)return;const s=solve(ts,40000);if(!s||!s.length){msg('No hint found from here — try Undo.');return;}draw(s[0]);msg('Try pouring from the first highlighted tube into the other.');};
+  $('#wh').onclick=()=>{if(over)return;const s=solve(ts,40000);if(!s||!s.length){msg('No hint found from here — try Undo.');return;}SFX.play('hint');draw(s[0]);msg('Try pouring from the first highlighted tube into the other.');};
   reset();
  }});
 })();
