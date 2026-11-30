@@ -2542,25 +2542,48 @@
        "id": "r-simplify",
        "name": "Simplify a ratio",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Simplifying ratios"
+         ]
+        }
+       ]
       },
       {
        "id": "r-unit",
        "name": "Write a ratio in the form 1 : n",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Writing a ratio as 1 : n"
+         ]
+        }
+       ]
       },
       {
        "id": "r-compare",
        "name": "Compare ratios",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Equivalent and comparing ratios"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "ratio"
+     ],
+     "status": "full"
     },
     {
      "id": "R-share",
@@ -2570,37 +2593,74 @@
        "id": "r-share",
        "name": "Share an amount in a given ratio",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Sharing in a ratio"
+         ]
+        }
+       ]
       },
       {
        "id": "r-from-share",
        "name": "Find an amount from a ratio when one part is known",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Ratios with one part known"
+         ]
+        }
+       ]
       },
       {
        "id": "r-diff",
        "name": "Ratio problems using a difference",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Ratios and differences"
+         ]
+        }
+       ]
       },
       {
        "id": "r-frac",
        "name": "Link ratios and fractions",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Ratios and fractions"
+         ]
+        }
+       ]
       },
       {
        "id": "r-three",
        "name": "Ratios with three parts",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Ratios with three parts"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 5,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "ratio"
+     ],
+     "status": "full"
     },
     {
      "id": "R-direct",
@@ -2610,25 +2670,48 @@
        "id": "r-direct",
        "name": "Direct proportion problems",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Direct proportion"
+         ]
+        }
+       ]
       },
       {
        "id": "r-recipe",
        "name": "Scale recipes and quantities",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Recipes"
+         ]
+        }
+       ]
       },
       {
        "id": "r-best-buy",
        "name": "Best buys and unit prices",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Best buys"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "ratio"
+     ],
+     "status": "full"
     },
     {
      "id": "R-inverse",
@@ -2638,31 +2721,61 @@
        "id": "r-inverse",
        "name": "Inverse proportion problems",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Inverse proportion"
+         ]
+        }
+       ]
       },
       {
        "id": "r-direct-eq",
        "name": "Direct proportion equations (y = kx, y = kx²)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Direct proportion equations"
+         ]
+        }
+       ]
       },
       {
        "id": "r-inverse-eq",
        "name": "Inverse proportion equations (y = k/x)",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Inverse proportion equations"
+         ]
+        }
+       ]
       },
       {
        "id": "r-prop-graph",
        "name": "Recognise proportion graphs",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Proportion graphs"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "ratio"
+     ],
+     "status": "full"
     },
     {
      "id": "R-units",
@@ -2672,19 +2785,40 @@
        "id": "r-metric",
        "name": "Convert metric units of length, mass and capacity",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Metric units"
+         ]
+        }
+       ]
       },
       {
        "id": "r-time",
        "name": "Time: 12 and 24 hour clock, durations, timetables",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Time"
+         ]
+        }
+       ]
       },
       {
        "id": "r-money",
        "name": "Money and currency conversion",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Money and currency"
+         ]
+        }
+       ]
       },
       {
        "id": "r-conv-area",
@@ -2704,21 +2838,36 @@
        "id": "r-conv-speed",
        "name": "Convert compound units",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Compound unit conversion"
+         ]
+        }
+       ]
       },
       {
        "id": "r-map-scale",
        "name": "Scale on maps and plans",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Map scales"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 1,
+     "covered": 6,
      "total": 6,
      "games": [
+      "ratio",
       "measure"
      ],
-     "status": "partial"
+     "status": "full"
     },
     {
      "id": "R-compound",
@@ -2728,25 +2877,48 @@
        "id": "r-speed",
        "name": "Speed, distance and time",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Speed, distance and time"
+         ]
+        }
+       ]
       },
       {
        "id": "r-density",
        "name": "Density, mass and volume",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Density"
+         ]
+        }
+       ]
       },
       {
        "id": "r-pressure",
        "name": "Pressure, force and area",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Pressure"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "ratio"
+     ],
+     "status": "full"
     },
     {
      "id": "R-sim",
@@ -2756,19 +2928,35 @@
        "id": "r-scale-factor",
        "name": "Scale factors for similar shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Similar shapes"
+         ]
+        }
+       ]
       },
       {
        "id": "r-scale-area",
        "name": "Scale factors for area and volume",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "ratio",
+         "skills": [
+          "Area and volume scale factors"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "ratio"
+     ],
+     "status": "full"
     }
    ]
   },

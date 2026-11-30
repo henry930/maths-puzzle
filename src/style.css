@@ -667,3 +667,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .st-tbl{border-collapse:collapse;margin:6px auto;font-weight:700}.st-tbl th,.st-tbl td{border:1.5px solid #adb5bd;padding:4px 12px;text-align:center}.st-tbl th{background:#edf2ff;color:#364fc7}
 .st-data{font:700 17px ui-monospace,Menlo,monospace;color:#364fc7;text-align:center;margin:6px 0;letter-spacing:.5px}.st-note{text-align:center;font-weight:700;color:#495057;margin:4px 0}
 .st-tally{font-size:18px;letter-spacing:1px;color:#364fc7}.st-tb{text-decoration:line-through;text-decoration-thickness:2px}
+/* Ratio Rally (ratio.js) */
+.rt-svg{max-width:340px}.rt-t{font-size:13px;font-weight:800;fill:#064e5a}.rt-r{stroke:#0c8599;stroke-width:2}.rt-poly{fill:#e3fafc;stroke:#0c8599;stroke-width:2.5}
