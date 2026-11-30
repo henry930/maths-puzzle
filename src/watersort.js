@@ -50,22 +50,25 @@ REG.push({id:'watersort',name:'Water Sort',emoji:'🧪',color:'#2b8af0',cat:'Log
  art:'<div class="wsart"><i style="--w:#e5484d"></i><i style="--w:#2b8af0"></i><i style="--w:#f5b21b"></i></div>',
  mount(root,lv,ctx){
   const L=gen(lv);let ts,sel=null,moves,hist,over,pending=false;
-  root.innerHTML=`<div class="ws"><div class="statrow"><span>Moves: <b id="wm">0</b></span><span>Solvable in about <b>${L.par}</b></span></div>
-   <div class="ws-board" id="wb"></div><div class="msg" id="wmsg">Tap a tube, then tap where to pour.</div>
-   <div class="toolrow"><button class="btn alt" id="wu">↶ Undo</button><button class="btn alt" id="wh">💡 Hint</button><button class="btn alt" id="wr">⟲ Restart</button></div></div>`;
+  const diff=lv<=4?'EASY':lv<=8?'MEDIUM':'HARD';let spare=1;
+  root.innerHTML=`<div class="ws"><div class="ws-top"><span class="ws-diff">${diff}</span><b class="ws-lv">Level ${lv}</b><button class="ws-ic" id="wr" aria-label="Restart">⟲</button></div>
+   <div class="ws-info"><span>Moves <b id="wm">0</b></span><span>Solvable in about <b>${L.par}</b></span></div>
+   <div class="ws-board" id="wb"></div><div class="msg ws-msg" id="wmsg">Tap a tube, then tap where to pour.</div>
+   <div class="ws-bar"><button class="ws-rb" id="wu"><i>↶</i>Undo</button><button class="ws-rb" id="wa"><i>＋</i>Tube</button><button class="ws-rb gold" id="wh"><i>💡</i>Hint</button></div></div>`;
   const B=$('#wb');
   const msg=t=>{$('#wmsg').textContent=t};
-  function reset(){ts=L.ts.map(t=>t.slice());sel=null;moves=0;hist=[];over=false;draw();msg('Tap a tube, then tap where to pour.');}
+  function reset(){ts=L.ts.map(t=>t.slice());spare=1;sel=null;moves=0;hist=[];over=false;draw();msg('Tap a tube, then tap where to pour.');}
   function draw(hint){
     B.innerHTML='';
     ts.forEach((t,i)=>{
       const d=el('div','ws-tube'+(sel===i?' sel':'')+(hint&&(hint[0]===i||hint[1]===i)?' hint':''));
       d.style.setProperty('--n',CAP);
-      for(let k=0;k<CAP;k++){const c=t[k];d.appendChild(el('div','ws-seg'+(c===undefined?' ws-e':''),c===undefined?'':SYM[c]));if(c!==undefined){const s=d.lastChild;s.style.background=COLS[c];}}
+      for(let k=0;k<CAP;k++){const c=t[k];d.appendChild(el('div','ws-seg'+(c===undefined?' ws-e':''),c===undefined?'':'<u>'+SYM[c]+'</u>'));if(c!==undefined){const s=d.lastChild;s.style.background=COLS[c];}}
       /* segments are listed bottom-first, so reverse the display */
       [...d.children].reverse().forEach(x=>d.appendChild(x));
       d.setAttribute('role','button');d.setAttribute('aria-label','Tube '+(i+1));
       d.onclick=()=>tap(i);B.appendChild(d);});
+    const ab=$('#wa');if(ab)ab.style.visibility=spare>0&&!over?'visible':'hidden';
     $('#wm').textContent=moves;
   }
   function tap(i){
@@ -77,7 +80,8 @@ REG.push({id:'watersort',name:'Water Sort',emoji:'🧪',color:'#2b8af0',cat:'Log
     if(solved(ts)){over=true;setTimeout(()=>ctx.win('All sorted! 🧪',moves+' moves'+(moves<=L.par?' — brilliant!':' (a solver did it in '+L.par+')'),reset,'Play again'),450);}
     else if(!ts.some((a,x)=>ts.some((b,y)=>x!==y&&canPour(a,b))))msg('No pours left — press Undo or Restart.');
   }
-  $('#wu').onclick=()=>{if(over||!hist.length)return;ts=hist.pop();moves=Math.max(0,moves-1);sel=null;draw();msg('');};
+  $('#wu').onclick=()=>{if(over||!hist.length)return;const h=hist.pop();if(h===null){ts.pop();spare=1;sel=null;draw();msg('');return;}ts=h;moves=Math.max(0,moves-1);sel=null;draw();msg('');};
+  $('#wa').onclick=()=>{if(over||spare<1)return;spare--;ts.push([]);hist.push(null);sel=null;draw();msg('Extra tube added.');};
   $('#wr').onclick=reset;
   $('#wh').onclick=()=>{if(over)return;const s=solve(ts,40000);if(!s||!s.length){msg('No hint found from here — try Undo.');return;}draw(s[0]);msg('Try pouring from the first highlighted tube into the other.');};
   reset();
