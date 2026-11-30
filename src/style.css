@@ -653,3 +653,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 @media(max-height:720px){.padsheet .npad.cc{gap:4px}.padsheet .npad.cc .key{padding:0;height:31px;font-size:17px;border-radius:8px}.padsheet .npad.cc .key.fn{font-size:14px}.padsheet .ch-in.cxs{min-height:38px;margin-bottom:3px}.padsheet .ch-in.cxs .cx-b{font-size:24px}.padsheet .ch-in.cxs .cx-h{display:none}.padbar{padding-top:4px;padding-bottom:2px}}
 
 .card.game.pic .tag.new{background:#e03131;color:#fff;top:auto;bottom:10px;right:10px;left:auto}
+
+/* Measure Master pictures */
+.ms-svg{max-width:300px}.an-l.ms-d{stroke:#e8590c;stroke-width:2;stroke-dasharray:5 4}.an-l.ms-edge{stroke:#5c7cfa;stroke-width:2}
+.an-poly.ms-shade{fill:#b2f2bb;stroke:#2f9e44}.an-poly.ms-hole{fill:#fff;stroke:#2f9e44}.an-poly.ms-top{fill:#dbe4ff}.an-poly.ms-side{fill:#bac8ff}
+.ms-svg .an-t{paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}

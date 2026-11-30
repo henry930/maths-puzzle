@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **95 covered** by a game, **215 gaps**.
+310 knowledge points in 82 topics. **110 covered** by a game, **200 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **12 fully covered**, **20 partly covered** (a game exists but more can be added), **50 with no game yet**.
+82 game-sized topics: **16 fully covered**, **21 partly covered** (a game exists but more can be added), **45 with no game yet**.
 
 ## Topics and games
 
@@ -71,7 +71,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | Sharing in a ratio and ratio problems | 0/5 | — |
 | ⬜ | Direct proportion, recipes and best buys | 0/3 | — |
 | ⬜ | Inverse proportion and proportion equations | 0/4 | — |
-| ⬜ | Converting units, time, money and map scales | 0/6 | — |
+| 🟡 | Converting units, time, money and map scales | 1/6 | Measure Master |
 | ⬜ | Speed, density and pressure | 0/3 | — |
 | ⬜ | Scale factors and similar shapes | 0/2 | — |
 
@@ -87,10 +87,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ⬜ | 3D shapes, plans and nets | 0/3 | — |
 | ⬜ | Congruence and similarity | 0/4 | — |
 | ⬜ | Constructions and loci | 0/5 | — |
-| ⬜ | Perimeter and area of 2D shapes | 0/3 | — |
-| ⬜ | Circles: circumference, area, arcs and sectors | 0/5 | — |
-| ⬜ | Volume and surface area of prisms and cylinders | 0/4 | — |
-| ⬜ | Pyramids, cones, spheres and composite solids | 0/2 | — |
+| ✅ | Perimeter and area of 2D shapes | 3/3 | Measure Master |
+| ✅ | Circles: circumference, area, arcs and sectors | 5/5 | Measure Master |
+| ✅ | Volume and surface area of prisms and cylinders | 4/4 | Measure Master |
+| ✅ | Pyramids, cones, spheres and composite solids | 2/2 | Measure Master |
 | ✅ | Translations and reflections | 2/2 | Transform Quest |
 | 🟡 | Rotations and enlargements | 2/3 | Transform Quest |
 | 🟡 | Describing and combining transformations | 1/2 | Transform Quest |
@@ -141,6 +141,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
+- Measure Master: 29/32 skills mapped to a knowledge point
 
 ## Number
 
@@ -460,12 +461,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Inverse proportion equations (y = k/x) (H)
 - ⬜ Recognise proportion graphs (H)
 
-### Converting units, time, money and map scales (0/6 covered)
+### Converting units, time, money and map scales (1/6 covered)
 
 - ⬜ Convert metric units of length, mass and capacity
 - ⬜ Time: 12 and 24 hour clock, durations, timetables
 - ⬜ Money and currency conversion
-- ⬜ Convert units of area and volume
+- ✅ Convert units of area and volume — Measure Master
 - ⬜ Convert compound units (H)
 - ⬜ Scale on maps and plans
 
@@ -539,31 +540,31 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Loci
 - ⬜ Scale drawings
 
-### Perimeter and area of 2D shapes (0/3 covered)
+### Perimeter and area of 2D shapes (3/3 covered)
 
-- ⬜ Perimeter of 2D shapes
-- ⬜ Area of rectangles, triangles, parallelograms and trapeziums
-- ⬜ Area of compound shapes
+- ✅ Perimeter of 2D shapes — Measure Master
+- ✅ Area of rectangles, triangles, parallelograms and trapeziums — Measure Master
+- ✅ Area of compound shapes — Measure Master
 
-### Circles: circumference, area, arcs and sectors (0/5 covered)
+### Circles: circumference, area, arcs and sectors (5/5 covered)
 
-- ⬜ Parts of a circle
-- ⬜ Circumference of a circle
-- ⬜ Area of a circle
-- ⬜ Arc length (H)
-- ⬜ Area of a sector (H)
+- ✅ Parts of a circle — Measure Master
+- ✅ Circumference of a circle — Measure Master
+- ✅ Area of a circle — Measure Master
+- ✅ Arc length (H) — Measure Master
+- ✅ Area of a sector (H) — Measure Master
 
-### Volume and surface area of prisms and cylinders (0/4 covered)
+### Volume and surface area of prisms and cylinders (4/4 covered)
 
-- ⬜ Volume of prisms and cuboids
-- ⬜ Volume of a cylinder
-- ⬜ Surface area of prisms
-- ⬜ Surface area of a cylinder
+- ✅ Volume of prisms and cuboids — Measure Master
+- ✅ Volume of a cylinder — Measure Master
+- ✅ Surface area of prisms — Measure Master
+- ✅ Surface area of a cylinder — Measure Master
 
-### Pyramids, cones, spheres and composite solids (0/2 covered)
+### Pyramids, cones, spheres and composite solids (2/2 covered)
 
-- ⬜ Volume and surface area of pyramids, cones and spheres (H)
-- ⬜ Frustums and composite solids (H)
+- ✅ Volume and surface area of pyramids, cones and spheres (H) — Measure Master
+- ✅ Frustums and composite solids (H) — Measure Master
 
 ### Translations and reflections (2/2 covered)
 
@@ -830,3 +831,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Transform Quest: Rotations about any point · undo it
 - Transform Quest: Negative and fractional enlargements · undo it
 - Transform Quest: Combining transformations · undo it
+- Measure Master: Area boss mix
+- Measure Master: Volume boss mix
+- Measure Master: Surface area and circles boss mix

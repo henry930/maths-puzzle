@@ -247,7 +247,7 @@ r-prop-graph ~ Recognise proportion graphs ~ H
 r-metric ~ Convert metric units of length, mass and capacity ~ F
 r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F
 r-money ~ Money and currency conversion ~ F
-r-conv-area ~ Convert units of area and volume ~ F
+r-conv-area ~ Convert units of area and volume ~ F ~ measure:^(Area units|Volume and capacity)
 r-conv-speed ~ Convert compound units ~ H
 r-map-scale ~ Scale on maps and plans ~ F
 # R-compound ~ Speed, density and pressure
@@ -301,23 +301,23 @@ g-constr-perp ~ Construct perpendiculars ~ F
 g-loci ~ Loci ~ F
 g-scale-draw ~ Scale drawings ~ F
 # G-area ~ Perimeter and area of 2D shapes
-g-perimeter ~ Perimeter of 2D shapes ~ F
-g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F
-g-area-compound ~ Area of compound shapes ~ F
+g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter
+g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F ~ measure:^Area of a (rectangle|triangle|parallelogram|trapezium)
+g-area-compound ~ Area of compound shapes ~ F ~ measure:^(Area of (L-shapes|compound shapes)|Shaded areas)
 # G-circle ~ Circles: circumference, area, arcs and sectors
-g-circle-parts ~ Parts of a circle ~ F
-g-circumference ~ Circumference of a circle ~ F
-g-circle-area ~ Area of a circle ~ F
-g-arc ~ Arc length ~ H
-g-sector ~ Area of a sector ~ H
+g-circle-parts ~ Parts of a circle ~ F ~ measure:^Parts of a circle
+g-circumference ~ Circumference of a circle ~ F ~ measure:^Circumference
+g-circle-area ~ Area of a circle ~ F ~ measure:^Area of a circle
+g-arc ~ Arc length ~ H ~ measure:^Arc length
+g-sector ~ Area of a sector ~ H ~ measure:^Area of a sector
 # G-vol ~ Volume and surface area of prisms and cylinders
-g-prism-vol ~ Volume of prisms and cuboids ~ F
-g-cyl-vol ~ Volume of a cylinder ~ F
-g-sa-prism ~ Surface area of prisms ~ F
-g-sa-cyl ~ Surface area of a cylinder ~ F
+g-prism-vol ~ Volume of prisms and cuboids ~ F ~ measure:^Volume of a (cuboid|prism)
+g-cyl-vol ~ Volume of a cylinder ~ F ~ measure:^Volume of a cylinder
+g-sa-prism ~ Surface area of prisms ~ F ~ measure:^Surface area of a (cuboid|prism)
+g-sa-cyl ~ Surface area of a cylinder ~ F ~ measure:^Surface area of a cylinder
 # G-solids ~ Pyramids, cones, spheres and composite solids
-g-pyr-cone-sph ~ Volume and surface area of pyramids, cones and spheres ~ H
-g-frustum ~ Frustums and composite solids ~ H
+g-pyr-cone-sph ~ Volume and surface area of pyramids, cones and spheres ~ H ~ measure:^(Volume of a pyramid|Cones|Spheres)
+g-frustum ~ Frustums and composite solids ~ H ~ measure:^(Frustums|Composite solids)
 # G-trans-a ~ Translations and reflections
 g-trans-translate ~ Translate a shape by a vector ~ F ~ transform:^Translations
 g-trans-reflect ~ Reflect a shape in a line ~ F ~ transform:^Reflect

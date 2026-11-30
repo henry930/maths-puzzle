@@ -2389,7 +2389,15 @@
        "id": "r-conv-area",
        "name": "Convert units of area and volume",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume and capacity units",
+          "Area units"
+         ]
+        }
+       ]
       },
       {
        "id": "r-conv-speed",
@@ -2404,10 +2412,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 6,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "partial"
     },
     {
      "id": "R-compound",
@@ -2869,25 +2879,56 @@
        "id": "g-perimeter",
        "name": "Perimeter of 2D shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Perimeter of a rectangle",
+          "Perimeter: find a missing length",
+          "Perimeter of compound shapes",
+          "Perimeter with algebra"
+         ]
+        }
+       ]
       },
       {
        "id": "g-area-basic",
        "name": "Area of rectangles, triangles, parallelograms and trapeziums",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of a rectangle",
+          "Area of a triangle",
+          "Area of a parallelogram",
+          "Area of a trapezium"
+         ]
+        }
+       ]
       },
       {
        "id": "g-area-compound",
        "name": "Area of compound shapes",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of L-shapes",
+          "Shaded areas",
+          "Area of compound shapes"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 3,
      "total": 3,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-circle",
@@ -2897,37 +2938,74 @@
        "id": "g-circle-parts",
        "name": "Parts of a circle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Parts of a circle"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circumference",
        "name": "Circumference of a circle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Circumference of a circle"
+         ]
+        }
+       ]
       },
       {
        "id": "g-circle-area",
        "name": "Area of a circle",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of a circle"
+         ]
+        }
+       ]
       },
       {
        "id": "g-arc",
        "name": "Arc length",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Arc length"
+         ]
+        }
+       ]
       },
       {
        "id": "g-sector",
        "name": "Area of a sector",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Area of a sector"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 5,
      "total": 5,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-vol",
@@ -2937,31 +3015,63 @@
        "id": "g-prism-vol",
        "name": "Volume of prisms and cuboids",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume of a cuboid",
+          "Volume of a prism"
+         ]
+        }
+       ]
       },
       {
        "id": "g-cyl-vol",
        "name": "Volume of a cylinder",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume of a cylinder"
+         ]
+        }
+       ]
       },
       {
        "id": "g-sa-prism",
        "name": "Surface area of prisms",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Surface area of a cuboid",
+          "Surface area of a prism"
+         ]
+        }
+       ]
       },
       {
        "id": "g-sa-cyl",
        "name": "Surface area of a cylinder",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Surface area of a cylinder"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 4,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-solids",
@@ -2971,19 +3081,38 @@
        "id": "g-pyr-cone-sph",
        "name": "Volume and surface area of pyramids, cones and spheres",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Volume of a pyramid",
+          "Cones",
+          "Spheres and hemispheres"
+         ]
+        }
+       ]
       },
       {
        "id": "g-frustum",
        "name": "Frustums and composite solids",
        "tier": "H",
-       "games": []
+       "games": [
+        {
+         "game": "measure",
+         "skills": [
+          "Composite solids",
+          "Frustums"
+         ]
+        }
+       ]
       }
      ],
-     "covered": 0,
+     "covered": 2,
      "total": 2,
-     "games": [],
-     "status": "none"
+     "games": [
+      "measure"
+     ],
+     "status": "full"
     },
     {
      "id": "G-trans-a",
