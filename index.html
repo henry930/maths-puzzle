@@ -592,7 +592,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .qs-pad .key{border:0;border-radius:12px;background:#fff;font-size:24px;font-weight:800;padding:12px 0;cursor:pointer;box-shadow:0 3px 0 #d8d3f5}.qs-pad .key:active{transform:translateY(2px)}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
-<section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Levels ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
+<section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Questions ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
 <div class="glv" id="glvname"></div><div class="howto" id="howto"></div><div id="groot"></div></section>
 </div><script>const IXA=new Set(["0", "007ff132", "00ad47f7", "0111aa9d", "012233b2", "013a5d98", "01e7d692", "022ad9ff", "022dedb2", "02412b33", "027dc10a", "03023e94", "037b499e", "037c8426", "037ddfaf", "037fff4e", "03847c7c", "0462e5bd", "0476153f", "0494cc10", "04cf677a", "04d650d3", "04e39337", "058b1258", "05b677fe", "0641a1c1", "065a3537", "065a8f36", "06a55eaf", "06b62bdd", "06ddae2a", "06fbdf12", "0753f6d7", "07ab6b4a", "0835bd32", "08e908de", "0931846c", "094cdf7a", "09aabb69", "0a4d87a7", "0b06d3a0", "0b11afb5", "0be204d8", "0cd4e1e8", "0cf4d38d", "0d09155d", "0dbd8c3c", "0e0f395a", "0edcbaf3", "0f4136c1", "0f531bb6", "1", "10064d89", "10e94f3c", "1141a0a9", "117a0592", "122f4646", "12ae5fea", "12b2dd18", "12c8d71f", "13ba0cd1", "13bc5bff", "14327860", "14e35f0f", "14f2435a", "14f6c088", "152bb5c0", "1562bd87", "156beb79", "15d2e1bb", "15da7972", "15da9692", "15fa8700", "16774212", "16e82aa5", "176cc4bf", "179d5920", "17df3048", "17e97f21", "17ee1262", "1827bb5c", "183d18cd", "19610c6d", "1973c3ef", "198ddd54", "19fed9a7", "1a35c937", "1b9c183a", "1c1b8e52", "1c25d18e", "1c962200", "1d705b91", "1dc9b3e5", "1efaf6a3", "1f851183", "1f964a9e", "1fcac7d0", "1fd9351b", "1fd995fd", "2", "20771d2a", "20bcb7bc", "20fb4980", "212d2cd0", "21e4e62e", "2238a71c", "224abba0", "22a37a0a", "22e183da", "230b9934", "23fd084c", "2406ab63", "2452fba0", "247db105", "24aaf3e2", "2501a84a", "2541523f", "264b96e5", "277700a7", "27814bd8", "27b59c79", "27f715f9", "280343cd", "2846efa6", "2892a427", "28a6c3ed", "28b7969c", "299fb95c", "2a29e60b", "2a652db3", "2ab2e1d6", "2ab9bde3", "2ae3a204", "2ba732d2", "2c3cd5f9", "2c53c740", "2c9a6410", "2d948f5d", "2dc36499", "2de8bb73", "2e4b1088", "2e4cacd1", "2e4f6ff0", "2f82cff8", "3", "30119811", "302a6ae6", "303d50ca", "30a1e4e7", "30a28d92", "30a460bf", "316889c7", "31d124fa", "31e7a088", "320858fb", "32358824", "32486c7c", "32a2508d", "32f1d1cc", "3394e4a8", "33fa364c", "34557457", "36545588", "3674071a", "370a236e", "37106233", "37707766", "379e6132", "382a7d7f", "38d37912", "39a21d42", "39b3c4da", "39bafbb6", "3a50c6ca", "3a71243d", "3aa39ced", "3b14748e", "3b315b20", "3bdc2b01", "3c4e4df5", "3c501a54", "3c7c1c67", "3cd52702", "3d339cdd", "3d535f24", "3d88d46e", "3e16450e", "3e1e3d94", "3eac0e79", "3ef9c03e", "3fd06f43", "4", "4027fcc2", "409b45d6", "40c5d3bb", "40cf9308", "419b4683", "42f0033e", "43020ddb", "436f0b1b", "439e2449", "44279860", "4451cf24", "4467231a", "447fa0e2", "44951839", "452fec2a", "458685ac", "45a10a27", "45c8c8f7", "47d8e735", "4820bd6b", "482321d6", "48e2c94f", "4939d0d6", "49545c77", "49920b9f", "4a7c2097", "4ab9e00c", "4ad67dc8", "4ae1f677", "4b0302fe", "4b7fe9ec", "4ba40730", "4c0c4152", "4c2dd030", "4c45730a", "4ce37246", "4de3321e", "4e1c8633", "4ed11b1f", "4f3af26d", "4f6644b6", "5", "505af350", "509c26ad", "50f4d172", "5125d861", "515ac4b8", "51af3cf9", "52eda546", "5376e80e", "5399ab6a", "53d6a5d1", "549aa1e0", "55390e3b", "55789d99", "56072f6e", "560822a8", "566b0868", "5771c342", "57823a5d", "578e331a", "57c85cd0", "57cae58d", "57d25c0d", "581a496d", "58307692", "58601736", "58845ecc", "58949e29", "59b53aff", "59bb8f96", "5a7772ff", "5b04c4d8", "5b20c833", "5b360aae", "5b84d3d2", "5c230525", "5cb60e5e", "5cbe9a30", "5d4642e7", "5d48fb7d", "5d5b88b3", "5dab81b2", "5f3b9e65", "5f414916", "5f448645", "5f4dedd8", "5f5310c5", "5f72558d", "5f753c3e", "600a7bbd", "60364c36", "60ed2e3f", "614ec3f5", "61a9160d", "62779944", "62bd5300", "6309ae0f", "632e8b08", "6344694d", "636482b5", "63760912", "639bf88b", "63b7a571", "64dc0df4", "66544341", "66f63d8c", "67772dce", "67899490", "678c1fce", "67983dae", "682e36a2", "690adc4c", "69cc134a", "69e3f477", "6a189744", "6a3140fe", "6a88a99d", "6adbac19", "6b7d0ac3", "6b8708d8", "6bb545c0", "6c039440", "6ca8dd30", "6cadbcfc", "6ccf0bc2", "6d3762b7", "6d8922c2", "6dd6092a", "6ddfd7d0", "6e19a661", "6e1c30ba", "6e7d2ece", "6ea239cf", "6eb8bb09", "6ee05809", "6f8af3fa", "701d0127", "710c2cfe", "71132c73", "7154910d", "71604356", "71fea344", "72796196", "72fe2425", "738a1d60", "740b3780", "744ccb4f", "74831693", "74a16dc0", "74a7b12f", "74d1cc6a", "75438827", "761abb38", "76276df4", "77b715da", "78789d63", "7879e0d0", "797d2773", "79e6404c", "79e68653", "79f0eb3f", "7a0579ee", "7a13ac44", "7a7c228d", "7b62b1fe", "7b998909", "7c001b91", "7c20472f", "7cce47cc", "7d1353b0", "7d6b5ea8", "7d9ef117", "7dc4543c", "7dec7bcd", "7df35696", "7df94adc", "7e82c982", "7fa41215", "7ff1f9a3", "80196405", "80d16a6c", "80f354bf", "81c71891", "825b5d52", "825fda80", "82b107e6", "830daa95", "83462c4e", "83d8b176", "840b346d", "8449a89a", "844ed578", "84bea6e4", "85123924", "854f2743", "855f6a0a", "85719def", "85a7c2ef", "86ab6e6c", "8767ce6e", "8793df1a", "88034b50", "88393e92", "886217a1", "88fa5ecf", "89788585", "8a428e31", "8a933e4f", "8ad39ac3", "8b0465bb", "8b8af2df", "8bdb6d12", "8c36b05e", "8c3ccc52", "8c7facb0", "8d96578b", "8dc0f8d1", "8e02711a", "8e0ebc60", "8e45f2a2", "8ed7122f", "8eeccbf7", "8f04e98a", "8f4dd508", "8f5f87e1", "8fd8f478", "8fe28c00", "905aa0b5", "909214f2", "90eef992", "9137bba5", "914aa63a", "919e77d1", "920f7887", "92b823c6", "92caff94", "93a9d4bf", "93b4fae5", "93bb91da", "93f33585", "93ff8aa5", "94544b80", "9461a64f", "950c6faa", "953eb73d", "95df8205", "9725bd5a", "97700b16", "97e2322a", "97e476f6", "98356036", "98493803", "985727a9", "988ec2df", "99256900", "9ac831e2", "9af86ce4", "9b80f259", "9bead5b4", "9c44343b", "9c4e2a4e", "9c5f4964", "9d77c0f6", "9e398166", "9e79a174", "9e80c7e7", "9f768c96", "9fbc331b", "a0118494", "a0842bc8", "a0df705d", "a0eaa144", "a18b9bbb", "a1eb205b", "a1ebb0b9", "a240439e", "a25ee58a", "a344d46b", "a34a9c15", "a40d9f5b", "a458e706", "a47c8091", "a4afceba", "a4e09385", "a5050fbd", "a506e7b5", "a541a95c", "a5956472", "a5ea845a", "a5f325c7", "a60a32b0", "a6a22ec3", "a6eb3c1f", "a7381b95", "a74dba5a", "a774a20e", "a824a0bb", "a83c4ab3", "a8588502", "a86c9488", "a87fb0a0", "a895b759", "a8e72592", "a9038528", "a98a88a2", "a9b11710", "a9ed4073", "aaac5107", "ab5713a6", "ab66caa9", "abb8e0b5", "abc5d3e8", "ac7fc540", "ad04010f", "ad71c220", "ae0d352e", "ae22117d", "ae3bf160", "ae3ed8a6", "ae91a2ea", "ae9dac2f", "aeebe236", "aff49e70", "b0527b2d", "b056f85b", "b123b1a0", "b13cca3f", "b1544db0", "b19c346f", "b1de3331", "b244c2c8", "b31490d6", "b31efdea", "b3b36df4", "b3e4af09", "b4ac6b55", "b521b304", "b587ceb4", "b628ceb3", "b6437ba4", "b69c5522", "b7717d7e", "b803963a", "b81d0a40", "b8706d1c", "b8bab5e0", "b910fc6c", "b98edb5b", "b9e71830", "ba2ec934", "baf5464f", "bb176d6a", "bb708aee", "bbb767a4", "bbc0276f", "bc4f4dbf", "bcca8c7c", "bcd60948", "bd347da1", "bd4acabe", "bd5f6ba4", "bda9c9ec", "be673a74", "becc8f26", "bf1c0a8a", "bf2ec8ec", "bf3a93c8", "bfa8bcdc", "bfdd736f", "bfe52bcc", "c0289fb4", "c0876112", "c0f46ce8", "c14a1c97", "c1e6ad08", "c303f5e3", "c32941a4", "c37c8932", "c3966d9d", "c39a4473", "c3a884fa", "c490016b", "c5038df3", "c53926a4", "c587205f", "c5da9b60", "c635349c", "c7110cad", "c7140eb0", "c849ee31", "c9904238", "c9cb9658", "ca20ac22", "cabb046a", "cb23286a", "cb964946", "cc1be0b6", "cc3ad443", "ccb69af1", "cd265de1", "cddc2fea", "ce4528d4", "cf742b47", "cfed7c31", "d0347ca6", "d0925220", "d0c2176b", "d13d6078", "d20ccda8", "d2543022", "d278e6ab", "d28553f8", "d31604c7", "d38b2cbb", "d3974fa8", "d41ee34c", "d488cd0a", "d51b62c1", "d5e4dba2", "d6539df9", "d65b9a96", "d6bb18f3", "d771fb71", "d7bf1f10", "d80a9497", "d8b80a8c", "d8ecde37", "d9ad4864", "d9b00e11", "da7e2f90", "dac00b91", "daca01c1", "db1de8dd", "db38bdef", "db4b745c", "dbbc2e46", "dbc34066", "dbc7911a", "dc70a6d7", "dd0442ce", "dda0a5e6", "ddbbdce2", "ddff7b14", "de1aca28", "de688f4b", "decfa445", "df1e22c4", "e107c29d", "e1bff2db", "e272cf8c", "e3b23d55", "e3f91985", "e4125c78", "e44cbad6", "e47dc574", "e4a80189", "e51dce6a", "e6253301", "e62fe50a", "e643ab30", "e6675875", "e6c15f6e", "e6ecc658", "e727937c", "e7835ad9", "e7b750b5", "e85f859b", "e865af7f", "e88caad4", "e900e980", "e9e5de0f", "e9ed0b3d", "ea6afd60", "eae35ef6", "eb39c060", "ec214387", "ec58a8fe", "ece66045", "ed3bd652", "ed85d31b", "edde1dd0", "edf97735", "ee18ebb5", "ee2768cf", "ee607002", "ee622423", "ee87c7ad", "ee898604", "eed19e5f", "efd7de0b", "efdea407", "efffd2f5", "f00886a2", "f01a8278", "f037bb7f", "f09143df", "f0e46f2f", "f11f7f31", "f150ade5", "f15d73b0", "f1bae1b8", "f1d2c4a8", "f1f5c035", "f211fdf4", "f2387c4d", "f25bc212", "f264ab19", "f2bb57a8", "f35a7916", "f3699c44", "f390603c", "f3af153e", "f40eb12e", "f496dbe4", "f4eafd62", "f5f69338", "f6168be4", "f6579444", "f691556f", "f6e4811b", "f6f452b7", "f70c6203", "f71c0339", "f79d126e", "f7f721c3", "f7fcea8c", "f81d63fd", "f8bdfc34", "f8edbda8", "f9644435", "f9687ed2", "f968b92d", "f98944c0", "f9915d2d", "f9a56b09", "f9d6baff", "fa09b4fb", "fa87d884", "fafa5a46", "fb162fba", "fbaaf064", "fbb0014d", "fbfd0554", "fc5a6f3f", "fc9c6ed2", "fccb0abf", "fcd7fd4e", "fce75485", "fdcb670d", "fe32b9f6", "fe393213", "ff5fc62c", "ff9dd900", "ffe835c7"]);
 const QSA=new Set(["00500da8", "019a6e8c", "01a53a61", "07cbd892", "07cc2b2a", "07f7e184", "0a5052e1", "0ba64c7d", "0c6f154d", "0cfcf8f1", "0d06dd2c", "0d2872ae", "0defe2be", "0e127d7c", "0f29c2a6", "11b49c61", "16266f55", "167928ac", "176ecc61", "1a956a35", "1d0e497f", "1fd9e8d7", "23533c73", "243e2a2c", "24984c7b", "252427ec", "25cf3ebd", "260d0108", "274c981d", "28925b2e", "2a359e1c", "2c61393f", "2c948572", "2f69f5a5", "2f70b9e7", "2ff6e56d", "3583acfe", "38c77bcb", "4066483b", "42c1a561", "4568db80", "4a1ce2ef", "4e388f15", "4f5dda2b", "511361f9", "52ec417a", "565e19ea", "56887c7b", "57a7a0ac", "5881f45d", "5a71869f", "5d68eeb5", "5de91794", "5f520038", "60909aef", "6095b819", "6232229c", "63374a36", "6779abf7", "6d6aa138", "6dac01cf", "6e831c19", "6fd63958", "7201830a", "734df4a2", "766c95bf", "7b2522e5", "7bd95964", "7d71d005", "7ee93563", "7fd901ec", "81297b7f", "81783759", "81fa66b6", "82d038ba", "8583378f", "85d4aa1a", "86b10c8b", "888603c3", "8b6fe763", "8ef638b4", "8ff53680", "914f96c5", "9328e33e", "9698f4b9", "98555b51", "9a13d30d", "9e6696e7", "9f84e6c6", "a1b28d00", "a1f4cb10", "a3a5e30b", "a3ce10ce", "a4c6ff66", "a57e9c10", "aa60e5cc", "aae237b0", "aba301e0", "ac1f20ba", "ac5c30ed", "ad377895", "ad5585ca", "add982d2", "aeb44395", "b0f67276", "b133bb87", "b3931ea8", "b44eb4b1", "ba2719ef", "bd01f454", "bd93ede1", "be248829", "be269f5c", "bfad1fdd", "c03b849a", "c1faa93e", "c3d37187", "c4adc675", "c4e78851", "c5d13fab", "c8b7e5a9", "ca3007ab", "caa1aca9", "cfc335ea", "d0c7b537", "d18d3a0b", "d4fa8470", "d9b175c6", "dfe380f1", "e0b43629", "e21ee631", "e2b08028", "e4fb7ca2", "e51a1c98", "e590cf82", "e64e4398", "e768e54b", "eac8a67d", "eb231cf7", "eb42b6cd", "ec0c9a3b", "eefba5ae", "ef31124d", "f1cb59cb", "f2afcd27", "f3af1797", "f513c57d", "f5352bb4", "f61732bb", "f7fa3daf", "f976f91f", "f9a44b1b", "ff942445"]);
@@ -635,7 +635,7 @@ function markDone(id,lv){
 }
 
 /* ---------- adaptive next question (one place decides what comes after every finished question) ----------
-   Only games with level tags (qmeta) are adaptive; the other games keep the old "next level" behaviour.
+   Only games with level tags (qmeta) are adaptive; the other games keep the old "next question" behaviour.
    A game can override this with its own `nextRule(info)` (see below); return null to fall back to the default.
    struggle (stored as done[id][lv].s): 0 clean · 1 shaky · 2 struggled (many hints/undos/wrong answers) */
 
@@ -663,29 +663,29 @@ function struggleOf(p){
   let s=0;if(p.hints>=1)s++;if(p.hints>=3||p.undos>=5||p.restarts>=2)s++;if(p.best&&p.moves>p.best+2)s++;
   return Math.min(2,s);
 }
-let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one level */
+let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one question */
 function pickNext(id,lv,again,first){
   const G=REG.find(x=>x.id===id),N=G.levels.length,d=done[id]||{};
   const key=id+'#'+lv;
   if(G.nextRule){const o=G.nextRule({lv,N,done:d,again:!!again,first,score:l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;}});if(o)return o;}   /* a game can set its own rule: return {lv|again|none,label} or null for the default */
   if(!G.qmeta){                                                              /* legacy behaviour */
-    if(first&&lv<N)return{lv:lv+1,label:'Next: level '+(lv+1)+' ▶'};
+    if(first&&lv<N)return{lv:lv+1,label:'Next: question '+(lv+1)+' ▶'};
     if(again)return{again:true,label:'Next puzzle ▶'};
-    return lv<N?{lv:lv+1,label:'Next: level '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
+    return lv<N?{lv:lv+1,label:'Next: question '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
   }
   const score=l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;};
   const grp=l=>String(G.levels[l-1]).replace(STAGE_RE,'');
   const all=G.levels.map((_,i)=>i+1);
   const r=d[lv]||{},total=all.reduce((a,l)=>a+(d[l]?(d[l].n||1):0),0);
-  const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' level '+l+' ▶',why:tag};};
+  const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' question '+l+' ▶',why:tag};};
   /* 1. struggled: one more question of the same kind (at most twice in a row) */
   if(r.s===2&&again){_rep=_rep.k===key?{k:key,n:_rep.n+1}:{k:key,n:1};if(_rep.n<=2)return{again:true,label:'One more like this ▶',why:'practice'};}
-  /* 2. every 4th question: revisit the level that went worst */
+  /* 2. every 4th question: revisit the question that went worst */
   if(total>0&&total%4===0){
     const weak=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s||score(a)-score(b))[0];
     if(weak)return lvl(weak,'Quick revisit:');
   }
-  /* 3. ladder: easiest level not cleared yet, staying in the same skill if it is about as easy */
+  /* 3. ladder: easiest question not cleared yet, staying in the same skill if it is about as easy */
   const open=all.filter(l=>!d[l]&&l!==lv).sort((a,b)=>score(a)-score(b)||a-b);
   if(open.length){
     const same=open.find(l=>grp(l)===grp(lv));
@@ -744,7 +744,7 @@ function demoBegin(g){ // remount the REAL game at level 1 with a seeded questio
   let s=g.demo.seed>>>0;Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
   const dc={id:g.id,lv:1,N:g.levels.length,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,log(){},win(){},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h}};
-  ctx=dc;demoSt.dc=dc;document.querySelectorAll('.overlay').forEach(o=>o.remove());root.innerHTML='';window.scrollTo(0,0);if(g.demo.lv){const n=$('#glvname');if(n)n.innerHTML=`<b>Level ${g.demo.lv}/${g.levels.length}</b> · ${g.levels[g.demo.lv-1]}`;}
+  ctx=dc;demoSt.dc=dc;document.querySelectorAll('.overlay').forEach(o=>o.remove());root.innerHTML='';window.scrollTo(0,0);if(g.demo.lv){const n=$('#glvname');if(n)n.innerHTML=`<b>Question ${g.demo.lv}/${g.levels.length}</b> · ${g.levels[g.demo.lv-1]}`;}
   g.mount(root,g.demo.lv||1,dc);
 }
 function demoRestart(){if(!demoSt)return;const g=demoSt.g;try{demoSt.dc.cleanups.forEach(f=>{try{f()}catch(e){}});}catch(e){}demoSt.dc.cleanups.length=0;let s=g.demo.seed>>>0;Math.random=function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};document.querySelectorAll('.overlay').forEach(o=>o.remove());$('#groot').innerHTML='';g.mount($('#groot'),g.demo.lv||1,demoSt.dc);}
@@ -775,10 +775,10 @@ function openGame(id,lv,fromRoute){
   $('#gtitle').innerHTML=`<span class="gemo">${g.emoji}</span> ${g.name}`;
   {const pb=$('#pbtn');pb.textContent='👤 '+(DB.cur||'Player');pb.onclick=()=>me()?showProfile(id):showLogin(true);}
   document.documentElement.style.setProperty('--gc',g.color);$('#gbar').style.setProperty('--c',g.color);
-  const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent='Levels '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
+  const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent='Questions '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
   g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>openGame(id,i+1);pills.appendChild(b);});
   if(N>24){const cur=pills.children[lv-1];if(cur)setTimeout(()=>{try{pills.scrollLeft=cur.offsetLeft-pills.clientWidth/2+cur.offsetWidth/2}catch(e){}},0);}
-  {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>Level ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
+  {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>Question ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
   ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
     log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:this.q},detail):detail);},
@@ -788,7 +788,7 @@ function openGame(id,lv,fromRoute){
   {const hw=$('#howto'),hb=$('#hbtn');hw.classList.remove('anim');if(g.anim){hw.hidden=true;hb.hidden=false;hb.onclick=()=>showIntro(g);}else{hw.hidden=!g.how;hw.textContent=g.how;hb.hidden=true;}}
   window.scrollTo(0,0);
   try{const base=ROOT+id+'/',hs='#'+lv;if(location.pathname!==base||location.hash!==hs){const u=base+location.search.replace(/[?&]l=\d+/,'')+hs;history[fromRoute?'replaceState':'pushState'](null,'',u);}}catch(e){}
-  document.title=g.name+' · Level '+lv+' · Maths Puzzle Arcade';
+  document.title=g.name+' · Question '+lv+' · Maths Puzzle Arcade';
   g.mount(root,lv,ctx);
   if(g.anim){let seen=false;try{seen=localStorage.getItem('pz-intro-'+id)==='1';}catch(e){}if(!seen){try{localStorage.setItem('pz-intro-'+id,'1');}catch(e){}setTimeout(()=>{if(ctx&&ctx.id===id)showIntro(g);},200);}}
 }
@@ -825,7 +825,7 @@ function renderMenu(){
   CATS.forEach(c=>{const b=el('button','cat'+(c===curCat?' on':''),(CAT_EMO[c]?CAT_EMO[c]+' ':'')+c);b.onclick=()=>{curCat=c;curTag='All';renderMenu()};bar.appendChild(b);});
   const g=$('#cards');g.innerHTML='';g.classList.toggle('newsgrid',curCat==='News and Video');
   const VIS=REG.filter(visibleGame);const total=VIS.reduce((a,G)=>a+doneCount(G.id),0),all=VIS.reduce((a,G)=>a+G.levels.length,0);
-  const u=me()||{done:{}};$('#overall').innerHTML=`<button class="who" id="who">👤 ${esc(DB.cur||'Player')} ▾</button><span class="pts">⭐ ${ptsOf(u)} pts</span><span>${total} / ${all} levels</span>`;$('#who').onclick=()=>me()?showProfile():showLogin(true);
+  const u=me()||{done:{}};$('#overall').innerHTML=`<button class="who" id="who">👤 ${esc(DB.cur||'Player')} ▾</button><span class="pts">⭐ ${ptsOf(u)} pts</span><span>${total} / ${all} questions</span>`;$('#who').onclick=()=>me()?showProfile():showLogin(true);
   const tb=$('#tagbar');tb.innerHTML='';
   if(curCat==='News and Video'){tb.hidden=true;renderNews(g);return;}
   tb.hidden=false;
@@ -878,7 +878,7 @@ function showClassLocal(){
    <div class="row"><button class="btn" id="cim">Import codes</button><button class="btn alt" id="ccs">Copy as table (CSV)</button><button class="btn alt" id="cclr">Clear imported</button><button class="btn alt" id="cx">Close</button></div>`,'big');
   $('#cx',o).onclick=()=>o.remove();
   $('#cim',o).onclick=()=>{let n=0;$('#cin',o).value.split(/\s+/).forEach(c=>{const p=parseCode(c);if(p){if(!DB.users[p.n]){CLASS[p.n]=p;}n++;}});persist();o.remove();if(n)showClassLocal();else toast('No valid codes found');};
-  $('#ccs',o).onclick=()=>{const head=['Name','Points','Levels',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
+  $('#ccs',o).onclick=()=>{const head=['Name','Points','Questions',...REG.map(G=>G.name)];const csv=[head.join(',')].concat(list.map(r=>[r.n.replace(/,/g,' '),r.p,r.l,...REG.map(G=>(r.g||{})[G.id]||0)].join(','))).join('\n');copyText(csv,'Table copied — paste into Excel / Sheets');};
   $('#cclr',o).onclick=()=>{CLASS={};persist();o.remove();showClassLocal();};
 }
 
@@ -1114,8 +1114,8 @@ function syncLabel(){return !CLOUD?'📱 Saved on this device':SYNC==='ok'?'☁ 
 function showProfile(gid){
   const u=me(),G=gid&&REG.find(x=>x.id===gid);
   const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3><div class="sk">${skillHtml(G)}</div>`:'';
-  const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> levels cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
-   <p class="small">Points: first clear of a level = 50 + 10 × level (up to level 20). Replaying a level gives +5.</p>
+  const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
+   <p class="small">Points: first clear of a question = 50 + 10 × question number (up to question 20). Replaying a question gives +5.</p>
    <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
   $('#pcx',o).onclick=()=>o.remove();
   $('#psw',o).onclick=()=>{o.remove();logout();};
@@ -1144,7 +1144,7 @@ function showClass(){
     const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-new Date(t))/60000);return m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
     $('#tout',o).innerHTML=`<div class="ctab">${list.map((x,i)=>`<div class="crow"><span class="cr">${i+1}</span><span class="cn">${esc(x.n)}</span><span class="cp">⭐${x.p}</span><span class="cl">${x.l} lv</span><span class="cl">${ago(x.seen)}</span></div>`).join('')||'<i>No players yet.</i>'}</div>
      <div class="row"><button class="btn alt" id="tcsv">Copy as table (CSV)</button></div>`;
-    $('#tcsv',o).onclick=()=>{const head=['Name','Points','Levels','Last seen',...REG.map(G=>G.name)];
+    $('#tcsv',o).onclick=()=>{const head=['Name','Points','Questions','Last seen',...REG.map(G=>G.name)];
       copyText([head.join(',')].concat(list.map(x=>[x.n.replace(/,/g,' '),x.p,x.l,x.seen||'',...REG.map(G=>x.g[G.id]||0)].join(','))).join('\n'),'Table copied — paste into Excel / Sheets');};
   };
 }
@@ -1240,7 +1240,7 @@ function mountQuiz(root,ctx,o){
   }
   function advance(){
     if(o.single){                                   /* one question = one level: solve it to clear the level, otherwise try another */
-      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Level cleared!',()=>{slips=0;start();},'Play again');}
+      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Question cleared!',()=>{slips=0;start();},'Play again');}
       else start();
       return;}
     if(qi<4){qi++;next();return;}
@@ -1429,7 +1429,7 @@ const LVS=[
  {op:'÷',q:[10,99],d:[11,25],k:4,tip:'Think: how many times does the divisor go in? Estimate with round numbers.'},
  {op:'÷',q:[100,999],d:[11,25],k:5,tip:'Use inverse thinking: answer × divisor must give the big number.'},
  {op:'÷r',q:[10,99],d:[3,9],k:4,tip:'With a remainder: dividend = answer × divisor + remainder, and the remainder is smaller than the divisor.'},
- {op:'÷r',q:[10,99],d:[11,25],k:5,tip:'Boss level! dividend = answer × divisor + remainder (remainder < divisor).'}
+ {op:'÷r',q:[10,99],d:[11,25],k:5,tip:'Boss question! dividend = answer × divisor + remainder (remainder < divisor).'}
 ];
 function build(L){
   for(;;){
@@ -1852,7 +1852,7 @@ window.__eu={genG,degs,FIXED};
 REG.push({id:'euler',name:'One-Stroke Drawing',emoji:'✏️',color:'#d9480f',cat:'Logic',
  desc:'Draw the whole picture without lifting your pen or going over a line twice. Discover the secret rule of odd and even points!',skills:['graph theory','odd & even','proof by counting'],
  levels:['The envelope','The star','The pentagon star','Easy network','Network','Bigger network','Large network','Giant network','Königsberg bridges: possible?','Possible or not? (7 points)','Possible or not? (8 points)','Possible or not? (9 points)'],
- how:'Tap a dot to start, then tap the next dot to trace a line. Every line must be drawn exactly once. Tip: look at how many lines meet at each dot! In the last levels, first decide: is it possible?',
+ how:'Tap a dot to start, then tap the next dot to trace a line. Every line must be drawn exactly once. Tip: look at how many lines meet at each dot! In the last questions, first decide: is it possible?',
  art:'<svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M20 85H80V50H20ZM20 85L80 50M80 85L20 50M20 50L50 15L80 50"/></svg>',
  mount(root,lv,ctx){
   let G,feasible,phase,cur,used,path,showDeg=false,over=false;
@@ -2046,22 +2046,24 @@ function grid(hl){
   for(let a=1;a<=6;a++){h+=`<tr><th>${a}</th>`;for(let b=1;b<=6;b++)h+=`<td class="${hl&&hl(a,b)?'hl':''}">${a+b}</td>`;h+='</tr>';}
   return h+'</table><div class="ch-cap">Two dice: sum of the two scores (rows = die 1, columns = die 2)</div>';
 }
+/* FV = forced variant: lets one template be asked as each of its separate question types (see ENT below) */
+let FV=null;const rv=(a,b)=>FV==null?R(a,b):a+FV%(b-a+1);const pv=a=>FV==null?pick(a):a[FV%a.length];
 const isPrime=n=>[2,3,5,7,11].includes(n);
 function bagCounts(minT,maxT,cols){const t=R(minT,maxT);const c={};let left=t;cols.forEach((k,i)=>{const x=i===cols.length-1?left:R(1,Math.max(1,left-(cols.length-1-i)));c[k]=x;left-=x;});return[c,t];}
 const QT={
- T1(){const[c,t]=bagCounts(6,12,pick([['red','blue'],['red','blue','green']]));const col=pick(Object.keys(c));
+ T1(){const[c,t]=bagCounts(6,12,pv([['red','blue'],['red','blue','green']]));const col=pick(Object.keys(c));
   return{vis:bag(c),q:`A bag holds these balls. One ball is picked at random. What is the probability it is <b>${col}</b>?`,ans:c[col]/t,ex:`${c[col]} ${col} balls out of ${t} balls → ${c[col]}/${t} = ${fr(c[col],t)}`};},
  T2(){const[c,t]=bagCounts(7,12,['red','blue','green']);const col=pick(Object.keys(c));
   return{vis:bag(c),q:`What is the probability that the ball picked is <b>NOT ${col}</b>?`,ans:(t-c[col])/t,ex:`P(not ${col}) = 1 − ${c[col]}/${t} = ${t-c[col]}/${t} = ${fr(t-c[col],t)}`};},
  T3(){const[c,t]=bagCounts(8,14,['red','blue','green','yellow']);const k=Object.keys(c),a=pick(k),b=pick(k.filter(x=>x!==a));
   return{vis:bag(c),q:`What is the probability the ball is <b>${a}</b> or <b>${b}</b>?`,ans:(c[a]+c[b])/t,ex:`(${c[a]} + ${c[b]}) out of ${t} → ${c[a]+c[b]}/${t} = ${fr(c[a]+c[b],t)}`};},
- T4(){const n=pick([8,10,12]),vals=Array.from({length:n},(_,i)=>i+1);const o=pick([['even',x=>x%2===0],['odd',x=>x%2===1],['a prime number',isPrime],['a multiple of 3',x=>x%3===0],[`greater than ${n/2}`,x=>x>n/2],['less than 4',x=>x<4]]);
+ T4(){const n=pick([8,10,12]),vals=Array.from({length:n},(_,i)=>i+1);const o=pv([['even',x=>x%2===0],['odd',x=>x%2===1],['a prime number',isPrime],['a multiple of 3',x=>x%3===0],[`greater than ${n/2}`,x=>x>n/2],['less than 4',x=>x<4]]);
   const f=vals.filter(o[1]).length;return{vis:spinner(vals),q:`A fair spinner has ${n} equal sections. What is the probability it lands on <b>${o[0]}</b>?`,ans:f/n,ex:`${f} favourable sections out of ${n} → ${f}/${n} = ${fr(f,n)}`};},
- T5(){const k=R(3,11);let f=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a+b===k)f++;
+ T5(){const k=FV==null?R(3,11):[R(3,5),7,R(9,11)][FV%3];let f=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(a+b===k)f++;
   return{vis:grid(),q:`Two fair dice are thrown. What is the probability the total is <b>${k}</b>?`,ans:f/36,hl:(a,b)=>a+b===k,ex:`${f} cells show ${k} out of 36 → ${f}/36 = ${fr(f,36)}`};},
- T6(){const k=R(4,10),m=pick([0,1]);let f=0;const t=(a,b)=>m?a+b>=k:a+b<k;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(t(a,b))f++;
+ T6(){const k=R(4,10),m=pv([0,1]);let f=0;const t=(a,b)=>m?a+b>=k:a+b<k;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(t(a,b))f++;
   return{vis:grid(),q:`Two fair dice are thrown. What is the probability the total is <b>${m?'at least '+k:'less than '+k}</b>?`,ans:f/36,hl:(a,b)=>t(a,b),ex:`${f} cells out of 36 → ${f}/36 = ${fr(f,36)}`};},
- T7(){const o=pick([['both dice show the same number (a double)',(a,b)=>a===b],['the difference between the scores is 2',(a,b)=>Math.abs(a-b)===2],['the product of the scores is 12',(a,b)=>a*b===12],['both dice show a prime number',(a,b)=>isPrime(a)&&isPrime(b)],['the total is even',(a,b)=>(a+b)%2===0]]);
+ T7(){const o=pv([['both dice show the same number (a double)',(a,b)=>a===b],['the difference between the scores is 2',(a,b)=>Math.abs(a-b)===2],['the product of the scores is 12',(a,b)=>a*b===12],['both dice show a prime number',(a,b)=>isPrime(a)&&isPrime(b)],['the total is even',(a,b)=>(a+b)%2===0]]);
   let f=0;for(let a=1;a<=6;a++)for(let b=1;b<=6;b++)if(o[1](a,b))f++;
   return{vis:grid(),q:`Two fair dice are thrown. What is the probability that <b>${o[0]}</b>? (Think of all 36 outcomes.)`,ans:f/36,hl:o[1],ex:`${f} favourable outcomes out of 36 → ${f}/36 = ${fr(f,36)}`};},
  T8(){const[c,t]=bagCounts(6,10,['red','blue']);return{vis:bag(c),q:`A ball is picked, its colour noted, and it is <b>put back</b>. Then a second ball is picked. What is the probability of <b>red then blue</b>?`,ans:c.red/t*c.blue/t,ex:`${c.red}/${t} × ${c.blue}/${t} = ${c.red*c.blue}/${t*t} = ${fr(c.red*c.blue,t*t)}`};},
@@ -2070,7 +2072,7 @@ const QT={
  T10(){const n=pick([4,5,8,10]),k=R(1,n-1),N=pick([100,200,400,1000]);const cols=Array.from({length:n},(_,i)=>i<k?'red':'blue');
   return{vis:spinner(Array(n).fill(''),cols),q:`This fair spinner is spun <b>${N}</b> times. How many times would you <b>expect</b> it to land on red?`,ans:k/n*N,ex:`P(red) = ${k}/${n}, so expected = ${k}/${n} × ${N} = ${k/n*N}`};},
  T11(){const N=pick([20,25,40,50]),k=R(Math.round(N*.25),Math.round(N*.75));return{vis:'<div class="ch-big">🪙</div>',q:`A coin is flipped ${N} times and lands on heads ${k} times. What is the <b>relative frequency</b> of heads? (fraction or decimal)`,ans:k/N,ex:`${k}/${N} = ${fr(k,N)} = ${+(k/N).toFixed(3)}`};},
- T12(){const t=R(0,3);
+ T12(){const t=rv(0,3);
   if(t===0){const p=pick([.2,.35,.4,.65,.7]);return{vis:'<div class="ch-big">🌦️</div>',q:`The probability that it rains is <b>${p}</b>. What is the probability that it does <b>not</b> rain? (decimal)`,ans:+(1-p).toFixed(2),ex:`1 − ${p} = ${+(1-p).toFixed(2)}`};}
   if(t===1){const a=pick([.1,.2,.25,.3]),b=pick([.15,.35,.4,.45]);return{vis:'<div class="ch-big">🎯</div>',q:`A and B are <b>mutually exclusive</b> events. P(A) = ${a} and P(B) = ${b}. Find P(A or B). (decimal)`,ans:+(a+b).toFixed(2),ex:`Add: ${a} + ${b} = ${+(a+b).toFixed(2)}`};}
   if(t===2){const a=pick([.2,.3,.4,.5,.6]),b=pick([.1,.5,.2,.3,.8]);return{vis:'<div class="ch-big">⚖️</div>',q:`A and B are <b>independent</b> events. P(A) = ${a} and P(B) = ${b}. Find P(A and B). (decimal)`,ans:+(a*b).toFixed(3),ex:`Multiply: ${a} × ${b} = ${+(a*b).toFixed(3)}`};}
@@ -2105,85 +2107,84 @@ Object.assign(QT,{
   return{vis:`<div class="ch-big">${a[2]}${b[2]}</div>`,q:`${a[0][0].toUpperCase()+a[0].slice(1)} <b>and</b> ${b[0]}. Using a systematic list, how many different outcomes are there altogether? (whole number)`,ans:a[1]*b[1],extra:['pr-listing','pr-product-rule'],
    ex:`List them in order: each of the ${a[1]} outcomes of the first goes with ${b[1]} outcomes of the second → ${a[1]} × ${b[1]} = ${a[1]*b[1]}`};},
  N2(){const O=['HHH','HHT','HTH','HTT','THH','THT','TTH','TTT'];
-  const V=pick([['exactly 2 heads',s=>(s.match(/H/g)||[]).length===2],['exactly 1 head',s=>(s.match(/H/g)||[]).length===1],['at least 2 heads',s=>(s.match(/H/g)||[]).length>=2],['at least one tail',s=>s.includes('T')],['all three the same',s=>/^(HHH|TTT)$/.test(s)]]);
+  const V=pv([['exactly 2 heads',s=>(s.match(/H/g)||[]).length===2],['exactly 1 head',s=>(s.match(/H/g)||[]).length===1],['at least 2 heads',s=>(s.match(/H/g)||[]).length>=2],['at least one tail',s=>s.includes('T')],['all three the same',s=>/^(HHH|TTT)$/.test(s)]]);
   const f=O.filter(V[1]).length;
   return{vis:chips(O),rev:()=>chips(O,V[1]),q:`A fair coin is flipped <b>3 times</b>. The 8 possible outcomes are listed. What is the probability of getting <b>${V[0]}</b>?`,ans:f/8,extra:['pr-listing'],
    ex:`${f} of the 8 outcomes (${O.filter(V[1]).join(', ')}) → ${f}/8 = ${fr(f,8)}`};},
  N3(){const R_=pick([['Boys','Girls']]),C=pick([['Walk','Bus'],['French','Spanish'],['Tea','Coffee']]);
   let m;do{m=[[R(3,12),R(3,12)],[R(3,12),R(3,12)]];}while(0);const T=m[0][0]+m[0][1]+m[1][0]+m[1][1];
   const row=m.map(r=>r[0]+r[1]),col=[m[0][0]+m[1][0],m[0][1]+m[1][1]];
-  const v=R(0,3),nm=['boy','girl'];let q,ans,ex,extra=['pr-two-way'];
+  const v=rv(0,3),nm=['boy','girl'];let q,ans,ex,extra=['pr-two-way'];
   if(v===0){q=`One student is chosen at random. What is the probability the student is a <b>boy</b>?`;ans=row[0]/T;ex=`${row[0]} boys out of ${T} students → ${fr(row[0],T)}`;}
   else if(v===1){q=`One student is chosen at random. What is the probability the student is a <b>girl who chose ${C[1].toLowerCase()}</b>?`;ans=m[1][1]/T;ex=`${m[1][1]} girls chose ${C[1].toLowerCase()} out of ${T} students → ${fr(m[1][1],T)}`;}
   else if(v===2){q=`A <b>girl</b> is chosen at random. What is the probability she chose <b>${C[0].toLowerCase()}</b>?`;ans=m[1][0]/row[1];extra.push('pr-conditional');ex=`Only look at the girls: ${m[1][0]} of the ${row[1]} girls → ${fr(m[1][0],row[1])}`;}
   else{q=`A student who chose <b>${C[1].toLowerCase()}</b> is picked at random. What is the probability the student is a <b>boy</b>?`;ans=m[0][1]/col[1];extra.push('pr-conditional');ex=`Only look at the ${C[1].toLowerCase()} column: ${m[0][1]} of the ${col[1]} are boys → ${fr(m[0][1],col[1])}`;}
   return{vis:twt(R_,C,m),q,ans,ex,extra,k:'N3'};},
  N4(){const N=pick([['Cats','Dogs'],['Tea','Coffee'],['Maths','Physics']]),a=R(2,9),b=R(2,7),c=R(2,9),d=R(1,6),n=a+b+c+d;
-  const v=R(0,4);let q,ans,ex,extra=['pr-venn'];
+  const v=rv(0,4);let q,ans,ex,extra=['pr-venn'];
   if(v===0){q=`A student is chosen at random. What is P(<b>${N[0]}</b>)?`;ans=(a+b)/n;ex=`${a} + ${b} = ${a+b} in the ${N[0]} circle, out of ${n} → ${fr(a+b,n)}`;}
   else if(v===1){q=`What is the probability the student likes <b>both</b> ${N[0]} and ${N[1]}?`;ans=b/n;ex=`${b} in the overlap out of ${n} → ${fr(b,n)}`;}
   else if(v===2){q=`What is the probability the student likes <b>${N[0]} or ${N[1]}</b> (or both)?`;ans=(a+b+c)/n;ex=`${a} + ${b} + ${c} = ${a+b+c} inside the circles, out of ${n} → ${fr(a+b+c,n)}`;}
   else if(v===3){q=`What is the probability the student likes <b>neither</b>?`;ans=d/n;ex=`${d} outside both circles out of ${n} → ${fr(d,n)}`;}
   else{q=`A student who likes <b>${N[1]}</b> is chosen at random. What is the probability they also like <b>${N[0]}</b>?`;ans=b/(b+c);extra.push('pr-conditional');ex=`Only look inside the ${N[1]} circle: ${b} of the ${b+c} also like ${N[0]} → ${fr(b,b+c)}`;}
   return{vis:venn(N[0],N[1],a,b,c,d),q:`${n} students were asked which they like. ${q}`,ans,ex,extra,k:'N4'};},
- N5(){const t=pick([0,1,2]);let s,x,y,z,w;
+ N5(){const t=pv([0,1,2]);let s,x,y,z,w;
   if(t===0){x=R(2,4);y=R(2,5);z=R(2,3);return{vis:'<div class="ch-big">🍽️</div>',q:`A café menu has <b>${x}</b> starters, <b>${y}</b> main courses and <b>${z}</b> desserts. A meal is one starter, one main and one dessert. How many different meals are possible? (whole number)`,ans:x*y*z,extra:['pr-product-rule'],ex:`${x} × ${y} × ${z} = ${x*y*z}`};}
   if(t===1){x=R(3,6);y=R(2,4);z=R(2,4);return{vis:'<div class="ch-big">👕</div>',q:`Sam has <b>${x}</b> T-shirts, <b>${y}</b> pairs of jeans and <b>${z}</b> hats. An outfit is one of each. How many different outfits can Sam make? (whole number)`,ans:x*y*z,extra:['pr-product-rule'],ex:`${x} × ${y} × ${z} = ${x*y*z}`};}
   x=R(2,5);y=R(2,5);return{vis:'<div class="ch-big">🛣️</div>',q:`There are <b>${x}</b> routes from town A to town B, and <b>${y}</b> routes from town B to town C. How many different routes are there from A to C via B? (whole number)`,ans:x*y,extra:['pr-product-rule'],ex:`${x} × ${y} = ${x*y}`};},
- N6(){const t=R(0,4);
+ N6(){const t=rv(0,4);
   if(t===0){const k=pick([3,4]);return{vis:'<div class="ch-big">🔢</div>',q:`A PIN has <b>${k}</b> digits, each from 0 to 9. Digits <b>can be repeated</b>. How many different PINs are there? (whole number)`,ans:Math.pow(10,k),extra:['pr-codes','pr-product-rule','pr-repeats'],ex:`${Array(k).fill(10).join(' × ')} = ${Math.pow(10,k)}`};}
   if(t===1){const k=pick([3,4]),p=[10,9,8,7].slice(0,k);return{vis:'<div class="ch-big">🔢</div>',q:`A PIN has <b>${k}</b> digits, each from 0 to 9. All the digits must be <b>different</b>. How many different PINs are there? (whole number)`,ans:p.reduce((a,b)=>a*b,1),extra:['pr-codes','pr-product-rule','pr-no-repeats'],ex:`${p.join(' × ')} = ${p.reduce((a,b)=>a*b,1)} (one fewer choice each time)`};}
   if(t===2){const k=pick([2,3]);return{vis:'<div class="ch-big">🔐</div>',q:`A password is <b>one capital letter</b> (26 choices) followed by <b>${k} digits</b> (0–9). How many different passwords are there? (whole number)`,ans:26*Math.pow(10,k),extra:['pr-codes','pr-product-rule','pr-repeats'],ex:`26 × ${Array(k).fill(10).join(' × ')} = ${26*Math.pow(10,k)}`};}
   const n=pick([4,5]),k=pick([2,3]),rep=pick([0,1]),L='ABCDE'.slice(0,n),p=Array.from({length:k},(_,i)=>rep?n:n-i);
   return{vis:'<div class="ch-big">🔒</div>',q:`A lock code uses <b>${k}</b> letters chosen from <b>${L.split('').join(', ')}</b>. Letters ${rep?'<b>can</b> be used more than once':'<b>cannot</b> be repeated'}. How many different codes are there? (whole number)`,ans:p.reduce((a,b)=>a*b,1),extra:['pr-codes','pr-product-rule',rep?'pr-repeats':'pr-no-repeats'],ex:`${p.join(' × ')} = ${p.reduce((a,b)=>a*b,1)}`};},
- N7(){const t=R(0,2);const f=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r;},ch=n=>Array.from({length:n},(_,i)=>n-i).join(' × ');
+ N7(){const t=rv(0,2);const f=n=>{let r=1;for(let i=2;i<=n;i++)r*=i;return r;},ch=n=>Array.from({length:n},(_,i)=>n-i).join(' × ');
   if(t===0){const n=pick([3,4,5]);return{vis:'<div class="ch-big">🧍🧍🧍</div>',q:`<b>${n}</b> friends stand in a queue. In how many different orders can they stand? (whole number)`,ans:f(n),extra:['pr-arrangements'],ex:`${n} choices for first place, then ${n-1}, … → ${ch(n)} = ${f(n)}`};}
   if(t===1){const n=pick([4,5]);return{vis:'<div class="ch-big">📚</div>',q:`<b>${n}</b> different books are put on a shelf. The <b>maths book must be first</b> (on the left). In how many different ways can the books be arranged? (whole number)`,ans:f(n-1),extra:['pr-arrangements','pr-restricted'],ex:`The first place is fixed, so arrange the other ${n-1}: ${ch(n-1)} = ${f(n-1)}`};}
   const w=pick(['CAT','MATH','SHAPE']);return{vis:`<div class="ch-big" style="letter-spacing:6px">${w}</div>`,q:`How many different arrangements are there of all the letters in the word <b>${w}</b>? (All its letters are different.) (whole number)`,ans:f(w.length),extra:['pr-arrangements'],ex:`${w.length} letters: ${ch(w.length)} = ${f(w.length)}`};},
- N8(){const n=pick([4,5,6,7]),ans=n*(n-1)/2,t=R(0,2);
+ N8(){const n=pick([4,5,6,7]),ans=n*(n-1)/2,t=rv(0,2);
   const q=t===0?`<b>${n}</b> people meet at a party and every person shakes hands with every other person once. How many handshakes are there? (whole number)`:t===1?`In a league, each of <b>${n}</b> teams plays every other team <b>once</b>. How many matches are played? (whole number)`:`How many different pairs can be chosen from a group of <b>${n}</b> students? (whole number)`;
   return{vis:`<div class="ch-big">${t===0?'🤝':t===1?'⚽':'👫'}</div>`,q,ans,extra:['pr-pairs','pr-listing'],ex:`Each of the ${n} people pairs with ${n-1} others: ${n} × ${n-1} = ${n*(n-1)}, but each pair is counted twice → ${n*(n-1)} ÷ 2 = ${ans}`};},
- N9(){const t=R(0,2),P=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[1,6],[5,6]];
+ N9(){const t=rv(0,2),P=[[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[1,6],[5,6]];
   if(t===0){const a=pick(P),b=pick(P);return{vis:'<div class="ch-big">⚖️</div>',q:`A and B are <b>independent</b> events. P(A) = ${a[0]}/${a[1]} and P(B) = ${b[0]}/${b[1]}. Find P(A and B). (fraction)`,ans:a[0]*b[0]/(a[1]*b[1]),extra:['pr-and','pr-independent','pr-fractions'],ex:`Multiply: ${a[0]}/${a[1]} × ${b[0]}/${b[1]} = ${a[0]*b[0]}/${a[1]*b[1]} = ${fr(a[0]*b[0],a[1]*b[1])}`};}
   if(t===1){const pr=[[1,4,1,6],[1,3,1,6],[1,2,1,5],[1,6,1,4],[2,5,1,3],[1,3,1,4],[1,5,1,4]],a=pick(pr);const n=a[0]*a[3]+a[2]*a[1],d=a[1]*a[3];
    return{vis:'<div class="ch-big">🎯</div>',q:`A and B are <b>mutually exclusive</b> events. P(A) = ${a[0]}/${a[1]} and P(B) = ${a[2]}/${a[3]}. Find P(A or B). (fraction)`,ans:n/d,extra:['pr-or','pr-mutually-exclusive','pr-fractions'],ex:`Add: ${a[0]}/${a[1]} + ${a[2]}/${a[3]} = ${n}/${d} = ${fr(n,d)}`};}
   const a=pick(P);return{vis:'<div class="ch-big">🌦️</div>',q:`The probability that a bus is late is ${a[0]}/${a[1]}. What is the probability that it is <b>not</b> late? (fraction)`,ans:(a[1]-a[0])/a[1],extra:['pr-not','pr-fractions'],ex:`1 − ${a[0]}/${a[1]} = ${a[1]-a[0]}/${a[1]} = ${fr(a[1]-a[0],a[1])}`};},
- N10(){const t=R(0,2),X=['red','blue','green','yellow'];
+ N10(){const t=rv(0,2),X=['red','blue','green','yellow'];
   if(t===0){const p=pick([.1,.15,.2,.25,.3]),q=pick([.1,.2,.25,.3,.35]);return{vis:spinner(['','',''],['red','blue','green']),q:`A biased spinner lands on red, blue or green. P(red) = ${p} and P(blue) = ${q}. Find P(green). (decimal)`,ans:dec(1-p-q),extra:['pr-missing','pr-sum-to-1'],ex:`Probabilities add to 1: 1 − ${p} − ${q} = ${dec(1-p-q)}`};}
   if(t===1){const p=pick([.1,.2,.3,.4]),q=pick([.1,.2,.3]);return{vis:spinner(['','','',''],['red','blue','green','yellow']),q:`A spinner has 4 colours. P(red) = ${p} and P(blue) = ${q}. Green and yellow are <b>equally likely</b>. Find P(green). (decimal)`,ans:dec((1-p-q)/2),extra:['pr-missing','pr-sum-to-1'],ex:`1 − ${p} − ${q} = ${dec(1-p-q)} is shared equally between green and yellow → ${dec((1-p-q)/2)}`};}
   const r=pick([.1,.25,.4,.7]);return{vis:'<div class="ch-big">🎲</div>',q:`A biased dice-game has three outcomes with probabilities <b>x</b>, <b>2x</b> and <b>${r}</b>. Find the value of x. (decimal)`,ans:dec((1-r)/3),extra:['pr-missing','pr-sum-to-1','pr-algebra'],ex:`x + 2x + ${r} = 1 → 3x = ${dec(1-r)} → x = ${dec((1-r)/3)}`};},
- N11(){const p=pick([.1,.2,.3,.4,.6,.7,.8]),q=dec(1-p),v=R(0,3),nm=['L','N'];
+ N11(){const p=pick([.1,.2,.3,.4,.6,.7,.8]),q=dec(1-p),v=rv(0,3),nm=['L','N'];
   const V=[['is late <b>both</b> days',dec(p*p),`${p} × ${p} = ${dec(p*p)}`,['pr-and']],['is late on <b>exactly one</b> day',dec(2*p*q),`L then N (${p} × ${q}) plus N then L (${q} × ${p}) = ${dec(2*p*q)}`,['pr-exactly-one']],['is late on <b>at least one</b> day',dec(1-q*q),`1 − P(never late) = 1 − ${q} × ${q} = ${dec(1-q*q)}`,['pr-at-least-one']],['is <b>not late on either</b> day',dec(q*q),`${q} × ${q} = ${dec(q*q)}`,['pr-and']]][v];
   return{vis:tree(p,q,nm),q:`The probability that Mia is late (L) for school is <b>${p}</b> each day, independently. N means not late. What is the probability she ${V[0]}? (decimal)`,ans:V[1],extra:['pr-tree','pr-independent','pr-decimals',...V[3]],ex:V[2]};},
- N12(){const t=R(6,10),r=R(2,t-2),b=t-r,v=R(0,2),den=t*(t-1);
+ N12(){const t=R(6,10),r=R(2,t-2),b=t-r,v=rv(0,2),den=t*(t-1);
   const V=[['the two balls are <b>different colours</b>',2*r*b,`red then blue (${r}/${t} × ${b}/${t-1}) + blue then red (${b}/${t} × ${r}/${t-1}) = ${2*r*b}/${den} = ${fr(2*r*b,den)}`,['pr-different']],
    ['the two balls are <b>the same colour</b>',r*(r-1)+b*(b-1),`both red (${r}/${t} × ${r-1}/${t-1}) + both blue (${b}/${t} × ${b-1}/${t-1}) = ${r*(r-1)+b*(b-1)}/${den} = ${fr(r*(r-1)+b*(b-1),den)}`,['pr-and']],
    ['<b>at least one</b> ball is red',den-b*(b-1),`1 − P(both blue) = 1 − ${b}/${t} × ${b-1}/${t-1} = ${den-b*(b-1)}/${den} = ${fr(den-b*(b-1),den)}`,['pr-at-least-one']]][v];
   return{vis:bag({red:r,blue:b}),q:`A bag has the balls shown. Two are picked <b>without replacement</b>. What is the probability that ${V[0]}? (fraction)`,ans:V[1]/den,extra:['pr-tree','pr-without-replacement',...V[3]],ex:V[2]};}
 });
-const POOL=[['T1'],['T1','T2'],['T1','T2','T3'],['T4'],['T5'],['T5','T6'],['T6','T7'],['T8'],['T8','T9'],['T10','T11'],['T12'],['T3','T4','T6','T7','T9','T10','T11','T12'],
- ['N1','N2'],['N3'],['N4'],['N5','N6'],['N7'],['N8','N2'],['N9','N10'],['N11'],['N12'],['N3','N4','N6','N7','N9','N10','N11','N12']];
+const POOL=[];
 function parseAns(s){s=s.trim();if(!s)return NaN;if(s.endsWith('%'))return parseFloat(s)/100;if(s.includes('/')){const[a,b]=s.split('/');return parseFloat(a)/parseFloat(b);}return parseFloat(s);}
 /* ===== Levels 23+ : extra GCSE probability variety ===== */
 const fracQ=' (fraction)';
 Object.assign(QT,{
- M1(){const v=R(0,3);
+ M1(){const v=rv(0,3);
   if(v===0){const n=R(7,9);return{vis:'<div class="ch-big">🎲</div>',q:`A fair 6-sided dice is rolled. What is the probability of rolling a <b>${n}</b>?`,ans:0,extra:['pr-certain-impossible'],ex:`There is no ${n} on the dice, so it is impossible → 0`};}
   if(v===1){return{vis:'<div class="ch-big">🎲</div>',q:`A fair 6-sided dice is rolled. What is the probability the score is <b>less than 7</b>?`,ans:1,extra:['pr-certain-impossible'],ex:`Every score is less than 7, so it is certain → 1`};}
   if(v===2){const n=R(4,9);return{vis:bag({red:n}),q:`A bag contains only red balls. What is the probability of picking a <b>blue</b> ball?`,ans:0,extra:['pr-certain-impossible'],ex:`There are no blue balls, so it is impossible → 0`};}
   const n=R(4,9);return{vis:bag({green:n}),q:`A bag contains only green balls. What is the probability of picking a <b>green</b> ball?`,ans:1,extra:['pr-certain-impossible'],ex:`Every ball is green, so it is certain → 1`};},
- M2(){const o=pick([['a prime number',x=>[2,3,5].includes(x)],['a factor of 12',x=>12%x===0],['a square number',x=>x===1||x===4],['greater than 4',x=>x>4],['a 2 or a multiple of 3',x=>x===2||x%3===0],['not a 6',x=>x!==6]]);
+ M2(){const o=pv([['a prime number',x=>[2,3,5].includes(x)],['a factor of 12',x=>12%x===0],['a square number',x=>x===1||x===4],['greater than 4',x=>x>4],['a 2 or a multiple of 3',x=>x===2||x%3===0],['not a 6',x=>x!==6]]);
   const f=[1,2,3,4,5,6].filter(o[1]);return{vis:'<div class="ch-big">🎲</div>',q:`A fair 6-sided dice is rolled. What is the probability the score is <b>${o[0]}</b>?${fracQ}`,ans:f.length/6,extra:['pr-single-dice'],ex:`Scores that work: ${f.join(', ')} → ${f.length}/6 = ${fr(f.length,6)}`};},
- M3(){const o=pick([['a <b>heart</b>',13,'13 hearts'],['a <b>king</b>',4,'4 kings'],['a <b>red</b> card',26,'26 red cards (13 hearts + 13 diamonds)'],['a <b>picture card</b> (J, Q or K)',12,'3 picture cards in each of 4 suits = 12'],['the <b>ace of spades</b>',1,'only 1 ace of spades'],['a <b>king or a heart</b>',16,'13 hearts + 3 other kings (the king of hearts is already counted) = 16'],['<b>not</b> a heart',39,'52 − 13 hearts = 39'],['a <b>5 or a 6</b>',8,'4 fives + 4 sixes = 8']]);
+ M3(){const o=pv([['a <b>heart</b>',13,'13 hearts'],['a <b>king</b>',4,'4 kings'],['a <b>red</b> card',26,'26 red cards (13 hearts + 13 diamonds)'],['a <b>picture card</b> (J, Q or K)',12,'3 picture cards in each of 4 suits = 12'],['the <b>ace of spades</b>',1,'only 1 ace of spades'],['a <b>king or a heart</b>',16,'13 hearts + 3 other kings (the king of hearts is already counted) = 16'],['<b>not</b> a heart',39,'52 − 13 hearts = 39'],['a <b>5 or a 6</b>',8,'4 fives + 4 sixes = 8']]);
   return{vis:'<div class="ch-big">🃏</div><div class="ch-cap">A standard pack: 52 cards, 4 suits (♠ ♣ ♥ ♦) of 13 cards — A, 2–10, J, Q, K</div>',q:`One card is taken at random from a standard pack of 52 cards. What is the probability it is ${o[0]}?${fracQ}`,ans:o[1]/52,extra:['pr-cards',...(o[1]===16?['pr-or','pr-overlap']:[])],ex:`${o[2]} out of 52 → ${o[1]}/52 = ${fr(o[1],52)}`};},
- M4(){const w=pick(['MATHEMATICS','PROBABILITY','STATISTICS','ALGEBRA']),L=w.split(''),v=R(0,2);let q,f,ex;
+ M4(){const w=pick(['MATHEMATICS','PROBABILITY','STATISTICS','ALGEBRA']),L=w.split(''),v=rv(0,2);let q,f,ex;
   if(v===0){const l=pick(L);f=L.filter(x=>x===l).length;q=`A letter is chosen at random from the word <b>${w}</b>. What is the probability it is the letter <b>${l}</b>?`;ex=`${f} of the ${L.length} letters are ${l} → ${f}/${L.length} = ${fr(f,L.length)}`;}
   else if(v===1){f=L.filter(x=>'AEIOU'.includes(x)).length;q=`A letter is chosen at random from the word <b>${w}</b>. What is the probability it is a <b>vowel</b>?`;ex=`${f} vowels out of ${L.length} letters → ${f}/${L.length} = ${fr(f,L.length)}`;}
   else{const s=pick(['AT','MS','AI','RT']);f=L.filter(x=>s.includes(x)).length;q=`A letter is chosen at random from the word <b>${w}</b>. What is the probability it is <b>${s[0]} or ${s[1]}</b>?`;ex=`${f} letters (${L.filter(x=>s.includes(x)).join(', ')}) out of ${L.length} → ${f}/${L.length} = ${fr(f,L.length)}`;}
   return{vis:`<div class="ch-big" style="letter-spacing:4px;font-size:44px">${w}</div>`,q:q+fracQ,ans:f/L.length,extra:['pr-letters'],ex};},
- M5(){const N=pick([20,24,30]),C=Array.from({length:N},(_,i)=>i+1);const o=pick([['a multiple of 4',x=>x%4===0],['a prime number',x=>x>1&&!Array.from({length:x},(_,i)=>i).some(i=>i>1&&x%i===0)],['a square number',x=>Math.sqrt(x)%1===0],[`a factor of ${N}`,x=>N%x===0],['a multiple of 3 or 5',x=>x%3===0||x%5===0],['an odd number greater than 10',x=>x%2===1&&x>10]]);
+ M5(){const N=pick([20,24,30]),C=Array.from({length:N},(_,i)=>i+1);const o=pv([['a multiple of 4',x=>x%4===0],['a prime number',x=>x>1&&!Array.from({length:x},(_,i)=>i).some(i=>i>1&&x%i===0)],['a square number',x=>Math.sqrt(x)%1===0],[`a factor of ${N}`,x=>N%x===0],['a multiple of 3 or 5',x=>x%3===0||x%5===0],['an odd number greater than 10',x=>x%2===1&&x>10]]);
   const f=C.filter(o[1]).length;return{vis:`<div class="ch-big">🔢</div><div class="ch-cap">Cards numbered 1 to ${N}</div>`,q:`${N} cards are numbered 1 to ${N}. One card is picked at random. What is the probability it is <b>${o[0]}</b>?${fracQ}`,ans:f/N,extra:['pr-number-cards'],ex:`${f} cards: ${C.filter(o[1]).join(', ')} → ${f}/${N} = ${fr(f,N)}`};},
- M6(){const v=R(0,3);
+ M6(){const v=rv(0,3);
   if(v===0){const n=pick([50,100,200]),k=R(Math.round(n*.2),Math.round(n*.45));return{vis:'<div class="ch-big">🎡</div>',q:`A biased spinner is spun <b>${n}</b> times and lands on red <b>${k}</b> times. Use the results to estimate the probability of red.`,ans:k/n,extra:['pr-relative-freq','pr-estimate'],ex:`Relative frequency = ${k}/${n} = ${fr(k,n)} = ${+(k/n).toFixed(3)}`};}
   if(v===1){let p,N;do{p=pick([.03,.05,.15,.2,.35,.45]);N=pick([40,60,100,200,500,2000]);}while(Math.abs(p*N-Math.round(p*N))>1e-9);
    return{vis:'<div class="ch-big">🔮</div>',q:`The probability that a day is rainy is <b>${p}</b>. Out of <b>${N}</b> days, how many rainy days would you expect? (whole number)`,ans:Math.round(p*N),extra:['pr-expected'],ex:`${p} × ${N} = ${Math.round(p*N)}`};}
@@ -2193,55 +2194,67 @@ Object.assign(QT,{
  M7(){let f,T;do{f=Array.from({length:6},()=>R(4,20));T=f.reduce((a,b)=>a+b,0);}while(T<40);const s=R(1,6);
   const t=`<table class="ch-grid ch-tw"><tr><th>Score</th>${[1,2,3,4,5,6].map(x=>`<th>${x}</th>`).join('')}</tr><tr><th>Freq.</th>${f.map(x=>`<td>${x}</td>`).join('')}</tr></table>`;
   return{vis:t,q:`A dice was thrown ${T} times. The results are in the table. What is the <b>relative frequency</b> of getting a <b>${s}</b>?${fracQ}`,ans:f[s-1]/T,extra:['pr-relative-freq','pr-frequency-table'],ex:`${f[s-1]} out of ${T} throws → ${f[s-1]}/${T} = ${fr(f[s-1],T)}`};},
- M8(){const a=pick([3,4]),b=pick([4,5]),v=R(0,2);let f=0,q;const t=(x,y)=>v===0?x+y===K:v===1?(x*y)%2===0:x===y;let K=R(3,a+b-1);
+ M8(){const a=pick([3,4]),b=pick([4,5]),v=rv(0,2);let f=0,q;const t=(x,y)=>v===0?x+y===K:v===1?(x*y)%2===0:x===y;let K=R(3,a+b-1);
   for(let x=1;x<=a;x++)for(let y=1;y<=b;y++)if(t(x,y))f++;
   q=v===0?`the total is <b>${K}</b>`:v===1?`the <b>product</b> of the two scores is <b>even</b>`:`both spinners show the <b>same</b> number`;
   return{vis:`<div class="ch-big">🎡🎡</div><div class="ch-cap">Spinner A: 1–${a} · Spinner B: 1–${b}</div>`,q:`Spinner A has numbers 1 to ${a} and spinner B has numbers 1 to ${b}, all equally likely. Both are spun. What is the probability that ${q}?${fracQ}`,ans:f/(a*b),extra:['pr-sample-space','pr-two-spinners'],ex:`${f} favourable outcomes out of ${a} × ${b} = ${a*b} → ${f}/${a*b} = ${fr(f,a*b)}`};},
- M9(){const a=pick([.3,.4,.5,.6]),b=pick([.2,.3,.4,.5]),c=pick([.1,.15,.2]);const v=R(0,1);
+ M9(){const a=pick([.3,.4,.5,.6]),b=pick([.2,.3,.4,.5]),c=pick([.1,.15,.2]);const v=rv(0,1);
   if(v===0)return{vis:'<div class="ch-big">⭕⭕</div>',q:`P(A) = ${a}, P(B) = ${b} and P(A and B) = ${c}. Find P(A or B). (decimal)`,ans:dec(a+b-c),extra:['pr-or','pr-overlap','pr-addition-rule'],ex:`P(A or B) = P(A) + P(B) − P(A and B) = ${a} + ${b} − ${c} = ${dec(a+b-c)}`};
   return{vis:'<div class="ch-big">⭕⭕</div>',q:`P(A) = ${a}, P(B) = ${b} and P(A or B) = ${dec(a+b-c)}. Find P(A and B). (decimal)`,ans:c,extra:['pr-and','pr-overlap','pr-addition-rule'],ex:`P(A and B) = P(A) + P(B) − P(A or B) = ${a} + ${b} − ${dec(a+b-c)} = ${c}`};},
  M10(){let N,x,y;do{N=pick([100,200,400,500]);x=pick([20,25,40,60,75]);y=pick([20,25,40,50,60]);}while((N*x/100*y/100)%1!==0||(N*x/100*(100-y)/100)%1!==0);
-  const v=R(0,1);return{vis:'<div class="ch-big">🌳</div>',q:`${N} students were asked about sport. <b>${x}%</b> play football. Of the football players, <b>${y}%</b> also play cricket. How many students play football ${v?'<b>but not</b> cricket':'<b>and</b> cricket'}? (whole number)`,ans:v?N*x/100*(100-y)/100:N*x/100*y/100,extra:['pr-frequency-tree'],ex:`${N} × ${x}% = ${N*x/100} play football; ${v?(100-y):y}% of ${N*x/100} = ${v?N*x/100*(100-y)/100:N*x/100*y/100}`};},
- M11(){const r=pick([.2,.3,.4]),a=pick([.5,.6,.8]),b=pick([.1,.2,.3]),v=R(0,1);
+  const v=rv(0,1);return{vis:'<div class="ch-big">🌳</div>',q:`${N} students were asked about sport. <b>${x}%</b> play football. Of the football players, <b>${y}%</b> also play cricket. How many students play football ${v?'<b>but not</b> cricket':'<b>and</b> cricket'}? (whole number)`,ans:v?N*x/100*(100-y)/100:N*x/100*y/100,extra:['pr-frequency-tree'],ex:`${N} × ${x}% = ${N*x/100} play football; ${v?(100-y):y}% of ${N*x/100} = ${v?N*x/100*(100-y)/100:N*x/100*y/100}`};},
+ M11(){const r=pick([.2,.3,.4]),a=pick([.5,.6,.8]),b=pick([.1,.2,.3]),v=rv(0,1);
   return{vis:'<div class="ch-big">🌧️</div>',q:`The probability of rain is <b>${r}</b>. If it rains, the probability Tom is late is <b>${a}</b>. If it does not rain, the probability he is late is <b>${b}</b>. Find the probability that ${v?'Tom is <b>late</b>':'it rains <b>and</b> Tom is late'}. (decimal)`,ans:v?dec(r*a+(1-r)*b):dec(r*a),extra:['pr-tree','pr-dependent','pr-decimals'],ex:v?`Rain and late: ${r} × ${a} = ${dec(r*a)}; no rain and late: ${dec(1-r)} × ${b} = ${dec((1-r)*b)}; add → ${dec(r*a+(1-r)*b)}`:`${r} × ${a} = ${dec(r*a)}`};},
- M12(){const v=R(0,5);
+ M12(){const v=rv(0,5);
   if(v===0)return{vis:'<div class="ch-big">🎲🎲</div>',q:`A fair dice is rolled twice. What is the probability of a <b>six</b> then an <b>even</b> number?${fracQ}`,ans:1/12,extra:['pr-and','pr-independent'],ex:`1/6 × 3/6 = 3/36 = 1/12`};
   if(v===1)return{vis:'<div class="ch-big">🎲🎲</div>',q:`A fair dice is rolled twice. What is the probability of getting <b>two sixes</b>?${fracQ}`,ans:1/36,extra:['pr-and','pr-independent'],ex:`1/6 × 1/6 = 1/36`};
   if(v===2)return{vis:'<div class="ch-big">🎲🎲</div>',q:`A fair dice is rolled twice. What is the probability of getting <b>at least one six</b>?${fracQ}`,ans:11/36,extra:['pr-at-least-one'],ex:`1 − P(no sixes) = 1 − 5/6 × 5/6 = 1 − 25/36 = 11/36`};
   if(v===3)return{vis:'<div class="ch-big">🪙🎲</div>',q:`A fair coin is flipped and a fair dice is rolled. What is the probability of a <b>head</b> and an <b>even</b> number?${fracQ}`,ans:1/4,extra:['pr-and','pr-independent'],ex:`1/2 × 1/2 = 1/4`};
   if(v===4){const[c,t]=bagCounts(6,10,['red','blue']);return{vis:bag(c),q:`A ball is picked, its colour noted, and it is put back. This is done <b>3 times</b>. What is the probability all three are <b>red</b>?${fracQ}`,ans:Math.pow(c.red/t,3),extra:['pr-and','pr-independent','pr-with-replacement'],ex:`(${c.red}/${t})³ = ${Math.pow(c.red,3)}/${Math.pow(t,3)} = ${fr(Math.pow(c.red,3),Math.pow(t,3))}`};}
   return{vis:'<div class="ch-big">🎲</div>',q:`A fair dice is rolled <b>3 times</b>. What is the probability of <b>no sixes</b>?${fracQ}`,ans:125/216,extra:['pr-and','pr-independent'],ex:`5/6 × 5/6 × 5/6 = 125/216`};},
- M13(){const v=R(0,3);
+ M13(){const v=rv(0,3);
   if(v===0){const d=pick([[7,20],[3,4],[2,5],[9,10],[1,8],[13,20]]);return{vis:'<div class="ch-big">🔁</div>',q:`A probability is ${d[0]}/${d[1]}. Write it as a <b>percentage</b> (just the number, without %). (number)`,ans:d[0]/d[1]*100,extra:['pr-forms'],ex:`${d[0]} ÷ ${d[1]} = ${d[0]/d[1]} → × 100 = ${d[0]/d[1]*100}%`};}
   if(v===1){const p=pick([35,65,8,45,72,15]);return{vis:'<div class="ch-big">🔁</div>',q:`A probability is <b>${p}%</b>. Write it as a <b>decimal</b>.`,ans:p/100,extra:['pr-forms'],ex:`${p} ÷ 100 = ${p/100}`};}
   if(v===2){const d=pick([[2,25],[3,20],[1,4],[7,50],[3,5]]);return{vis:'<div class="ch-big">🔁</div>',q:`Write the decimal <b>${dec(d[0]/d[1])}</b> as a fraction.${fracQ}`,ans:d[0]/d[1],extra:['pr-forms'],ex:`${dec(d[0]/d[1])} = ${d[0]}/${d[1]}`};}
   const p=pick([20,35,40,65,80]);return{vis:'<div class="ch-big">🌦️</div>',q:`The probability of rain is <b>${p}%</b>. Write the probability it does <b>not</b> rain as a <b>decimal</b>.`,ans:(100-p)/100,extra:['pr-forms','pr-not'],ex:`100% − ${p}% = ${100-p}% = ${(100-p)/100}`};},
- M14(){const v=R(0,4);
+ M14(){const v=rv(0,4);
   if(v===0)return{vis:'<div class="ch-big">🔢</div>',q:`How many different <b>3-digit numbers</b> can be made using the digits 1, 2, 3 and 4 if <b>no digit is repeated</b>? (whole number)`,ans:24,extra:['pr-product-rule','pr-no-repeats'],ex:`4 × 3 × 2 = 24`};
   if(v===1)return{vis:'<div class="ch-big">🔢</div>',q:`How many different <b>3-digit numbers</b> can be made using the digits 1 to 5 if digits <b>can be repeated</b>? (whole number)`,ans:125,extra:['pr-product-rule','pr-repeats'],ex:`5 × 5 × 5 = 125`};
   if(v===2){const n=R(5,9);return{vis:'<div class="ch-big">🏅</div>',q:`A team has <b>${n}</b> players. A captain and a vice-captain are chosen (different players). In how many ways can this be done? (whole number)`,ans:n*(n-1),extra:['pr-product-rule','pr-no-repeats'],ex:`${n} choices for captain, then ${n-1} for vice-captain → ${n} × ${n-1} = ${n*(n-1)}`};}
   if(v===3)return{vis:'<div class="ch-big">🚗</div>',q:`A number plate has <b>2 letters</b> (26 choices each) followed by <b>2 digits</b> (0–9). How many different plates are possible? (whole number)`,ans:67600,extra:['pr-product-rule','pr-codes','pr-repeats'],ex:`26 × 26 × 10 × 10 = 67 600`};
   return{vis:'<div class="ch-big">🪙🪙🪙🪙</div>',q:`A fair coin is flipped <b>4 times</b>. How many different outcomes are there? (whole number)`,ans:16,extra:['pr-product-rule','pr-listing'],ex:`2 × 2 × 2 × 2 = 16`};}
 });
-POOL.push(['M1','M2'],['M3'],['M4','M5'],['M8'],['M6','M7'],['M13'],['M12'],['M9','M10'],['M11'],['M14'],['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12','M13','M14']);
+/* ===== one question = one entry =====
+   Each template above can ask several different kinds of question. Every kind becomes its own question here (named “skill · easy|medium|hard”,
+   the same way the player profile groups them), so the game has 100+ separate questions. Questions are listed from easiest to hardest. */
+const DF={T1:1,T2:2,T3:3,T4:2,T5:4,T6:4,T7:5,T8:5,T9:6,T10:4,T11:3,T12:5,N1:2,N2:3,N3:3,N4:4,N5:4,N6:5,N7:5,N8:5,N9:3,N10:3,N11:5,N12:7,M1:1,M2:2,M3:3,M4:3,M5:3,M6:4,M7:3,M8:4,M9:6,M10:5,M11:7,M12:5,M13:2,M14:4};
+const SKILLS=[ // [skill, template, how many different kinds of question it can ask]
+ ['Bag · one colour','T1',2],['Bag · “not” a colour','T2',1],['Bag · “or” events','T3',1],['Spinner events','T4',6],['Two dice · total','T5',3],['Two dice · at least / less than','T6',2],['Two dice · special events','T7',5],
+ ['Two picks · with replacement','T8',1],['Two picks · without replacement','T9',1],['Expected number','T10',1],['Relative frequency','T11',1],['Probability rules','T12',4],
+ ['Listing outcomes · how many','N1',1],['Listing outcomes · coin flips','N2',5],['Two-way tables','N3',4],['Venn diagrams','N4',5],['Counting · menus and outfits','N5',3],['Counting · codes and PINs','N6',5],
+ ['Counting · arrangements (H)','N7',3],['Pairs and handshakes','N8',3],['Probability arithmetic','N9',3],['Missing probabilities','N10',3],['Tree diagrams · with replacement','N11',4],['Tree diagrams · without replacement (H)','N12',3],
+ ['Certain and impossible','M1',4],['One dice','M2',6],['Playing cards','M3',8],['Letters in a word','M4',3],['Number cards','M5',6],['Estimates and expected number','M6',4],['Frequency tables','M7',1],
+ ['Two spinners','M8',3],['Overlapping events','M9',2],['Frequency trees','M10',2],['Dependent trees','M11',2],['Combined events','M12',6],['Fractions, decimals and percentages','M13',4],['Counting extras','M14',5]];
+const ENT=[];
+SKILLS.forEach(([nm,k,n])=>{for(let v=0;v<n;v++){const d=DF[k],key=k+'~'+v;ENT.push({nm:nm+' · '+(d<=3?'easy':d<=6?'medium':'hard'),k:key,d,i:ENT.length});
+  QT[key]=()=>{FV=v;try{const c=QT[k]();c.k=k;return c;}finally{FV=null;}};}});
+ENT.sort((a,b)=>a.d-b.d||a.i-b.i);
+ENT.forEach(e=>POOL.push([e.k]));
 window.__ch={QT,parseAns,POOL};
 REG.push({id:'chance',name:'Chance Lab',emoji:'🎰',color:'#c2255c',cat:'Probability',
- desc:'GCSE probability and counting: bags, spinners, dice grids, listing outcomes, two-way tables, Venn diagrams, product rule, tree diagrams. Answer 5 questions per level — get 4 right to pass!',skills:['probability','fractions','sample space','counting','tree diagrams','Venn diagrams'],
- levels:['Bags · one colour','Bags · “not” events','Bags · “or” events','Spinners','Two dice · sums','Two dice · at least / less than','Two dice · tricky events','Two picks · with replacement','Two picks · without replacement','Expected & relative frequency','Probability rules','Boss mix',
-  'Listing outcomes','Two-way tables','Venn diagrams','Counting · product rule (H)','Counting · arrangements (H)','Pairs & handshakes','Probability arithmetic','Tree diagrams · with replacement','Tree diagrams · without replacement (H)','Boss 2 · GCSE mix',
-  'Certain, impossible & one dice','Playing cards','Letters & number cards','Two spinners','Estimates & expected','Fractions, decimals & %','Combined events','Overlapping events & frequency trees','Dependent trees','Counting extras','Boss 3 · GCSE mix'],
+ desc:'GCSE probability and counting: bags, spinners, dice grids, cards, listing outcomes, two-way tables, Venn diagrams, product rule, tree diagrams. Every question is different, from easy to hard.',skills:['probability','fractions','sample space','counting','tree diagrams','Venn diagrams'],
+ levels:ENT.map(e=>e.nm),
  how:'Read the picture, then tap a box and type your answer: the top box is the numerator and the bottom box is the denominator, like 3 over 10 (any equivalent fraction is accepted). If the question asks for a decimal or a whole number, just fill in the top box. You can use the keypad or your keyboard (Tab switches boxes).',
  art:'<div class="minich">🎲🎲</div>',
  mount(root,lv,ctx){
-  const pool=POOL[lv-1];let qs,qi,right,cur,num,den,fld,answered,res,tries;
-  function start(){qs=Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
-  function next(){cur=QT[qs[qi]]();num='';den='';fld='n';answered=false;tries=0;ctx.q=quizQ('chance',qs[qi],cur);draw();}
+  const key=POOL[lv-1][0];let cur,num,den,fld,answered,solved,tries;
+  function start(){cur=QT[key]();num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
   function draw(msg,ok){
-    root.innerHTML=`<div class="ch"><div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>
+    root.innerHTML=`<div class="ch">
      <div class="ch-vis">${cur.vis}</div><div class="ch-q">${cur.q}</div>
      <div class="ch-frac ${ok===true?'good':ok===false?'bad':''}"><button class="fbox${fld==='n'&&!answered?' act':''}" id="fn" aria-label="numerator">${num||'&nbsp;'}</button><div class="fbar"></div><button class="fbox${fld==='d'&&!answered?' act':''}" id="fd" aria-label="denominator">${den||'&nbsp;'}</button></div>
      <div class="msg">${msg||'&nbsp;'}</div><div id="chp"></div>
-     <div class="toolrow">${answered?`<button class="btn" id="nx">${qi<4?'Next question ▶':'See result ▶'}</button>`:tries?`<button class="btn alt" id="sa">Show answer</button>`:''}</div></div>`;
+     <div class="toolrow">${answered?`<button class="btn" id="nx">${solved?'Finish ▶':'Try another ▶'}</button>`:tries?`<button class="btn alt" id="sa">Show answer</button>`:''}</div></div>`;
     if(!answered){$('#fn').onclick=()=>{fld='n';draw();};$('#fd').onclick=()=>{fld='d';draw();};
       const p=el('div','npad');['7','8','9','4','5','6','1','2','3','.','0','del'].forEach(k=>{const b=el('button','key'+(k==='del'?' del':''),k==='del'?'⌫':k);b.onclick=()=>press(k);p.appendChild(b);});
       const b=el('button','key ok','Enter ✓');b.style.gridColumn='span 3';b.onclick=()=>press('ok');p.appendChild(b);$('#chp').appendChild(p);}
@@ -2260,17 +2273,15 @@ REG.push({id:'chance',name:'Chance Lab',emoji:'🎰',color:'#c2255c',cat:'Probab
     const buf=den?num+'/'+den:num;if(!num){draw('Fill in the top box (numerator) first');return;}
     const v=den?parseFloat(num)/parseFloat(den):parseFloat(num);if(isNaN(v)||!isFinite(v)){draw('Check your numbers');return;}
     const ok=Math.abs(v-cur.ans)<1e-6;
-    if(!ok){if(!tries){res.push({qt:qs[qi],ok:false});}tries++;ctx.log('wrong',{typed:buf,expect:cur.ans,err:'wrong_value'});draw('❌ Not quite — change your answer and try again!',false);return;}
-    answered=true;if(!tries){right++;res.push({qt:qs[qi],ok:true});}ctx.log('right',{retry:tries});
+    if(!ok){tries++;ctx.log('wrong',{typed:buf,expect:cur.ans,err:'wrong_value'});draw('❌ Not quite — change your answer and try again!',false);return;}
+    answered=true;solved=true;ctx.log('right',{retry:tries});
     reveal();
-    draw((tries?'✅ Correct this time! (only first-try answers count towards passing) ':'✅ Correct! ')+cur.ex,true);
+    draw((tries?'✅ Correct this time! ':'✅ Correct! ')+cur.ex,true);
   }
   function reveal(){if(cur.rev){cur.vis=cur.rev();return;}if(cur.vis.includes('ch-grid')||cur.hl){const hl=cur.hl;if(hl)cur.vis=grid(hl);}}
   function advance(){
-    if(qi<4){qi++;next();return;}
-    {ctx.q=levelQ(ctx.id,ctx.lv);ctx.perf={right,of:5,wrong:res.filter(r=>!r.ok).map(r=>r.qt)};}
-    if(right>=4){ctx.win('Probability pro!',`You got ${right}/5 right.`,start,'Play again');}
-    else{ctx.log('fail',ctx.perf);root.innerHTML=`<div class="ch"><div class="big-emo" style="text-align:center">💪</div><div class="ch-q" style="text-align:center">You got ${right}/5. You need 4 to pass — have another go!</div><div class="toolrow"><button class="btn" id="rt">Try again ⟲</button></div></div>`;$('#rt').onclick=start;}
+    if(solved){ctx.perf={hints:tries,undos:0,restarts:0};ctx.win('Probability pro!','Question cleared!',start,'Play again');}
+    else{ctx.log('fail',{gaveUp:true,tries});start();}
   }
   ctx.keys=e=>{if(/^[0-9.]$/.test(e.key))press(e.key);else if(e.key==='Tab'||e.key==='ArrowDown'||e.key==='ArrowUp'||e.key==='/'){e.preventDefault();press('tab');}else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
   start();
@@ -3285,7 +3296,7 @@ window.__nm={LV,mkBoard,canPair,findMove,COLS};
 REG.push({id:'match',name:'Number Match',emoji:'🔢',color:'#e8590c',cat:'Arithmetic',
  desc:'The mobile classic! Tap two numbers that are equal or add up to the target to clear them. Clear the whole board!',skills:['number bonds','mental addition','complements','pattern spotting'],
  levels:LV.map((s,i)=>['Pairs of 10 · small board','Pairs of 10','Pairs of 10 · bigger','Pairs of 10 · big board','Sums only · target 10','Target 12','Target 12 · up to 11','Target 15','Target 20','Target 20 · sums only','Target 25','Boss: target 100'][i]),
- how:'Tap two numbers that are EQUAL or ADD UP TO the target. In the first four levels they must be able to “see” each other (only cleared gaps between them, along a row, column, diagonal or reading order); later levels let you match any two numbers. No moves left? Press ➕ Add numbers to copy the remaining numbers onto the end (the fewer times you need it, the better!).',
+ how:'Tap two numbers that are EQUAL or ADD UP TO the target. In the first four questions they must be able to “see” each other (only cleared gaps between them, along a row, column, diagonal or reading order); later questions let you match any two numbers. No moves left? Press ➕ Add numbers to copy the remaining numbers onto the end (the fewer times you need it, the better!).',
  art:'<div class="minibal">🔢</div>',
  mount(root,lv,ctx){
   const s=LV[lv-1];let g,sel,adds,over,cleared;
@@ -5213,7 +5224,7 @@ REG.push({id:'quad',name:'Quadratic Factoriser',emoji:'🔷',color:'#d6336c',cat
 /* ---------- Power Balance: powers, indices and logs, shown on a balance ----------
    Every question is an equation with a "?" on one pan. The pans show the two sides and the beam tilts as you type, so
    you SEE when both sides are equal. A button swaps the equation between its index form and its log form (or, for the
-   log laws, between the log version and the index version). One question per level. */
+   log laws, between the log version and the index version). One question per entry. */
 (function(){
 const TAG={
  'ix-repeat':['repeated multiplication','repeated multiplication'],'ix-eval':['evaluate a power','evaluate a power'],'ix-find-index':['find the index','find the index'],
@@ -6143,7 +6154,7 @@ window.__ix={TUTS,QT,POOL,D,LV,solve:{sCan,sApply,sEq,sWhy},spokenT};
 REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Algebra',qmeta,
  desc:'Powers, indices and logs on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how every index law turns into a log law. Tap the button to swap an equation between index form and log form.',
  skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
- how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate levels use the equation menu. Solve levels: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build levels: drag ×a or ÷a blocks onto the right pan (some levels also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
+ how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate questions use the equation menu. Solve questions: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build questions: drag ×a or ÷a blocks onto the right pan (some questions also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
  art:'<div class="minibal">🔋</div>',
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:'Power player!'});}});
 })();
@@ -6539,7 +6550,7 @@ const RULE={
 };
 /* per-question meta for quiz games (called when each question is shown) */
 window.quizQ=function(game,key,cur){
-  const k=cur.k||key,m=(QTAGS[game]||{})[k];if(!m)return null;
+  const k=String(cur.k||key).replace(/~\d+$/,''),m=(QTAGS[game]||{})[k];if(!m)return null;
   const tags=[...m.t],r=RULE[game]&&RULE[game](k,cur);if(r)tags.push(...r);if(cur.extra)tags.push(...cur.extra);if(cur.simplest)tags.push('simplest-form');
   return fin(tags,m.d,{qt:k,eq:plain(cur.q)});
 };
@@ -6562,7 +6573,8 @@ GM('quad').qmeta=lv=>samp(()=>tagQuad(window.__qd.gen(window.__qd.LV[lv-1])));
 GM('lines').qmeta=lv=>samp(()=>tagLine(window.__ln.gen(lv)));
 GM('factors').qmeta=lv=>samp(()=>tagFactors(window.__fac.NS[lv-1]),1);
 GM('transform').qmeta=lv=>{const L=window.__tf.LV[lv-1];return samp(()=>tagTransform(L.g(),L.shape));};
-['fraction','percent','chance','angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',chance:'ch',angles:'an'})[g]].POOL[lv-1]);});
+GM('chance').qmeta=lv=>{const k=window.__ch.POOL[lv-1][0];return samp(()=>window.quizQ('chance',k,window.__ch.QT[k]()),40);};   /* one question per entry: tags and difficulty are sampled from the question itself */
+['fraction','percent','angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',angles:'an'})[g]].POOL[lv-1]);});
 })();
 
 // Live demo engine: the REAL game (seeded question) is driven by a pointer hand while a voice explains.
@@ -6677,14 +6689,14 @@ D.lines={seed:1,steps:[
  {say:"Hi there! Here's a graph with a star on it. Your job is to make the line pass through the star!",cap:'Make the line pass through the ⭐',async do(h){hl(h,'.ln-svg');await h.wait(2500);},min:3000},
  {say:"The line is y equals m x plus c, and you can see its equation up here.",cap:'y = mx + c',async do(h){hl(h,'.ln-eq');await h.wait(2000);},min:2500},
  {say:"M is the gradient. It tells you how steep the line is. Tap plus, and watch the line tilt towards the star!",cap:'m = gradient (steepness) · tap +',async do(h){h.unhl();for(let i=0;i<8&&!document.querySelector('.ln-l.ok');i++)await h.tap('[data-a="m+"]');},min:4000},
- {say:"The line goes right through the star, so you win! In later levels, c moves the line up and down. Good luck!",cap:'Line through every ⭐ = win!',async do(h){h.hide();hl(h,'.ln-svg');await h.wait(1500);},last:1,min:3000}
+ {say:"The line goes right through the star, so you win! In later questions, c moves the line up and down. Good luck!",cap:'Line through every ⭐ = win!',async do(h){h.hide();hl(h,'.ln-svg');await h.wait(1500);},last:1,min:3000}
 ]};
 // ---------- Angle Hunter  (seed 1 → 60°)
 D.angles={seed:1,steps:[
  {say:"Hi there! In this game, you hunt for the missing angle. It's marked with a question mark.",cap:'Find the angle marked ?',async do(h){hl(h,'.ch-vis');await h.wait(2500);},min:3000},
- {say:"At this level, you estimate it. A square corner is ninety degrees, and this angle is a bit smaller. About sixty!",cap:'Estimate: smaller than 90° → about 60°',async do(h){await h.point('.ch-vis svg',900);},min:3500},
+ {say:"In this question, you estimate it. A square corner is ninety degrees, and this angle is a bit smaller. About sixty!",cap:'Estimate: smaller than 90° → about 60°',async do(h){await h.point('.ch-vis svg',900);},min:3500},
  {say:"Type sixty on the keypad, then press the tick.",cap:'Type 60 · press ✓',async do(h){h.unhl();await h.type('60');await h.key('✓');},min:3000},
- {say:"Later levels use rules. Angles on a straight line make one eighty. Angles in a triangle make one eighty. Angles around a point make three sixty. Diagrams are not always to scale! Good luck!",cap:'Straight line 180° · Triangle 180° · Point 360°',async do(h){h.hide();await h.wait(1000);},last:1,min:7000}
+ {say:"Later questions use rules. Angles on a straight line make one eighty. Angles in a triangle make one eighty. Angles around a point make three sixty. Diagrams are not always to scale! Good luck!",cap:'Straight line 180° · Triangle 180° · Point 360°',async do(h){h.hide();await h.wait(1000);},last:1,min:7000}
 ]};
 // ---------- Transform Quest  (seed 1 → translate by (2, 4))
 const gx=(x)=>(x+7)/14,gy=(y)=>(7-y)/14;

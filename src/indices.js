@@ -1,7 +1,7 @@
 /* ---------- Power Balance: powers, indices and logs, shown on a balance ----------
    Every question is an equation with a "?" on one pan. The pans show the two sides and the beam tilts as you type, so
    you SEE when both sides are equal. A button swaps the equation between its index form and its log form (or, for the
-   log laws, between the log version and the index version). One question per level. */
+   log laws, between the log version and the index version). One question per entry. */
 (function(){
 const TAG={
  'ix-repeat':['repeated multiplication','repeated multiplication'],'ix-eval':['evaluate a power','evaluate a power'],'ix-find-index':['find the index','find the index'],
@@ -931,7 +931,7 @@ window.__ix={TUTS,QT,POOL,D,LV,solve:{sCan,sApply,sEq,sWhy},spokenT};
 REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Algebra',qmeta,
  desc:'Powers, indices and logs on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how every index law turns into a log law. Tap the button to swap an equation between index form and log form.',
  skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
- how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate levels use the equation menu. Solve levels: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build levels: drag ×a or ÷a blocks onto the right pan (some levels also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
+ how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate questions use the equation menu. Solve questions: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build questions: drag ×a or ÷a blocks onto the right pan (some questions also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
  art:'<div class="minibal">🔋</div>',
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:'Power player!'});}});
 })();

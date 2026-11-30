@@ -1,12 +1,18 @@
 # 🧠 Maths Puzzle Arcade
 
-Fun, visual maths games for GCSE students — 19 games, ~12–20 levels each, player profiles with points, and a class board for teachers. Works on phones and desktops; no installation, no server.
+Fun, visual maths games for GCSE students — 19 games, 100+ separate questions in each GCSE game (being rolled out game by game), player profiles with points, and a class board for teachers. Works on phones and desktops; no installation, no server.
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
 Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop.
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
+
+## Words we use
+- **Question** = one entry in a game's list (“Question 17/126”). Each question has its own URL (`/chance/#17`), is cleared once, and generates fresh numbers every time you play it. Never call a question a “level”.
+- **Level** = how hard it is for the student: Easy / Medium / Hard (difficulty 1–10 in the tags; the profile shows the level a student has reached for each knowledge point).
+- Question names are written “skill · easy|medium|hard”; the profile groups questions with the same skill. In the code a game's list of questions is still called `levels` (and `lv` is the question number): internal names stay so saved progress and links keep working.
+- Every GCSE game needs **at least 100 questions**. Done so far: Break Bracket, Balance Scale, Ball Factory, Power Balance, Chance Lab. A template that can ask several kinds of question is split so each kind is its own question (see `ENT` in `src/chance.js`).
 
 ## Rebuild
 `index.html` is generated from `src/` (JS modules + `style.css`):
@@ -27,12 +33,12 @@ Each game has its own address, e.g. `/balance/`, `/sudoku/`, `/g24/`, `/p2048/`.
 Without these settings the arcade still works, but accounts are stored only in each device's browser.
 Stored online: players (name + hashed PIN), progress, and an event log (`pz_events`) of every wrong answer with the question, typed answer, expected answer and error type, for later strength/weakness analysis.
 
-## Question tags (for recommending levels by student level)
+## Question tags (for recommending questions by student level)
 Every generated question can carry tags, so later we can match questions to what each student has mastered.
 - `src/tags.js` holds the shared vocabulary (`TAXO`, English + Chinese labels). Tag ids are stored in the online event log, so **never rename an id** – only its label.
-- A game opts in with `qmeta(lv)` (level-level tags, shown as chips under the level name) and sets `ctx.q = {tags, ops, steps, diff, score, eq}` for each question it generates. `ctx.q` is attached to every `wrong` and `complete` event; `ctx.perf` (moves vs best, undos, hints, restarts) is attached to `complete`.
+- A game opts in with `qmeta(lv)` (question-level tags, shown as chips under the question name) and sets `ctx.q = {tags, ops, steps, diff, score, eq}` for each question it generates. `ctx.q` is attached to every `wrong` and `complete` event; `ctx.perf` (moves vs best, undos, hints, restarts) is attached to `complete`.
 - All 12 GCSE Maths games are tagged: Balance Scale, Break Bracket, Factorise It!, Quadratic Factoriser, Line Hunter, Ball Factory, Fraction Factory, Percent Shop, Chance Lab, Angle Hunter, Transform Quest. Balance tags itself (`src/balance.js`); the others are in `src/qtags.js` (loaded last), with one `ctx.q = tagX(...)` line in each game where the question is created.
-- Quiz-style games (fraction, percent, chance, angles) now also log a `right` / `wrong` event for every question (with `typed`, `expect`, `err`), and a `fail` event when a level is not passed, so per-tag success rates can be worked out later.
-- Level-level tags: `tags` = true for every question in the level, `sometimes` = only some questions (shown as grey dashed chips when a level has no common tag).
+- Quiz-style games (fraction, percent, chance, angles) now also log a `right` / `wrong` event for every question (with `typed`, `expect`, `err`), and a `fail` event when a question is not passed, so per-tag success rates can be worked out later.
+- Question tags: `tags` = true every time the question is asked, `sometimes` = only for some of its random versions (shown as grey dashed chips when there is no common tag).
 - Balance Scale is tagged in detail: operations needed (`op-add/sub/mul/div`, `only-*`), length (`steps-1/2/3`), `x-one-side` / `x-both-sides`, `neg-const`, `neg-answer`, `fractions` (+ `frac-unit`, `frac-nonunit`, `frac-both`), `big-numbers`; difficulty 1–10 (`score` = same on a finer scale).
-- `node tools/export-tags.js` first checks that the "shortest solution" of thousands of generated questions really solves them, then writes `data/question-tags.json` and `data/question-tags-<game>.csv` (one row per level). Add a game id to `games` in that script once it has `qmeta`.
+- `node tools/export-tags.js` first checks that the "shortest solution" of thousands of generated questions really solves them, then writes `data/question-tags.json` and `data/question-tags-<game>.csv` (one row per question). Add a game id to `games` in that script once it has `qmeta`.

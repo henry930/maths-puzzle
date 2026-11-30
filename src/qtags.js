@@ -389,7 +389,7 @@ const RULE={
 };
 /* per-question meta for quiz games (called when each question is shown) */
 window.quizQ=function(game,key,cur){
-  const k=cur.k||key,m=(QTAGS[game]||{})[k];if(!m)return null;
+  const k=String(cur.k||key).replace(/~\d+$/,''),m=(QTAGS[game]||{})[k];if(!m)return null;
   const tags=[...m.t],r=RULE[game]&&RULE[game](k,cur);if(r)tags.push(...r);if(cur.extra)tags.push(...cur.extra);if(cur.simplest)tags.push('simplest-form');
   return fin(tags,m.d,{qt:k,eq:plain(cur.q)});
 };
@@ -412,5 +412,6 @@ GM('quad').qmeta=lv=>samp(()=>tagQuad(window.__qd.gen(window.__qd.LV[lv-1])));
 GM('lines').qmeta=lv=>samp(()=>tagLine(window.__ln.gen(lv)));
 GM('factors').qmeta=lv=>samp(()=>tagFactors(window.__fac.NS[lv-1]),1);
 GM('transform').qmeta=lv=>{const L=window.__tf.LV[lv-1];return samp(()=>tagTransform(L.g(),L.shape));};
-['fraction','percent','chance','angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',chance:'ch',angles:'an'})[g]].POOL[lv-1]);});
+GM('chance').qmeta=lv=>{const k=window.__ch.POOL[lv-1][0];return samp(()=>window.quizQ('chance',k,window.__ch.QT[k]()),40);};   /* one question per entry: tags and difficulty are sampled from the question itself */
+['fraction','percent','angles'].forEach(g=>{GM(g).qmeta=lv=>fromPool(g,window['__'+({fraction:'fr',percent:'pc',angles:'an'})[g]].POOL[lv-1]);});
 })();

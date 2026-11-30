@@ -135,7 +135,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Ball Factory: 100/100 skills mapped to a knowledge point
 - Fraction Factory: 15/29 skills mapped to a knowledge point
 - Percent Shop: 13/32 skills mapped to a knowledge point
-- Chance Lab: 30/33 skills mapped to a knowledge point
+- Chance Lab: 38/38 skills mapped to a knowledge point
 - Angle Hunter: 28/28 skills mapped to a knowledge point
 - Transform Quest: 33/50 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
@@ -711,7 +711,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Game skills not linked to any knowledge point
 
-These are mostly "Boss" and mixed levels that practise several knowledge points at once.
+These are mostly "Boss" and mixed questions that practise several knowledge points at once.
 
 - Balance Scale: Boss equations
 - Balance Scale: Boss 2: all equation types
@@ -804,9 +804,6 @@ These are mostly "Boss" and mixed levels that practise several knowledge points 
 - Percent Shop: Tax, tips & commission
 - Percent Shop: Pie charts & units
 - Percent Shop: Grand boss
-- Chance Lab: Boss mix
-- Chance Lab: Boss 2 · GCSE mix
-- Chance Lab: Boss 3 · GCSE mix
 - Transform Quest: Two steps: reflect then translate
 - Transform Quest: Two steps: rotate then translate
 - Transform Quest: Two steps: reflect in both axes

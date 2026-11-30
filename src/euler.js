@@ -23,7 +23,7 @@ window.__eu={genG,degs,FIXED};
 REG.push({id:'euler',name:'One-Stroke Drawing',emoji:'✏️',color:'#d9480f',cat:'Logic',
  desc:'Draw the whole picture without lifting your pen or going over a line twice. Discover the secret rule of odd and even points!',skills:['graph theory','odd & even','proof by counting'],
  levels:['The envelope','The star','The pentagon star','Easy network','Network','Bigger network','Large network','Giant network','Königsberg bridges: possible?','Possible or not? (7 points)','Possible or not? (8 points)','Possible or not? (9 points)'],
- how:'Tap a dot to start, then tap the next dot to trace a line. Every line must be drawn exactly once. Tip: look at how many lines meet at each dot! In the last levels, first decide: is it possible?',
+ how:'Tap a dot to start, then tap the next dot to trace a line. Every line must be drawn exactly once. Tip: look at how many lines meet at each dot! In the last questions, first decide: is it possible?',
  art:'<svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M20 85H80V50H20ZM20 85L80 50M80 85L20 50M20 50L50 15L80 50"/></svg>',
  mount(root,lv,ctx){
   let G,feasible,phase,cur,used,path,showDeg=false,over=false;

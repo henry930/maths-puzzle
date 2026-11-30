@@ -1,4 +1,4 @@
-level,name,difficulty,score,steps,ops,tags,sometimes
+question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Factors of 7",2,2,,,fa-few-factors fa-prime fa-small-n,
 2,"Factors of 9",3,2.5,,,fa-composite fa-few-factors fa-small-n fa-square,
 3,"Factors of 8",3,3,,,fa-composite fa-few-factors fa-small-n,

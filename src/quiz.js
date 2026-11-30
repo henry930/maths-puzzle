@@ -37,7 +37,7 @@ function mountQuiz(root,ctx,o){
   }
   function advance(){
     if(o.single){                                   /* one question = one level: solve it to clear the level, otherwise try another */
-      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Level cleared!',()=>{slips=0;start();},'Play again');}
+      if(res[res.length-1].ok){ctx.perf={hints:slips,undos:0,restarts:0};ctx.win(o.winTitle||'Well done!','Question cleared!',()=>{slips=0;start();},'Play again');}
       else start();
       return;}
     if(qi<4){qi++;next();return;}

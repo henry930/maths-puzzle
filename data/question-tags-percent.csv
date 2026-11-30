@@ -1,4 +1,4 @@
-level,name,difficulty,score,steps,ops,tags,sometimes
+question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Percent of a grid",1,1,,,pc-read-grid,
 2,"10%, 25%, 50%…",2,1.5,,,,pc-easy pc-of-amount pc-read-grid
 3,"Convert fractions & decimals",3,2.5,,,,pc-convert pc-easy pc-from-decimal pc-from-fraction pc-of-amount
@@ -11,3 +11,23 @@ level,name,difficulty,score,steps,ops,tags,sometimes
 10,"Reverse · sales",6,6,,,pc-reverse,pc-decrease pc-increase
 11,"Interest",6,6,,,pc-interest,pc-compound-interest pc-simple-interest
 12,"Boss mix",5,5,,,,pc-as-percent pc-change pc-compound-interest pc-decrease pc-increase pc-interest pc-reverse pc-simple-interest pc-vat
+13,"Mental percentages",4,4,,,pc-mental pc-of-amount,
+14,"Multipliers",5,5,,,pc-multiplier,
+15,"Increase with a multiplier",4,4,,,pc-increase pc-multiplier,
+16,"Decrease with a multiplier",4,4,,,pc-decrease pc-multiplier,
+17,"Express as a percentage",3,3,,,pc-express,pc-unit
+18,"Parts of a total",4,4,,,pc-part-total,
+19,"Find the whole",5,5,,,pc-find-whole pc-reverse,
+20,"Awkward conversions",5,5,,,pc-convert,pc-from-decimal pc-from-fraction pc-from-percent
+21,"Percentage points & marks",4,4,,,pc-points,
+22,"Profit & loss",5,5,,,pc-profit-loss,pc-reverse
+23,"Successive changes",7,7,,,pc-multiplier pc-successive,
+24,"Compound growth",7,7,,,pc-compound-interest,
+25,"Depreciation",7,7,,,pc-depreciation pc-multiplier,
+26,"Simple interest (any unknown)",5,5,,,pc-simple-interest,pc-find-whole
+27,"Reverse with multipliers",7,7,,,pc-multiplier pc-reverse,pc-vat
+28,"Ratio & percentage",6,6,,,pc-ratio,pc-change
+29,"Comparing offers",5,5,,,pc-offers,pc-decrease
+30,"Tax, tips & commission",5,5,,,pc-tax,pc-vat
+31,"Pie charts & units",5,5,,,pc-pie,pc-unit
+32,"Grand boss",5,5.1,,,,pc-change pc-compound-interest pc-convert pc-decrease pc-depreciation pc-express pc-find-whole pc-from-decimal pc-from-fraction pc-from-percent pc-increase pc-mental pc-multiplier pc-of-amount pc-offers pc-part-total pc-pie pc-points pc-profit-loss pc-ratio pc-reverse pc-simple-interest pc-successive pc-tax pc-unit pc-vat

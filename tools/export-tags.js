@@ -34,9 +34,9 @@ if(bad)process.exit(1);
 /* ---- 2. export ---- */
 const data={version:1,taxonomy:TAXO,games:{}};
 for(const G of REG.filter(g=>g.qmeta)){
-  const rows=G.levels.map((name,i)=>Object.assign({level:i+1,name},G.qmeta(i+1)));
+  const rows=G.levels.map((name,i)=>Object.assign({question:i+1,name},G.qmeta(i+1)));
   data.games[G.id]={name:G.name,levels:rows};
-  const csv=['level,name,difficulty,score,steps,ops,tags,sometimes'].concat(rows.map(r=>[r.level,'"'+r.name+'"',r.diff,r.score,(r.steps??''),(r.ops||[]).join('+'),r.tags.join(' '),r.sometimes.join(' ')].join(','))).join('\n');
+  const csv=['question,name,difficulty,score,steps,ops,tags,sometimes'].concat(rows.map(r=>[r.question,'"'+r.name+'"',r.diff,r.score,(r.steps??''),(r.ops||[]).join('+'),r.tags.join(' '),r.sometimes.join(' ')].join(','))).join('\n');
   fs.mkdirSync(path.join(root,'data'),{recursive:true});
   fs.writeFileSync(path.join(root,'data','question-tags-'+G.id+'.csv'),csv+'\n');
 }

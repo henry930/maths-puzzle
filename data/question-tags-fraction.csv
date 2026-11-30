@@ -1,4 +1,4 @@
-level,name,difficulty,score,steps,ops,tags,sometimes
+question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Name the fraction",1,1,,,fr-name-picture,
 2,"Equivalent fractions",2,1.5,,,,fr-equivalent fr-name-picture
 3,"Simplify",2,2,,,,fr-equivalent fr-simplify
@@ -11,3 +11,23 @@ level,name,difficulty,score,steps,ops,tags,sometimes
 10,"Multiply & divide",5,4.5,,,,fr-div fr-mul
 11,"Reverse fractions",4,4,,,fr-of-amount,fr-reverse
 12,"Boss mix",5,4.8,,,,fr-add fr-diff-denom fr-div fr-mixed fr-mul fr-of-amount fr-reverse fr-sub
+13,"Compare & order",4,4,,,fr-compare,fr-add fr-sub
+14,"Equivalent fractions",3,3,,,fr-equivalent,fr-algebra
+15,"Simplify & HCF",3,3,,,fr-simplify,fr-hcf fr-improper
+16,"Fraction of an amount",4,4,,,fr-of-amount,fr-add fr-improper fr-unit
+17,"Express as a fraction",4,4,,,fr-express fr-simplify,fr-unit
+18,"Fractions of fractions",5,5,,,fr-remaining,fr-add fr-mul fr-of-amount
+19,"Mixed numbers + / −",6,6,,,fr-mixed,fr-add fr-diff-denom fr-same-denom fr-sub
+20,"Mixed & improper",3,3,,,fr-mixed fr-mixed-improper,fr-decimal fr-improper
+21,"Multiply fractions",5,5,,,fr-mul,fr-mixed fr-power
+22,"Divide fractions",6,6,,,fr-div,fr-mixed
+23,"Brackets & BIDMAS",7,7,,,fr-brackets,fr-add fr-div fr-mul fr-sub
+24,"Reciprocals",4,4,,,fr-reciprocal,fr-decimal fr-mixed
+25,"Fractions & decimals",4,4,,,fr-decimal,fr-compare fr-simplify
+26,"Fractions & percentages",4,4,,,fr-percent,fr-decimal fr-improper fr-simplify
+27,"Word problems",6,6,,,fr-word,fr-div fr-mixed fr-mul fr-of-amount fr-remaining
+28,"Reverse problems",7,7,,,fr-reverse,fr-add fr-of-amount fr-remaining
+29,"Ratio & fractions",5,5,,,fr-ratio,fr-of-amount fr-remaining
+30,"Unit fractions",5,5,,,fr-unit-frac,fr-add fr-div
+31,"Fractions in algebra",6,6,,,fr-algebra,fr-equivalent
+32,"Grand boss",5,4.8,,,,fr-add fr-algebra fr-brackets fr-compare fr-decimal fr-diff-denom fr-div fr-equivalent fr-express fr-hcf fr-improper fr-mixed fr-mixed-improper fr-mul fr-of-amount fr-percent fr-power fr-ratio fr-reciprocal fr-remaining fr-reverse fr-same-denom fr-simplify fr-sub fr-unit fr-unit-frac fr-word

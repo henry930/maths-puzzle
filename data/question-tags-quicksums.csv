@@ -1,4 +1,4 @@
-level,name,difficulty,score,steps,ops,tags,sometimes
+question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Add: 2-digit + 1-digit, no carry · easy",1,1,,,qs-2d1d qs-add qs-nocarry,
 2,"Add: 2-digit + 2-digit, no carry · easy",2,2,,,qs-2d2d qs-add qs-nocarry,
 3,"Add: 2-digit + 1-digit, carry · easy",2,2,,,qs-2d1d qs-add qs-carry qs-carry-ones,
