@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **249 covered** by a game, **61 gaps**.
+310 knowledge points in 82 topics. **272 covered** by a game, **38 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **49 fully covered**, **26 partly covered** (a game exists but more can be added), **7 with no game yet**.
+82 game-sized topics: **55 fully covered**, **26 partly covered** (a game exists but more can be added), **1 with no game yet**.
 
 ## Topics and games
 
@@ -79,26 +79,26 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| 🟡 | Geometry vocabulary, measuring angles, turns and bearings | 4/6 | Angle Hunter |
+| 🟡 | Geometry vocabulary, measuring angles, turns and bearings | 5/6 | Shape Sleuth, Angle Hunter |
 | ✅ | Basic angle facts | 5/5 | Angle Hunter |
 | ✅ | Parallel lines and polygon angles | 2/2 | Angle Hunter |
 | 🟡 | Angle problems: algebra, ratios and reasoning | 3/4 | Angle Hunter |
-| ⬜ | Properties of 2D shapes and symmetry | 0/4 | — |
-| ⬜ | 3D shapes, plans and nets | 0/3 | — |
-| ⬜ | Congruence and similarity | 0/4 | — |
-| ⬜ | Constructions and loci | 0/5 | — |
+| ✅ | Properties of 2D shapes and symmetry | 4/4 | Shape Sleuth |
+| ✅ | 3D shapes, plans and nets | 3/3 | Shape Sleuth |
+| ✅ | Congruence and similarity | 4/4 | Shape Sleuth |
+| 🟡 | Constructions and loci | 2/5 | Shape Sleuth |
 | ✅ | Perimeter and area of 2D shapes | 3/3 | Measure Master |
 | ✅ | Circles: circumference, area, arcs and sectors | 5/5 | Measure Master |
 | ✅ | Volume and surface area of prisms and cylinders | 4/4 | Measure Master |
 | ✅ | Pyramids, cones, spheres and composite solids | 2/2 | Measure Master |
 | ✅ | Translations and reflections | 2/2 | Transform Quest |
-| 🟡 | Rotations and enlargements | 2/3 | Transform Quest |
+| ✅ | Rotations and enlargements | 3/3 | Transform Quest, Shape Sleuth |
 | 🟡 | Describing and combining transformations | 1/2 | Transform Quest |
-| ⬜ | Vectors | 0/3 | — |
-| ⬜ | Pythagoras' theorem | 0/3 | — |
+| ✅ | Vectors | 3/3 | Shape Sleuth |
+| ✅ | Pythagoras' theorem | 3/3 | Shape Sleuth |
 | ✅ | Right-angled trigonometry | 4/4 | Trig Trail |
 | ✅ | Sine rule, cosine rule and 3D trigonometry | 4/4 | Trig Trail |
-| 🟡 | Circle theorems | 4/8 | Angle Hunter |
+| 🟡 | Circle theorems | 6/8 | Angle Hunter, Shape Sleuth |
 
 ### Probability
 
@@ -150,6 +150,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Sequence Sprint: 24/27 skills mapped to a knowledge point
 - Algebra Arena: 17/21 skills mapped to a knowledge point
 - Equation Engine: 17/20 skills mapped to a knowledge point
+- Shape Sleuth: 16/19 skills mapped to a knowledge point
 
 ## Number
 
@@ -491,9 +492,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Geometry and measures
 
-### Geometry vocabulary, measuring angles, turns and bearings (4/6 covered)
+### Geometry vocabulary, measuring angles, turns and bearings (5/6 covered)
 
-- ⬜ Vocabulary of points, lines, angles and shapes
+- ✅ Vocabulary of points, lines, angles and shapes — Shape Sleuth
 - ⬜ Measure and draw angles with a protractor
 - ✅ Estimate the size of an angle — Angle Hunter
 - ✅ Types of angle (acute, obtuse, reflex) — Angle Hunter
@@ -520,33 +521,33 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Give reasons for angle calculations
 - ✅ Choose the right angle rule in mixed problems — Angle Hunter
 
-### Properties of 2D shapes and symmetry (0/4 covered)
+### Properties of 2D shapes and symmetry (4/4 covered)
 
-- ⬜ Name and describe polygons
-- ⬜ Properties of triangles
-- ⬜ Properties of quadrilaterals
-- ⬜ Line and rotational symmetry
+- ✅ Name and describe polygons — Shape Sleuth
+- ✅ Properties of triangles — Shape Sleuth
+- ✅ Properties of quadrilaterals — Shape Sleuth
+- ✅ Line and rotational symmetry — Shape Sleuth
 
-### 3D shapes, plans and nets (0/3 covered)
+### 3D shapes, plans and nets (3/3 covered)
 
-- ⬜ Names and properties of 3D shapes
-- ⬜ Plans and elevations
-- ⬜ Nets of 3D shapes
+- ✅ Names and properties of 3D shapes — Shape Sleuth
+- ✅ Plans and elevations — Shape Sleuth
+- ✅ Nets of 3D shapes — Shape Sleuth
 
-### Congruence and similarity (0/4 covered)
+### Congruence and similarity (4/4 covered)
 
-- ⬜ Congruent shapes and congruent triangles
-- ⬜ Prove triangles are congruent (H)
-- ⬜ Similar shapes and similar triangles
-- ⬜ Area and volume of similar shapes (H)
+- ✅ Congruent shapes and congruent triangles — Shape Sleuth
+- ✅ Prove triangles are congruent (H) — Shape Sleuth
+- ✅ Similar shapes and similar triangles — Shape Sleuth
+- ✅ Area and volume of similar shapes (H) — Shape Sleuth
 
-### Constructions and loci (0/5 covered)
+### Constructions and loci (2/5 covered)
 
 - ⬜ Construct triangles with ruler and compasses
 - ⬜ Bisect an angle or a line
 - ⬜ Construct perpendiculars
-- ⬜ Loci
-- ⬜ Scale drawings
+- ✅ Loci — Shape Sleuth
+- ✅ Scale drawings — Shape Sleuth
 
 ### Perimeter and area of 2D shapes (3/3 covered)
 
@@ -579,28 +580,28 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Translate a shape by a vector — Transform Quest
 - ✅ Reflect a shape in a line — Transform Quest
 
-### Rotations and enlargements (2/3 covered)
+### Rotations and enlargements (3/3 covered)
 
 - ✅ Rotate a shape about a point — Transform Quest
 - ✅ Enlarge a shape by a positive whole-number scale factor — Transform Quest
-- ⬜ Enlarge by a fractional or negative scale factor (H)
+- ✅ Enlarge by a fractional or negative scale factor (H) — Shape Sleuth
 
 ### Describing and combining transformations (1/2 covered)
 
 - ✅ Describe a single transformation fully — Transform Quest
 - ⬜ Combine transformations (H)
 
-### Vectors (0/3 covered)
+### Vectors (3/3 covered)
 
-- ⬜ Column vectors
-- ⬜ Add, subtract and multiply vectors by a number (H)
-- ⬜ Vector geometry and proofs (H)
+- ✅ Column vectors — Shape Sleuth
+- ✅ Add, subtract and multiply vectors by a number (H) — Shape Sleuth
+- ✅ Vector geometry and proofs (H) — Shape Sleuth
 
-### Pythagoras' theorem (0/3 covered)
+### Pythagoras' theorem (3/3 covered)
 
-- ⬜ Pythagoras: find the hypotenuse
-- ⬜ Pythagoras: find a shorter side
-- ⬜ Pythagoras in context and on coordinates
+- ✅ Pythagoras: find the hypotenuse — Shape Sleuth
+- ✅ Pythagoras: find a shorter side — Shape Sleuth
+- ✅ Pythagoras in context and on coordinates — Shape Sleuth
 
 ### Right-angled trigonometry (4/4 covered)
 
@@ -616,15 +617,15 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Area of a triangle using ½ab sin C (H) — Trig Trail
 - ✅ Pythagoras and trigonometry in 3D (H) — Trig Trail
 
-### Circle theorems (4/8 covered)
+### Circle theorems (6/8 covered)
 
 - ✅ Angle at the centre is twice the angle at the circumference (H) — Angle Hunter
 - ✅ Angle in a semicircle (H) — Angle Hunter
 - ✅ Angles in the same segment (H) — Angle Hunter
 - ✅ Opposite angles of a cyclic quadrilateral (H) — Angle Hunter
-- ⬜ Tangents and radii (H)
+- ✅ Tangents and radii (H) — Shape Sleuth
 - ⬜ Alternate segment theorem (H)
-- ⬜ Chords and perpendicular bisectors (H)
+- ✅ Chords and perpendicular bisectors (H) — Shape Sleuth
 - ⬜ Prove circle theorems (H)
 
 ## Probability
@@ -905,3 +906,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Equation Engine: Simultaneous and quadratic boss mix
 - Equation Engine: Graphs and functions boss mix
 - Equation Engine: Higher algebra boss mix
+- Shape Sleuth: Pythagoras boss mix
+- Shape Sleuth: Shapes and similarity boss mix
+- Shape Sleuth: Higher geometry boss mix

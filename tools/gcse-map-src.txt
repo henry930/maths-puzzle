@@ -260,7 +260,7 @@ r-scale-area ~ Scale factors for area and volume ~ H ~ ratio:^Area and volume sc
 
 @ G ~ Geometry and measures
 # G-vocab ~ Geometry vocabulary, measuring angles, turns and bearings
-g-vocab ~ Vocabulary of points, lines, angles and shapes ~ F
+g-vocab ~ Vocabulary of points, lines, angles and shapes ~ F ~ shapes:^Geometry words
 g-measure-angle ~ Measure and draw angles with a protractor ~ F
 g-estimate-angle ~ Estimate the size of an angle ~ F ~ angles:^Estimate
 g-angle-types ~ Types of angle (acute, obtuse, reflex) ~ F ~ angles:^Complementary
@@ -281,25 +281,25 @@ g-ang-ratio ~ Angles in a ratio ~ F ~ angles:^Angles in ratios
 g-ang-reason ~ Give reasons for angle calculations ~ F
 g-ang-mixed ~ Choose the right angle rule in mixed problems ~ F ~ angles:^Mixed angle rules;angles:^Boss;angles:^Angle facts
 # G-shapes ~ Properties of 2D shapes and symmetry
-g-shape-names ~ Name and describe polygons ~ F
-g-tri-types ~ Properties of triangles ~ F
-g-quad-types ~ Properties of quadrilaterals ~ F
-g-symmetry ~ Line and rotational symmetry ~ F
+g-shape-names ~ Name and describe polygons ~ F ~ shapes:^Shapes, symmetry
+g-tri-types ~ Properties of triangles ~ F ~ shapes:^Shapes, symmetry
+g-quad-types ~ Properties of quadrilaterals ~ F ~ shapes:^(Shapes, symmetry|Rhombus)
+g-symmetry ~ Line and rotational symmetry ~ F ~ shapes:^Shapes, symmetry
 # G-3d ~ 3D shapes, plans and nets
-g-3d-names ~ Names and properties of 3D shapes ~ F
-g-plans ~ Plans and elevations ~ F
-g-nets ~ Nets of 3D shapes ~ F
+g-3d-names ~ Names and properties of 3D shapes ~ F ~ shapes:^3D shapes
+g-plans ~ Plans and elevations ~ F ~ shapes:^3D shapes
+g-nets ~ Nets of 3D shapes ~ F ~ shapes:^3D shapes
 # G-congr ~ Congruence and similarity
-g-congruent ~ Congruent shapes and congruent triangles ~ F
-g-congruent-proof ~ Prove triangles are congruent ~ H
-g-similar ~ Similar shapes and similar triangles ~ F
-g-similar-ratio ~ Area and volume of similar shapes ~ H
+g-congruent ~ Congruent shapes and congruent triangles ~ F ~ shapes:^Congruence
+g-congruent-proof ~ Prove triangles are congruent ~ H ~ shapes:^Congruence
+g-similar ~ Similar shapes and similar triangles ~ F ~ shapes:^Similar shapes
+g-similar-ratio ~ Area and volume of similar shapes ~ H ~ shapes:^Similar shapes
 # G-constr ~ Constructions and loci
 g-constr-tri ~ Construct triangles with ruler and compasses ~ F
 g-constr-bisect ~ Bisect an angle or a line ~ F
 g-constr-perp ~ Construct perpendiculars ~ F
-g-loci ~ Loci ~ F
-g-scale-draw ~ Scale drawings ~ F
+g-loci ~ Loci ~ F ~ shapes:^Loci
+g-scale-draw ~ Scale drawings ~ F ~ shapes:^Scale drawings
 # G-area ~ Perimeter and area of 2D shapes
 g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter
 g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F ~ measure:^Area of a (rectangle|triangle|parallelogram|trapezium)
@@ -324,18 +324,18 @@ g-trans-reflect ~ Reflect a shape in a line ~ F ~ transform:^Reflect
 # G-trans-b ~ Rotations and enlargements
 g-trans-rotate ~ Rotate a shape about a point ~ F ~ transform:^Rotate
 g-trans-enlarge ~ Enlarge a shape by a positive whole-number scale factor ~ F ~ transform:^Enlarge
-g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H
+g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H ~ shapes:^Fractional and negative
 # G-trans-c ~ Describing and combining transformations
 g-trans-describe ~ Describe a single transformation fully ~ F ~ transform:^Boss
 g-trans-combine ~ Combine transformations ~ H
 # G-vec ~ Vectors
-g-vec-column ~ Column vectors ~ F
-g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H
-g-vec-geom ~ Vector geometry and proofs ~ H
+g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors
+g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors
+g-vec-geom ~ Vector geometry and proofs ~ H ~ shapes:^Vectors
 # G-pyth ~ Pythagoras' theorem
-g-pyth-hyp ~ Pythagoras: find the hypotenuse ~ F
-g-pyth-side ~ Pythagoras: find a shorter side ~ F
-g-pyth-problems ~ Pythagoras in context and on coordinates ~ F
+g-pyth-hyp ~ Pythagoras: find the hypotenuse ~ F ~ shapes:^(Pythagoras: the hypotenuse|Pythagorean triples)
+g-pyth-side ~ Pythagoras: find a shorter side ~ F ~ shapes:^(Pythagoras: a shorter|Pythagoras and area)
+g-pyth-problems ~ Pythagoras in context and on coordinates ~ F ~ shapes:^(Pythagoras: problems|Rhombus)
 # G-trig ~ Right-angled trigonometry
 g-trig-ratio ~ Trigonometric ratios (SOH CAH TOA): find a side ~ F ~ trig:^Label the sides;trig:^Choose the ratio;trig:^SOH CAH TOA;trig:^Write (sin|cos|tan) as a fraction;trig:^(sin|cos|tan) · find;trig:^Bearings
 g-trig-angle ~ Trigonometric ratios: find an angle ~ F ~ trig:^(sin|cos|tan)⁻¹ · find;trig:^Use the inverse button;trig:^Angle (in an isosceles|between the diagonal|of a ramp|of a ladder)
@@ -351,9 +351,9 @@ g-circ-centre ~ Angle at the centre is twice the angle at the circumference ~ H 
 g-circ-semi ~ Angle in a semicircle ~ H ~ angles:^Circle theorems 1
 g-circ-seg ~ Angles in the same segment ~ H ~ angles:^Circle theorems
 g-circ-cyclic ~ Opposite angles of a cyclic quadrilateral ~ H ~ angles:^Cyclic
-g-circ-tangent ~ Tangents and radii ~ H
+g-circ-tangent ~ Tangents and radii ~ H ~ shapes:^Circle theorems
 g-circ-alt ~ Alternate segment theorem ~ H
-g-circ-chord ~ Chords and perpendicular bisectors ~ H
+g-circ-chord ~ Chords and perpendicular bisectors ~ H ~ shapes:^Circle theorems
 g-circ-proof ~ Prove circle theorems ~ H
 
 @ P ~ Probability
