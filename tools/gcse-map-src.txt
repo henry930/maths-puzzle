@@ -33,7 +33,7 @@ n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtr
 n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives
 # N-bidmas ~ Order of operations and calculator skills
 n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations
-n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F
+n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator
 n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations
 # N-pow ~ Powers and roots
 n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
@@ -53,27 +53,27 @@ n-factor-pairs ~ Factor pairs and composite numbers ~ F ~ factors:.
 n-prime-factors ~ Write a number as a product of prime factors ~ F ~ numbers:^Prime factors
 n-hcf ~ Highest common factor (HCF) ~ F ~ numbers:^Highest common factor
 n-lcm ~ Lowest common multiple (LCM) ~ F ~ numbers:^Lowest common multiple
-n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F
+n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F ~ gaps:^HCF and LCM from
 n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F ~ numbers:^HCF and LCM problems
 # N-frac-basic ~ Fraction basics: naming, equivalent, simplifying, ordering
 n-frac-name ~ Name and write fractions from diagrams ~ F ~ fraction:^Name the fraction
 n-frac-equiv ~ Equivalent fractions ~ F ~ fraction:^Equivalent
 n-frac-simplify ~ Simplify fractions ~ F ~ fraction:^Simplify
-n-frac-order ~ Order and compare fractions ~ F
+n-frac-order ~ Order and compare fractions ~ F ~ gaps:^Comparing fractions
 n-frac-mixed ~ Convert between mixed numbers and improper fractions ~ F ~ fraction:^Mixed
 # N-frac-addsub ~ Adding and subtracting fractions
 n-frac-add-same ~ Add and subtract fractions with the same denominator ~ F ~ fraction:^Add · same
 n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Subtract · different
-n-frac-mixed-addsub ~ Add and subtract mixed numbers ~ F
+n-frac-mixed-addsub ~ Add and subtract mixed numbers ~ F ~ gaps:^Mixed numbers
 # N-frac-muldiv ~ Multiplying and dividing fractions
 n-frac-mul ~ Multiply fractions ~ F ~ fraction:^Multiply fractions
 n-frac-div ~ Divide fractions ~ F ~ fraction:^Divide fractions
-n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F
+n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F ~ gaps:^Mixed numbers
 # N-frac-of ~ Fractions of amounts and worded fraction problems
 n-frac-of ~ Find a fraction of an amount ~ F ~ fraction:^Fraction of an amount
-n-frac-express ~ Write one quantity as a fraction of another ~ F
+n-frac-express ~ Write one quantity as a fraction of another ~ F ~ gaps:^One quantity
 n-frac-reverse ~ Find the whole from a fraction of it ~ F ~ fraction:^Reverse
-n-frac-problems ~ Solve worded fraction problems ~ F
+n-frac-problems ~ Solve worded fraction problems ~ F ~ gaps:^Fraction problems
 # N-frd ~ Fractions, decimals and recurring decimals
 n-frac-dec ~ Convert between fractions and decimals ~ F ~ percent:^Convert
 n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating
@@ -86,7 +86,7 @@ n-pct-convert ~ Convert between percentages, fractions and decimals ~ F ~ percen
 n-pct-express ~ Write one quantity as a percentage of another ~ F ~ percent:^Test scores
 # N-pct-change ~ Percentage change and reverse percentages
 n-pct-incdec ~ Increase and decrease an amount by a percentage ~ F ~ percent:^Sale prices;percent:^Increase
-n-pct-multiplier ~ Percentage multipliers ~ F
+n-pct-multiplier ~ Percentage multipliers ~ F ~ gaps:^Percentage multipliers
 n-pct-change ~ Percentage change (profit, loss, increase, decrease) ~ F ~ percent:^Percentage change
 n-pct-reverse ~ Reverse percentages (find the original) ~ F ~ percent:^Reverse
 # N-pct-interest ~ Interest, growth and decay
@@ -105,7 +105,7 @@ n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional inde
 n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds
 n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds)
 n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising
-n-exact-pi ~ Leave answers exactly in terms of π ~ F
+n-exact-pi ~ Leave answers exactly in terms of π ~ F ~ gaps:^Answers in terms
 # N-round ~ Rounding and estimating
 n-round-dp ~ Round to decimal places ~ F ~ numbers:^Rounding
 n-round-sf ~ Round to significant figures ~ F ~ numbers:^Significant figures
@@ -127,8 +127,8 @@ a-idx-laws ~ Simplify using the laws of indices ~ F ~ indices:^(Index laws with 
 a-expand-single ~ Expand a single bracket ~ F ~ expand:.
 a-expand-neg ~ Expand brackets with a negative outside ~ F ~ expand:^Negative;expand:^−
 a-expand-letters ~ Expand brackets with letters outside and inside ~ F ~ expand:^Two letters;expand:^Letter outside;expand:^Variable outside
-a-expand-double ~ Expand and simplify two brackets ~ F
-a-expand-triple ~ Expand three brackets ~ H
+a-expand-double ~ Expand and simplify two brackets ~ F ~ gaps:^Expanding brackets
+a-expand-triple ~ Expand three brackets ~ H ~ gaps:^Expanding brackets
 # A-factor ~ Factorising: common factors
 a-factorise-common ~ Factorise by taking out a common factor ~ F ~ factorise:.
 a-factorise-grouping ~ Factorise by grouping four terms ~ H ~ factorise:^Four terms
@@ -137,9 +137,9 @@ a-factorise-quad1 ~ Factorise x² + bx + c ~ F ~ quad:^x² \+ 5x;quad:^All posit
 a-factorise-dots ~ Factorise a difference of two squares ~ F ~ quad:^Difference of two squares
 a-factorise-quad2 ~ Factorise ax² + bx + c ~ H ~ quad:^Number in front;quad:^Up to 4x²
 # A-algfrac ~ Algebraic fractions
-a-fractions-simplify ~ Simplify algebraic fractions ~ H
-a-fractions-addsub ~ Add and subtract algebraic fractions ~ H
-a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H
+a-fractions-simplify ~ Simplify algebraic fractions ~ H ~ gaps:^Algebraic fractions
+a-fractions-addsub ~ Add and subtract algebraic fractions ~ H ~ gaps:^Algebraic fractions
+a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H ~ gaps:^Algebraic fractions
 # A-formula ~ Formulae, changing the subject, identities and proof
 a-formula-subst ~ Substitute into formulae ~ F ~ algebra:^Using formulae
 a-formula-derive ~ Write a formula from a situation ~ F ~ algebra:^Writing formulae
@@ -158,24 +158,24 @@ a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flip
 a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions
 # A-eq-form ~ Forming equations, trial and improvement, iteration
 a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equations
-a-eq-trial ~ Solve equations by trial and improvement ~ F
-a-iterate ~ Iteration to find approximate solutions ~ H
+a-eq-trial ~ Solve equations by trial and improvement ~ F ~ gaps:^Trial and improvement
+a-iterate ~ Iteration to find approximate solutions ~ H ~ gaps:^Iteration
 # A-sim ~ Simultaneous equations
-a-sim-graph ~ Solve simultaneous equations from graphs ~ F
+a-sim-graph ~ Solve simultaneous equations from graphs ~ F ~ gaps:^Simultaneous equations from graphs
 a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations
-a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H
+a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H ~ gaps:^Linear and quadratic
 # A-quadeq ~ Solving quadratic equations
 a-quad-factorise ~ Solve quadratic equations by factorising ~ F ~ solving:^Solving quadratics by factorising
 a-quad-square ~ Solve quadratic equations by completing the square ~ H ~ solving:^Completing the square
 a-quad-formula ~ Solve quadratic equations using the formula ~ H ~ solving:^Quadratic formula
-a-quad-graph ~ Solve quadratic equations from a graph ~ F
+a-quad-graph ~ Solve quadratic equations from a graph ~ F ~ gaps:^Solving quadratics from graphs
 a-quad-form ~ Form and solve quadratic equations from a situation ~ H ~ solving:^Forming quadratic
 # A-ineq ~ Inequalities
 a-ineq-notation ~ Inequality notation and number lines ~ F ~ algebra:^Inequalities and integers
 a-ineq-solve ~ Solve linear inequalities ~ F ~ algebra:^Solving inequalities
 a-ineq-int ~ List the integers that satisfy an inequality ~ F ~ algebra:^(Inequalities: harder|Inequalities with integers 2)
 a-ineq-quad ~ Solve quadratic inequalities ~ H ~ solving:^Quadratic inequalities
-a-ineq-region ~ Show inequalities as regions on a graph ~ H
+a-ineq-region ~ Show inequalities as regions on a graph ~ H ~ gaps:^Inequality regions
 # A-seq ~ Sequences: patterns and rules
 a-seq-continue ~ Continue and describe sequences ~ F ~ sequences:^(Continuing sequences|Sequences with negatives|Longer sequences|Sums of terms|Pattern problems)
 a-seq-term ~ Term-to-term rules ~ F ~ sequences:^(Term-to-term rules|Missing terms|Arithmetic sequences from two terms)
@@ -186,7 +186,7 @@ a-seq-nth ~ Find the nth term of a linear sequence ~ F ~ sequences:^(Using the n
 a-seq-test ~ Decide whether a number is in a sequence ~ F ~ sequences:^Is it in the sequence
 a-seq-quad ~ Find the nth term of a quadratic sequence ~ H ~ sequences:^(Second differences|Using a quadratic|Quadratic sequences)
 # A-coord ~ Coordinates and straight-line graphs
-a-coord ~ Coordinates in all four quadrants ~ F
+a-coord ~ Coordinates in all four quadrants ~ F ~ gaps:^Coordinates in four
 a-line-plot ~ Plot straight-line graphs from a table of values ~ F ~ solving:^Tables for graphs
 a-line-grad ~ Find and use the gradient of a line ~ F ~ lines:^Gradient;lines:^Negative gradients;lines:^Fractional
 a-line-int ~ Find and use the y-intercept ~ F ~ lines:^Intercept
@@ -200,13 +200,13 @@ a-line-length ~ Length of a line segment ~ F ~ solving:^Lines:
 # A-graphs ~ Quadratic, cubic, reciprocal and other graphs
 a-quad-plot ~ Plot and read quadratic graphs ~ F ~ solving:^(Quadratic graphs|Tables for graphs)
 a-quad-features ~ Roots, intercepts and turning points of quadratics ~ F ~ solving:^Quadratic graphs
-a-cubic ~ Recognise and sketch cubic and reciprocal graphs ~ F
-a-exp ~ Exponential graphs ~ H
+a-cubic ~ Recognise and sketch cubic and reciprocal graphs ~ F ~ gaps:^Cubic, reciprocal
+a-exp ~ Exponential graphs ~ H ~ gaps:^Cubic, reciprocal
 a-trig-graph ~ Sine, cosine and tangent graphs ~ H ~ trig:^(Values from the graph|Solve (sin|cos|tan)|Graph features|Identity)
 # A-gtrans ~ Transforming graphs and circle equations
 a-graph-trans ~ Transformations of graphs ~ H ~ solving:^Transforming graphs
 a-circle-eq ~ Equation of a circle ~ H ~ solving:^Circle equations
-a-tangent-eq ~ Equation of a tangent to a circle ~ H
+a-tangent-eq ~ Equation of a tangent to a circle ~ H ~ gaps:^Tangents to a circle
 # A-real ~ Real-life graphs and rates of change
 a-real-graphs ~ Interpret real-life graphs ~ F ~ solving:^Real-life graphs
 a-dist-time ~ Distance-time graphs ~ F ~ solving:^Real-life graphs
@@ -261,7 +261,7 @@ r-scale-area ~ Scale factors for area and volume ~ H ~ ratio:^Area and volume sc
 @ G ~ Geometry and measures
 # G-vocab ~ Geometry vocabulary, measuring angles, turns and bearings
 g-vocab ~ Vocabulary of points, lines, angles and shapes ~ F ~ shapes:^Geometry words
-g-measure-angle ~ Measure and draw angles with a protractor ~ F
+g-measure-angle ~ Measure and draw angles with a protractor ~ F ~ gaps:^Using a protractor
 g-estimate-angle ~ Estimate the size of an angle ~ F ~ angles:^Estimate
 g-angle-types ~ Types of angle (acute, obtuse, reflex) ~ F ~ angles:^Complementary
 g-turns ~ Turns, clock angles and compass points ~ F ~ angles:^Turns
@@ -327,7 +327,7 @@ g-trans-enlarge ~ Enlarge a shape by a positive whole-number scale factor ~ F ~ 
 g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H ~ shapes:^Fractional and negative
 # G-trans-c ~ Describing and combining transformations
 g-trans-describe ~ Describe a single transformation fully ~ F ~ transform:^Boss
-g-trans-combine ~ Combine transformations ~ H
+g-trans-combine ~ Combine transformations ~ H ~ gaps:^Combining transformations
 # G-vec ~ Vectors
 g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors
 g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors
@@ -366,7 +366,7 @@ p-fmt ~ Write probabilities as fractions, decimals and percentages ~ F ~ chance:
 # P-exp ~ Relative frequency and expected outcomes
 p-rel-freq ~ Relative frequency ~ F ~ chance:^Relative frequency;chance:^Frequency tables;chance:^Estimates
 p-expected ~ Expected number of outcomes ~ F ~ chance:^Expected number;chance:^Estimates
-p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F
+p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F ~ gaps:^Relative frequency
 # P-list ~ Listing outcomes, sample spaces and counting
 p-list ~ List outcomes systematically ~ F ~ chance:^Listing outcomes
 p-sample ~ Sample space diagrams ~ F ~ chance:^Two dice
@@ -375,7 +375,7 @@ p-arrange ~ Arrangements and permutations ~ H ~ chance:^Counting · arrangements
 # P-tables ~ Two-way tables, Venn diagrams and frequency trees
 p-two-way ~ Two-way tables ~ F ~ chance:^Two-way tables
 p-venn ~ Venn diagrams ~ F ~ chance:^Venn diagrams
-p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H
+p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H ~ gaps:^Set notation
 p-freq-tree ~ Frequency trees ~ F ~ chance:^Overlapping events;chance:^Frequency trees
 # P-comb ~ Combined events: and, or, at least one
 p-or ~ Mutually exclusive events: the “or” rule ~ F ~ chance:^Bag · “or”
@@ -384,11 +384,11 @@ p-at-least ~ “At least one” probabilities ~ H ~ chance:^Two dice · at least
 # P-tree ~ Tree diagrams and conditional probability
 p-tree-with ~ Tree diagrams with independent events ~ F ~ chance:^Tree diagrams · with;chance:^Two picks · with replacement
 p-tree-without ~ Tree diagrams with dependent events (without replacement) ~ H ~ chance:^Tree diagrams · without;chance:^Two picks · without;chance:^Dependent trees
-p-conditional ~ Conditional probability ~ H
+p-conditional ~ Conditional probability ~ H ~ gaps:^Conditional probability
 
 @ S ~ Statistics
 # S-data ~ Types of data and collecting it
-s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F
+s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F ~ gaps:^Types of data
 s-collect ~ Data collection methods and questionnaires ~ F
 s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts
 # S-sample ~ Sampling
@@ -399,7 +399,7 @@ s-capture ~ Capture–recapture estimates ~ H ~ stats:^Sampling
 s-pictogram ~ Pictograms ~ F ~ stats:^Pictograms
 s-bar ~ Bar charts, dual and composite bar charts ~ F ~ stats:^Bar charts
 s-pie ~ Pie charts ~ F ~ stats:^Pie charts
-s-misleading ~ Spot misleading graphs and statistics ~ F
+s-misleading ~ Spot misleading graphs and statistics ~ F ~ gaps:^Misleading graphs
 # S-line ~ Line graphs, time series and stem-and-leaf diagrams
 s-line ~ Line graphs and time series ~ F ~ stats:^Line graphs
 s-stem ~ Stem-and-leaf diagrams ~ F ~ stats:^Stem-and-leaf
