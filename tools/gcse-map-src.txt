@@ -278,7 +278,7 @@ g-ang-polygon ~ Interior and exterior angles of polygons ~ F ~ angles:^Polygons;
 # G-ang-alg ~ Angle problems: algebra, ratios and reasoning
 g-ang-algebra ~ Angle problems using algebra ~ F ~ angles:^Angles with algebra;angles:^Triangles with algebra;angles:^Parallel lines with algebra;angles:^Lines, points
 g-ang-ratio ~ Angles in a ratio ~ F ~ angles:^Angles in ratios
-g-ang-reason ~ Give reasons for angle calculations ~ F
+g-ang-reason ~ Give reasons for angle calculations ~ F ~ reasons:^(Name the angle reason|Parallel lines with reasons|Angles and algebra)
 g-ang-mixed ~ Choose the right angle rule in mixed problems ~ F ~ angles:^Mixed angle rules;angles:^Boss;angles:^Angle facts
 # G-shapes ~ Properties of 2D shapes and symmetry
 g-shape-names ~ Name and describe polygons ~ F ~ shapes:^Shapes, symmetry
@@ -295,10 +295,10 @@ g-congruent-proof ~ Prove triangles are congruent ~ H ~ shapes:^Congruence
 g-similar ~ Similar shapes and similar triangles ~ F ~ shapes:^Similar shapes
 g-similar-ratio ~ Area and volume of similar shapes ~ H ~ shapes:^Similar shapes
 # G-constr ~ Constructions and loci
-g-constr-tri ~ Construct triangles with ruler and compasses ~ F
-g-constr-bisect ~ Bisect an angle or a line ~ F
-g-constr-perp ~ Construct perpendiculars ~ F
-g-loci ~ Loci ~ F ~ shapes:^Loci
+g-constr-tri ~ Construct triangles with ruler and compasses ~ F ~ reasons:^Constructing triangles
+g-constr-bisect ~ Bisect an angle or a line ~ F ~ reasons:^Bisectors
+g-constr-perp ~ Construct perpendiculars ~ F ~ reasons:^Perpendiculars
+g-loci ~ Loci ~ F ~ shapes:^Loci;reasons:^Loci
 g-scale-draw ~ Scale drawings ~ F ~ shapes:^Scale drawings
 # G-area ~ Perimeter and area of 2D shapes
 g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter
@@ -352,9 +352,9 @@ g-circ-semi ~ Angle in a semicircle ~ H ~ angles:^Circle theorems 1
 g-circ-seg ~ Angles in the same segment ~ H ~ angles:^Circle theorems
 g-circ-cyclic ~ Opposite angles of a cyclic quadrilateral ~ H ~ angles:^Cyclic
 g-circ-tangent ~ Tangents and radii ~ H ~ shapes:^Circle theorems
-g-circ-alt ~ Alternate segment theorem ~ H
+g-circ-alt ~ Alternate segment theorem ~ H ~ reasons:^(Circle theorem reasons|Circle proofs)
 g-circ-chord ~ Chords and perpendicular bisectors ~ H ~ shapes:^Circle theorems
-g-circ-proof ~ Prove circle theorems ~ H
+g-circ-proof ~ Prove circle theorems ~ H ~ reasons:^Circle proofs
 
 @ P ~ Probability
 # P-basic ~ Probability basics
@@ -389,7 +389,7 @@ p-conditional ~ Conditional probability ~ H ~ gaps:^Conditional probability
 @ S ~ Statistics
 # S-data ~ Types of data and collecting it
 s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F ~ gaps:^Types of data
-s-collect ~ Data collection methods and questionnaires ~ F
+s-collect ~ Data collection methods and questionnaires ~ F ~ reasons:^Questionnaires
 s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts
 # S-sample ~ Sampling
 s-sampling ~ Sampling methods and bias ~ F ~ stats:^Sampling
