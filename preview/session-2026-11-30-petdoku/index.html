@@ -623,8 +623,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .pd-pills{display:flex;justify-content:center;gap:28px;margin:12px 0 10px}.pd-pill{display:flex;gap:6px;align-items:center;background:#fff;border-radius:20px;padding:5px 14px;font-weight:900;font-size:20px;color:#2e9e4f}.pd-pill em{font-style:normal;font-size:22px}.pd-pill em.lost{filter:grayscale(1);opacity:.3}
 .pd-rules{display:flex;gap:6px;margin-bottom:12px}.pd-rules span{flex:1;background:#f3e0d3;color:#7b4a45;border-radius:10px;padding:8px 6px;font-size:12.5px;text-align:center;line-height:1.2}
 .pd-board{display:grid;gap:3px;max-width:430px;margin:0 auto}
-.pd-c{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,5.2vw,30px);color:#ffffffcc;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-.pd-c.cat{color:#000}.pd-c.bad{animation:pdbad .45s}.pd-c.hint{box-shadow:0 0 0 3px #ffd43b inset}
+.pd-board{touch-action:none;user-select:none;-webkit-user-select:none}.pd-c{all:unset;box-sizing:border-box;aspect-ratio:1;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:clamp(14px,5.2vw,30px);color:#ffffffcc;font-weight:800;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pd-c.cat{color:#000}.pd-cat{width:86%;height:86%;animation:pdpop .22s}@keyframes pdpop{0%{transform:scale(.3)}70%{transform:scale(1.15)}100%{transform:scale(1)}}.pd-pill em svg{width:30px;height:30px;display:block}.pd-snd{right:auto;left:2px;font-size:20px}.pdart svg{width:88px;height:88px}.pd-c.bad{animation:pdbad .45s}.pd-c.hint{box-shadow:0 0 0 3px #ffd43b inset}
 @keyframes pdbad{25%{transform:translateX(-4px);background:#e03131!important}75%{transform:translateX(4px)}}
 .pd-msg{color:#7b4a45;min-height:22px}.pd .ws-rb{color:#5d4a4a}.pd .ws-rb i{background:#2b2d3a}.pd .ws-rb.gold{color:#f5a300}.pd .ws-rb.gold i{background:#ffc107}.pd .ws-rb u{text-decoration:none;font-size:12px;background:#fff;border-radius:99px;padding:1px 7px;color:#333;margin-left:3px}
 .pdart{font-size:60px}
@@ -637,8 +637,36 @@ const QSA=new Set(["00500da8", "019a6e8c", "01a53a61", "07cbd892", "07cc2b2a", "
 /* Cloud database settings (Supabase project). Leave url/key empty to keep everything on each device only. */
 window.PZ_CFG=window.PZ_CFG||{url:'',key:''};
 
+/* Shared sound effects for the games: tiny synthesised sounds (no audio files). SFX.play(name); SFX.toggle() mutes/unmutes (remembered). */
+const SFX=(()=>{
+  let ctx=null,on=true;try{on=localStorage.getItem('pv-session-2026-11-30-petdoku-sfx')!=='0'}catch(e){}
+  const ac=()=>{if(!ctx){const C=window.AudioContext||window.webkitAudioContext;if(!C)return null;try{ctx=new C()}catch(e){return null}}if(ctx.state==='suspended')ctx.resume();return ctx};
+  /* one note: frequency, start offset, length, wave, volume, optional slide to a second frequency */
+  function note(a,f,t,d,type,v,f2){const o=a.createOscillator(),g=a.createGain(),s=a.currentTime+t;
+    o.type=type||'sine';o.frequency.setValueAtTime(f,s);if(f2)o.frequency.exponentialRampToValueAtTime(f2,s+d);
+    g.gain.setValueAtTime(0.0001,s);g.gain.exponentialRampToValueAtTime(v||.2,s+.012);g.gain.exponentialRampToValueAtTime(0.0001,s+d);
+    o.connect(g);g.connect(a.destination);o.start(s);o.stop(s+d+.02);}
+  const S={
+    tap:a=>note(a,520,0,.06,'triangle',.12),
+    mark:a=>note(a,330,0,.07,'square',.06),
+    unmark:a=>note(a,260,0,.07,'square',.05),
+    cat:a=>{note(a,520,0,.09,'sine',.22,880);note(a,880,.07,.12,'sine',.18)},          /* a happy little "mew" pop */
+    bad:a=>{note(a,190,0,.22,'sawtooth',.14,110);note(a,150,.09,.22,'sawtooth',.1,90)},
+    hint:a=>{[660,880,1175].forEach((f,i)=>note(a,f,i*.07,.18,'sine',.15))},
+    pour:a=>note(a,300,0,.28,'sine',.16,620),
+    undo:a=>note(a,440,0,.1,'triangle',.1,300),
+    win:a=>{[523,659,784,1047,1319].forEach((f,i)=>note(a,f,i*.1,.28,'triangle',.2))},
+    lose:a=>{[392,330,262].forEach((f,i)=>note(a,f,i*.16,.3,'sawtooth',.1))}
+  };
+  return{play(n){if(!on||!S[n])return;const a=ac();if(!a)return;try{S[n](a)}catch(e){}},
+    get on(){return on},toggle(){on=!on;try{localStorage.setItem('pv-session-2026-11-30-petdoku-sfx',on?'1':'0')}catch(e){}if(on)this.play('tap');return on}};
+})();
+
 /* Menu card pictures: one hand-drawn SVG scene per game, shown on a tall card with the title top-left.
    CARDART[id] = {bg: CSS background, ink: title colour, svg: picture (viewBox 0 0 200 150)} */
+/* an original tuxedo-cat face, drawn in SVG (used by Petdoku) */
+const PET_CAT='<svg class="pd-cat" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 20L9 4l13 8zM41 20L39 4 26 12z" fill="#2b2b33"/><path d="M10 9l1 6 5-3zM38 9l-1 6-5-3z" fill="#f4a9b8"/><ellipse cx="24" cy="28" rx="19" ry="16" fill="#2b2b33"/><path d="M24 12c-5 5-5 12-5 17h10c0-5 0-12-5-17z" fill="#fff"/><ellipse cx="24" cy="35" rx="9" ry="7" fill="#fff"/><ellipse cx="16" cy="26" rx="5" ry="5.6" fill="#fff"/><ellipse cx="32" cy="26" rx="5" ry="5.6" fill="#fff"/><circle cx="16.5" cy="26.5" r="3.1" fill="#1b1b22"/><circle cx="31.5" cy="26.5" r="3.1" fill="#1b1b22"/><circle cx="17.6" cy="25.2" r="1.1" fill="#fff"/><circle cx="32.6" cy="25.2" r="1.1" fill="#fff"/><path d="M21.5 32h5l-2.5 3z" fill="#f08aa0"/><path d="M24 35v2m0 0q-3 3-6 1m6-1q3 3 6 1" stroke="#2b2b33" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M12 33l-9-1.5M12 36l-9 2M36 33l9-1.5M36 36l9 2" stroke="#ffffffcc" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const PD_CAT=PET_CAT.replace(/^<svg[^>]*>|<\/svg>$/g,'');
 const CARDART=(()=>{
 const S=s=>'<svg viewBox="0 0 200 150" preserveAspectRatio="xMidYMax meet" aria-hidden="true">'+s+'</svg>';
 const T=(x,y,t,sz,f,w)=>`<text x="${x}" y="${y}" font-size="${sz||20}" font-weight="${w||900}" fill="${f||'#fff'}" text-anchor="middle" font-family="Nunito,system-ui,sans-serif">${t}</text>`;
@@ -704,7 +732,7 @@ A.sudoku={bg:'linear-gradient(160deg,#a5d8ff,#4c6ef5)',ink:'#1c3d99',svg:S(
 A.transform={bg:'linear-gradient(160deg,#c3fae8,#20c997)',ink:'#087f5b',svg:S(
  `<path d="M100 8v120" stroke="#087f5b" stroke-width="4" stroke-dasharray="7 6"/><path d="M30 110l22-72 30 72z" fill="#fff"/><path d="M170 110l-22-72-30 72z" fill="#ffd43b" opacity=".95"/><path d="M82 120h36" stroke="#087f5b" stroke-width="4" stroke-linecap="round" fill="none"/>`+`<path d="M92 122l-10-3 10-4M108 122l10-3-10-4" stroke="#087f5b" stroke-width="3" fill="none"/>`)};
 A.petdoku={bg:'linear-gradient(160deg,#ffe3d6,#f4a99c)',ink:'#b4375a',svg:S(
- grid(4,36,6,30,4,(i,j,x,y,s)=>R(x,y,s,s,['#5cb56b','#56b0dc','#f0a068','#e28bb0'][[[0,0,1,1],[0,2,1,1],[2,2,3,1],[2,2,3,3]][i][j]],8)+((i==0&&j==1)||(i==1&&j==3)||(i==2&&j==0)||(i==3&&j==2)?T(x+15,y+23,'🐱',22):(i==1&&j==1)||(i==3&&j==0)?T(x+15,y+22,'✕',18,'#ffffffcc'):'')))};
+ grid(4,36,6,30,4,(i,j,x,y,s)=>R(x,y,s,s,['#5cb56b','#56b0dc','#f0a068','#e28bb0'][[[0,0,1,1],[0,2,1,1],[2,2,3,1],[2,2,3,3]][i][j]],8)+((i==0&&j==1)||(i==1&&j==3)||(i==2&&j==0)||(i==3&&j==2)?'<svg x="'+(x+3)+'" y="'+(y+3)+'" width="24" height="24" viewBox="0 0 48 48">'+PD_CAT+'</svg>':(i==1&&j==1)||(i==3&&j==0)?T(x+15,y+22,'✕',18,'#ffffffcc'):'')))};
 return A;
 })();
 
@@ -2017,17 +2045,17 @@ REG.push({id:'watersort',name:'Water Sort',emoji:'🧪',color:'#2b8af0',cat:'Log
   }
   function tap(i){
     if(over)return;
-    if(sel===null){if(!ts[i].length)return;sel=i;draw();return;}
+    if(sel===null){if(!ts[i].length)return;sel=i;draw();SFX.play('tap');return;}
     if(sel===i){sel=null;draw();return;}
-    if(!canPour(ts[sel],ts[i])){if(ts[i].length){sel=i;draw();}else{sel=null;draw();}msg('Water only goes onto the same colour, or into an empty tube with room.');return;}
-    hist.push(ts.map(t=>t.slice()));pour(ts[sel],ts[i]);moves++;sel=null;draw();msg('');
-    if(solved(ts)){over=true;setTimeout(()=>ctx.win('All sorted! 🧪',moves+' moves'+(moves<=L.par?' — brilliant!':' (a solver did it in '+L.par+')'),reset,'Play again'),450);}
+    if(!canPour(ts[sel],ts[i])){if(ts[i].length){sel=i;draw();}else{sel=null;draw();}msg('Water only goes onto the same colour, or into an empty tube with room.');SFX.play('bad');return;}
+    hist.push(ts.map(t=>t.slice()));pour(ts[sel],ts[i]);moves++;SFX.play('pour');sel=null;draw();msg('');
+    if(solved(ts)){over=true;SFX.play('win');setTimeout(()=>ctx.win('All sorted! 🧪',moves+' moves'+(moves<=L.par?' — brilliant!':' (a solver did it in '+L.par+')'),reset,'Play again'),450);}
     else if(!ts.some((a,x)=>ts.some((b,y)=>x!==y&&canPour(a,b))))msg('No pours left — press Undo or Restart.');
   }
-  $('#wu').onclick=()=>{if(over||!hist.length)return;const h=hist.pop();if(h===null){ts.pop();spare=1;sel=null;draw();msg('');return;}ts=h;moves=Math.max(0,moves-1);sel=null;draw();msg('');};
+  $('#wu').onclick=()=>{if(over||!hist.length)return;const h=hist.pop();if(h===null){ts.pop();spare=1;sel=null;draw();msg('');return;}ts=h;SFX.play('undo');moves=Math.max(0,moves-1);sel=null;draw();msg('');};
   $('#wa').onclick=()=>{if(over||spare<1)return;spare--;ts.push([]);hist.push(null);sel=null;draw();msg('Extra tube added.');};
   $('#wr').onclick=reset;
-  $('#wh').onclick=()=>{if(over)return;const s=solve(ts,40000);if(!s||!s.length){msg('No hint found from here — try Undo.');return;}draw(s[0]);msg('Try pouring from the first highlighted tube into the other.');};
+  $('#wh').onclick=()=>{if(over)return;const s=solve(ts,40000);if(!s||!s.length){msg('No hint found from here — try Undo.');return;}SFX.play('hint');draw(s[0]);msg('Try pouring from the first highlighted tube into the other.');};
   reset();
  }});
 })();
@@ -2036,6 +2064,8 @@ REG.push({id:'watersort',name:'Water Sort',emoji:'🧪',color:'#2b8af0',cat:'Log
 /* Petdoku: an N×N board split into N coloured regions. Put one cat in every row, every column and every colour,
    and no two cats may touch (even diagonally). Boards are generated from a fixed seed and checked to have exactly one solution. */
 const PAL=['#56b0dc','#f0a068','#5cb56b','#d4b22e','#e27a72','#e28bb0','#7a8fd6','#9a7bd0','#5cc2b4','#b9a07a'];
+/* an original tuxedo-cat face, drawn in SVG */
+const CAT=PET_CAT; /* the cat face lives in cardart.js so the menu card can use it too */
 const SIZES=[5,5,6,6,7,7,8,8,9,9,10,10];
 function rng(s){return()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
 function adj(r1,c1,r2,c2){return Math.abs(r1-r2)<=1&&Math.abs(c1-c2)<=1}
@@ -2110,22 +2140,36 @@ function gen(lv){
   }
   return null;
 }
-window.__pd={SIZES,gen,count,adj};
+window.__pd={SIZES,gen,count,adj,CAT};
 REG.push({id:'petdoku',name:'Petdoku',emoji:'🐱',color:'#e27a72',cat:'Logic',
  desc:'Put one cat in every row, every column and every colour — but no two cats may touch, not even diagonally. A logic puzzle like Sudoku, with cats!',
  skills:['logical deduction','spotting patterns','careful elimination'],
  levels:SIZES.map(n=>n+' × '+n+' board'),
- how:'Each colour needs exactly one cat, and so does each row and each column. Cats cannot touch, even diagonally. Tap a square once for a ✕ (a note that no cat goes here), tap again for a cat. Three mistakes and the board resets.',
- art:'<div class="pdart">🐱</div>',
+ how:'Each colour needs exactly one cat, and so does each row and each column. Cats cannot touch, even diagonally. Tap a square once for a ✕ (a note that no cat goes here), tap again for a cat. Drag your finger across squares to fill in or rub out lots of ✕ at once. Three mistakes and the board resets.',
+ art:'<div class="pdart">'+CAT+'</div>',
  mount(root,lv,ctx){
   const P=gen(lv),N=P.N,reg=P.reg;let g,hist,hearts,hints,over;
   const diff=lv<=4?'EASY':lv<=8?'MEDIUM':'HARD';
-  root.innerHTML=`<div class="pd"><div class="pd-top"><span class="pd-diff">${diff}</span><b class="pd-lv">Level ${lv}</b><button class="pd-ic" id="pr" aria-label="Restart">⟲</button></div>
-   <div class="pd-pills"><span class="pd-pill"><em>🐱</em><b id="pc">0/${N}</b></span><span class="pd-pill" id="ph"></span></div>
+  root.innerHTML=`<div class="pd"><div class="pd-top"><span class="pd-diff">${diff}</span><b class="pd-lv">Level ${lv}</b><button class="pd-ic pd-snd" id="ps" aria-label="Sound on or off">🔊</button><button class="pd-ic" id="pr" aria-label="Restart">⟲</button></div>
+   <div class="pd-pills"><span class="pd-pill"><em>${CAT}</em><b id="pc">0/${N}</b></span><span class="pd-pill" id="ph"></span></div>
    <div class="pd-rules"><span>1 cat per colour</span><span>1 cat per row and column</span><span>Cats cannot touch</span></div>
    <div class="pd-board" id="pb" style="grid-template-columns:repeat(${N},1fr)"></div><div class="msg pd-msg" id="pm">Tap once for ✕, twice for a cat.</div>
    <div class="ws-bar pd-bar"><button class="ws-rb" id="pu"><i>↶</i>Undo</button><button class="ws-rb gold" id="pn"><i>💡</i>Hint <u id="pnn"></u></button></div></div>`;
   const B=$('#pb'),msg=t=>{$('#pm').textContent=t};
+  let lastPtr=0,drag=null;
+  const cellAt=e=>{const r=B.getBoundingClientRect();const x=Math.floor((e.clientX-r.left)/r.width*N),y=Math.floor((e.clientY-r.top)/r.height*N);return x<0||y<0||x>=N||y>=N?null:[y,x]};
+  /* drag across squares: starting on an empty square paints ✕ on empty squares, starting on a ✕ rubs ✕ out (cats are never touched) */
+  function paint(y,x){const v=g[y][x];if(drag.mode==='mark'&&v===0){g[y][x]=1;drag.n++}else if(drag.mode==='clear'&&v===1){g[y][x]=0;drag.n++}}
+  B.addEventListener('pointerdown',e=>{if(over||e.button>0)return;const c=cellAt(e);if(!c)return;
+    drag={start:c,last:c,mode:g[c[0]][c[1]]===1?'clear':'mark',moved:false,n:0,snap:g.map(r=>r.slice())};
+    try{B.setPointerCapture(e.pointerId)}catch(_){}});
+  B.addEventListener('pointermove',e=>{if(!drag)return;const c=cellAt(e);if(!c||(c[0]===drag.last[0]&&c[1]===drag.last[1]))return;
+    if(!drag.moved){drag.moved=true;if(g[drag.start[0]][drag.start[1]]!==2)paint(drag.start[0],drag.start[1]);}
+    drag.last=c;if(g[c[0]][c[1]]!==2)paint(c[0],c[1]);draw();if(drag.n)SFX.play(drag.mode==='mark'?'mark':'unmark');e.preventDefault();});
+  const endDrag=e=>{if(!drag)return;const d=drag;drag=null;lastPtr=Date.now();
+    if(d.moved){if(d.n)hist.push(d.snap);draw();}else{const c=cellAt(e);if(c&&c[0]===d.start[0]&&c[1]===d.start[1])tap(c[0],c[1]);}};
+  B.addEventListener('pointerup',endDrag);B.addEventListener('pointercancel',()=>{if(drag){g=drag.snap;drag=null;draw();}});
+  const snd=$('#ps');snd.textContent=SFX.on?'🔊':'🔇';snd.onclick=()=>{snd.textContent=SFX.toggle()?'🔊':'🔇'};
   function reset(){g=Array.from({length:N},()=>new Array(N).fill(0));hist=[];hearts=3;hints=2;over=false;draw();msg('Tap once for ✕, twice for a cat.');}
   const cats=()=>{const o=[];for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(g[y][x]===2)o.push([y,x]);return o};
   /* which rule does a cat at (y,x) break, given the other cats? */
@@ -2141,34 +2185,36 @@ REG.push({id:'petdoku',name:'Petdoku',emoji:'🐱',color:'#e27a72',cat:'Logic',
     B.innerHTML='';
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){
       const d=el('button','pd-c'+(g[y][x]===2?' cat':''));d.style.background=PAL[reg[y][x]];
-      d.textContent=g[y][x]===2?'🐱':g[y][x]===1?'✕':'';d.setAttribute('aria-label','Row '+(y+1)+' column '+(x+1));
-      d.onclick=()=>tap(y,x);B.appendChild(d);}
+      if(g[y][x]===2)d.innerHTML=CAT;else d.textContent=g[y][x]===1?'✕':'';
+      d.setAttribute('aria-label','Row '+(y+1)+' column '+(x+1));
+      /* a real tap is handled by the pointer code below; click only fires this for keyboards and scripts */
+      d.onclick=()=>{if(Date.now()-lastPtr>500)tap(y,x)};B.appendChild(d);}
     $('#pc').textContent=cats().length+'/'+N;$('#ph').innerHTML=Array.from({length:3},(_,i)=>`<em class="${i<hearts?'':'lost'}">❤️</em>`).join('');$('#pnn').textContent=hints;
   }
   function tap(y,x){
     if(over)return;
     const v=g[y][x];
-    if(v===0){hist.push(g.map(r=>r.slice()));g[y][x]=1;draw();return;}
-    if(v===2){hist.push(g.map(r=>r.slice()));g[y][x]=0;draw();return;}
+    if(v===0){hist.push(g.map(r=>r.slice()));g[y][x]=1;draw();SFX.play('mark');return;}
+    if(v===2){hist.push(g.map(r=>r.slice()));g[y][x]=0;draw();SFX.play('unmark');return;}
     /* second tap: try to put a cat here */
     const why=clash(y,x);
-    if(why){hearts--;g[y][x]=0;draw();
+    if(why){hearts--;g[y][x]=0;draw();SFX.play('bad');
       const cell=B.children[y*N+x];cell.classList.add('bad');setTimeout(()=>cell.classList.remove('bad'),500);
-      if(hearts<=0){over=true;msg('Out of hearts — starting this board again…');setTimeout(reset,1400);}else msg(why+' (−1 ❤️)');return;}
-    hist.push(g.map(r=>r.slice()));g[y][x]=2;draw();msg('');
-    if(cats().length===N){over=true;setTimeout(()=>ctx.win('Purr-fect! 🐱',hearts+' ❤️ left',reset,'Play again'),450);}
+      if(hearts<=0){over=true;SFX.play('lose');msg('Out of hearts — starting this board again…');setTimeout(reset,1400);}else msg(why+' (−1 ❤️)');return;}
+    hist.push(g.map(r=>r.slice()));g[y][x]=2;draw();msg('');SFX.play('cat');
+    if(cats().length===N){over=true;SFX.play('win');setTimeout(()=>ctx.win('Purr-fect! 🐱',hearts+' ❤️ left',reset,'Play again'),450);}
   }
-  $('#pu').onclick=()=>{if(over||!hist.length)return;g=hist.pop();draw();msg('');};
+  $('#pu').onclick=()=>{if(over||!hist.length)return;g=hist.pop();draw();msg('');SFX.play('undo');};
   $('#pr').onclick=reset;
   $('#pn').onclick=()=>{
-    if(over)return;if(hints<1){msg('No hints left on this board.');return;}
+    SFX.play('hint');if(over)return;if(hints<1){msg('No hints left on this board.');return;}
     /* place a cat from the solution into the first row that has none */
     const have=new Set(cats().map(c=>c[0]));
     /* if a placed cat is wrong, remove it first */
     for(const[y,x]of cats())if(P.sol[y]!==x){hist.push(g.map(r=>r.slice()));g[y][x]=0;hints--;draw();msg('That cat was in the wrong place — I took it off.');return;}
     for(let y=0;y<N;y++)if(!have.has(y)){hist.push(g.map(r=>r.slice()));g[y][P.sol[y]]=2;hints--;draw();
       B.children[y*N+P.sol[y]].classList.add('hint');msg('Here is one cat for you.');
-      if(cats().length===N){over=true;setTimeout(()=>ctx.win('Purr-fect! 🐱',hearts+' ❤️ left',reset,'Play again'),450);}return;}
+      if(cats().length===N){over=true;SFX.play('win');setTimeout(()=>ctx.win('Purr-fect! 🐱',hearts+' ❤️ left',reset,'Play again'),450);}return;}
   };
   reset();
  }});
