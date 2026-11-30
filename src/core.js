@@ -105,7 +105,7 @@ const CAT_EMO={'GCSE Maths':'🎓','General Puzzles':'🧩','Basic Skills Practi
 /* every game belongs to ONE category and can carry several tags */
 const CATALOG={
  balance:['GCSE Maths',['Algebra']],indices:['GCSE Maths',['Algebra','Number and Arithmetic']],expand:['GCSE Maths',['Algebra']],lines:['GCSE Maths',['Algebra','Geometry']],
- angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],
+ angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],
  fraction:['GCSE Maths',['Number and Arithmetic']],percent:['GCSE Maths',['Number and Arithmetic']],factors:['GCSE Maths',['Number and Arithmetic']],
  chance:['GCSE Maths',['Probability / Statistics']],
  factorise:['GCSE Maths',['Algebra','Number and Arithmetic']],quad:['GCSE Maths',['Algebra']],times:['Basic Skills Practice',['Number and Arithmetic']],quicksums:['Basic Skills Practice',['Number and Arithmetic']],digits:['Basic Skills Practice',['Number and Arithmetic']],grid:['Basic Skills Practice',['Number and Arithmetic']],

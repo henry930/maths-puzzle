@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-11-28",
+ "generated": "2026-11-30",
  "note": "Teaching-level knowledge points grouped under the six content areas of the DfE national GCSE Maths content. Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Point ids are permanent.",
  "areas": [
   {
@@ -3139,7 +3139,42 @@
        "id": "g-trig-ratio",
        "name": "Trigonometric ratios (SOH CAH TOA): find a side",
        "tier": "F",
-       "games": []
+       "games": [
+        {
+         "game": "trig",
+         "skills": [
+          "Label the sides · opposite (angle at A)",
+          "Label the sides · adjacent (angle at A)",
+          "Label the sides · hypotenuse (angle at A)",
+          "Label the sides · opposite (angle at B)",
+          "Label the sides · adjacent (angle at B)",
+          "Label the sides · hypotenuse (angle at B)",
+          "Choose the ratio · know hypotenuse, want opposite",
+          "Choose the ratio · know opposite, want hypotenuse",
+          "Choose the ratio · know hypotenuse, want adjacent",
+          "Choose the ratio · know adjacent, want hypotenuse",
+          "Choose the ratio · know opposite, want adjacent",
+          "Choose the ratio · know adjacent, want opposite",
+          "Choose the ratio · know two sides, want the angle (opp, hyp)",
+          "Choose the ratio · know two sides, want the angle (adj, hyp)",
+          "Choose the ratio · know two sides, want the angle (opp, adj)",
+          "SOH CAH TOA · SOH",
+          "SOH CAH TOA · CAH",
+          "SOH CAH TOA · TOA",
+          "Write sin as a fraction",
+          "Write cos as a fraction",
+          "Write tan as a fraction",
+          "sin · find the opposite",
+          "sin · find the hypotenuse (unknown underneath)",
+          "cos · find the adjacent",
+          "cos · find the hypotenuse (unknown underneath)",
+          "tan · find the opposite",
+          "tan · find the adjacent (unknown underneath)",
+          "Bearings · distance north",
+          "Bearings · distance east"
+         ]
+        }
+       ]
       },
       {
        "id": "g-trig-angle",
@@ -3160,10 +3195,12 @@
        "games": []
       }
      ],
-     "covered": 0,
+     "covered": 1,
      "total": 4,
-     "games": [],
-     "status": "none"
+     "games": [
+      "trig"
+     ],
+     "status": "partial"
     },
     {
      "id": "G-trig2",

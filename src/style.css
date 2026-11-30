@@ -588,3 +588,12 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .qs .msg{min-height:44px;font-size:15px}
 .qs-pad{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:6px auto}
 .qs-pad .key{border:0;border-radius:12px;background:#fff;font-size:24px;font-weight:800;padding:12px 0;cursor:pointer;box-shadow:0 3px 0 #d8d3f5}.qs-pad .key:active{transform:translateY(2px)}
+
+/* ---------- Trig Trail ---------- */
+.an-a.mk{stroke:#e03131;stroke-width:3}
+.tg-svg{max-width:300px}
+.tg-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:10px 4px}
+.tg-opt{border:3px solid #e6e2fa;background:#fff;color:var(--ink);border-radius:14px;padding:14px 10px;font-size:20px;font-weight:800;cursor:pointer;box-shadow:0 3px 0 #d8d3f5;min-height:56px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.2}
+.tg-opt:active{transform:translateY(2px)}.tg-opt:disabled{cursor:default}
+.tg-opt.good{background:#ebfbee;border-color:#2eaa5e;color:#1b6e3a}.tg-opt.bad{background:#fff5f5;border-color:#e5484d;color:#a61e2d}.tg-opt.dim{opacity:.5}
+.tg-opt .fr{font-size:.9em}

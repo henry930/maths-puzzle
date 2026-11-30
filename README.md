@@ -4,7 +4,7 @@ Fun, visual maths games for GCSE students — 19 games, ~12–20 levels each, pl
 
 **Play:** open `index.html` (or the GitHub Pages link once enabled).
 
-Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop.
+Games: Make 24 · Number Grid · Digit Detective · KenKen · Sudoku · River Crossing · Klotski · One-Stroke · Nim & Chomp · Chance Lab · Angle Hunter · Transform Quest · Balance Scale · Line Hunter · Number Match · Power Merge · Fraction Factory · Percent Shop · Trig Trail (GCSE trigonometry, released one knowledge point at a time).
 
 Progress is stored in each browser (localStorage). Students can tap *Share my progress* to copy a code; teachers paste codes into the *Class board*.
 
@@ -36,3 +36,9 @@ Every generated question can carry tags, so later we can match questions to what
 - Level-level tags: `tags` = true for every question in the level, `sometimes` = only some questions (shown as grey dashed chips when a level has no common tag).
 - Balance Scale is tagged in detail: operations needed (`op-add/sub/mul/div`, `only-*`), length (`steps-1/2/3`), `x-one-side` / `x-both-sides`, `neg-const`, `neg-answer`, `fractions` (+ `frac-unit`, `frac-nonunit`, `frac-both`), `big-numbers`; difficulty 1–10 (`score` = same on a finer scale).
 - `node tools/export-tags.js` first checks that the "shortest solution" of thousands of generated questions really solves them, then writes `data/question-tags.json` and `data/question-tags-<game>.csv` (one row per level). Add a game id to `games` in that script once it has `qmeta`.
+
+## Trig Trail (GCSE trigonometry)
+- Question bank: `data/trig-questions.json` (174 questions, 9 knowledge points). Build with `node tools/build-trig-bank.js`, check every answer independently with `python3 -I tools/verify_trig_bank.py data/trig-questions.json`.
+- Only knowledge points listed in `RELEASED` in `tools/make-trig-src.js` are in the game; run `node tools/make-trig-src.js` to regenerate `src/trigdata.js` (do not edit by hand). Released so far: `g-trig-ratio` (52 levels).
+- `node tools/test-trig.js` re-derives answers for every level and 11,200 replay variants.
+- Intro clips: `audio/trig/<n>.mp3` (Kokoro af_heart).

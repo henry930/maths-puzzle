@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **84 covered** by a game, **226 gaps**.
+310 knowledge points in 82 topics. **85 covered** by a game, **225 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **9 fully covered**, **20 partly covered** (a game exists but more can be added), **53 with no game yet**.
+82 game-sized topics: **9 fully covered**, **21 partly covered** (a game exists but more can be added), **52 with no game yet**.
 
 ## Topics and games
 
@@ -96,7 +96,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | 🟡 | Describing and combining transformations | 1/2 | Transform Quest |
 | ⬜ | Vectors | 0/3 | — |
 | ⬜ | Pythagoras' theorem | 0/3 | — |
-| ⬜ | Right-angled trigonometry | 0/4 | — |
+| 🟡 | Right-angled trigonometry | 1/4 | Trig Trail |
 | ⬜ | Sine rule, cosine rule and 3D trigonometry | 0/4 | — |
 | 🟡 | Circle theorems | 4/8 | Angle Hunter |
 
@@ -140,6 +140,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Transform Quest: 33/50 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
+- Trig Trail: 29/29 skills mapped to a knowledge point
 
 ## Number
 
@@ -592,9 +593,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Pythagoras: find a shorter side
 - ⬜ Pythagoras in context and on coordinates
 
-### Right-angled trigonometry (0/4 covered)
+### Right-angled trigonometry (1/4 covered)
 
-- ⬜ Trigonometric ratios (SOH CAH TOA): find a side
+- ✅ Trigonometric ratios (SOH CAH TOA): find a side — Trig Trail
 - ⬜ Trigonometric ratios: find an angle
 - ⬜ Exact trigonometric values
 - ⬜ Angles of elevation and depression

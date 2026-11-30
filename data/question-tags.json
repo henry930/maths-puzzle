@@ -415,6 +415,116 @@
    "en": "zero in the answer",
    "zh": "商入面有 0"
   },
+  "tg-label": {
+   "g": "shape",
+   "en": "label the sides",
+   "zh": "認邊"
+  },
+  "tg-opp": {
+   "g": "shape",
+   "en": "opposite",
+   "zh": "對邊"
+  },
+  "tg-adj": {
+   "g": "shape",
+   "en": "adjacent",
+   "zh": "鄰邊"
+  },
+  "tg-hyp": {
+   "g": "shape",
+   "en": "hypotenuse",
+   "zh": "斜邊"
+  },
+  "tg-angle-a": {
+   "g": "shape",
+   "en": "angle at A",
+   "zh": "A 角"
+  },
+  "tg-angle-b": {
+   "g": "shape",
+   "en": "angle at B",
+   "zh": "B 角"
+  },
+  "tg-choose-ratio": {
+   "g": "shape",
+   "en": "choose sin, cos or tan",
+   "zh": "揀 sin、cos 定 tan"
+  },
+  "tg-choose-for-side": {
+   "g": "shape",
+   "en": "…to find a side",
+   "zh": "求邊"
+  },
+  "tg-choose-for-angle": {
+   "g": "shape",
+   "en": "…to find an angle",
+   "zh": "求角"
+  },
+  "tg-sin": {
+   "g": "shape",
+   "en": "sin",
+   "zh": "sin"
+  },
+  "tg-cos": {
+   "g": "shape",
+   "en": "cos",
+   "zh": "cos"
+  },
+  "tg-tan": {
+   "g": "shape",
+   "en": "tan",
+   "zh": "tan"
+  },
+  "tg-soh-cah-toa": {
+   "g": "shape",
+   "en": "SOH CAH TOA",
+   "zh": "SOH CAH TOA"
+  },
+  "tg-fraction": {
+   "g": "shape",
+   "en": "ratio as a fraction",
+   "zh": "比值寫成分數"
+  },
+  "tg-find-side": {
+   "g": "shape",
+   "en": "find a side",
+   "zh": "求邊長"
+  },
+  "tg-find-opp": {
+   "g": "shape",
+   "en": "find the opposite",
+   "zh": "求對邊"
+  },
+  "tg-find-adj": {
+   "g": "shape",
+   "en": "find the adjacent",
+   "zh": "求鄰邊"
+  },
+  "tg-find-hyp": {
+   "g": "shape",
+   "en": "find the hypotenuse",
+   "zh": "求斜邊"
+  },
+  "tg-unknown-top": {
+   "g": "shape",
+   "en": "unknown on top",
+   "zh": "未知數喺上面"
+  },
+  "tg-unknown-bottom": {
+   "g": "shape",
+   "en": "unknown underneath",
+   "zh": "未知數喺下面"
+  },
+  "tg-decimals": {
+   "g": "shape",
+   "en": "decimal lengths",
+   "zh": "小數長度"
+  },
+  "tg-bearing": {
+   "g": "shape",
+   "en": "bearings",
+   "zh": "方位角"
+  },
   "simplest-form": {
    "g": "num",
    "en": "must simplify",
@@ -1660,7 +1770,7 @@
      ],
      "steps": 1,
      "diff": 1,
-     "score": 1.4
+     "score": 1.5
     },
     {
      "level": 2,
@@ -1694,7 +1804,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.7
+     "score": 1.8
     },
     {
      "level": 4,
@@ -1713,7 +1823,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.9
+     "score": 1.8
     },
     {
      "level": 5,
@@ -1743,9 +1853,7 @@
       "steps-1",
       "x-one-side"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [
       "div"
      ],
@@ -1827,7 +1935,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.6
+     "score": 2.7
     },
     {
      "level": 11,
@@ -1865,7 +1973,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "level": 13,
@@ -1885,7 +1993,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "level": 14,
@@ -1925,7 +2033,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.6
+     "score": 3.5
     },
     {
      "level": 16,
@@ -1945,7 +2053,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "level": 17,
@@ -1965,7 +2073,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "level": 18,
@@ -2005,7 +2113,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "level": 20,
@@ -2025,7 +2133,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "level": 21,
@@ -2134,7 +2242,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "level": 27,
@@ -2196,8 +2304,8 @@
       "div"
      ],
      "steps": 2,
-     "diff": 5,
-     "score": 4.5
+     "diff": 4,
+     "score": 4.4
     },
     {
      "level": 30,
@@ -2218,7 +2326,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "level": 31,
@@ -2249,7 +2357,6 @@
      "sometimes": [
       "big-numbers",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2276,7 +2383,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "level": 34,
@@ -2295,7 +2402,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 35,
@@ -2314,7 +2421,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 36,
@@ -2333,7 +2440,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.6
+     "score": 4.8
     },
     {
      "level": 37,
@@ -2345,6 +2452,7 @@
      "sometimes": [
       "big-numbers",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2352,7 +2460,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "level": 38,
@@ -2370,8 +2478,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 5,
-     "score": 5.4
+     "diff": 6,
+     "score": 5.6
     },
     {
      "level": 39,
@@ -2390,7 +2498,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "level": 40,
@@ -2409,7 +2517,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 41,
@@ -2445,6 +2553,7 @@
      "sometimes": [
       "big-numbers",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2453,7 +2562,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 43,
@@ -2467,6 +2576,7 @@
      "sometimes": [
       "big-numbers",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2496,8 +2606,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 6.5
+     "diff": 6,
+     "score": 6.4
     },
     {
      "level": 45,
@@ -2519,7 +2629,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.6
+     "score": 6.7
     },
     {
      "level": 46,
@@ -2538,7 +2648,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.8
+     "score": 4.6
     },
     {
      "level": 47,
@@ -2550,7 +2660,6 @@
      "sometimes": [
       "big-numbers",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2558,7 +2667,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.2
+     "score": 5.4
     },
     {
      "level": 48,
@@ -2596,7 +2705,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.8
     },
     {
      "level": 50,
@@ -2637,7 +2746,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 4.9
     },
     {
      "level": 52,
@@ -2659,8 +2768,8 @@
       "sub"
      ],
      "steps": 2,
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.3
     },
     {
      "level": 53,
@@ -2683,7 +2792,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.9
+     "score": 5.6
     },
     {
      "level": 54,
@@ -2704,9 +2813,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 2,
+     "steps": 3,
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 55,
@@ -2729,7 +2838,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "level": 56,
@@ -2749,9 +2858,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 3,
+     "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 4.8
     },
     {
      "level": 57,
@@ -2789,7 +2898,6 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2797,7 +2905,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6.3
     },
     {
      "level": 59,
@@ -2819,7 +2927,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.7
+     "score": 6.5
     },
     {
      "level": 60,
@@ -2841,7 +2949,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "level": 61,
@@ -2860,7 +2968,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "level": 62,
@@ -2881,7 +2989,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "level": 63,
@@ -3028,7 +3136,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "level": 70,
@@ -3049,7 +3157,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "level": 71,
@@ -3091,7 +3199,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "level": 73,
@@ -3113,7 +3221,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "level": 74,
@@ -3135,7 +3243,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "level": 75,
@@ -3180,7 +3288,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "level": 77,
@@ -3203,7 +3311,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.2
+     "score": 6.1
     },
     {
      "level": 78,
@@ -3226,7 +3334,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.1
+     "score": 6.2
     },
     {
      "level": 79,
@@ -3292,7 +3400,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "level": 82,
@@ -3313,7 +3421,7 @@
       "mul"
      ],
      "steps": 2,
-     "diff": 6,
+     "diff": 5,
      "score": 5.5
     },
     {
@@ -3336,7 +3444,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "level": 84,
@@ -3358,7 +3466,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 85,
@@ -3401,7 +3509,7 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 7,
+     "diff": 6,
      "score": 6.5
     },
     {
@@ -3474,7 +3582,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.1
+     "score": 7
     },
     {
      "level": 90,
@@ -3498,7 +3606,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7.3
     },
     {
      "level": 91,
@@ -3508,14 +3616,14 @@
       "fractions",
       "op-mul",
       "op-sub",
+      "steps-3",
       "x-both-sides",
       "x-on-right"
      ],
      "sometimes": [
       "neg-const",
       "op-add",
-      "op-div",
-      "steps-3"
+      "op-div"
      ],
      "ops": [
       "mul",
@@ -3548,7 +3656,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.3
+     "score": 8
     },
     {
      "level": 93,
@@ -3574,7 +3682,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.3
+     "score": 8.5
     },
     {
      "level": 94,
@@ -3600,7 +3708,7 @@
      ],
      "steps": 4,
      "diff": 9,
-     "score": 8.6
+     "score": 8.5
     },
     {
      "level": 95,
@@ -3610,7 +3718,6 @@
       "fractions",
       "op-mul",
       "op-sub",
-      "steps-3",
       "x-both-sides",
       "x-on-right"
      ],
@@ -3618,7 +3725,8 @@
       "big-numbers",
       "neg-const",
       "op-add",
-      "op-div"
+      "op-div",
+      "steps-3"
      ],
      "ops": [
       "mul",
@@ -3626,7 +3734,7 @@
      ],
      "steps": 4,
      "diff": 9,
-     "score": 8.8
+     "score": 8.9
     },
     {
      "level": 96,
@@ -3648,8 +3756,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 7.5
+     "diff": 8,
+     "score": 7.8
     },
     {
      "level": 97,
@@ -3662,6 +3770,7 @@
       "x-both-sides"
      ],
      "sometimes": [
+      "big-numbers",
       "frac-both",
       "frac-nonunit"
      ],
@@ -3694,7 +3803,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.2
+     "score": 8.1
     },
     {
      "level": 99,
@@ -3717,7 +3826,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.2
+     "score": 8.3
     },
     {
      "level": 100,
@@ -3732,7 +3841,8 @@
      "sometimes": [
       "big-numbers",
       "frac-both",
-      "frac-nonunit"
+      "frac-nonunit",
+      "frac-unit"
      ],
      "ops": [
       "mul",
@@ -3740,7 +3850,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.4
+     "score": 8.3
     },
     {
      "level": 101,
@@ -3758,7 +3868,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.7
     },
     {
      "level": 102,
@@ -3834,7 +3944,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.2
+     "score": 2.3
     },
     {
      "level": 106,
@@ -3914,7 +4024,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.9
+     "score": 2.8
     },
     {
      "level": 110,
@@ -3934,7 +4044,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.8
+     "score": 3
     },
     {
      "level": 111,
@@ -3995,7 +4105,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "level": 114,
@@ -4016,7 +4126,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "level": 115,
@@ -4079,7 +4189,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "level": 118,
@@ -4164,7 +4274,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.2
+     "score": 3.3
     },
     {
      "level": 122,
@@ -4176,6 +4286,7 @@
       "x-one-side"
      ],
      "sometimes": [
+      "big-numbers",
       "only-add",
       "op-div",
       "steps-1",
@@ -4184,7 +4295,7 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 3,
      "score": 3.4
     },
@@ -4207,9 +4318,9 @@
      "ops": [
       "add"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 4,
-     "score": 3.5
+     "score": 3.6
     },
     {
      "level": 124,
@@ -4230,7 +4341,7 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 4,
      "score": 3.8
     },
@@ -4266,8 +4377,6 @@
       "x-on-right"
      ],
      "sometimes": [
-      "neg-const",
-      "op-add",
       "op-div",
       "steps-2",
       "steps-3"
@@ -4277,7 +4386,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "level": 127,
@@ -4292,7 +4401,6 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -4300,7 +4408,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "level": 128,
@@ -4312,6 +4420,8 @@
      ],
      "sometimes": [
       "big-numbers",
+      "neg-const",
+      "op-add",
       "op-div",
       "steps-3"
      ],
@@ -4320,7 +4430,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "level": 129,
@@ -4342,7 +4452,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 130,
@@ -4354,8 +4464,6 @@
      ],
      "sometimes": [
       "big-numbers",
-      "neg-const",
-      "op-add",
       "op-div",
       "steps-3"
      ],
@@ -4381,16 +4489,15 @@
       "neg-const",
       "only-mul",
       "op-add",
-      "op-sub",
       "steps-1",
       "steps-2"
      ],
      "ops": [
       "mul"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "level": 132,
@@ -4414,9 +4521,9 @@
      "ops": [
       "mul"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "level": 133,
@@ -4442,7 +4549,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "level": 134,
@@ -4456,9 +4563,7 @@
      ],
      "sometimes": [
       "big-numbers",
-      "neg-const",
       "only-mul",
-      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -4468,7 +4573,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "level": 135,
@@ -4517,7 +4622,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.9
+     "score": 7
     },
     {
      "level": 137,
@@ -4527,9 +4632,10 @@
       "op-mul"
      ],
      "sometimes": [
-      "big-numbers",
       "frac-nonunit",
       "frac-unit",
+      "neg-const",
+      "op-add",
       "op-div",
       "op-sub",
       "steps-2",
@@ -4543,7 +4649,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7.3
     },
     {
      "level": 138,
@@ -4556,6 +4662,8 @@
       "big-numbers",
       "frac-nonunit",
       "frac-unit",
+      "neg-const",
+      "op-add",
       "op-div",
       "op-sub",
       "steps-2",
@@ -4568,8 +4676,8 @@
       "mul"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 7.5
+     "diff": 8,
+     "score": 7.6
     },
     {
      "level": 139,
@@ -4594,8 +4702,8 @@
       "mul"
      ],
      "steps": 3,
-     "diff": 8,
-     "score": 7.7
+     "diff": 7,
+     "score": 7.4
     },
     {
      "level": 140,
@@ -4621,7 +4729,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.7
+     "score": 7.8
     },
     {
      "level": 141,
@@ -4651,15 +4759,13 @@
       "steps-1",
       "x-one-side"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [
       "div"
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "level": 143,
@@ -4679,7 +4785,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "level": 144,
@@ -4738,7 +4844,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "level": 147,
@@ -4750,9 +4856,7 @@
       "steps-2",
       "x-one-side"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [
       "div",
       "sub"
@@ -4801,7 +4905,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "level": 150,
@@ -4822,7 +4926,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "level": 151,
@@ -4923,14 +5027,13 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7.3
     },
     {
      "level": 156,
      "name": "Boss 2: all equation types · warm-up",
      "tags": [],
      "sometimes": [
-      "frac-unit",
       "fractions",
       "neg-const",
       "op-add",
@@ -4939,7 +5042,6 @@
       "op-sub",
       "steps-1",
       "steps-2",
-      "steps-3",
       "x-both-sides",
       "x-on-right",
       "x-one-side"
@@ -4947,7 +5049,7 @@
      "ops": [],
      "steps": 2,
      "diff": 4,
-     "score": 4.1
+     "score": 3.7
     },
     {
      "level": 157,
@@ -4955,8 +5057,6 @@
      "tags": [],
      "sometimes": [
       "big-numbers",
-      "frac-nonunit",
-      "frac-unit",
       "fractions",
       "neg-const",
       "op-add",
@@ -4973,7 +5073,7 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "level": 158,
@@ -4981,9 +5081,9 @@
      "tags": [],
      "sometimes": [
       "big-numbers",
+      "frac-unit",
       "fractions",
       "neg-const",
-      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -4997,7 +5097,7 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 5
     },
     {
      "level": 159,
@@ -5007,6 +5107,7 @@
       "big-numbers",
       "fractions",
       "neg-const",
+      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -5020,7 +5121,7 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 4.9
+     "score": 5
     },
     {
      "level": 160,
@@ -6571,7 +6672,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.5
+     "score": 2.6
     },
     {
      "level": 2,
@@ -6638,7 +6739,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "level": 6,
@@ -6654,7 +6755,7 @@
       "bk-coef-inside"
      ],
      "ops": [],
-     "diff": 4,
+     "diff": 3,
      "score": 3.5
     },
     {
@@ -6674,7 +6775,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "level": 8,
@@ -6693,7 +6794,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.4
     },
     {
      "level": 9,
@@ -6744,7 +6845,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "level": 12,
@@ -6762,13 +6863,14 @@
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 5.5
+     "diff": 6,
+     "score": 5.6
     },
     {
      "level": 13,
      "name": "Three terms: a(x² + bx + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-num-outside",
@@ -6776,12 +6878,11 @@
       "bk-terms-3"
      ],
      "sometimes": [
-      "big-numbers",
-      "bk-coef-inside"
+      "big-numbers"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.4
     },
     {
      "level": 14,
@@ -6840,7 +6941,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "level": 17,
@@ -6879,7 +6980,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "level": 19,
@@ -6899,7 +7000,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "level": 20,
@@ -6921,8 +7022,8 @@
       "bk-var-outside"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.7
+     "diff": 4,
+     "score": 4.4
     },
     {
      "level": 21,
@@ -6979,12 +7080,11 @@
      "sometimes": [
       "big-numbers",
       "bk-neg-inside",
-      "bk-neg-outside",
-      "bk-neg-times-neg"
+      "bk-neg-outside"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.6
+     "diff": 4,
+     "score": 4.3
     },
     {
      "level": 25,
@@ -7055,18 +7155,18 @@
      "level": 29,
      "name": "ax(y + b)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-2",
       "bk-terms-2",
       "bk-var-outside"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 5.1
     },
     {
      "level": 30,
@@ -7083,7 +7183,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.4
     },
     {
      "level": 31,
@@ -7099,19 +7199,19 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "level": 32,
      "name": "Three terms: a(bx ± cy ± d)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-2",
       "bk-num-outside",
       "bk-terms-3"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -7122,6 +7222,7 @@
      "level": 33,
      "name": "Two letters · three terms · negative outside",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-2",
       "bk-neg-outside",
       "bk-num-outside",
@@ -7129,13 +7230,12 @@
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.4
     },
     {
      "level": 34,
@@ -7171,7 +7271,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.7
     },
     {
      "level": 36,
@@ -7190,7 +7290,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.5
+     "score": 7.4
     },
     {
      "level": 37,
@@ -7208,7 +7308,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "level": 38,
@@ -7227,20 +7327,20 @@
      "level": 39,
      "name": "Four terms: a(bx ± cy ± dz ± e)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-3",
       "bk-num-outside",
       "bk-terms-4"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.3
     },
     {
      "level": 40,
@@ -7251,6 +7351,7 @@
       "bk-terms-4"
      ],
      "sometimes": [
+      "big-numbers",
       "bk-gives-square",
       "bk-multi-outside",
       "bk-neg-inside",
@@ -7260,8 +7361,8 @@
       "bk-var-outside"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 8.2
+     "diff": 9,
+     "score": 8.6
     },
     {
      "level": 41,
@@ -7278,7 +7379,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "level": 42,
@@ -7332,7 +7433,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "level": 45,
@@ -7352,7 +7453,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.5
+     "score": 6.7
     },
     {
      "level": 46,
@@ -7428,8 +7529,8 @@
       "big-numbers"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.5
+     "diff": 5,
+     "score": 5.4
     },
     {
      "level": 50,
@@ -7545,29 +7646,29 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 7.8
     },
     {
      "level": 56,
      "name": "x(x² + bx + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-sq-inside",
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [
-      "bk-coef-inside"
-     ],
+     "sometimes": [],
      "ops": [],
-     "diff": 5,
+     "diff": 6,
      "score": 5.5
     },
     {
      "level": 57,
      "name": "x(x³ − bx² + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
@@ -7576,9 +7677,7 @@
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [
-      "bk-coef-inside"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 7,
      "score": 6.8
@@ -7621,7 +7720,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 60,
@@ -7678,7 +7777,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.6
+     "score": 7.5
     },
     {
      "level": 63,
@@ -7735,13 +7834,14 @@
       "bk-terms-4"
      ],
      "sometimes": [
+      "big-numbers",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.9
+     "score": 8.8
     },
     {
      "level": 66,
@@ -7775,6 +7875,7 @@
       "bk-var-outside"
      ],
      "sometimes": [
+      "big-numbers",
       "bk-coef-inside",
       "bk-neg-inside"
      ],
@@ -7802,7 +7903,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 8.1
     },
     {
      "level": 69,
@@ -7857,8 +7958,8 @@
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "level": 72,
@@ -7877,7 +7978,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.5
     },
     {
      "level": 73,
@@ -7898,7 +7999,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.5
+     "score": 6.1
     },
     {
      "level": 74,
@@ -7922,7 +8023,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 7.8
     },
     {
      "level": 75,
@@ -7940,7 +8041,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 76,
@@ -7989,7 +8090,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "level": 79,
@@ -8038,7 +8139,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "level": 82,
@@ -8090,12 +8191,13 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.8
+     "score": 8.7
     },
     {
      "level": 85,
      "name": "ax²(y + bx − c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-multi-outside",
@@ -8104,8 +8206,7 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
-      "bk-coef-inside"
+      "big-numbers"
      ],
      "ops": [],
      "diff": 7,
@@ -8130,7 +8231,6 @@
      "level": 87,
      "name": "ax²(by ± cx ± d)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-multi-outside",
@@ -8139,13 +8239,14 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.9
+     "score": 7.7
     },
     {
      "level": 88,
@@ -8201,7 +8302,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "level": 91,
@@ -8224,7 +8325,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 8.1
     },
     {
      "level": 92,
@@ -8275,13 +8376,13 @@
      "level": 95,
      "name": "ax(by ± cz ± d)",
      "tags": [
+      "bk-coef-inside",
       "bk-letters-3",
       "bk-terms-3",
       "bk-var-outside"
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -8322,13 +8423,12 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.1
+     "score": 9.3
     },
     {
      "level": 98,
      "name": "Four terms with powers",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-3",
       "bk-multi-outside",
@@ -8337,13 +8437,14 @@
       "bk-var-outside"
      ],
      "sometimes": [
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 10,
-     "score": 9.8
+     "score": 9.7
     },
     {
      "level": 99,
@@ -8365,7 +8466,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9
+     "score": 8.8
     },
     {
      "level": 100,
@@ -8399,7 +8500,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.1
+     "score": 3.2
     },
     {
      "level": 102,
@@ -8444,6 +8545,7 @@
      "level": 104,
      "name": "−ax(−bx² − cx − d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-neg-inside",
@@ -8454,8 +8556,7 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
-      "bk-coef-inside"
+      "big-numbers"
      ],
      "ops": [],
      "diff": 8,
@@ -8498,7 +8599,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     }
    ]
   },
@@ -8544,7 +8645,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.7
+     "score": 1.8
     },
     {
      "level": 4,
@@ -8560,7 +8661,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.5
+     "score": 2.7
     },
     {
      "level": 5,
@@ -8586,7 +8687,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "level": 7,
@@ -8601,7 +8702,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "level": 8,
@@ -8641,14 +8742,13 @@
      ],
      "sometimes": [
       "fc-cubed",
-      "fc-letter-only",
       "fc-neg-terms",
       "fc-number-and-letter",
       "fc-two-letters"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 5.1
     },
     {
      "level": 11,
@@ -8664,7 +8764,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "level": 12,
@@ -8679,8 +8779,8 @@
       "fc-number-and-letter"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "level": 13,
@@ -8712,7 +8812,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "level": 15,
@@ -8728,7 +8828,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.2
+     "score": 7.1
     },
     {
      "level": 16,
@@ -8756,14 +8856,13 @@
       "fc-two-letters"
      ],
      "sometimes": [
-      "big-numbers",
       "fc-cubed",
       "fc-neg-terms",
       "fc-squared-letter"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.7
     },
     {
      "level": 18,
@@ -8779,7 +8878,7 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 8,
+     "diff": 7,
      "score": 7.5
     },
     {
@@ -8792,12 +8891,11 @@
      "sometimes": [
       "fc-neg-terms",
       "fc-number-and-letter",
-      "fc-number-only",
       "fc-two-letters"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "level": 20,
@@ -8810,11 +8908,12 @@
      "sometimes": [
       "fc-cubed",
       "fc-neg-terms",
+      "fc-squared-letter",
       "fc-two-letters"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.6
     },
     {
      "level": 21,
@@ -8824,7 +8923,6 @@
      ],
      "sometimes": [
       "big-numbers",
-      "fc-cubed",
       "fc-neg-terms",
       "fc-number-and-letter",
       "fc-number-only",
@@ -8832,7 +8930,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.4
     },
     {
      "level": 22,
@@ -8848,8 +8946,8 @@
       "fc-cubed"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 7.4
+     "diff": 8,
+     "score": 7.6
     },
     {
      "level": 23,
@@ -8881,7 +8979,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "level": 25,
@@ -8897,7 +8995,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.1
     },
     {
      "level": 26,
@@ -8913,7 +9011,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.7
     },
     {
      "level": 27,
@@ -8930,27 +9028,27 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "level": 28,
      "name": "Boss 2: anything goes!",
      "tags": [
+      "fc-neg-terms",
       "fc-two-letters"
      ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
-      "fc-neg-terms",
       "fc-number-and-letter",
-      "fc-squared-letter",
+      "fc-number-only",
       "fc-terms-3",
       "fc-terms-4",
       "fc-terms-5"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 7.6
+     "diff": 7,
+     "score": 7.4
     }
    ]
   },
@@ -8964,12 +9062,11 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
-      "qd-perfect-square"
+      "qd-all-positive"
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "level": 2,
@@ -8978,12 +9075,11 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
-      "qd-perfect-square"
+      "qd-all-positive"
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "level": 3,
@@ -9009,8 +9105,8 @@
       "qd-all-positive"
      ],
      "ops": [],
-     "diff": 2,
-     "score": 2.4
+     "diff": 3,
+     "score": 2.6
     },
     {
      "level": 5,
@@ -9036,7 +9132,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 3.1
     },
     {
      "level": 7,
@@ -9050,7 +9146,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.2
     },
     {
      "level": 8,
@@ -9063,8 +9159,8 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 3,
-     "score": 3.4
+     "diff": 4,
+     "score": 3.5
     },
     {
      "level": 9,
@@ -9116,7 +9212,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 3.8
     },
     {
      "level": 13,
@@ -9130,7 +9226,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.7
+     "score": 2.8
     },
     {
      "level": 14,
@@ -9144,7 +9240,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "level": 15,
@@ -9170,13 +9266,12 @@
      ],
      "sometimes": [
       "big-numbers",
-      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "level": 17,
@@ -9202,7 +9297,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "level": 19,
@@ -9215,7 +9310,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.1
     },
     {
      "level": 20,
@@ -9227,7 +9322,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "level": 21,
@@ -9268,8 +9363,8 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.5
+     "diff": 7,
+     "score": 6.6
     },
     {
      "level": 24,
@@ -9279,12 +9374,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 6.8
     },
     {
      "level": 25,
@@ -9328,7 +9424,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "level": 29,
@@ -9339,7 +9435,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "level": 30,
@@ -9362,10 +9458,12 @@
       "qd-monic",
       "qd-perfect-square"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [],
      "diff": 3,
-     "score": 2.8
+     "score": 3
     },
     {
      "level": 32,
@@ -9377,7 +9475,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "level": 33,
@@ -9389,7 +9487,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "level": 34,
@@ -9398,10 +9496,12 @@
       "qd-dos",
       "qd-lead-coef"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 6.1
     },
     {
      "level": 35,
@@ -9410,12 +9510,13 @@
       "qd-dos"
      ],
      "sometimes": [
+      "big-numbers",
       "qd-lead-coef",
       "qd-monic"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "level": 36,
@@ -9444,7 +9545,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "level": 38,
@@ -9467,12 +9568,13 @@
       "qd-monic"
      ],
      "sometimes": [
+      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.5
+     "diff": 4,
+     "score": 4.4
     },
     {
      "level": 40,
@@ -9496,8 +9598,7 @@
      ],
      "sometimes": [
       "qd-all-positive",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 8,
@@ -9515,7 +9616,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "level": 43,
@@ -9557,7 +9658,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.1
     },
     {
      "level": 46,
@@ -9595,7 +9696,9 @@
      ],
      "sometimes": [
       "big-numbers",
-      "qd-neg-last"
+      "qd-all-positive",
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 5,
@@ -9610,13 +9713,12 @@
       "qd-solve"
      ],
      "sometimes": [
-      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "level": 50,
@@ -9632,7 +9734,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "level": 51,
@@ -9642,27 +9744,25 @@
      ],
      "sometimes": [
       "big-numbers",
-      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 7
     },
     {
      "level": 52,
      "name": "Boss: factorise anything",
      "tags": [],
      "sometimes": [
-      "qd-lead-coef",
       "qd-monic",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 3.8
     },
     {
      "level": 53,
@@ -9671,13 +9771,13 @@
       "qd-solve"
      ],
      "sometimes": [
+      "big-numbers",
       "qd-monic",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.4
     }
    ]
   },
@@ -9695,7 +9795,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.3
+     "score": 2.4
     },
     {
      "level": 2,
@@ -9736,7 +9836,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.5
+     "score": 2.6
     },
     {
      "level": 5,
@@ -9765,7 +9865,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "level": 7,
@@ -9780,7 +9880,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.5
     },
     {
      "level": 8,
@@ -9794,8 +9894,8 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.4
     },
     {
      "level": 9,
@@ -9854,7 +9954,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.1
+     "score": 7.2
     },
     {
      "level": 13,
@@ -9927,7 +10027,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.5
+     "score": 5.7
     },
     {
      "level": 18,
@@ -9976,7 +10076,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "level": 21,
@@ -9991,7 +10091,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "level": 22,
@@ -10008,7 +10108,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.6
+     "score": 8.5
     },
     {
      "level": 23,
@@ -10023,7 +10123,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.5
     },
     {
      "level": 24,
@@ -10038,7 +10138,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "level": 25,
@@ -10070,7 +10170,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.4
     },
     {
      "level": 27,
@@ -10118,7 +10218,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 8
     },
     {
      "level": 30,
@@ -10149,7 +10249,7 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 9,
+     "diff": 10,
      "score": 9.5
     },
     {
@@ -10166,7 +10266,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "level": 33,
@@ -10198,7 +10298,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 6.8
     },
     {
      "level": 35,
@@ -10240,6 +10340,7 @@
      "sometimes": [
       "ln-neg-gradient",
       "ln-neg-intercept",
+      "ln-standard-form",
       "ln-steep"
      ],
      "ops": [],
@@ -10261,7 +10362,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.6
+     "score": 8.7
     },
     {
      "level": 39,
@@ -10323,7 +10424,6 @@
       "ln-rearrange"
      ],
      "sometimes": [
-      "ln-frac-gradient",
       "ln-fraction-rearrange",
       "ln-neg-gradient",
       "ln-neg-intercept",
@@ -10346,7 +10446,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "level": 44,
@@ -10360,7 +10460,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 3.9
     },
     {
      "level": 45,
@@ -10375,7 +10475,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.9
+     "score": 3.1
     },
     {
      "level": 46,
@@ -10390,7 +10490,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.9
     },
     {
      "level": 47,
@@ -10399,10 +10499,12 @@
      "sometimes": [
       "ln-both",
       "ln-frac-gradient",
+      "ln-intercept-only",
       "ln-neg-gradient",
       "ln-neg-intercept",
       "ln-read-graph",
-      "ln-rearrange"
+      "ln-rearrange",
+      "ln-steep"
      ],
      "ops": [],
      "diff": 7,
@@ -14054,7 +14156,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.3
+     "score": 2.2
     },
     {
      "level": 3,
@@ -14152,7 +14254,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.1
     },
     {
      "level": 10,
@@ -14180,7 +14282,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "level": 12,
@@ -14189,14 +14291,13 @@
       "tf-shape-4"
      ],
      "sometimes": [
+      "tf-reflect-axis",
       "tf-reflect-diagonal",
-      "tf-reflection",
-      "tf-rot-90",
-      "tf-rotation"
+      "tf-reflection"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.6
     },
     {
      "level": 13,
@@ -14251,7 +14352,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.3
+     "score": 4.1
     },
     {
      "level": 17,
@@ -14267,7 +14368,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "level": 18,
@@ -14329,8 +14430,8 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.4
     },
     {
      "level": 22,
@@ -14365,7 +14466,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 6.1
     },
     {
      "level": 24,
@@ -14476,14 +14577,13 @@
      ],
      "sometimes": [
       "tf-enl-centre",
-      "tf-sf-1",
       "tf-sf-2",
       "tf-sf-3",
       "tf-sf-neg"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.7
     },
     {
      "level": 32,
@@ -14501,7 +14601,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 6
     },
     {
      "level": 33,
@@ -14555,7 +14655,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 7
     },
     {
      "level": 36,
@@ -14576,7 +14676,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6
     },
     {
      "level": 37,
@@ -14590,7 +14690,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.2
+     "score": 2.4
     },
     {
      "level": 38,
@@ -14619,7 +14719,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 4.3
     },
     {
      "level": 40,
@@ -14655,7 +14755,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 6
     },
     {
      "level": 42,
@@ -14669,8 +14769,8 @@
       "tf-sf-3"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "level": 43,
@@ -14703,7 +14803,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.4
+     "score": 6.2
     },
     {
      "level": 45,
@@ -14718,7 +14818,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 4.8
     },
     {
      "level": 46,
@@ -14752,7 +14852,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.1
+     "score": 2.2
     },
     {
      "level": 48,
@@ -14763,11 +14863,12 @@
      ],
      "sometimes": [
       "tf-reflect-axis",
-      "tf-reflect-diagonal"
+      "tf-reflect-diagonal",
+      "tf-reflect-line"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "level": 49,
@@ -14785,7 +14886,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.4
     },
     {
      "level": 50,
@@ -14803,7 +14904,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     }
    ]
   },
@@ -16622,6 +16723,828 @@
      ],
      "diff": 8,
      "score": 8
+    }
+   ]
+  },
+  "trig": {
+   "name": "Trig Trail",
+   "levels": [
+    {
+     "level": 1,
+     "name": "Label the sides · opposite (angle at A) · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-label",
+      "tg-opp"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-001"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 2,
+     "name": "Label the sides · adjacent (angle at A) · easy",
+     "tags": [
+      "tg-adj",
+      "tg-angle-a",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-002"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 3,
+     "name": "Label the sides · hypotenuse (angle at A) · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-hyp",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-003"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 4,
+     "name": "Label the sides · opposite (angle at B) · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-label",
+      "tg-opp"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-004"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 5,
+     "name": "Label the sides · adjacent (angle at B) · medium",
+     "tags": [
+      "tg-adj",
+      "tg-angle-b",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-005"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 6,
+     "name": "Label the sides · hypotenuse (angle at B) · easy",
+     "tags": [
+      "tg-angle-b",
+      "tg-hyp",
+      "tg-label"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-006"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 7,
+     "name": "Choose the ratio · know hypotenuse, want opposite · easy",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-007"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 8,
+     "name": "Choose the ratio · know opposite, want hypotenuse · easy",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-008"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 9,
+     "name": "Choose the ratio · know hypotenuse, want adjacent · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-cos"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-009"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 10,
+     "name": "Choose the ratio · know adjacent, want hypotenuse · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-cos"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-010"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 11,
+     "name": "Choose the ratio · know opposite, want adjacent · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-011"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 12,
+     "name": "Choose the ratio · know adjacent, want opposite · medium",
+     "tags": [
+      "tg-choose-for-side",
+      "tg-choose-ratio",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-012"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 13,
+     "name": "Choose the ratio · know two sides, want the angle (opp, hyp) · medium",
+     "tags": [
+      "tg-choose-for-angle",
+      "tg-choose-ratio",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-013"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 14,
+     "name": "Choose the ratio · know two sides, want the angle (adj, hyp) · medium",
+     "tags": [
+      "tg-choose-for-angle",
+      "tg-choose-ratio",
+      "tg-cos"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-014"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 15,
+     "name": "Choose the ratio · know two sides, want the angle (opp, adj) · medium",
+     "tags": [
+      "tg-choose-for-angle",
+      "tg-choose-ratio",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-015"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 16,
+     "name": "SOH CAH TOA · SOH · easy",
+     "tags": [
+      "tg-sin",
+      "tg-soh-cah-toa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-016"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 17,
+     "name": "SOH CAH TOA · CAH · easy",
+     "tags": [
+      "tg-cos",
+      "tg-soh-cah-toa"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-017"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 18,
+     "name": "SOH CAH TOA · TOA · easy",
+     "tags": [
+      "tg-soh-cah-toa",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-018"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 19,
+     "name": "Write sin as a fraction · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-fraction",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-019"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 20,
+     "name": "Write cos as a fraction · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-cos",
+      "tg-fraction"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-020"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 21,
+     "name": "Write tan as a fraction · easy",
+     "tags": [
+      "tg-angle-a",
+      "tg-fraction",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-021"
+     ],
+     "diff": 1,
+     "score": 1
+    },
+    {
+     "level": 22,
+     "name": "Write sin as a fraction · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-fraction",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-022"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 23,
+     "name": "Write cos as a fraction · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-cos",
+      "tg-fraction"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-023"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 24,
+     "name": "Write tan as a fraction · medium",
+     "tags": [
+      "tg-angle-b",
+      "tg-fraction",
+      "tg-tan"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-024"
+     ],
+     "diff": 4,
+     "score": 4
+    },
+    {
+     "level": 25,
+     "name": "sin · find the opposite · easy",
+     "tags": [
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-025"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 26,
+     "name": "sin · find the opposite · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-026"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 27,
+     "name": "sin · find the opposite · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-027"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 28,
+     "name": "sin · find the opposite · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-028"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 29,
+     "name": "sin · find the hypotenuse (unknown underneath) · easy",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-029"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 30,
+     "name": "sin · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-030"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 31,
+     "name": "sin · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-031"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 32,
+     "name": "sin · find the hypotenuse (unknown underneath) · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-sin",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-032"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "level": 33,
+     "name": "cos · find the adjacent · easy",
+     "tags": [
+      "tg-cos",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-033"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 34,
+     "name": "cos · find the adjacent · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-034"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 35,
+     "name": "cos · find the adjacent · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-035"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 36,
+     "name": "cos · find the adjacent · hard",
+     "tags": [
+      "tg-cos",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-036"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 37,
+     "name": "cos · find the hypotenuse (unknown underneath) · easy",
+     "tags": [
+      "tg-cos",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-037"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 38,
+     "name": "cos · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-038"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 39,
+     "name": "cos · find the hypotenuse (unknown underneath) · medium",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-039"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 40,
+     "name": "cos · find the hypotenuse (unknown underneath) · hard",
+     "tags": [
+      "tg-cos",
+      "tg-decimals",
+      "tg-find-hyp",
+      "tg-find-side",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-040"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "level": 41,
+     "name": "tan · find the opposite · easy",
+     "tags": [
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-041"
+     ],
+     "diff": 2,
+     "score": 2
+    },
+    {
+     "level": 42,
+     "name": "tan · find the opposite · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-042"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 43,
+     "name": "tan · find the opposite · medium",
+     "tags": [
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-043"
+     ],
+     "diff": 5,
+     "score": 5
+    },
+    {
+     "level": 44,
+     "name": "tan · find the opposite · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-opp",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-top"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-044"
+     ],
+     "diff": 8,
+     "score": 8
+    },
+    {
+     "level": 45,
+     "name": "tan · find the adjacent (unknown underneath) · easy",
+     "tags": [
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-045"
+     ],
+     "diff": 3,
+     "score": 3
+    },
+    {
+     "level": 46,
+     "name": "tan · find the adjacent (unknown underneath) · medium",
+     "tags": [
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-046"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 47,
+     "name": "tan · find the adjacent (unknown underneath) · medium",
+     "tags": [
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-047"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 48,
+     "name": "tan · find the adjacent (unknown underneath) · hard",
+     "tags": [
+      "tg-decimals",
+      "tg-find-adj",
+      "tg-find-side",
+      "tg-tan",
+      "tg-unknown-bottom"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-048"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "level": 49,
+     "name": "Bearings · distance north · medium",
+     "tags": [
+      "tg-bearing",
+      "tg-cos",
+      "tg-find-side"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-049"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 50,
+     "name": "Bearings · distance east · medium",
+     "tags": [
+      "tg-bearing",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-050"
+     ],
+     "diff": 6,
+     "score": 6
+    },
+    {
+     "level": 51,
+     "name": "Bearings · distance east · hard",
+     "tags": [
+      "tg-bearing",
+      "tg-find-side",
+      "tg-sin"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-051"
+     ],
+     "diff": 9,
+     "score": 9
+    },
+    {
+     "level": 52,
+     "name": "Bearings · distance north · hard",
+     "tags": [
+      "tg-bearing",
+      "tg-cos",
+      "tg-find-side"
+     ],
+     "sometimes": [],
+     "types": [
+      "trig-052"
+     ],
+     "diff": 9,
+     "score": 9
     }
    ]
   }
