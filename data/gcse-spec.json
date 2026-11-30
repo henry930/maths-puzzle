@@ -1928,6 +1928,12 @@
          "skills": [
           "Expanding brackets"
          ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Expanding brackets"
+         ]
         }
        ]
       },
@@ -1949,7 +1955,8 @@
      "total": 5,
      "games": [
       "expand",
-      "gaps"
+      "gaps",
+      "quadratics"
      ],
      "status": "full"
     },
@@ -2055,6 +2062,12 @@
           "Mixed signs · all kinds",
           "Mixed · harder numbers"
          ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Factorising quadratics"
+         ]
         }
        ]
       },
@@ -2098,7 +2111,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "quad"
+      "quad",
+      "quadratics"
      ],
      "status": "full"
     },
@@ -2508,6 +2522,12 @@
          "skills": [
           "Solving quadratics by factorising"
          ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Solving by factorising"
+         ]
         }
        ]
       },
@@ -2518,6 +2538,12 @@
        "games": [
         {
          "game": "solving",
+         "skills": [
+          "Completing the square"
+         ]
+        },
+        {
+         "game": "quadratics",
          "skills": [
           "Completing the square"
          ]
@@ -2533,6 +2559,12 @@
          "game": "solving",
          "skills": [
           "Quadratic formula and roots"
+         ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "The quadratic formula"
          ]
         }
        ]
@@ -2560,6 +2592,12 @@
          "skills": [
           "Forming quadratic equations"
          ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Quadratic word problems"
+         ]
         }
        ]
       }
@@ -2568,6 +2606,7 @@
      "total": 5,
      "games": [
       "solving",
+      "quadratics",
       "gaps"
      ],
      "status": "full"
@@ -2626,6 +2665,12 @@
          "skills": [
           "Quadratic inequalities"
          ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Quadratic inequalities"
+         ]
         }
        ]
       },
@@ -2648,6 +2693,7 @@
      "games": [
       "algebra",
       "solving",
+      "quadratics",
       "gaps"
      ],
      "status": "full"
@@ -2970,6 +3016,12 @@
           "Quadratic graphs",
           "Tables for graphs"
          ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Quadratic graphs"
+         ]
         }
        ]
       },
@@ -2982,6 +3034,13 @@
          "game": "solving",
          "skills": [
           "Quadratic graphs"
+         ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Roots from the graph",
+          "Turning points"
          ]
         }
        ]
@@ -3047,6 +3106,7 @@
      "total": 5,
      "games": [
       "solving",
+      "quadratics",
       "gaps",
       "trig"
      ],
@@ -3065,6 +3125,12 @@
          "game": "solving",
          "skills": [
           "Transforming graphs"
+         ]
+        },
+        {
+         "game": "quadratics",
+         "skills": [
+          "Transforming quadratic graphs"
          ]
         }
        ]
@@ -3100,6 +3166,7 @@
      "total": 3,
      "games": [
       "solving",
+      "quadratics",
       "gaps"
      ],
      "status": "full"
