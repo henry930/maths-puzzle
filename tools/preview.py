@@ -3,10 +3,12 @@
 Usage:  python3 tools/preview.py [name]      (name defaults to the current branch, '/' becomes '-')
 - builds the site, then copies it into  preview/<name>/  on the main branch (approved exception: only that folder + this tool are touched)
 - test mode: no cloud database, and its own browser-storage keys, so a preview never touches live student data
+- opens already signed in as the local player 'henry930' (edit USER below), so there is no login box
 - audio: uses the live audio unless this branch changed audio/, in which case its own audio/ is copied in
 - other previews are never touched; preview/index.html lists them all.  Delete a preview with:  python3 tools/preview.py --remove <name>
 """
 import os,re,subprocess,sys,shutil,html,tempfile
+USER='henry930'   # previews open already signed in as this player (test storage only; real progress is never touched)
 def sh(*a,cwd=None,check=True):return subprocess.run(a,cwd=cwd,check=check,capture_output=True,text=True).stdout.strip()
 repo=sh('git','rev-parse','--show-toplevel');os.chdir(repo)
 rm=len(sys.argv)>1 and sys.argv[1]=='--remove'
@@ -30,6 +32,10 @@ try:
             if changed_audio:pass
             else:t=t.replace("ROOT+'audio/","'/maths-puzzle/audio/")
             t=t.replace('<title>Maths Puzzle Arcade</title>','<title>PREVIEW '+name+'</title>',1)
+            seed=("<script>try{var k='pv-"+name+"-';if(!localStorage.getItem(k+'sess')){var d=JSON.parse(localStorage.getItem(k+'v3')||'null')||{users:{},cur:null};"
+                  "if(!d.users[PREVIEW_USER])d.users[PREVIEW_USER]={created:Date.now(),done:{},rv:{},ev:[]};d.cur=PREVIEW_USER;"
+                  "localStorage.setItem(k+'v3',JSON.stringify(d));localStorage.setItem(k+'sess',JSON.stringify({name:PREVIEW_USER,h:''}));}}catch(e){}</script>").replace('PREVIEW_USER',repr(USER))
+            t=t.replace('<script',seed+'<script',1)   # signed in before the game code starts (no login box in a preview)
             t=t.replace('</body>','<div style="position:fixed;left:6px;bottom:6px;z-index:9999;background:#e8590c;color:#fff;font:700 11px sans-serif;padding:3px 8px;border-radius:10px;opacity:.9;pointer-events:none">PREVIEW · '+name+' · test mode</div></body>',1)
             return t
         for g in ['.']+games:
