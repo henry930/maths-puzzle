@@ -225,38 +225,38 @@ x-log-eq ~ Solve index equations using logs ~ X ~ indices:^(Solve index equation
 
 @ R ~ Ratio, proportion and rates of change
 # R-ratio ~ Simplifying and comparing ratios
-r-simplify ~ Simplify a ratio ~ F
-r-unit ~ Write a ratio in the form 1 : n ~ F
-r-compare ~ Compare ratios ~ F
+r-simplify ~ Simplify a ratio ~ F ~ ratio:^Simplifying ratios
+r-unit ~ Write a ratio in the form 1 : n ~ F ~ ratio:^Writing a ratio as
+r-compare ~ Compare ratios ~ F ~ ratio:^Equivalent and comparing
 # R-share ~ Sharing in a ratio and ratio problems
-r-share ~ Share an amount in a given ratio ~ F
-r-from-share ~ Find an amount from a ratio when one part is known ~ F
-r-diff ~ Ratio problems using a difference ~ F
-r-frac ~ Link ratios and fractions ~ F
-r-three ~ Ratios with three parts ~ F
+r-share ~ Share an amount in a given ratio ~ F ~ ratio:^Sharing in a ratio
+r-from-share ~ Find an amount from a ratio when one part is known ~ F ~ ratio:^Ratios with one part known
+r-diff ~ Ratio problems using a difference ~ F ~ ratio:^Ratios and differences
+r-frac ~ Link ratios and fractions ~ F ~ ratio:^Ratios and fractions
+r-three ~ Ratios with three parts ~ F ~ ratio:^Ratios with three parts
 # R-direct ~ Direct proportion, recipes and best buys
-r-direct ~ Direct proportion problems ~ F
-r-recipe ~ Scale recipes and quantities ~ F
-r-best-buy ~ Best buys and unit prices ~ F
+r-direct ~ Direct proportion problems ~ F ~ ratio:^Direct proportion$
+r-recipe ~ Scale recipes and quantities ~ F ~ ratio:^Recipes
+r-best-buy ~ Best buys and unit prices ~ F ~ ratio:^Best buys
 # R-inverse ~ Inverse proportion and proportion equations
-r-inverse ~ Inverse proportion problems ~ F
-r-direct-eq ~ Direct proportion equations (y = kx, y = kx²) ~ H
-r-inverse-eq ~ Inverse proportion equations (y = k/x) ~ H
-r-prop-graph ~ Recognise proportion graphs ~ H
+r-inverse ~ Inverse proportion problems ~ F ~ ratio:^Inverse proportion$
+r-direct-eq ~ Direct proportion equations (y = kx, y = kx²) ~ H ~ ratio:^Direct proportion equations
+r-inverse-eq ~ Inverse proportion equations (y = k/x) ~ H ~ ratio:^Inverse proportion equations
+r-prop-graph ~ Recognise proportion graphs ~ H ~ ratio:^Proportion graphs
 # R-units ~ Converting units, time, money and map scales
-r-metric ~ Convert metric units of length, mass and capacity ~ F
-r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F
-r-money ~ Money and currency conversion ~ F
+r-metric ~ Convert metric units of length, mass and capacity ~ F ~ ratio:^Metric units
+r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F ~ ratio:^Time$
+r-money ~ Money and currency conversion ~ F ~ ratio:^Money and currency
 r-conv-area ~ Convert units of area and volume ~ F ~ measure:^(Area units|Volume and capacity)
-r-conv-speed ~ Convert compound units ~ H
-r-map-scale ~ Scale on maps and plans ~ F
+r-conv-speed ~ Convert compound units ~ H ~ ratio:^Compound unit
+r-map-scale ~ Scale on maps and plans ~ F ~ ratio:^Map scales
 # R-compound ~ Speed, density and pressure
-r-speed ~ Speed, distance and time ~ F
-r-density ~ Density, mass and volume ~ F
-r-pressure ~ Pressure, force and area ~ F
+r-speed ~ Speed, distance and time ~ F ~ ratio:^Speed, distance
+r-density ~ Density, mass and volume ~ F ~ ratio:^Density
+r-pressure ~ Pressure, force and area ~ F ~ ratio:^Pressure
 # R-sim ~ Scale factors and similar shapes
-r-scale-factor ~ Scale factors for similar shapes ~ F
-r-scale-area ~ Scale factors for area and volume ~ H
+r-scale-factor ~ Scale factors for similar shapes ~ F ~ ratio:^Similar shapes
+r-scale-area ~ Scale factors for area and volume ~ H ~ ratio:^Area and volume scale
 
 @ G ~ Geometry and measures
 # G-vocab ~ Geometry vocabulary, measuring angles, turns and bearings

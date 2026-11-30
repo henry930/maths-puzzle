@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **151 covered** by a game, **159 gaps**.
+310 knowledge points in 82 topics. **176 covered** by a game, **134 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **27 fully covered**, **23 partly covered** (a game exists but more can be added), **32 with no game yet**.
+82 game-sized topics: **34 fully covered**, **22 partly covered** (a game exists but more can be added), **26 with no game yet**.
 
 ## Topics and games
 
@@ -67,13 +67,13 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ⬜ | Simplifying and comparing ratios | 0/3 | — |
-| ⬜ | Sharing in a ratio and ratio problems | 0/5 | — |
-| ⬜ | Direct proportion, recipes and best buys | 0/3 | — |
-| ⬜ | Inverse proportion and proportion equations | 0/4 | — |
-| 🟡 | Converting units, time, money and map scales | 1/6 | Measure Master |
-| ⬜ | Speed, density and pressure | 0/3 | — |
-| ⬜ | Scale factors and similar shapes | 0/2 | — |
+| ✅ | Simplifying and comparing ratios | 3/3 | Ratio Rally |
+| ✅ | Sharing in a ratio and ratio problems | 5/5 | Ratio Rally |
+| ✅ | Direct proportion, recipes and best buys | 3/3 | Ratio Rally |
+| ✅ | Inverse proportion and proportion equations | 4/4 | Ratio Rally |
+| ✅ | Converting units, time, money and map scales | 6/6 | Ratio Rally, Measure Master |
+| ✅ | Speed, density and pressure | 3/3 | Ratio Rally |
+| ✅ | Scale factors and similar shapes | 2/2 | Ratio Rally |
 
 ### Geometry and measures
 
@@ -145,6 +145,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Trig Trail: 113/113 skills mapped to a knowledge point
 - Measure Master: 29/32 skills mapped to a knowledge point
 - Data Detective: 17/20 skills mapped to a knowledge point
+- Ratio Rally: 25/28 skills mapped to a knowledge point
 
 ## Number
 
@@ -437,52 +438,52 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Ratio, proportion and rates of change
 
-### Simplifying and comparing ratios (0/3 covered)
+### Simplifying and comparing ratios (3/3 covered)
 
-- ⬜ Simplify a ratio
-- ⬜ Write a ratio in the form 1 : n
-- ⬜ Compare ratios
+- ✅ Simplify a ratio — Ratio Rally
+- ✅ Write a ratio in the form 1 : n — Ratio Rally
+- ✅ Compare ratios — Ratio Rally
 
-### Sharing in a ratio and ratio problems (0/5 covered)
+### Sharing in a ratio and ratio problems (5/5 covered)
 
-- ⬜ Share an amount in a given ratio
-- ⬜ Find an amount from a ratio when one part is known
-- ⬜ Ratio problems using a difference
-- ⬜ Link ratios and fractions
-- ⬜ Ratios with three parts
+- ✅ Share an amount in a given ratio — Ratio Rally
+- ✅ Find an amount from a ratio when one part is known — Ratio Rally
+- ✅ Ratio problems using a difference — Ratio Rally
+- ✅ Link ratios and fractions — Ratio Rally
+- ✅ Ratios with three parts — Ratio Rally
 
-### Direct proportion, recipes and best buys (0/3 covered)
+### Direct proportion, recipes and best buys (3/3 covered)
 
-- ⬜ Direct proportion problems
-- ⬜ Scale recipes and quantities
-- ⬜ Best buys and unit prices
+- ✅ Direct proportion problems — Ratio Rally
+- ✅ Scale recipes and quantities — Ratio Rally
+- ✅ Best buys and unit prices — Ratio Rally
 
-### Inverse proportion and proportion equations (0/4 covered)
+### Inverse proportion and proportion equations (4/4 covered)
 
-- ⬜ Inverse proportion problems
-- ⬜ Direct proportion equations (y = kx, y = kx²) (H)
-- ⬜ Inverse proportion equations (y = k/x) (H)
-- ⬜ Recognise proportion graphs (H)
+- ✅ Inverse proportion problems — Ratio Rally
+- ✅ Direct proportion equations (y = kx, y = kx²) (H) — Ratio Rally
+- ✅ Inverse proportion equations (y = k/x) (H) — Ratio Rally
+- ✅ Recognise proportion graphs (H) — Ratio Rally
 
-### Converting units, time, money and map scales (1/6 covered)
+### Converting units, time, money and map scales (6/6 covered)
 
-- ⬜ Convert metric units of length, mass and capacity
-- ⬜ Time: 12 and 24 hour clock, durations, timetables
-- ⬜ Money and currency conversion
+- ✅ Convert metric units of length, mass and capacity — Ratio Rally
+- ✅ Time: 12 and 24 hour clock, durations, timetables — Ratio Rally
+- ✅ Money and currency conversion — Ratio Rally
 - ✅ Convert units of area and volume — Measure Master
-- ⬜ Convert compound units (H)
-- ⬜ Scale on maps and plans
+- ✅ Convert compound units (H) — Ratio Rally
+- ✅ Scale on maps and plans — Ratio Rally
 
-### Speed, density and pressure (0/3 covered)
+### Speed, density and pressure (3/3 covered)
 
-- ⬜ Speed, distance and time
-- ⬜ Density, mass and volume
-- ⬜ Pressure, force and area
+- ✅ Speed, distance and time — Ratio Rally
+- ✅ Density, mass and volume — Ratio Rally
+- ✅ Pressure, force and area — Ratio Rally
 
-### Scale factors and similar shapes (0/2 covered)
+### Scale factors and similar shapes (2/2 covered)
 
-- ⬜ Scale factors for similar shapes
-- ⬜ Scale factors for area and volume (H)
+- ✅ Scale factors for similar shapes — Ratio Rally
+- ✅ Scale factors for area and volume (H) — Ratio Rally
 
 ## Geometry and measures
 
@@ -885,3 +886,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Data Detective: Foundation boss mix
 - Data Detective: Averages and spread boss mix
 - Data Detective: Higher boss mix
+- Ratio Rally: Ratio boss mix
+- Ratio Rally: Proportion and units boss mix
+- Ratio Rally: Higher boss mix
