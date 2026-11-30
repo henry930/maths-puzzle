@@ -155,26 +155,26 @@ a-eq-both ~ Solve equations with the unknown on both sides ~ F ~ balance:^x on b
 a-eq-brackets ~ Solve equations with brackets ~ F ~ algebra:^Equations with brackets
 a-eq-frac ~ Solve equations with fractions ~ F ~ balance:^Fractions;balance:^Fraction answers;balance:^x/a
 a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flipped
-a-eq-algfrac ~ Solve equations with algebraic fractions ~ H
+a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions
 # A-eq-form ~ Forming equations, trial and improvement, iteration
 a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equations
 a-eq-trial ~ Solve equations by trial and improvement ~ F
 a-iterate ~ Iteration to find approximate solutions ~ H
 # A-sim ~ Simultaneous equations
 a-sim-graph ~ Solve simultaneous equations from graphs ~ F
-a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H
+a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations
 a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H
 # A-quadeq ~ Solving quadratic equations
-a-quad-factorise ~ Solve quadratic equations by factorising ~ F
-a-quad-square ~ Solve quadratic equations by completing the square ~ H
-a-quad-formula ~ Solve quadratic equations using the formula ~ H
+a-quad-factorise ~ Solve quadratic equations by factorising ~ F ~ solving:^Solving quadratics by factorising
+a-quad-square ~ Solve quadratic equations by completing the square ~ H ~ solving:^Completing the square
+a-quad-formula ~ Solve quadratic equations using the formula ~ H ~ solving:^Quadratic formula
 a-quad-graph ~ Solve quadratic equations from a graph ~ F
-a-quad-form ~ Form and solve quadratic equations from a situation ~ H
+a-quad-form ~ Form and solve quadratic equations from a situation ~ H ~ solving:^Forming quadratic
 # A-ineq ~ Inequalities
 a-ineq-notation ~ Inequality notation and number lines ~ F ~ algebra:^Inequalities and integers
 a-ineq-solve ~ Solve linear inequalities ~ F ~ algebra:^Solving inequalities
 a-ineq-int ~ List the integers that satisfy an inequality ~ F ~ algebra:^(Inequalities: harder|Inequalities with integers 2)
-a-ineq-quad ~ Solve quadratic inequalities ~ H
+a-ineq-quad ~ Solve quadratic inequalities ~ H ~ solving:^Quadratic inequalities
 a-ineq-region ~ Show inequalities as regions on a graph ~ H
 # A-seq ~ Sequences: patterns and rules
 a-seq-continue ~ Continue and describe sequences ~ F ~ sequences:^(Continuing sequences|Sequences with negatives|Longer sequences|Sums of terms|Pattern problems)
@@ -187,36 +187,36 @@ a-seq-test ~ Decide whether a number is in a sequence ~ F ~ sequences:^Is it in 
 a-seq-quad ~ Find the nth term of a quadratic sequence ~ H ~ sequences:^(Second differences|Using a quadratic|Quadratic sequences)
 # A-coord ~ Coordinates and straight-line graphs
 a-coord ~ Coordinates in all four quadrants ~ F
-a-line-plot ~ Plot straight-line graphs from a table of values ~ F
+a-line-plot ~ Plot straight-line graphs from a table of values ~ F ~ solving:^Tables for graphs
 a-line-grad ~ Find and use the gradient of a line ~ F ~ lines:^Gradient;lines:^Negative gradients;lines:^Fractional
 a-line-int ~ Find and use the y-intercept ~ F ~ lines:^Intercept
 a-line-eq ~ Understand and use y = mx + c ~ F ~ lines:^Both;lines:^Three stars;lines:^Boss;lines:^Horizontal
 # A-lines ~ Equations of lines, midpoints and lengths
-a-line-through ~ Find the equation of a line through two points or a point and a gradient ~ H
-a-line-parallel ~ Parallel lines ~ F
-a-line-perp ~ Perpendicular lines ~ H
-a-line-midpoint ~ Midpoint of a line segment ~ F
-a-line-length ~ Length of a line segment ~ F
+a-line-through ~ Find the equation of a line through two points or a point and a gradient ~ H ~ solving:^Lines:
+a-line-parallel ~ Parallel lines ~ F ~ solving:^Lines:
+a-line-perp ~ Perpendicular lines ~ H ~ solving:^Lines:
+a-line-midpoint ~ Midpoint of a line segment ~ F ~ solving:^Lines:
+a-line-length ~ Length of a line segment ~ F ~ solving:^Lines:
 # A-graphs ~ Quadratic, cubic, reciprocal and other graphs
-a-quad-plot ~ Plot and read quadratic graphs ~ F
-a-quad-features ~ Roots, intercepts and turning points of quadratics ~ F
+a-quad-plot ~ Plot and read quadratic graphs ~ F ~ solving:^(Quadratic graphs|Tables for graphs)
+a-quad-features ~ Roots, intercepts and turning points of quadratics ~ F ~ solving:^Quadratic graphs
 a-cubic ~ Recognise and sketch cubic and reciprocal graphs ~ F
 a-exp ~ Exponential graphs ~ H
 a-trig-graph ~ Sine, cosine and tangent graphs ~ H ~ trig:^(Values from the graph|Solve (sin|cos|tan)|Graph features|Identity)
 # A-gtrans ~ Transforming graphs and circle equations
-a-graph-trans ~ Transformations of graphs ~ H
-a-circle-eq ~ Equation of a circle ~ H
+a-graph-trans ~ Transformations of graphs ~ H ~ solving:^Transforming graphs
+a-circle-eq ~ Equation of a circle ~ H ~ solving:^Circle equations
 a-tangent-eq ~ Equation of a tangent to a circle ~ H
 # A-real ~ Real-life graphs and rates of change
-a-real-graphs ~ Interpret real-life graphs ~ F
-a-dist-time ~ Distance-time graphs ~ F
-a-vel-time ~ Velocity-time graphs ~ F
-a-gradient-curve ~ Gradient of a curve as a rate of change ~ H
-a-area-curve ~ Area under a graph ~ H
+a-real-graphs ~ Interpret real-life graphs ~ F ~ solving:^Real-life graphs
+a-dist-time ~ Distance-time graphs ~ F ~ solving:^Real-life graphs
+a-vel-time ~ Velocity-time graphs ~ F ~ solving:^Real-life graphs
+a-gradient-curve ~ Gradient of a curve as a rate of change ~ H ~ solving:^Real-life graphs
+a-area-curve ~ Area under a graph ~ H ~ solving:^Real-life graphs
 # A-func ~ Functions
-a-func-notation ~ Function notation ~ H
-a-func-compose ~ Composite functions ~ H
-a-func-inverse ~ Inverse functions ~ H
+a-func-notation ~ Function notation ~ H ~ solving:^Function notation
+a-func-compose ~ Composite functions ~ H ~ solving:^Composite functions
+a-func-inverse ~ Inverse functions ~ H ~ solving:^Inverse functions
 
 # X-log ~ Logarithms (extension beyond GCSE)
 x-log-def ~ Index form and log form, log values ~ X ~ indices:^(Index form and log form|Log values|Special logs|Negative and fractional logs|Fractional log values|Find the base)

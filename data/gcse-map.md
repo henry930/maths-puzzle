@@ -1,12 +1,12 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **224 covered** by a game, **86 gaps**.
+310 knowledge points in 82 topics. **249 covered** by a game, **61 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
 ## Where we are
 
-82 game-sized topics: **45 fully covered**, **24 partly covered** (a game exists but more can be added), **13 with no game yet**.
+82 game-sized topics: **49 fully covered**, **26 partly covered** (a game exists but more can be added), **7 with no game yet**.
 
 ## Topics and games
 
@@ -48,19 +48,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser |
 | ⬜ | Algebraic fractions | 0/3 | — |
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena |
-| 🟡 | Solving linear equations | 7/8 | Balance Scale, Algebra Arena |
+| ✅ | Solving linear equations | 8/8 | Balance Scale, Algebra Arena, Equation Engine |
 | 🟡 | Forming equations, trial and improvement, iteration | 1/3 | Algebra Arena |
-| ⬜ | Simultaneous equations | 0/3 | — |
-| ⬜ | Solving quadratic equations | 0/5 | — |
-| 🟡 | Inequalities | 3/5 | Algebra Arena |
+| 🟡 | Simultaneous equations | 1/3 | Equation Engine |
+| 🟡 | Solving quadratic equations | 4/5 | Equation Engine |
+| 🟡 | Inequalities | 4/5 | Algebra Arena, Equation Engine |
 | ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint |
 | ✅ | nth term of a sequence | 3/3 | Sequence Sprint |
-| 🟡 | Coordinates and straight-line graphs | 3/5 | Line Hunter |
-| ⬜ | Equations of lines, midpoints and lengths | 0/5 | — |
-| 🟡 | Quadratic, cubic, reciprocal and other graphs | 1/5 | Trig Trail |
-| ⬜ | Transforming graphs and circle equations | 0/3 | — |
-| ⬜ | Real-life graphs and rates of change | 0/5 | — |
-| ⬜ | Functions | 0/3 | — |
+| 🟡 | Coordinates and straight-line graphs | 4/5 | Equation Engine, Line Hunter |
+| ✅ | Equations of lines, midpoints and lengths | 5/5 | Equation Engine |
+| 🟡 | Quadratic, cubic, reciprocal and other graphs | 3/5 | Equation Engine, Trig Trail |
+| 🟡 | Transforming graphs and circle equations | 2/3 | Equation Engine |
+| ✅ | Real-life graphs and rates of change | 5/5 | Equation Engine |
+| ✅ | Functions | 3/3 | Equation Engine |
 | ✅ | Logarithms (extension beyond GCSE) | 3/3 | Power Balance |
 
 ### Ratio, proportion and rates of change
@@ -149,6 +149,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Number Ninja: 28/30 skills mapped to a knowledge point
 - Sequence Sprint: 24/27 skills mapped to a knowledge point
 - Algebra Arena: 17/21 skills mapped to a knowledge point
+- Equation Engine: 17/20 skills mapped to a knowledge point
 
 ## Number
 
@@ -337,7 +338,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Show two expressions are identical (H) — Algebra Arena
 - ✅ Algebraic proof (odd, even, consecutive numbers) (H) — Algebra Arena
 
-### Solving linear equations (7/8 covered)
+### Solving linear equations (8/8 covered)
 
 - ✅ Solve one-step equations — Balance Scale
 - ✅ Solve two-step equations — Balance Scale
@@ -346,7 +347,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Solve equations with brackets — Algebra Arena
 - ✅ Solve equations with fractions — Balance Scale
 - ✅ Solve equations with the unknown on the right — Balance Scale
-- ⬜ Solve equations with algebraic fractions (H)
+- ✅ Solve equations with algebraic fractions (H) — Equation Engine
 
 ### Forming equations, trial and improvement, iteration (1/3 covered)
 
@@ -354,26 +355,26 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ⬜ Solve equations by trial and improvement
 - ⬜ Iteration to find approximate solutions (H)
 
-### Simultaneous equations (0/3 covered)
+### Simultaneous equations (1/3 covered)
 
 - ⬜ Solve simultaneous equations from graphs
-- ⬜ Solve linear simultaneous equations algebraically (H)
+- ✅ Solve linear simultaneous equations algebraically (H) — Equation Engine
 - ⬜ Solve simultaneous equations (one linear, one quadratic) (H)
 
-### Solving quadratic equations (0/5 covered)
+### Solving quadratic equations (4/5 covered)
 
-- ⬜ Solve quadratic equations by factorising
-- ⬜ Solve quadratic equations by completing the square (H)
-- ⬜ Solve quadratic equations using the formula (H)
+- ✅ Solve quadratic equations by factorising — Equation Engine
+- ✅ Solve quadratic equations by completing the square (H) — Equation Engine
+- ✅ Solve quadratic equations using the formula (H) — Equation Engine
 - ⬜ Solve quadratic equations from a graph
-- ⬜ Form and solve quadratic equations from a situation (H)
+- ✅ Form and solve quadratic equations from a situation (H) — Equation Engine
 
-### Inequalities (3/5 covered)
+### Inequalities (4/5 covered)
 
 - ✅ Inequality notation and number lines — Algebra Arena
 - ✅ Solve linear inequalities — Algebra Arena
 - ✅ List the integers that satisfy an inequality — Algebra Arena
-- ⬜ Solve quadratic inequalities (H)
+- ✅ Solve quadratic inequalities (H) — Equation Engine
 - ⬜ Show inequalities as regions on a graph (H)
 
 ### Sequences: patterns and rules (4/4 covered)
@@ -389,49 +390,49 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Decide whether a number is in a sequence — Sequence Sprint
 - ✅ Find the nth term of a quadratic sequence (H) — Sequence Sprint
 
-### Coordinates and straight-line graphs (3/5 covered)
+### Coordinates and straight-line graphs (4/5 covered)
 
 - ⬜ Coordinates in all four quadrants
-- ⬜ Plot straight-line graphs from a table of values
+- ✅ Plot straight-line graphs from a table of values — Equation Engine
 - ✅ Find and use the gradient of a line — Line Hunter
 - ✅ Find and use the y-intercept — Line Hunter
 - ✅ Understand and use y = mx + c — Line Hunter
 
-### Equations of lines, midpoints and lengths (0/5 covered)
+### Equations of lines, midpoints and lengths (5/5 covered)
 
-- ⬜ Find the equation of a line through two points or a point and a gradient (H)
-- ⬜ Parallel lines
-- ⬜ Perpendicular lines (H)
-- ⬜ Midpoint of a line segment
-- ⬜ Length of a line segment
+- ✅ Find the equation of a line through two points or a point and a gradient (H) — Equation Engine
+- ✅ Parallel lines — Equation Engine
+- ✅ Perpendicular lines (H) — Equation Engine
+- ✅ Midpoint of a line segment — Equation Engine
+- ✅ Length of a line segment — Equation Engine
 
-### Quadratic, cubic, reciprocal and other graphs (1/5 covered)
+### Quadratic, cubic, reciprocal and other graphs (3/5 covered)
 
-- ⬜ Plot and read quadratic graphs
-- ⬜ Roots, intercepts and turning points of quadratics
+- ✅ Plot and read quadratic graphs — Equation Engine
+- ✅ Roots, intercepts and turning points of quadratics — Equation Engine
 - ⬜ Recognise and sketch cubic and reciprocal graphs
 - ⬜ Exponential graphs (H)
 - ✅ Sine, cosine and tangent graphs (H) — Trig Trail
 
-### Transforming graphs and circle equations (0/3 covered)
+### Transforming graphs and circle equations (2/3 covered)
 
-- ⬜ Transformations of graphs (H)
-- ⬜ Equation of a circle (H)
+- ✅ Transformations of graphs (H) — Equation Engine
+- ✅ Equation of a circle (H) — Equation Engine
 - ⬜ Equation of a tangent to a circle (H)
 
-### Real-life graphs and rates of change (0/5 covered)
+### Real-life graphs and rates of change (5/5 covered)
 
-- ⬜ Interpret real-life graphs
-- ⬜ Distance-time graphs
-- ⬜ Velocity-time graphs
-- ⬜ Gradient of a curve as a rate of change (H)
-- ⬜ Area under a graph (H)
+- ✅ Interpret real-life graphs — Equation Engine
+- ✅ Distance-time graphs — Equation Engine
+- ✅ Velocity-time graphs — Equation Engine
+- ✅ Gradient of a curve as a rate of change (H) — Equation Engine
+- ✅ Area under a graph (H) — Equation Engine
 
-### Functions (0/3 covered)
+### Functions (3/3 covered)
 
-- ⬜ Function notation (H)
-- ⬜ Composite functions (H)
-- ⬜ Inverse functions (H)
+- ✅ Function notation (H) — Equation Engine
+- ✅ Composite functions (H) — Equation Engine
+- ✅ Inverse functions (H) — Equation Engine
 
 ### Logarithms (extension beyond GCSE) (3/3 covered)
 
@@ -901,3 +902,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Algebra Arena: Substitution and formulae boss mix
 - Algebra Arena: Formulae and proof boss mix
 - Algebra Arena: Inequalities and equations boss mix
+- Equation Engine: Simultaneous and quadratic boss mix
+- Equation Engine: Graphs and functions boss mix
+- Equation Engine: Higher algebra boss mix
