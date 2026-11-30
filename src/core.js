@@ -98,6 +98,8 @@ const REG=[];
 /* Games hidden from students (menu, totals and direct URLs). Teachers can still open them with ?preview=all */
 const STUDENT_HIDDEN=['angles','lines','fraction','quad'];
 const SHOW_ALL=/[?&]preview=all\b/.test(location.search);
+/* games added recently: shown first in their list with a NEW badge (remove an id once it is no longer new) */
+const NEW_GAMES=['trig'];
 const visibleGame=G=>SHOW_ALL||!STUDENT_HIDDEN.includes(G.id);
 let ctx=null;
 const CATS=['All','GCSE Maths','General Puzzles','Basic Skills Practice','News and Video'];let curCat='GCSE Maths',curTag='All';
@@ -229,12 +231,12 @@ function renderMenu(){
   const mk=(t,n)=>{const b=el('button','tagc'+(t===curTag?' on':''),`${t==='All'?'All topics':t} <small>${n}</small>`);b.onclick=()=>{curTag=t;renderMenu()};tb.appendChild(b);};
   mk('All',inCat.length);TAGS.forEach(t=>mk(t,inCat.filter(G=>tagsOf(G).includes(t)).length));
   const pl=(me()||{}).plays||{};const often=Object.keys(pl).filter(k=>pl[k]>=3).sort((a,b)=>pl[b]-pl[a]).slice(0,3);
-  const list=inCat.filter(G=>curTag==='All'||tagsOf(G).includes(curTag)).map((G,i)=>({G,i})).sort((a,b)=>((pl[b.G.id]||0)-(pl[a.G.id]||0))||a.i-b.i).map(x=>x.G);
+  const list=inCat.filter(G=>curTag==='All'||tagsOf(G).includes(curTag)).map((G,i)=>({G,i})).sort((a,b)=>((pl[b.G.id]||0)-(pl[a.G.id]||0))||((NEW_GAMES.includes(b.G.id)?1:0)-(NEW_GAMES.includes(a.G.id)?1:0))||a.i-b.i).map(x=>x.G);
   if(!list.length){g.innerHTML=`<div class="empty">🚧<b>No games here yet</b><span>${curTag==='Calculus'?'Calculus games are coming soon!':'Pick another topic.'}</span></div>`;return;}
   const mkCard=G=>{const c=el('button','card game');c.style.setProperty('--c',G.color);const d=doneCount(G.id);
     const A=CARDART[G.id];
     if(A){c.classList.add('pic');c.style.setProperty('--bg',A.bg);c.style.setProperty('--ink',A.ink);
-      c.innerHTML=`<div class="gc"><h3>${G.name.replace(/\s*[（(].*$/,"")}<i></i></h3><div class="gpic">${A.svg}</div>${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div>`;}
+      c.innerHTML=`<div class="gc"><h3>${G.name.replace(/\s*[（(].*$/,"")}<i></i></h3><div class="gpic">${A.svg}</div>${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':NEW_GAMES.includes(G.id)?'<span class="tag new">🆕 New</span>':''}</div>`;}
     else c.innerHTML=`<div class="art">${G.art}${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div><h3>${G.name}</h3>`;
     c.onclick=()=>openGame(G.id,Math.min(G.levels.length,d+1));return c;};
   if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}

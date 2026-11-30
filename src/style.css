@@ -651,3 +651,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .tg-hint{display:block;margin-top:4px;font-size:14px;font-weight:600;color:#5f3dc4;text-align:left}
 
 @media(max-height:720px){.padsheet .npad.cc{gap:4px}.padsheet .npad.cc .key{padding:0;height:31px;font-size:17px;border-radius:8px}.padsheet .npad.cc .key.fn{font-size:14px}.padsheet .ch-in.cxs{min-height:38px;margin-bottom:3px}.padsheet .ch-in.cxs .cx-b{font-size:24px}.padsheet .ch-in.cxs .cx-h{display:none}.padbar{padding-top:4px;padding-bottom:2px}}
+
+.card.game.pic .tag.new{background:#e03131;color:#fff;top:auto;bottom:10px;right:10px;left:auto}

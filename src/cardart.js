@@ -66,6 +66,6 @@ A.transform={bg:'linear-gradient(160deg,#c3fae8,#20c997)',ink:'#087f5b',svg:S(
  `<path d="M100 8v120" stroke="#087f5b" stroke-width="4" stroke-dasharray="7 6"/><path d="M30 110l22-72 30 72z" fill="#fff"/><path d="M170 110l-22-72-30 72z" fill="#ffd43b" opacity=".95"/><path d="M82 120h36" stroke="#087f5b" stroke-width="4" stroke-linecap="round" fill="none"/>`+`<path d="M92 122l-10-3 10-4M108 122l10-3-10-4" stroke="#087f5b" stroke-width="3" fill="none"/>`)};
 A.trig={bg:'linear-gradient(160deg,#c5f6fa,#1098ad)',ink:'#0b5d6b',svg:S(
  `<path d="M24 118h112V34z" fill="#fff" stroke="#0b5d6b" stroke-width="6" stroke-linejoin="round"/><path d="M110 118v-14h14" fill="none" stroke="#0b5d6b" stroke-width="4"/><path d="M52 118a28 28 0 0 0-8-20" stroke="#e8590c" stroke-width="5" fill="none" stroke-linecap="round"/>`+T(62,112,'θ',20,'#e8590c')+
- T(142,84,'opp',14,'#fff')+T(80,138,'adj',14,'#0b5d6b')+T(60,64,'hyp',14,'#0b5d6b')+R(138,18,56,40,'#ffd43b',10)+T(166,36,'sin θ',16,'#0b5d6b')+T(166,52,'= O/H',14,'#0b5d6b'))};
+ T(158,88,'opp',14,'#0b5d6b')+T(80,138,'adj',14,'#0b5d6b')+T(60,64,'hyp',14,'#0b5d6b')+R(138,18,56,40,'#ffd43b',10)+T(166,36,'sin θ',16,'#0b5d6b')+T(166,52,'= O/H',14,'#0b5d6b'))};
 return A;
 })();
