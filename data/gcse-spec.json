@@ -1322,9 +1322,10 @@
        "tier": "H",
        "games": [
         {
-         "game": "indices",
+         "game": "percent",
          "skills": [
-          "Compound interest"
+          "Successive changes",
+          "Compound growth"
          ]
         }
        ]
@@ -1335,10 +1336,10 @@
        "tier": "H",
        "games": [
         {
-         "game": "indices",
+         "game": "percent",
          "skills": [
-          "Doubling and tripling",
-          "Halving"
+          "Compound growth",
+          "Depreciation"
          ]
         }
        ]
@@ -1347,8 +1348,7 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "percent",
-      "indices"
+      "percent"
      ],
      "status": "full"
     },
@@ -1362,10 +1362,12 @@
        "tier": "F",
        "games": [
         {
-         "game": "indices",
+         "game": "standform",
          "skills": [
-          "Powers of 10 and ordinary numbers",
-          "Into standard form"
+          "Standard form to ordinary",
+          "Is it standard form?",
+          "Into standard form",
+          "Significant figures"
          ]
         }
        ]
@@ -1376,10 +1378,12 @@
        "tier": "F",
        "games": [
         {
-         "game": "indices",
+         "game": "standform",
          "skills": [
-          "Powers of 10 and ordinary numbers",
-          "Into standard form"
+          "Standard form to ordinary",
+          "Is it standard form?",
+          "Into standard form",
+          "Significant figures"
          ]
         }
        ]
@@ -1390,9 +1394,16 @@
        "tier": "F",
        "games": [
         {
-         "game": "indices",
+         "game": "standform",
          "skills": [
-          "Multiplying in standard form"
+          "Comparing numbers",
+          "Multiplying",
+          "Dividing",
+          "Adding and subtracting",
+          "In real life",
+          "Missing values",
+          "Powers and roots",
+          "Calculator questions"
          ]
         }
        ]
@@ -1401,7 +1412,7 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "indices"
+      "standform"
      ],
      "status": "full"
     },
@@ -3333,14 +3344,14 @@
        "tier": "X",
        "games": [
         {
-         "game": "indices",
+         "game": "logs",
          "skills": [
           "Index form and log form",
           "Log values",
           "Special logs",
-          "Negative and fractional logs",
           "Find the base",
-          "Fractional log values"
+          "Fractional log values",
+          "Negative and fractional logs"
          ]
         }
        ]
@@ -3351,14 +3362,14 @@
        "tier": "X",
        "games": [
         {
-         "game": "indices",
+         "game": "logs",
          "skills": [
           "Log law: add",
+          "Log laws with numbers",
+          "Log laws: subtract numbers",
           "Log law: subtract",
           "Log law: powers",
           "Log laws combined",
-          "Log laws with numbers",
-          "Log laws: subtract numbers",
           "Log laws with a coefficient",
           "Change of base"
          ]
@@ -3371,7 +3382,7 @@
        "tier": "X",
        "games": [
         {
-         "game": "indices",
+         "game": "logs",
          "skills": [
           "Solve index equations with logs",
           "Solve log equations",
@@ -3386,7 +3397,7 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "indices"
+      "logs"
      ],
      "status": "full"
     }

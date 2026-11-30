@@ -1,0 +1,26 @@
+question,name,difficulty,score,steps,ops,tags,sometimes
+1,"Index form and log form · medium",4,4,,,ix-find-index lg-convert,
+2,"Log values · medium",5,5,,,lg-value,lg-convert lg-neg
+3,"Special logs · medium",5,5,,,lg-special,
+4,"Negative and fractional logs · hard",7,7,,,lg-frac lg-neg lg-value,
+5,"Find the base · medium",6,6,,,,lg-base lg-convert lg-value
+6,"Solve index equations with logs · medium",6,6,,,lg-convert,ix-find-index lg-frac lg-neg
+7,"Solve log equations · medium",4,4,,,lg-value,
+8,"Fractional log values · medium",6,6,,,lg-frac,
+9,"Log law: add · medium",6,6,,,lg-add,
+10,"Log law: subtract · hard",7,6.5,,,lg-sub,lg-simplify
+11,"Log law: powers · hard",7,7,,,lg-pow,lg-simplify
+12,"Log laws combined · hard",8,7.7,,,,lg-add lg-mix lg-pow lg-simplify
+13,"Log laws with numbers · medium",5,4.5,,,lg-add,
+14,"Log laws: subtract numbers · medium",5,5,,,lg-sub,
+15,"Log laws with a coefficient · hard",7,7,,,lg-mix,
+16,"Log equations with laws · medium",6,6,,,lg-add,
+17,"Log equations: x − k · medium",6,6,,,lg-value,
+18,"Hard log equations · hard",8,8,,,lg-mix,
+19,"Change of base · hard",7,7,,,lg-base,
+20,"Review logs · medium",6,5.6,,,,lg-add lg-frac lg-mix lg-value
+21,"Mixed logs and laws · hard",7,6.7,,,,lg-add lg-convert lg-frac lg-mix lg-neg lg-pow lg-sub lg-value
+22,"Mixed log equations · medium",6,6,,,,lg-add lg-mix lg-value
+23,"Final challenge · hard",7,6.8,,,,ix-eqn ix-frac-pq lg-base lg-mix
+24,"Operate: log ⇄ power, translate · easy",3,3,,,lg-convert,
+25,"Operate: log ⇄ power, find the value · medium",4,4,,,lg-value,

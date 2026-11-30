@@ -51,51 +51,19 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 50,"Index equations: different bases · medium",6,6,,,ix-eqn,
 51,"Index equations: negative answers · medium",6,5.5,,,ix-eqn,
 52,"Review index equations · medium",5,5.4,,,ix-eqn,
-53,"Index form and log form · medium",4,4,,,ix-find-index lg-convert,
-54,"Log values · medium",5,5,,,lg-value,lg-convert lg-neg
-55,"Special logs · medium",5,5,,,lg-special,
-56,"Negative and fractional logs · hard",7,7,,,lg-frac lg-neg lg-value,
-57,"Find the base · medium",6,6,,,,lg-base lg-convert lg-value
-58,"Solve index equations with logs · medium",6,6,,,lg-convert,ix-find-index lg-frac lg-neg
-59,"Solve log equations · medium",4,4,,,lg-value,
-60,"Fractional log values · medium",6,6,,,lg-frac,
-61,"Log law: add · medium",6,6,,,lg-add,
-62,"Log law: subtract · hard",7,6.5,,,lg-sub,lg-simplify
-63,"Log law: powers · hard",7,7,,,lg-pow,lg-simplify
-64,"Log laws combined · hard",8,7.7,,,,lg-add lg-mix lg-pow lg-simplify
-65,"Log laws with numbers · medium",5,4.5,,,lg-add,
-66,"Log laws: subtract numbers · medium",5,5,,,lg-sub,
-67,"Log laws with a coefficient · hard",7,7,,,lg-mix,
-68,"Log equations with laws · medium",6,6,,,lg-add,
-69,"Log equations: x − k · medium",6,6,,,lg-value,
-70,"Hard log equations · hard",8,8,,,lg-mix,
-71,"Change of base · hard",7,7,,,lg-base,
-72,"Review logs · medium",6,5.6,,,,lg-add lg-frac lg-mix lg-value
-73,"Powers of 10 and ordinary numbers · easy",3,3,,,ix-std,
-74,"Into standard form · medium",5,4.5,,,ix-std,
-75,"Multiplying in standard form · medium",5,5,,,ix-std,
-76,"Doubling and tripling · easy",3,3,,,ix-apply,
-77,"Halving · medium",4,4,,,ix-apply,
-78,"Compound interest · medium",5,5,,,ix-apply,
-79,"Review real-life powers · medium",4,3.8,,,,ix-apply ix-std
-80,"Mixed indices · medium",4,3.9,,,,ix-combine ix-eval ix-frac ix-frac-pq ix-law-mul ix-law-neg ix-neg ix-zero
-81,"Mixed logs and laws · hard",7,6.7,,,,lg-add lg-convert lg-frac lg-mix lg-neg lg-pow lg-sub lg-value
-82,"Mixed algebraic indices · medium",4,3.5,,,,ix-coef ix-law-mul ix-law-pow ix-neg
-83,"Mixed index equations · medium",6,5.8,,,,ix-eqn lg-convert lg-frac lg-neg
-84,"Mixed log equations · medium",6,6,,,,lg-add lg-mix lg-value
-85,"Challenge: indices · medium",5,4.5,,,,ix-bidmas ix-eqn ix-frac-pq ix-missing ix-neg-frac-base
-86,"Final challenge · hard",7,6.5,,,,ix-apply ix-eqn ix-frac-pq lg-base lg-mix
-87,"Operate: same base, spot it · easy",2,2,,,ix-find-base,
-88,"Operate: same base, rewrite a power · easy",3,3,,,ix-find-base ix-law-pow,
-89,"Operate: log ⇄ power, translate · easy",3,3,,,lg-convert,
-90,"Operate: log ⇄ power, find the value · medium",4,4,,,lg-value,
-91,"Operate: index laws, choose the law · easy",3,3,,,ix-law-div ix-law-mul ix-law-pow,
-92,"Operate: index laws, in a chain · medium",5,5,,,ix-law-div ix-law-mul ix-law-pow,
-93,"Operate: different bases, then laws · medium",5,5,,,ix-find-base ix-law-mul ix-law-pow,
-94,"Operate: roots and fractional indices · medium",5,5,,,ix-frac,
-95,"Operate: + − × ÷ on both sides · easy",2,2,,,ix-find-index,
-96,"Operate: two-step + − × ÷ · medium",4,4,,,ix-find-index,
-97,"Solve with operations · easy",3,3,,,ix-find-index lg-convert,
-98,"Solve with operations · medium",5,5,,,ix-find-index ix-frac lg-frac,
-99,"Solve with operations · hard",8,7.5,,,ix-find-index lg-convert,ix-law-pow lg-value
-100,"Solve with operations · hard",7,7,,,ix-find-base ix-find-index,lg-convert
+53,"Mixed indices · medium",4,3.9,,,,ix-combine ix-eval ix-frac ix-frac-pq ix-law-mul ix-law-neg ix-neg ix-zero
+54,"Mixed algebraic indices · medium",4,3.5,,,,ix-coef ix-law-mul ix-law-pow ix-neg
+55,"Mixed index equations · medium",6,5.8,,,,ix-eqn lg-convert lg-frac lg-neg
+56,"Challenge: indices · medium",5,4.5,,,,ix-bidmas ix-eqn ix-frac-pq ix-missing ix-neg-frac-base
+57,"Operate: same base, spot it · easy",2,2,,,ix-find-base,
+58,"Operate: same base, rewrite a power · easy",3,3,,,ix-find-base ix-law-pow,
+59,"Operate: index laws, choose the law · easy",3,3,,,ix-law-div ix-law-mul ix-law-pow,
+60,"Operate: index laws, in a chain · medium",5,5,,,ix-law-div ix-law-mul ix-law-pow,
+61,"Operate: different bases, then laws · medium",5,5,,,ix-find-base ix-law-mul ix-law-pow,
+62,"Operate: roots and fractional indices · medium",5,5,,,ix-frac,
+63,"Operate: + − × ÷ on both sides · easy",2,2,,,ix-find-index,
+64,"Operate: two-step + − × ÷ · medium",4,4,,,ix-find-index,
+65,"Solve with operations · easy",3,3,,,ix-find-index lg-convert,
+66,"Solve with operations · medium",5,5,,,ix-find-index ix-frac lg-frac,
+67,"Solve with operations · hard",8,7.5,,,ix-find-index lg-convert,ix-law-pow lg-value
+68,"Solve with operations · hard",7,7,,,ix-find-base ix-find-index,lg-convert

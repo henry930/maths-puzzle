@@ -749,7 +749,7 @@ const LVS=[
  ['Mixed index equations',['E2','E3','E5','E6','E7','C8']],
  ['Mixed log equations',['LG4','LG14','LG15','LG16']],
  ['Challenge: indices',['F9','F10','A12','E5','P3','N6']],
- ['Final challenge',['LG10','LG16','LG17','E6','F10','M1']]];
+ ['Final challenge',['LG10','LG16','LG17','E6','F10']]];
 
 /* ---- animated tutorials: blocks slide, group, cancel and regroup on a small stage ---- */
 const TOPY=40,GAP=31,tb=(id,t,c,x,y,o)=>Object.assign({id,k:'b',t,c,x,y},o||{}),tt=(id,h,x,y,o)=>Object.assign({id,k:'t',h,x,y},o||{}),
@@ -927,11 +927,22 @@ const qq=(key,cur)=>{const m=D[cur.k||key];if(!m)return null;return{v:1,tags:[..
 const qmeta=lv=>{const pool=[...new Set(POOL[lv-1])],ms=pool.map(k=>D[k]),all=new Set(ms.flatMap(m=>m[1])),tags=[...all].filter(t=>ms.every(m=>m[1].includes(t))).sort(),
   sometimes=[...all].filter(t=>!tags.includes(t)).sort(),d=ms.reduce((a,m)=>a+m[0],0)/ms.length;
   return{tags,sometimes,types:pool,diff:Math.round(clamp(d)),score:Math.round(clamp(d)*10)/10};};
-window.__ix={TUTS,QT,POOL,D,LV,solve:{sCan,sApply,sEq,sWhy},spokenT};
-REG.push({id:'indices',name:'Power Balance',emoji:'🔋',color:'#0b7285',cat:'Algebra',qmeta,
- desc:'Powers, indices and logs on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how every index law turns into a log law. Tap the button to swap an equation between index form and log form.',
- skills:['powers and indices','zero, negative and fractional indices','index laws','logarithms','log laws'],levels:LV.map(l=>l[0]),
- how:'Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate questions use the equation menu. Solve questions: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build questions: drag ×a or ÷a blocks onto the right pan (some questions also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.',
- art:'<div class="minibal">🔋</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:'Power player!'});}});
+/* Power Balance is split into three games: Power Balance (powers and indices), Log Lab (logarithms) and Standard Form Sprint (standform.js).
+   Growth and decay now live in Percent Shop.  Levels are picked by name. */
+const IS_LOG=n=>/^(Index form and log form|Log |Logs|Special logs|Negative and fractional logs|Find the base|Solve index equations with logs|Solve log equations|Fractional log values|Change of base|Review logs|Mixed logs and laws|Mixed log equations|Hard log equations|Final challenge|Operate: log)/.test(n);
+const IS_GONE=n=>/^(Powers of 10 and ordinary numbers|Into standard form|Multiplying in standard form|Doubling and tripling|Halving|Compound interest|Review real-life powers)/.test(n);
+const splitLV=pred=>LV.map((l,i)=>i).filter(i=>!IS_GONE(LV[i][0])&&pred(LV[i][0]));
+const dOf=i=>{const n=LV[i][0];return /easy$/.test(n)?0:/medium$/.test(n)?1:2;};
+const IDX_I=splitLV(n=>!IS_LOG(n)),LOG_I=splitLV(IS_LOG).sort((a,b)=>dOf(a)-dOf(b)||a-b);
+window.__ix={TUTS,QT,POOL,D,LV,IDX_I,LOG_I,solve:{sCan,sApply,sEq,sWhy},spokenT};
+const HOW='Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate questions use the equation menu. Solve questions: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build questions: drag ×a or ÷a blocks onto the right pan (some questions also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.';
+const GAME=(id,name,emoji,color,idx,desc,skills,art,win)=>REG.push({id,name,emoji,color,cat:'Algebra',
+ qmeta:lv=>qmeta(idx[lv-1]+1),desc,skills,levels:idx.map(i=>LV[i][0]),how:HOW,art,
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[idx[lv-1]],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:win});}});
+GAME('indices','Power Balance','🔋','#0b7285',IDX_I,
+ 'Powers and indices on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how the index laws work. Solve index equations step by step.',
+ ['powers and roots','zero, negative and fractional indices','index laws','index equations'],'<div class="minibal">🔋</div>','Power player!');
+GAME('logs','Log Lab','🪵','#862e9c',LOG_I,
+ 'Logarithms on a balance (extension beyond GCSE). Count blocks to find log values, swap between index form and log form, use the log laws, and solve log equations.',
+ ['index form and log form','log values','log laws','log equations'],'<div class="minibal">🪵</div>','Log legend!');
 })();
