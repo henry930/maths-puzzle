@@ -917,8 +917,8 @@ function showClassLocal(){
    - Calc.plain / Calc.canon / Calc.fmt   helpers
    Turn it on in a quiz with  mountQuiz(root,ctx,{…,calc:true})  or  numpad(onKey,{calc:true}). */
 const Calc=(()=>{
-  const FUNCS=[['sin⁻¹(','asin'],['cos⁻¹(','acos'],['tan⁻¹(','atan'],['sin(','sin'],['cos(','cos'],['tan(','tan'],['√(','sqrt']];
-  const KEYFN={sin:'sin(',cos:'cos(',tan:'tan(',asin:'sin⁻¹(',acos:'cos⁻¹(',atan:'tan⁻¹(',sqrt:'√('};
+  const FUNCS=[['sin⁻¹','asin'],['cos⁻¹','acos'],['tan⁻¹','atan'],['sin','sin'],['cos','cos'],['tan','tan'],['√','sqrt']];   /* a function takes the number that follows it: sin 35, or a bracket: sin(30+5) */
+  const KEYFN={sin:'sin',cos:'cos',tan:'tan',asin:'sin⁻¹',acos:'cos⁻¹',atan:'tan⁻¹',sqrt:'√'};
   const OPS={'+':'+','-':'−','−':'−','*':'×','×':'×','/':'÷','÷':'÷','^':'^'};
   const RE_PLAIN=/^[−-]?(\d+\.?\d*|\.\d+)$/;
   const clean=v=>Math.abs(v)<1e-12?0:+v.toPrecision(12);
@@ -932,7 +932,7 @@ const Calc=(()=>{
       const rest=s.slice(i);let m;
       if((m=/^(\d+\.?\d*|\.\d+)/.exec(rest))){T.push({t:'n',v:parseFloat(m[1])});i+=m[1].length;continue;}
       const f=FUNCS.find(x=>rest.startsWith(x[0]));
-      if(f){T.push({t:'f',v:f[1]});T.push({t:'('});i+=f[0].length;continue;}
+      if(f){T.push({t:'f',v:f[1]});i+=f[0].length;continue;}
       if(rest.startsWith('Ans')){T.push({t:'n',v:ans});i+=3;continue;}
       const c=rest[0];
       if(c==='π'){T.push({t:'n',v:Math.PI});i++;continue;}
@@ -955,7 +955,10 @@ const Calc=(()=>{
       const t=eat();if(!t)fail('Syntax error');
       if(t.t==='n')return t.v;
       if(t.t==='('){const v=expr();if(peek()&&peek().t===')')eat();return v;}            /* a missing ) at the end is closed for you, like a real calculator */
-      if(t.t==='f'){eat();const a=expr();if(peek()&&peek().t===')')eat();return fn(t.v,a);}  /* eat the '(' token that follows every function name */
+      if(t.t==='f'){const n=peek();
+        if(n&&n.t==='('){eat();const a=expr();if(peek()&&peek().t===')')eat();return fn(t.v,a);}   /* sin(30+5) */
+        let neg=1;if(n&&n.t==='o'&&n.v==='−'){eat();neg=-1;}
+        const a=neg*primary();return fn(t.v,a);}                                                    /* sin 35 : just the number */
       fail('Syntax error');
     }
     const R=Math.PI/180;
@@ -987,7 +990,7 @@ const Calc=(()=>{
   const lastNum=b=>{const m=/(\d*\.?\d*)$/.exec(b);return m?m[1]:'';};
   const open=b=>(b.match(/\(/g)||[]).length-(b.match(/\)/g)||[]).length;
   const endsOp=b=>/[+−×÷^]$/.test(b);
-  const DEL=/(sin⁻¹\(|cos⁻¹\(|tan⁻¹\(|sin\(|cos\(|tan\(|√\(|Ans|[\s\S])$/;
+  const DEL=/(sin⁻¹|cos⁻¹|tan⁻¹|sin|cos|tan|√|Ans|[\s\S])$/;
   function key(st,k,o={}){
     st.err='';
     const fresh=st.fresh;
@@ -1002,7 +1005,7 @@ const Calc=(()=>{
       st.buf+=op;return;}
     if(KEYFN[k]){startNew();st.buf+=KEYFN[k];return;}
     if(k==='('){startNew();st.buf+='(';return;}
-    if(k===')'){if(open(st.buf)>0&&!/[(+−×÷^]$/.test(st.buf))st.buf+=')';return;}
+    if(k===')'){if(open(st.buf)>0&&!/([(+−×÷^√]|sin|cos|tan|⁻¹)$/.test(st.buf))st.buf+=')';return;}
     if(k==='sq'){if(st.fresh){st.fresh=false;st.hist='';}if(/[\d)π²s]$/.test(st.buf))st.buf+='²';return;}
     if(k==='pi'){startNew();st.buf+='π';return;}
     if(k==='ans'){startNew();st.buf+='Ans';return;}
@@ -1385,12 +1388,14 @@ function mountQuiz(root,ctx,o){
   /* calculator mode: the answer box is the calculator line: the last sum (small) above what you are typing */
   function calcLine(pop){const h=cst.hist?`<span class="cx-h">${esc(cst.hist)} =</span>`:'',e=cst.err?`<span class="cx-e">${esc(cst.err)}</span>`:'';
     return h+(buf?`<span class="cx-b ${buf.length>14?'sm':''}">${esc(buf)}</span>`:(pop&&!e?'<span class="ph">Tap here to type or use the calculator 🧮</span>':'&nbsp;'))+e;}
+  /* update just the calculator lines in place (redrawing the whole pad on every key made it flash) */
+  function calcRefresh(msg){const c=$('#chin'),m=root.querySelector('.cxs');if(!c||!m){draw(msg);return;}c.innerHTML=calcLine(true);m.innerHTML=calcLine(false);const mm=root.querySelector('.msg');if(mm)mm.innerHTML=msg||'&nbsp;';}
   /* multi-part answers (e.g. 6x⁵): one slot per part, ✓ moves to the next slot and submits after the last */
   function pslots(ok){return cur.pshow(cur.parts.map((p,i)=>{const t=answered?(pv[i]!=null?pv[i]:'?'):i<pi?pv[i]:i===pi?(buf||'?'):'?';return `<span class="ps${i===pi&&!answered?' on':''}">${t}</span>`;}));}
   function nextPart(){const p=o.parse(buf);if(!p){draw('Type the '+cur.parts[pi].lab+' first');return;}pv[pi]=p.v;if(pi<cur.parts.length-1){pi++;buf='';draw();return;}submit();}
   function press(k){
     if(answered||(cur.nopad&&k!=='ok'))return;
-    if(isCalc()){cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();draw(r==='eval'?'🧮 '+buf+' · round it if the question asks, then press ✓':'');return;}
+    if(isCalc()){cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();calcRefresh(r==='eval'?'🧮 '+buf+' · round it if the question asks, then press ✓':'');return;}
     if(k==='del'){if(cur.parts&&buf===''&&pi>0){pi--;buf=String(pv[pi]);pv.length=pi;}else buf=buf.slice(0,-1);}else if(k==='ok')return cur.parts?nextPart():submit();else if(buf.length<12)buf+=k;
     draw();
   }
