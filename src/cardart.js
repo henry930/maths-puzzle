@@ -91,6 +91,8 @@ A.simult={bg:'linear-gradient(160deg,#c5f6fa,#0b7285)',ink:'#053b46',svg:S(
  T(100,60,'x + y = 7',24,'#fff')+T(100,110,'x − y = 1',24,'#fff')+T(100,160,'(4, 3)',28,'#053b46'))};
 A.solving={bg:'linear-gradient(160deg,#ffdeeb,#c2255c)',ink:'#6b0f2f',svg:S(
  T(55,66,'x² = 9',26,'#fff')+T(145,66,'f(x)',26,'#6b0f2f')+T(100,118,'x = ±3',28,'#fff'))};
+A.vectors={bg:'linear-gradient(160deg,#d0ebff,#1971c2)',ink:'#0b3a6b',svg:S(
+ T(100,70,'a + b',30,'#fff')+T(100,125,'(3, 4)',28,'#0b3a6b'))};
 A.shapes={bg:'linear-gradient(160deg,#d3f9d8,#2b8a3e)',ink:'#0b4a1c',svg:S(
  '<path d="M40 120h90V45z" fill="#fff" stroke="#0b4a1c" stroke-width="5"/>'+T(85,142,'a',20,'#0b4a1c')+T(145,88,'b',20,'#0b4a1c')+T(78,76,'c',20,'#0b4a1c'))};
 A.gaps={bg:'linear-gradient(160deg,#e5dbff,#5f3dc4)',ink:'#2b1a73',svg:S(

@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-11-30",
+ "generated": "2026-12-01",
  "note": "Teaching-level knowledge points grouped under the six content areas of the DfE national GCSE Maths content. Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Point ids are permanent.",
  "areas": [
   {
@@ -4898,6 +4898,14 @@
          "skills": [
           "Vectors"
          ]
+        },
+        {
+         "game": "vectors",
+         "skills": [
+          "Reading vectors from a grid",
+          "Vectors from coordinates",
+          "Translations"
+         ]
         }
        ]
       },
@@ -4910,6 +4918,18 @@
          "game": "shapes",
          "skills": [
           "Vectors"
+         ]
+        },
+        {
+         "game": "vectors",
+         "skills": [
+          "Adding and subtracting vectors",
+          "Multiplying by a number",
+          "Magnitude (length)",
+          "Parallel vectors",
+          "Midpoints and ratios",
+          "Vector equations",
+          "Magnitude and midpoints boss mix"
          ]
         }
        ]
@@ -4924,6 +4944,16 @@
          "skills": [
           "Vectors"
          ]
+        },
+        {
+         "game": "vectors",
+         "skills": [
+          "Vectors in context",
+          "Vectors in shapes",
+          "Collinear points",
+          "Vector geometry",
+          "Vector geometry boss mix"
+         ]
         }
        ]
       }
@@ -4931,7 +4961,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "shapes"
+      "shapes",
+      "vectors"
      ],
      "status": "full"
     },

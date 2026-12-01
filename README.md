@@ -106,3 +106,6 @@ Geometry, graph and coordinate questions now show a drawn figure instead of only
 
 ## Power Balance split: Power Balance, Log Lab, Standard Form Sprint
 Power Balance (`indices`, src/indices.js) now keeps powers, roots, indices and index equations. Its log levels became **Log Lab** (`logs`, same file, picked by level name via `IS_LOG`), extended to 109 levels with per-base generators `LB*`. Its standard-form levels became **Standard Form Sprint** (`standform`, src/standform.js, 106 questions, tags `sf-*`, test with `node tools/test-standform.js 300`). Growth and decay levels were removed because Percent Shop already has compound growth and depreciation. Level numbers changed, so saved progress for Power Balance restarts at the matching levels.
+
+## Vector Voyage (`vectors`)
+119 questions on vectors: reading column vectors from a grid, vectors from coordinates, adding/subtracting, scalar multiples, magnitude, parallel vectors, midpoints and ratio points, translations, vector geometry in a triangle (OA = a, OB = b) and parallelograms, vector equations, collinear points and vectors in context (velocity, journeys). Column vectors are shown with the `.cvx` style. Tags `vc-*`; test with `node tools/test-vectors.js 300`.
