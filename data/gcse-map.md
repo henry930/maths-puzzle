@@ -94,7 +94,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Translations and reflections | 2/2 | Transform Quest |
 | ✅ | Rotations and enlargements | 3/3 | Transform Quest, Shape Sleuth |
 | ✅ | Describing and combining transformations | 2/2 | Transform Quest, Gap Closer |
-| ✅ | Vectors | 3/3 | Shape Sleuth |
+| ✅ | Vectors | 3/3 | Shape Sleuth, Vector Voyage |
 | ✅ | Pythagoras' theorem | 3/3 | Shape Sleuth |
 | ✅ | Right-angled trigonometry | 4/4 | Trig Trail |
 | ✅ | Sine rule, cosine rule and 3D trigonometry | 4/4 | Trig Trail |
@@ -157,6 +157,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Quadratic Quest: 11/19 skills mapped to a knowledge point
 - Simultaneous Showdown: 8/14 skills mapped to a knowledge point
 - Standard Form Sprint: 12/15 skills mapped to a knowledge point
+- Vector Voyage: 15/16 skills mapped to a knowledge point
 
 ## Number
 
@@ -599,9 +600,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Vectors (3/3 covered)
 
-- ✅ Column vectors — Shape Sleuth
-- ✅ Add, subtract and multiply vectors by a number (H) — Shape Sleuth
-- ✅ Vector geometry and proofs (H) — Shape Sleuth
+- ✅ Column vectors — Shape Sleuth, Vector Voyage
+- ✅ Add, subtract and multiply vectors by a number (H) — Shape Sleuth, Vector Voyage
+- ✅ Vector geometry and proofs (H) — Shape Sleuth, Vector Voyage
 
 ### Pythagoras' theorem (3/3 covered)
 
@@ -938,3 +939,4 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Standard Form Sprint: Basics boss mix
 - Standard Form Sprint: Calculations boss mix
 - Standard Form Sprint: Higher standard form boss mix
+- Vector Voyage: Basics boss mix

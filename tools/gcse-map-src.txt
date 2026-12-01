@@ -329,9 +329,9 @@ g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H ~ sh
 g-trans-describe ~ Describe a single transformation fully ~ F ~ transform:^Boss
 g-trans-combine ~ Combine transformations ~ H ~ gaps:^Combining transformations
 # G-vec ~ Vectors
-g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors
-g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors
-g-vec-geom ~ Vector geometry and proofs ~ H ~ shapes:^Vectors
+g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors;vectors:^(Reading vectors|Vectors from coordinates|Translations)
+g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors;vectors:^(Adding and subtracting|Multiplying by a number|Magnitude|Parallel vectors|Midpoints and ratios|Vector equations)
+g-vec-geom ~ Vector geometry and proofs ~ H ~ shapes:^Vectors;vectors:^(Vector geometry|Vectors in shapes|Collinear points|Vectors in context)
 # G-pyth ~ Pythagoras' theorem
 g-pyth-hyp ~ Pythagoras: find the hypotenuse ~ F ~ shapes:^(Pythagoras: the hypotenuse|Pythagorean triples)
 g-pyth-side ~ Pythagoras: find a shorter side ~ F ~ shapes:^(Pythagoras: a shorter|Pythagoras and area)
