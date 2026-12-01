@@ -166,6 +166,13 @@ function openGame(id,lv,fromRoute){
 }
 function showWin(title,text,again,nx,stay){
   confetti();const id=ctx.id;
+  if(nx.suggest){                                                              /* stuck on one skill and level for a long time: offer a break (set by nqPick) */
+    const o=ov(`<h2>💪 This one is tricky!</h2><p>You have been working hard on this for a while. Do you want to play other games for a bit? Basic skills practice can help.</p><div class="row"><button class="btn" id="sg1">✏️ Basic skills practice</button><button class="btn alt" id="sg2">🎮 Other games</button><button class="btn alt" id="sg3">Keep going ▶</button></div>`);
+    $('#sg1',o).onclick=()=>{o.remove();curCat='Basic Skills Practice';curTag='All';goMenu();};
+    $('#sg2',o).onclick=()=>{o.remove();curCat='General Puzzles';curTag='All';goMenu();};
+    $('#sg3',o).onclick=()=>{o.remove();goNext(id,nx,again);};
+    return;
+  }
   const o=el('div','overlay soft');
   o.innerHTML=`<div class="winbar"><div class="wb-t"><span>🎉</span> ${title}</div><div class="wb-x">${text}</div><div class="wb-n">${esc(nx.label)}</div><i class="wb-bar"></i></div>`;
   document.body.appendChild(o);
