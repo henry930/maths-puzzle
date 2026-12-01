@@ -75,7 +75,7 @@ const REG=[];
 const STUDENT_HIDDEN=['angles','lines','fraction','quad'];
 const SHOW_ALL=/[?&]preview=all\b/.test(location.search);
 /* games added recently: shown first in their list with a NEW badge (remove an id once it is no longer new) */
-const NEW_GAMES=['sizeup','funcs','algfrac','vectors','standform','logs','simult','quadratics','reasons','gaps','shapes','solving','algebra','sequences','numbers','ratio','stats','measure','trig'];
+const NEW_GAMES=['glossary','sizeup','funcs','algfrac','vectors','standform','logs','simult','quadratics','reasons','gaps','shapes','solving','algebra','sequences','numbers','ratio','stats','measure','trig'];
 const visibleGame=G=>SHOW_ALL||!STUDENT_HIDDEN.includes(G.id);
 let ctx=null;
 const CATS=['All','GCSE Maths','General Puzzles','Basic Skills Practice','News and Video'];let curCat='GCSE Maths',curTag='All';
@@ -87,7 +87,7 @@ const CATALOG={
  angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],vectors:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],sequences:['GCSE Maths',['Algebra']],algebra:['GCSE Maths',['Algebra']],solving:['GCSE Maths',['Algebra']],shapes:['GCSE Maths',['Geometry']],gaps:['GCSE Maths',['Number and Arithmetic']],reasons:['GCSE Maths',['Geometry']],quadratics:['GCSE Maths',['Algebra']],simult:['GCSE Maths',['Algebra']],logs:['GCSE Maths',['Algebra']],standform:['GCSE Maths',['Number and Arithmetic']],algfrac:['GCSE Maths',['Algebra']],funcs:['GCSE Maths',['Algebra']],
  fraction:['GCSE Maths',['Number and Arithmetic']],percent:['GCSE Maths',['Number and Arithmetic']],factors:['GCSE Maths',['Number and Arithmetic']],
  chance:['GCSE Maths',['Probability / Statistics']],
- factorise:['GCSE Maths',['Algebra','Number and Arithmetic']],quad:['GCSE Maths',['Algebra']],times:['Basic Skills Practice',['Number and Arithmetic']],sizeup:['Basic Skills Practice',['Number and Arithmetic']],quicksums:['Basic Skills Practice',['Number and Arithmetic']],digits:['Basic Skills Practice',['Number and Arithmetic']],grid:['Basic Skills Practice',['Number and Arithmetic']],
+ factorise:['GCSE Maths',['Algebra','Number and Arithmetic']],quad:['GCSE Maths',['Algebra']],times:['Basic Skills Practice',['Number and Arithmetic']],sizeup:['Basic Skills Practice',['Number and Arithmetic']],glossary:['GCSE Maths',['Number and Arithmetic','Algebra','Geometry','Probability / Statistics']],quicksums:['Basic Skills Practice',['Number and Arithmetic']],digits:['Basic Skills Practice',['Number and Arithmetic']],grid:['Basic Skills Practice',['Number and Arithmetic']],
  g24:['General Puzzles',['Number and Arithmetic','Strategies and planning']],
  match:['General Puzzles',['Number and Arithmetic']],p2048:['General Puzzles',['Number and Arithmetic','Strategies and planning']],
  sudoku:['General Puzzles',['Strategies and planning']],river:['General Puzzles',['Strategies and planning']],nim:['General Puzzles',['Strategies and planning']],
