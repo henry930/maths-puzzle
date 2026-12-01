@@ -27,6 +27,12 @@
          "skills": [
           "Comparing whole numbers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Place value and decimals words"
+         ]
         }
        ]
       },
@@ -46,6 +52,12 @@
          "skills": [
           "Comparing decimals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Place value and decimals words"
+         ]
         }
        ]
       },
@@ -58,6 +70,12 @@
          "game": "numbers",
          "skills": [
           "Adding and subtracting decimals"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Place value and decimals words"
          ]
         }
        ]
@@ -72,6 +90,12 @@
          "skills": [
           "Multiplying decimals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Place value and decimals words"
+         ]
         }
        ]
       },
@@ -85,6 +109,12 @@
          "skills": [
           "Dividing by decimals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Place value and decimals words"
+         ]
         }
        ]
       }
@@ -93,7 +123,8 @@
      "total": 5,
      "games": [
       "numbers",
-      "sizeup"
+      "sizeup",
+      "glossary"
      ],
      "status": "full"
     },
@@ -122,6 +153,12 @@
           "Target 25",
           "Boss: target 100"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Mental arithmetic and times tables words"
+         ]
         }
        ]
       },
@@ -142,6 +179,12 @@
           "3× · add 3 between the 6s",
           "9× · tens up, units down",
           "7× · flip the table"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Mental arithmetic and times tables words"
          ]
         }
        ]
@@ -210,6 +253,12 @@
           "Missing digits · Subtract: borrow from a number ending in 0 — a digit hidden in each number",
           "Missing digits · Subtract: borrow from a number ending in 0 — a whole number hidden"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Mental arithmetic and times tables words"
+         ]
         }
        ]
       },
@@ -252,6 +301,12 @@
           "Missing digits · Multiply: 2-digit × 2-digit — a digit hidden in each number",
           "Missing digits · Multiply: 2-digit × 2-digit — a whole number hidden"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Mental arithmetic and times tables words"
+         ]
         }
        ]
       }
@@ -260,6 +315,7 @@
      "total": 4,
      "games": [
       "match",
+      "glossary",
       "times",
       "quicksums"
      ],
@@ -285,6 +341,12 @@
          "skills": [
           "Comparing negative numbers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Negative numbers words"
+         ]
         }
        ]
       },
@@ -297,6 +359,12 @@
          "game": "numbers",
          "skills": [
           "Adding and subtracting negatives"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Negative numbers words"
          ]
         }
        ]
@@ -311,6 +379,12 @@
          "skills": [
           "Multiplying and dividing negatives"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Negative numbers words"
+         ]
         }
        ]
       }
@@ -319,7 +393,8 @@
      "total": 3,
      "games": [
       "numbers",
-      "sizeup"
+      "sizeup",
+      "glossary"
      ],
      "status": "full"
     },
@@ -337,6 +412,12 @@
          "skills": [
           "Order of operations"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Order of operations and calculator skills words"
+         ]
         }
        ]
       },
@@ -349,6 +430,12 @@
          "game": "gaps",
          "skills": [
           "Calculator skills"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Order of operations and calculator skills words"
          ]
         }
        ]
@@ -363,6 +450,12 @@
          "skills": [
           "Inverse operations"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Order of operations and calculator skills words"
+         ]
         }
        ]
       }
@@ -371,6 +464,7 @@
      "total": 3,
      "games": [
       "numbers",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -396,6 +490,12 @@
          "skills": [
           "Square and cube numbers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
+         ]
         }
        ]
       },
@@ -415,6 +515,12 @@
          "game": "sizeup",
          "skills": [
           "Square and cube numbers"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
          ]
         }
        ]
@@ -438,6 +544,12 @@
           "Prime factors as powers",
           "Review powers and roots"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
+         ]
         }
        ]
       },
@@ -456,6 +568,12 @@
           "Build dividing powers",
           "Build change the power",
           "Build power of a power"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
          ]
         }
        ]
@@ -477,6 +595,12 @@
           "Powers of ten as decimals",
           "Review zero and negative indices"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
+         ]
         }
        ]
       },
@@ -496,6 +620,12 @@
           "Build roots",
           "Build fractional index"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
+         ]
         }
        ]
       },
@@ -509,6 +639,12 @@
          "skills": [
           "Reciprocals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Powers and roots words"
+         ]
         }
        ]
       }
@@ -518,6 +654,7 @@
      "games": [
       "indices",
       "sizeup",
+      "glossary",
       "numbers"
      ],
      "status": "full"
@@ -542,6 +679,12 @@
          "skills": [
           "Factors and multiples"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factors, multiples and primes words"
+         ]
         }
        ]
       },
@@ -554,6 +697,12 @@
          "game": "numbers",
          "skills": [
           "Tests of divisibility"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factors, multiples and primes words"
          ]
         }
        ]
@@ -673,6 +822,12 @@
          "skills": [
           "Factors and multiples"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factors, multiples and primes words"
+         ]
         }
        ]
       },
@@ -696,6 +851,12 @@
          "game": "sizeup",
          "skills": [
           "Prime numbers"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factors, multiples and primes words"
          ]
         }
        ]
@@ -809,6 +970,12 @@
           "Factors of 114",
           "Factors of 116"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factors, multiples and primes words"
+         ]
         }
        ]
       }
@@ -818,6 +985,7 @@
      "games": [
       "numbers",
       "sizeup",
+      "glossary",
       "factors"
      ],
      "status": "full"
@@ -836,6 +1004,12 @@
          "skills": [
           "Prime factors"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Prime factors, HCF and LCM words"
+         ]
         }
        ]
       },
@@ -848,6 +1022,12 @@
          "game": "numbers",
          "skills": [
           "Highest common factor"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Prime factors, HCF and LCM words"
          ]
         }
        ]
@@ -862,6 +1042,12 @@
          "skills": [
           "Lowest common multiple"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Prime factors, HCF and LCM words"
+         ]
         }
        ]
       },
@@ -874,6 +1060,12 @@
          "game": "gaps",
          "skills": [
           "HCF and LCM from prime factors"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Prime factors, HCF and LCM words"
          ]
         }
        ]
@@ -888,6 +1080,12 @@
          "skills": [
           "HCF and LCM problems"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Prime factors, HCF and LCM words"
+         ]
         }
        ]
       }
@@ -896,6 +1094,7 @@
      "total": 5,
      "games": [
       "numbers",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -914,6 +1113,12 @@
          "skills": [
           "Name the fraction"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fraction basics: naming, equivalent, simplifying, ordering words"
+         ]
         }
        ]
       },
@@ -926,6 +1131,12 @@
          "game": "fraction",
          "skills": [
           "Equivalent fractions"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fraction basics: naming, equivalent, simplifying, ordering words"
          ]
         }
        ]
@@ -941,6 +1152,12 @@
           "Simplify",
           "Simplify & HCF"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fraction basics: naming, equivalent, simplifying, ordering words"
+         ]
         }
        ]
       },
@@ -953,6 +1170,12 @@
          "game": "gaps",
          "skills": [
           "Comparing fractions"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fraction basics: naming, equivalent, simplifying, ordering words"
          ]
         }
        ]
@@ -969,6 +1192,12 @@
           "Mixed & improper",
           "Mixed numbers + / −"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fraction basics: naming, equivalent, simplifying, ordering words"
+         ]
         }
        ]
       }
@@ -977,6 +1206,7 @@
      "total": 5,
      "games": [
       "fraction",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -1166,6 +1396,12 @@
          "skills": [
           "Convert fractions & decimals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fractions, decimals and recurring decimals words"
+         ]
         }
        ]
       },
@@ -1180,6 +1416,12 @@
           "Terminating and recurring decimals",
           "Terminating or recurring?"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fractions, decimals and recurring decimals words"
+         ]
         }
        ]
       },
@@ -1193,6 +1435,12 @@
          "skills": [
           "Recurring decimals → fractions"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Fractions, decimals and recurring decimals words"
+         ]
         }
        ]
       }
@@ -1201,6 +1449,7 @@
      "total": 3,
      "games": [
       "percent",
+      "glossary",
       "fraction"
      ],
      "status": "full"
@@ -1219,6 +1468,12 @@
          "skills": [
           "Percent of a grid"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentages of amounts words"
+         ]
         }
        ]
       },
@@ -1231,6 +1486,12 @@
          "game": "percent",
          "skills": [
           "10%, 25%, 50%…"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentages of amounts words"
          ]
         }
        ]
@@ -1245,6 +1506,12 @@
          "skills": [
           "Any percentage of an amount"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentages of amounts words"
+         ]
         }
        ]
       },
@@ -1257,6 +1524,12 @@
          "game": "percent",
          "skills": [
           "Convert fractions & decimals"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentages of amounts words"
          ]
         }
        ]
@@ -1271,6 +1544,12 @@
          "skills": [
           "Test scores as %"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentages of amounts words"
+         ]
         }
        ]
       }
@@ -1278,7 +1557,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "percent"
+      "percent",
+      "glossary"
      ],
      "status": "full"
     },
@@ -1298,6 +1578,12 @@
           "Increase (VAT, pay rises)",
           "Increase with a multiplier"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentage change and reverse percentages words"
+         ]
         }
        ]
       },
@@ -1311,6 +1597,12 @@
          "skills": [
           "Percentage multipliers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentage change and reverse percentages words"
+         ]
         }
        ]
       },
@@ -1323,6 +1615,12 @@
          "game": "percent",
          "skills": [
           "Percentage change"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentage change and reverse percentages words"
          ]
         }
        ]
@@ -1339,6 +1637,12 @@
           "Reverse · sales",
           "Reverse with multipliers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Percentage change and reverse percentages words"
+         ]
         }
        ]
       }
@@ -1347,6 +1651,7 @@
      "total": 4,
      "games": [
       "percent",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -1365,6 +1670,12 @@
          "skills": [
           "Interest"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Interest, growth and decay words"
+         ]
         }
        ]
       },
@@ -1378,6 +1689,12 @@
          "skills": [
           "Successive changes",
           "Compound growth"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Interest, growth and decay words"
          ]
         }
        ]
@@ -1393,6 +1710,12 @@
           "Compound growth",
           "Depreciation"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Interest, growth and decay words"
+         ]
         }
        ]
       }
@@ -1400,7 +1723,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "percent"
+      "percent",
+      "glossary"
      ],
      "status": "full"
     },
@@ -1485,6 +1809,12 @@
           "Index law: power of a power",
           "Index laws with a missing index"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Indices words"
+         ]
         }
        ]
       },
@@ -1500,6 +1830,12 @@
           "Build negative index",
           "Negative index of a fraction",
           "Index laws with negative indices"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Indices words"
          ]
         }
        ]
@@ -1517,6 +1853,12 @@
           "Fractional index and powers",
           "Build fractional index"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Indices words"
+         ]
         }
        ]
       }
@@ -1524,7 +1866,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "indices"
+      "indices",
+      "glossary"
      ],
      "status": "full"
     },
@@ -1541,6 +1884,12 @@
          "game": "numbers",
          "skills": [
           "Simplifying surds"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Surds and exact values words"
          ]
         },
         {
@@ -1566,6 +1915,12 @@
          ]
         },
         {
+         "game": "glossary",
+         "skills": [
+          "Surds and exact values words"
+         ]
+        },
+        {
          "game": "surds",
          "skills": [
           "Adding and subtracting surds",
@@ -1588,6 +1943,12 @@
          ]
         },
         {
+         "game": "glossary",
+         "skills": [
+          "Surds and exact values words"
+         ]
+        },
+        {
          "game": "surds",
          "skills": [
           "Rationalising the denominator"
@@ -1605,6 +1966,12 @@
          "skills": [
           "Answers in terms of π"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Surds and exact values words"
+         ]
         }
        ]
       }
@@ -1613,6 +1980,7 @@
      "total": 4,
      "games": [
       "numbers",
+      "glossary",
       "surds",
       "gaps"
      ],
@@ -1633,6 +2001,12 @@
           "Rounding",
           "Rounding, factors and primes boss mix"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rounding and estimating words"
+         ]
         }
        ]
       },
@@ -1645,6 +2019,12 @@
          "game": "numbers",
          "skills": [
           "Significant figures"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rounding and estimating words"
          ]
         }
        ]
@@ -1659,6 +2039,12 @@
          "skills": [
           "Estimating"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rounding and estimating words"
+         ]
         }
        ]
       },
@@ -1672,6 +2058,12 @@
          "skills": [
           "Truncation"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rounding and estimating words"
+         ]
         }
        ]
       }
@@ -1679,7 +2071,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "numbers"
+      "numbers",
+      "glossary"
      ],
      "status": "full"
     },
@@ -1697,6 +2090,12 @@
          "skills": [
           "Error intervals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Error intervals and bounds words"
+         ]
         }
        ]
       },
@@ -1709,6 +2108,12 @@
          "game": "numbers",
          "skills": [
           "Upper and lower bounds"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Error intervals and bounds words"
          ]
         }
        ]
@@ -1723,6 +2128,12 @@
          "skills": [
           "Calculating with bounds"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Error intervals and bounds words"
+         ]
         }
        ]
       }
@@ -1730,7 +2141,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "numbers"
+      "numbers",
+      "glossary"
      ],
      "status": "full"
     }
@@ -1757,6 +2169,12 @@
           "Substituting two letters",
           "Substituting negative numbers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Algebraic notation and substitution words"
+         ]
         }
        ]
       },
@@ -1773,6 +2191,12 @@
           "Mixed substitution",
           "Substituting negative numbers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Algebraic notation and substitution words"
+         ]
         }
        ]
       }
@@ -1780,7 +2204,8 @@
      "covered": 2,
      "total": 2,
      "games": [
-      "algebra"
+      "algebra",
+      "glossary"
      ],
      "status": "full"
     },
@@ -2155,6 +2580,12 @@
          "skills": [
           "Factorising quadratics"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factorising quadratics words"
+         ]
         }
        ]
       },
@@ -2171,6 +2602,12 @@
           "Difference of two squares · 9x² − 16",
           "Difference of two squares · bigger numbers",
           "Difference of two squares · all kinds"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factorising quadratics words"
          ]
         }
        ]
@@ -2191,6 +2628,12 @@
           "Number in front · larger numbers",
           "Up to 4x² · any signs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Factorising quadratics words"
+         ]
         }
        ]
       }
@@ -2199,7 +2642,8 @@
      "total": 3,
      "games": [
       "quad",
-      "quadratics"
+      "quadratics",
+      "glossary"
      ],
      "status": "full"
     },
@@ -2287,6 +2731,12 @@
          "skills": [
           "Using formulae"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Formulae, changing the subject, identities and proof words"
+         ]
         }
        ]
       },
@@ -2299,6 +2749,12 @@
          "game": "algebra",
          "skills": [
           "Writing formulae"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Formulae, changing the subject, identities and proof words"
          ]
         }
        ]
@@ -2313,6 +2769,12 @@
          "skills": [
           "Rearranging formulae: simple"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Formulae, changing the subject, identities and proof words"
+         ]
         }
        ]
       },
@@ -2325,6 +2787,12 @@
          "game": "algebra",
          "skills": [
           "Rearranging formulae: harder"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Formulae, changing the subject, identities and proof words"
          ]
         }
        ]
@@ -2339,6 +2807,12 @@
          "skills": [
           "Identities"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Formulae, changing the subject, identities and proof words"
+         ]
         }
        ]
       },
@@ -2352,6 +2826,12 @@
          "skills": [
           "Algebraic proof"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Formulae, changing the subject, identities and proof words"
+         ]
         }
        ]
       }
@@ -2359,7 +2839,8 @@
      "covered": 6,
      "total": 6,
      "games": [
-      "algebra"
+      "algebra",
+      "glossary"
      ],
      "status": "full"
     },
@@ -2379,6 +2860,12 @@
           "Multiples: 2x = b",
           "x/a = b"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
+         ]
         }
        ]
       },
@@ -2396,6 +2883,12 @@
           "x/a − b = c",
           "x/a + b = x + c"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
+         ]
         }
        ]
       },
@@ -2410,6 +2903,12 @@
           "Negatives: x − a = b",
           "Negatives: ax − b = c",
           "Negative answers"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
          ]
         }
        ]
@@ -2427,6 +2926,12 @@
           "x on both sides + negatives",
           "x on both sides · bigger numbers"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
+         ]
         }
        ]
       },
@@ -2439,6 +2944,12 @@
          "game": "algebra",
          "skills": [
           "Equations with brackets"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
          ]
         }
        ]
@@ -2463,6 +2974,12 @@
           "x/a − b = c",
           "x/a + b = x + c"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
+         ]
         }
        ]
       },
@@ -2483,6 +3000,12 @@
           "Flipped: x/a",
           "Flipped: (p/q)x"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
+         ]
         }
        ]
       },
@@ -2502,6 +3025,12 @@
          "skills": [
           "Solving equations"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving linear equations words"
+         ]
         }
        ]
       }
@@ -2510,6 +3039,7 @@
      "total": 8,
      "games": [
       "balance",
+      "glossary",
       "algebra",
       "solving",
       "algfrac"
@@ -2588,6 +3118,12 @@
          "skills": [
           "Solving from graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Simultaneous equations words"
+         ]
         }
        ]
       },
@@ -2613,6 +3149,12 @@
           "Finding unknown coefficients",
           "Symmetric tricks"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Simultaneous equations words"
+         ]
         }
        ]
       },
@@ -2632,6 +3174,12 @@
          "skills": [
           "Linear and quadratic or circle"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Simultaneous equations words"
+         ]
         }
        ]
       }
@@ -2641,6 +3189,7 @@
      "games": [
       "gaps",
       "simult",
+      "glossary",
       "solving"
      ],
      "status": "full"
@@ -2665,6 +3214,12 @@
          "skills": [
           "Solving by factorising"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving quadratic equations words"
+         ]
         }
        ]
       },
@@ -2683,6 +3238,12 @@
          "game": "quadratics",
          "skills": [
           "Completing the square"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving quadratic equations words"
          ]
         }
        ]
@@ -2703,6 +3264,12 @@
          "skills": [
           "The quadratic formula"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving quadratic equations words"
+         ]
         }
        ]
       },
@@ -2715,6 +3282,12 @@
          "game": "gaps",
          "skills": [
           "Solving quadratics from graphs"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving quadratic equations words"
          ]
         }
        ]
@@ -2735,6 +3308,12 @@
          "skills": [
           "Quadratic word problems"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Solving quadratic equations words"
+         ]
         }
        ]
       }
@@ -2744,6 +3323,7 @@
      "games": [
       "solving",
       "quadratics",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -2854,6 +3434,12 @@
           "Sums of terms",
           "Longer sequences"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sequences: patterns and rules words"
+         ]
         }
        ]
       },
@@ -2869,6 +3455,12 @@
           "Missing terms",
           "Arithmetic sequences from two terms"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sequences: patterns and rules words"
+         ]
         }
        ]
       },
@@ -2882,6 +3474,12 @@
          "skills": [
           "Special sequences",
           "Fibonacci-type sequences"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sequences: patterns and rules words"
          ]
         }
        ]
@@ -2897,6 +3495,12 @@
           "Geometric sequences",
           "More geometric sequences"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sequences: patterns and rules words"
+         ]
         }
        ]
       }
@@ -2904,7 +3508,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "sequences"
+      "sequences",
+      "glossary"
      ],
      "status": "full"
     },
@@ -2927,6 +3532,12 @@
           "Terms of an nth term rule",
           "Nth terms with minus signs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "nth term of a sequence words"
+         ]
         }
        ]
       },
@@ -2939,6 +3550,12 @@
          "game": "sequences",
          "skills": [
           "Is it in the sequence?"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "nth term of a sequence words"
          ]
         }
        ]
@@ -2956,6 +3573,12 @@
           "Quadratic sequences: next terms",
           "Quadratic sequences: testing terms"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "nth term of a sequence words"
+         ]
         }
        ]
       }
@@ -2963,7 +3586,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "sequences"
+      "sequences",
+      "glossary"
      ],
      "status": "full"
     },
@@ -2981,6 +3605,12 @@
          "skills": [
           "Coordinates in four quadrants"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Coordinates and straight-line graphs words"
+         ]
         }
        ]
       },
@@ -2993,6 +3623,12 @@
          "game": "solving",
          "skills": [
           "Tables for graphs"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Coordinates and straight-line graphs words"
          ]
         }
        ]
@@ -3011,6 +3647,12 @@
           "Fractional gradients",
           "Fractional gradient · through the origin"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Coordinates and straight-line graphs words"
+         ]
         }
        ]
       },
@@ -3024,6 +3666,12 @@
          "skills": [
           "Intercept only",
           "Intercept only · steeper"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Coordinates and straight-line graphs words"
          ]
         }
        ]
@@ -3048,6 +3696,12 @@
           "Boss · rearrange anything",
           "Horizontal lines"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Coordinates and straight-line graphs words"
+         ]
         }
        ]
       }
@@ -3056,6 +3710,7 @@
      "total": 5,
      "games": [
       "gaps",
+      "glossary",
       "solving",
       "lines"
      ],
@@ -3075,6 +3730,12 @@
          "skills": [
           "Lines: midpoints, lengths, gradients"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Equations of lines, midpoints and lengths words"
+         ]
         }
        ]
       },
@@ -3087,6 +3748,12 @@
          "game": "solving",
          "skills": [
           "Lines: midpoints, lengths, gradients"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Equations of lines, midpoints and lengths words"
          ]
         }
        ]
@@ -3101,6 +3768,12 @@
          "skills": [
           "Lines: midpoints, lengths, gradients"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Equations of lines, midpoints and lengths words"
+         ]
         }
        ]
       },
@@ -3113,6 +3786,12 @@
          "game": "solving",
          "skills": [
           "Lines: midpoints, lengths, gradients"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Equations of lines, midpoints and lengths words"
          ]
         }
        ]
@@ -3127,6 +3806,12 @@
          "skills": [
           "Lines: midpoints, lengths, gradients"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Equations of lines, midpoints and lengths words"
+         ]
         }
        ]
       }
@@ -3134,7 +3819,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "solving"
+      "solving",
+      "glossary"
      ],
      "status": "full"
     },
@@ -3159,6 +3845,12 @@
          "skills": [
           "Quadratic graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Quadratic, cubic, reciprocal and other graphs words"
+         ]
         }
        ]
       },
@@ -3179,6 +3871,12 @@
           "Roots from the graph",
           "Turning points"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Quadratic, cubic, reciprocal and other graphs words"
+         ]
         }
        ]
       },
@@ -3192,6 +3890,12 @@
          "skills": [
           "Cubic, reciprocal and exponential graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Quadratic, cubic, reciprocal and other graphs words"
+         ]
         }
        ]
       },
@@ -3204,6 +3908,12 @@
          "game": "gaps",
          "skills": [
           "Cubic, reciprocal and exponential graphs"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Quadratic, cubic, reciprocal and other graphs words"
          ]
         }
        ]
@@ -3235,6 +3945,12 @@
           "Identity · sin²θ + cos²θ = 1",
           "Identity · sin²θ + cos²θ"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Quadratic, cubic, reciprocal and other graphs words"
+         ]
         }
        ]
       }
@@ -3244,6 +3960,7 @@
      "games": [
       "solving",
       "quadratics",
+      "glossary",
       "gaps",
       "trig"
      ],
@@ -3322,6 +4039,12 @@
          "skills": [
           "Real-life graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Real-life graphs and rates of change words"
+         ]
         }
        ]
       },
@@ -3334,6 +4057,12 @@
          "game": "solving",
          "skills": [
           "Real-life graphs"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Real-life graphs and rates of change words"
          ]
         }
        ]
@@ -3348,6 +4077,12 @@
          "skills": [
           "Real-life graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Real-life graphs and rates of change words"
+         ]
         }
        ]
       },
@@ -3360,6 +4095,12 @@
          "game": "solving",
          "skills": [
           "Real-life graphs"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Real-life graphs and rates of change words"
          ]
         }
        ]
@@ -3374,6 +4115,12 @@
          "skills": [
           "Real-life graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Real-life graphs and rates of change words"
+         ]
         }
        ]
       }
@@ -3381,7 +4128,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "solving"
+      "solving",
+      "glossary"
      ],
      "status": "full"
     },
@@ -3405,6 +4153,12 @@
          "skills": [
           "Function values"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Functions words"
+         ]
         }
        ]
       },
@@ -3423,6 +4177,12 @@
          "game": "funcs",
          "skills": [
           "Composite functions"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Functions words"
          ]
         }
        ]
@@ -3443,6 +4203,12 @@
          "skills": [
           "Inverse functions"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Functions words"
+         ]
         }
        ]
       }
@@ -3451,7 +4217,8 @@
      "total": 3,
      "games": [
       "solving",
-      "funcs"
+      "funcs",
+      "glossary"
      ],
      "status": "full"
     },
@@ -3626,6 +4393,12 @@
          "skills": [
           "Simplifying ratios"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Simplifying and comparing ratios words"
+         ]
         }
        ]
       },
@@ -3638,6 +4411,12 @@
          "game": "ratio",
          "skills": [
           "Writing a ratio as 1 : n"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Simplifying and comparing ratios words"
          ]
         }
        ]
@@ -3652,6 +4431,12 @@
          "skills": [
           "Equivalent and comparing ratios"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Simplifying and comparing ratios words"
+         ]
         }
        ]
       }
@@ -3659,7 +4444,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "ratio"
+      "ratio",
+      "glossary"
      ],
      "status": "full"
     },
@@ -3754,6 +4540,12 @@
          "skills": [
           "Direct proportion"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Direct proportion, recipes and best buys words"
+         ]
         }
        ]
       },
@@ -3766,6 +4558,12 @@
          "game": "ratio",
          "skills": [
           "Recipes"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Direct proportion, recipes and best buys words"
          ]
         }
        ]
@@ -3780,6 +4578,12 @@
          "skills": [
           "Best buys"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Direct proportion, recipes and best buys words"
+         ]
         }
        ]
       }
@@ -3787,7 +4591,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "ratio"
+      "ratio",
+      "glossary"
      ],
      "status": "full"
     },
@@ -3884,6 +4689,12 @@
           "Units in real life",
           "Mixed units"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Converting units, time, money and map scales words"
+         ]
         }
        ]
       },
@@ -3897,6 +4708,12 @@
          "skills": [
           "Time"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Converting units, time, money and map scales words"
+         ]
         }
        ]
       },
@@ -3909,6 +4726,12 @@
          "game": "ratio",
          "skills": [
           "Money and currency"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Converting units, time, money and map scales words"
          ]
         }
        ]
@@ -3924,6 +4747,12 @@
           "Volume and capacity units",
           "Area units"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Converting units, time, money and map scales words"
+         ]
         }
        ]
       },
@@ -3936,6 +4765,12 @@
          "game": "ratio",
          "skills": [
           "Compound unit conversion"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Converting units, time, money and map scales words"
          ]
         }
        ]
@@ -3963,6 +4798,12 @@
           "Finding the map scale",
           "Map problems"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Converting units, time, money and map scales words"
+         ]
         }
        ]
       }
@@ -3972,6 +4813,7 @@
      "games": [
       "ratio",
       "sizeup",
+      "glossary",
       "measure"
      ],
      "status": "full"
@@ -3990,6 +4832,12 @@
          "skills": [
           "Speed, distance and time"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Speed, density and pressure words"
+         ]
         }
        ]
       },
@@ -4002,6 +4850,12 @@
          "game": "ratio",
          "skills": [
           "Density"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Speed, density and pressure words"
          ]
         }
        ]
@@ -4016,6 +4870,12 @@
          "skills": [
           "Pressure"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Speed, density and pressure words"
+         ]
         }
        ]
       }
@@ -4023,7 +4883,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "ratio"
+      "ratio",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4085,6 +4946,12 @@
          "skills": [
           "Geometry words"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Geometry vocabulary, measuring angles, turns and bearings words"
+         ]
         }
        ]
       },
@@ -4097,6 +4964,12 @@
          "game": "gaps",
          "skills": [
           "Using a protractor"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Geometry vocabulary, measuring angles, turns and bearings words"
          ]
         }
        ]
@@ -4111,6 +4984,12 @@
          "skills": [
           "Estimate angles"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Geometry vocabulary, measuring angles, turns and bearings words"
+         ]
         }
        ]
       },
@@ -4123,6 +5002,12 @@
          "game": "angles",
          "skills": [
           "Complementary, supplementary & reflex"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Geometry vocabulary, measuring angles, turns and bearings words"
          ]
         }
        ]
@@ -4137,6 +5022,12 @@
          "skills": [
           "Turns, clocks & compass"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Geometry vocabulary, measuring angles, turns and bearings words"
+         ]
         }
        ]
       },
@@ -4150,6 +5041,12 @@
          "skills": [
           "Bearings"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Geometry vocabulary, measuring angles, turns and bearings words"
+         ]
         }
        ]
       }
@@ -4158,6 +5055,7 @@
      "total": 6,
      "games": [
       "shapes",
+      "glossary",
       "gaps",
       "angles"
      ],
@@ -4177,6 +5075,12 @@
          "skills": [
           "Angles on a straight line"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Basic angle facts words"
+         ]
         }
        ]
       },
@@ -4190,6 +5094,12 @@
          "skills": [
           "Straight line & around a point",
           "Crossing lines & exterior angles"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Basic angle facts words"
          ]
         }
        ]
@@ -4205,6 +5115,12 @@
           "Angles in a triangle",
           "Triangles II"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Basic angle facts words"
+         ]
         }
        ]
       },
@@ -4217,6 +5133,12 @@
          "game": "angles",
          "skills": [
           "Isosceles triangles"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Basic angle facts words"
          ]
         }
        ]
@@ -4231,6 +5153,12 @@
          "skills": [
           "Quadrilaterals"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Basic angle facts words"
+         ]
         }
        ]
       }
@@ -4238,7 +5166,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "angles"
+      "angles",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4258,6 +5187,12 @@
           "Parallel lines with algebra",
           "Parallel lines & triangles"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Parallel lines and polygon angles words"
+         ]
         }
        ]
       },
@@ -4273,6 +5208,12 @@
           "Polygons II",
           "How many sides?"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Parallel lines and polygon angles words"
+         ]
         }
        ]
       }
@@ -4280,7 +5221,8 @@
      "covered": 2,
      "total": 2,
      "games": [
-      "angles"
+      "angles",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4371,6 +5313,12 @@
          "skills": [
           "Shapes, symmetry and angles"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Properties of 2D shapes and symmetry words"
+         ]
         }
        ]
       },
@@ -4383,6 +5331,12 @@
          "game": "shapes",
          "skills": [
           "Shapes, symmetry and angles"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Properties of 2D shapes and symmetry words"
          ]
         }
        ]
@@ -4398,6 +5352,12 @@
           "Shapes, symmetry and angles",
           "Rhombus and kite with Pythagoras"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Properties of 2D shapes and symmetry words"
+         ]
         }
        ]
       },
@@ -4411,6 +5371,12 @@
          "skills": [
           "Shapes, symmetry and angles"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Properties of 2D shapes and symmetry words"
+         ]
         }
        ]
       }
@@ -4418,7 +5384,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "shapes"
+      "shapes",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4436,6 +5403,12 @@
          "skills": [
           "3D shapes, nets and plans"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "3D shapes, plans and nets words"
+         ]
         }
        ]
       },
@@ -4448,6 +5421,12 @@
          "game": "shapes",
          "skills": [
           "3D shapes, nets and plans"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "3D shapes, plans and nets words"
          ]
         }
        ]
@@ -4462,6 +5441,12 @@
          "skills": [
           "3D shapes, nets and plans"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "3D shapes, plans and nets words"
+         ]
         }
        ]
       }
@@ -4469,7 +5454,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "shapes"
+      "shapes",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4487,6 +5473,12 @@
          "skills": [
           "Congruence"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Congruence and similarity words"
+         ]
         }
        ]
       },
@@ -4499,6 +5491,12 @@
          "game": "shapes",
          "skills": [
           "Congruence"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Congruence and similarity words"
          ]
         }
        ]
@@ -4513,6 +5511,12 @@
          "skills": [
           "Similar shapes"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Congruence and similarity words"
+         ]
         }
        ]
       },
@@ -4526,6 +5530,12 @@
          "skills": [
           "Similar shapes"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Congruence and similarity words"
+         ]
         }
        ]
       }
@@ -4533,7 +5543,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "shapes"
+      "shapes",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4551,6 +5562,12 @@
          "skills": [
           "Constructing triangles"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Constructions and loci words"
+         ]
         }
        ]
       },
@@ -4564,6 +5581,12 @@
          "skills": [
           "Bisectors"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Constructions and loci words"
+         ]
         }
        ]
       },
@@ -4576,6 +5599,12 @@
          "game": "reasons",
          "skills": [
           "Perpendiculars"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Constructions and loci words"
          ]
         }
        ]
@@ -4596,6 +5625,12 @@
          "skills": [
           "Loci"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Constructions and loci words"
+         ]
         }
        ]
       },
@@ -4609,6 +5644,12 @@
          "skills": [
           "Scale drawings"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Constructions and loci words"
+         ]
         }
        ]
       }
@@ -4617,6 +5658,7 @@
      "total": 5,
      "games": [
       "reasons",
+      "glossary",
       "shapes"
      ],
      "status": "full"
@@ -4638,6 +5680,12 @@
           "Perimeter of compound shapes",
           "Perimeter with algebra"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Perimeter and area of 2D shapes words"
+         ]
         }
        ]
       },
@@ -4654,6 +5702,12 @@
           "Area of a parallelogram",
           "Area of a trapezium"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Perimeter and area of 2D shapes words"
+         ]
         }
        ]
       },
@@ -4669,6 +5723,12 @@
           "Shaded areas",
           "Area of compound shapes"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Perimeter and area of 2D shapes words"
+         ]
         }
        ]
       }
@@ -4676,7 +5736,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "measure"
+      "measure",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4694,6 +5755,12 @@
          "skills": [
           "Parts of a circle"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circles: circumference, area, arcs and sectors words"
+         ]
         }
        ]
       },
@@ -4706,6 +5773,12 @@
          "game": "measure",
          "skills": [
           "Circumference of a circle"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circles: circumference, area, arcs and sectors words"
          ]
         }
        ]
@@ -4720,6 +5793,12 @@
          "skills": [
           "Area of a circle"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circles: circumference, area, arcs and sectors words"
+         ]
         }
        ]
       },
@@ -4732,6 +5811,12 @@
          "game": "measure",
          "skills": [
           "Arc length"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circles: circumference, area, arcs and sectors words"
          ]
         }
        ]
@@ -4746,6 +5831,12 @@
          "skills": [
           "Area of a sector"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circles: circumference, area, arcs and sectors words"
+         ]
         }
        ]
       }
@@ -4753,7 +5844,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "measure"
+      "measure",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4772,6 +5864,12 @@
           "Volume of a cuboid",
           "Volume of a prism"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Volume and surface area of prisms and cylinders words"
+         ]
         }
        ]
       },
@@ -4784,6 +5882,12 @@
          "game": "measure",
          "skills": [
           "Volume of a cylinder"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Volume and surface area of prisms and cylinders words"
          ]
         }
        ]
@@ -4799,6 +5903,12 @@
           "Surface area of a cuboid",
           "Surface area of a prism"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Volume and surface area of prisms and cylinders words"
+         ]
         }
        ]
       },
@@ -4812,6 +5922,12 @@
          "skills": [
           "Surface area of a cylinder"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Volume and surface area of prisms and cylinders words"
+         ]
         }
        ]
       }
@@ -4819,7 +5935,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "measure"
+      "measure",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4839,6 +5956,12 @@
           "Cones",
           "Spheres and hemispheres"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pyramids, cones, spheres and composite solids words"
+         ]
         }
        ]
       },
@@ -4853,6 +5976,12 @@
           "Composite solids",
           "Frustums"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pyramids, cones, spheres and composite solids words"
+         ]
         }
        ]
       }
@@ -4860,7 +5989,8 @@
      "covered": 2,
      "total": 2,
      "games": [
-      "measure"
+      "measure",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4882,6 +6012,12 @@
           "Translations",
           "Translations · describe it",
           "Translations · undo it"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Translations and reflections words"
          ]
         }
        ]
@@ -4911,6 +6047,12 @@
           "Reflections in x = k · undo it",
           "Reflections in y = ±x · undo it"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Translations and reflections words"
+         ]
         }
        ]
       }
@@ -4918,7 +6060,8 @@
      "covered": 2,
      "total": 2,
      "games": [
-      "transform"
+      "transform",
+      "glossary"
      ],
      "status": "full"
     },
@@ -4942,6 +6085,12 @@
           "Rotate about any point",
           "Rotate 270° about the origin",
           "Rotate 90°, 180° or 270° about any point"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rotations and enlargements words"
          ]
         }
        ]
@@ -4968,6 +6117,12 @@
           "Enlargements · describe it",
           "Enlargements · undo it"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rotations and enlargements words"
+         ]
         }
        ]
       },
@@ -4981,6 +6136,12 @@
          "skills": [
           "Fractional and negative enlargements"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Rotations and enlargements words"
+         ]
         }
        ]
       }
@@ -4989,6 +6150,7 @@
      "total": 3,
      "games": [
       "transform",
+      "glossary",
       "shapes"
      ],
      "status": "full"
@@ -5056,6 +6218,12 @@
           "Vectors from coordinates",
           "Translations"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Vectors words"
+         ]
         }
        ]
       },
@@ -5081,6 +6249,12 @@
           "Vector equations",
           "Magnitude and midpoints boss mix"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Vectors words"
+         ]
         }
        ]
       },
@@ -5104,6 +6278,12 @@
           "Vector geometry",
           "Vector geometry boss mix"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Vectors words"
+         ]
         }
        ]
       }
@@ -5112,7 +6292,8 @@
      "total": 3,
      "games": [
       "shapes",
-      "vectors"
+      "vectors",
+      "glossary"
      ],
      "status": "full"
     },
@@ -5131,6 +6312,12 @@
           "Pythagoras: the hypotenuse",
           "Pythagorean triples"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pythagoras' theorem words"
+         ]
         }
        ]
       },
@@ -5144,6 +6331,12 @@
          "skills": [
           "Pythagoras: a shorter side",
           "Pythagoras and area"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pythagoras' theorem words"
          ]
         }
        ]
@@ -5159,6 +6352,12 @@
           "Pythagoras: problems and coordinates",
           "Rhombus and kite with Pythagoras"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pythagoras' theorem words"
+         ]
         }
        ]
       }
@@ -5166,7 +6365,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "shapes"
+      "shapes",
+      "glossary"
      ],
      "status": "full"
     },
@@ -5212,6 +6412,12 @@
           "Bearings · distance north",
           "Bearings · distance east"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Right-angled trigonometry words"
+         ]
         }
        ]
       },
@@ -5233,6 +6439,12 @@
           "Angle between the diagonal and a side of a rectangle",
           "Angle of a ramp",
           "Angle of a ladder with the ground"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Right-angled trigonometry words"
          ]
         }
        ]
@@ -5270,6 +6482,12 @@
           "Exact value · sum of two values",
           "Exact value · product of two values"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Right-angled trigonometry words"
+         ]
         }
        ]
       },
@@ -5292,6 +6510,12 @@
           "sin in context (ladder, kite, plane)",
           "Ladder · find the angle with the ground"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Right-angled trigonometry words"
+         ]
         }
        ]
       }
@@ -5299,7 +6523,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "trig"
+      "trig",
+      "glossary"
      ],
      "status": "full"
     },
@@ -5322,6 +6547,12 @@
           "Sine rule · choose the rule (SSA)",
           "Sine rule · recall the formula"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sine rule, cosine rule and 3D trigonometry words"
+         ]
         }
        ]
       },
@@ -5341,6 +6572,12 @@
           "Cosine rule · choose the rule (SSS)",
           "Cosine rule · recall the formula"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sine rule, cosine rule and 3D trigonometry words"
+         ]
         }
        ]
       },
@@ -5358,6 +6595,12 @@
           "Area = ½ab sin C · find a side",
           "Area formula · recall"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sine rule, cosine rule and 3D trigonometry words"
+         ]
         }
        ]
       },
@@ -5374,6 +6617,12 @@
           "3D Pythagoras · length of a sloping edge of a pyramid",
           "3D trig · angle between a sloping edge and the base of a pyramid"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sine rule, cosine rule and 3D trigonometry words"
+         ]
         }
        ]
       }
@@ -5381,7 +6630,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "trig"
+      "trig",
+      "glossary"
      ],
      "status": "full"
     },
@@ -5399,6 +6649,12 @@
          "skills": [
           "Circle theorems 1 (H)"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
+         ]
         }
        ]
       },
@@ -5411,6 +6667,12 @@
          "game": "angles",
          "skills": [
           "Circle theorems 1 (H)"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
          ]
         }
        ]
@@ -5426,6 +6688,12 @@
           "Circle theorems 1 (H)",
           "Circle theorems 2 (H)"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
+         ]
         }
        ]
       },
@@ -5439,6 +6707,12 @@
          "skills": [
           "Cyclic quadrilaterals (H)"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
+         ]
         }
        ]
       },
@@ -5451,6 +6725,12 @@
          "game": "shapes",
          "skills": [
           "Circle theorems"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
          ]
         }
        ]
@@ -5466,6 +6746,12 @@
           "Circle theorem reasons",
           "Circle proofs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
+         ]
         }
        ]
       },
@@ -5478,6 +6764,12 @@
          "game": "shapes",
          "skills": [
           "Circle theorems"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
          ]
         }
        ]
@@ -5492,6 +6784,12 @@
          "skills": [
           "Circle proofs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Circle theorems words"
+         ]
         }
        ]
       }
@@ -5500,6 +6798,7 @@
      "total": 8,
      "games": [
       "angles",
+      "glossary",
       "shapes",
       "reasons"
      ],
@@ -5525,6 +6824,12 @@
          "skills": [
           "Certain and impossible"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Probability basics words"
+         ]
         }
        ]
       },
@@ -5544,6 +6849,12 @@
           "One dice",
           "Number cards"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Probability basics words"
+         ]
         }
        ]
       },
@@ -5557,6 +6868,12 @@
          "skills": [
           "Bag · “not” a colour",
           "Probability rules"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Probability basics words"
          ]
         }
        ]
@@ -5572,6 +6889,12 @@
           "Probability rules",
           "Missing probabilities"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Probability basics words"
+         ]
         }
        ]
       },
@@ -5585,6 +6908,12 @@
          "skills": [
           "Fractions, decimals and percentages"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Probability basics words"
+         ]
         }
        ]
       }
@@ -5592,7 +6921,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "chance"
+      "chance",
+      "glossary"
      ],
      "status": "full"
     },
@@ -5612,6 +6942,12 @@
           "Frequency tables",
           "Estimates and expected number"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Relative frequency and expected outcomes words"
+         ]
         }
        ]
       },
@@ -5626,6 +6962,12 @@
           "Expected number",
           "Estimates and expected number"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Relative frequency and expected outcomes words"
+         ]
         }
        ]
       },
@@ -5639,6 +6981,12 @@
          "skills": [
           "Relative frequency"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Relative frequency and expected outcomes words"
+         ]
         }
        ]
       }
@@ -5647,6 +6995,7 @@
      "total": 3,
      "games": [
       "chance",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -5666,6 +7015,12 @@
           "Listing outcomes · how many",
           "Listing outcomes · coin flips"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Listing outcomes, sample spaces and counting words"
+         ]
         }
        ]
       },
@@ -5680,6 +7035,12 @@
           "Two dice · total",
           "Two dice · at least / less than",
           "Two dice · special events"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Listing outcomes, sample spaces and counting words"
          ]
         }
        ]
@@ -5697,6 +7058,12 @@
           "Pairs and handshakes",
           "Counting extras"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Listing outcomes, sample spaces and counting words"
+         ]
         }
        ]
       },
@@ -5710,6 +7077,12 @@
          "skills": [
           "Counting · arrangements (H)"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Listing outcomes, sample spaces and counting words"
+         ]
         }
        ]
       }
@@ -5717,7 +7090,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "chance"
+      "chance",
+      "glossary"
      ],
      "status": "full"
     },
@@ -5735,6 +7109,12 @@
          "skills": [
           "Two-way tables"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Two-way tables, Venn diagrams and frequency trees words"
+         ]
         }
        ]
       },
@@ -5748,6 +7128,12 @@
          "skills": [
           "Venn diagrams"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Two-way tables, Venn diagrams and frequency trees words"
+         ]
         }
        ]
       },
@@ -5760,6 +7146,12 @@
          "game": "gaps",
          "skills": [
           "Set notation"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Two-way tables, Venn diagrams and frequency trees words"
          ]
         }
        ]
@@ -5775,6 +7167,12 @@
           "Overlapping events",
           "Frequency trees"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Two-way tables, Venn diagrams and frequency trees words"
+         ]
         }
        ]
       }
@@ -5783,6 +7181,7 @@
      "total": 4,
      "games": [
       "chance",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -5856,6 +7255,12 @@
           "Tree diagrams · without replacement (H)",
           "Two picks · with replacement"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Tree diagrams and conditional probability words"
+         ]
         }
        ]
       },
@@ -5871,6 +7276,12 @@
           "Two picks · without replacement",
           "Dependent trees"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Tree diagrams and conditional probability words"
+         ]
         }
        ]
       },
@@ -5884,6 +7295,12 @@
          "skills": [
           "Conditional probability"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Tree diagrams and conditional probability words"
+         ]
         }
        ]
       }
@@ -5892,6 +7309,7 @@
      "total": 3,
      "games": [
       "chance",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -5916,6 +7334,12 @@
          "skills": [
           "Types of data"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Types of data and collecting it words"
+         ]
         }
        ]
       },
@@ -5928,6 +7352,12 @@
          "game": "reasons",
          "skills": [
           "Questionnaires"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Types of data and collecting it words"
          ]
         }
        ]
@@ -5942,6 +7372,12 @@
          "skills": [
           "Tally charts and frequency tables"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Types of data and collecting it words"
+         ]
         }
        ]
       }
@@ -5950,6 +7386,7 @@
      "total": 3,
      "games": [
       "gaps",
+      "glossary",
       "reasons",
       "stats"
      ],
@@ -5969,6 +7406,12 @@
          "skills": [
           "Sampling and capture–recapture"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sampling words"
+         ]
         }
        ]
       },
@@ -5981,6 +7424,12 @@
          "game": "stats",
          "skills": [
           "Sampling and capture–recapture"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sampling words"
          ]
         }
        ]
@@ -5995,6 +7444,12 @@
          "skills": [
           "Sampling and capture–recapture"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Sampling words"
+         ]
         }
        ]
       }
@@ -6002,7 +7457,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "stats"
+      "stats",
+      "glossary"
      ],
      "status": "full"
     },
@@ -6020,6 +7476,12 @@
          "skills": [
           "Pictograms"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pictograms, bar charts, pie charts and misleading graphs words"
+         ]
         }
        ]
       },
@@ -6032,6 +7494,12 @@
          "game": "stats",
          "skills": [
           "Bar charts"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pictograms, bar charts, pie charts and misleading graphs words"
          ]
         }
        ]
@@ -6046,6 +7514,12 @@
          "skills": [
           "Pie charts: angles"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pictograms, bar charts, pie charts and misleading graphs words"
+         ]
         }
        ]
       },
@@ -6059,6 +7533,12 @@
          "skills": [
           "Misleading graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Pictograms, bar charts, pie charts and misleading graphs words"
+         ]
         }
        ]
       }
@@ -6067,6 +7547,7 @@
      "total": 4,
      "games": [
       "stats",
+      "glossary",
       "gaps"
      ],
      "status": "full"
@@ -6085,6 +7566,12 @@
          "skills": [
           "Line graphs"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Line graphs, time series and stem-and-leaf diagrams words"
+         ]
         }
        ]
       },
@@ -6098,6 +7585,12 @@
          "skills": [
           "Stem-and-leaf diagrams"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Line graphs, time series and stem-and-leaf diagrams words"
+         ]
         }
        ]
       }
@@ -6105,7 +7598,8 @@
      "covered": 2,
      "total": 2,
      "games": [
-      "stats"
+      "stats",
+      "glossary"
      ],
      "status": "full"
     },
@@ -6123,6 +7617,12 @@
          "skills": [
           "Scatter graphs and lines of best fit"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Scatter graphs and lines of best fit words"
+         ]
         }
        ]
       },
@@ -6136,6 +7636,12 @@
          "skills": [
           "Scatter graphs and lines of best fit"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Scatter graphs and lines of best fit words"
+         ]
         }
        ]
       }
@@ -6143,7 +7649,8 @@
      "covered": 2,
      "total": 2,
      "games": [
-      "stats"
+      "stats",
+      "glossary"
      ],
      "status": "full"
     },
@@ -6161,6 +7668,12 @@
          "skills": [
           "Mean, median, mode and range"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Averages and spread words"
+         ]
         }
        ]
       },
@@ -6173,6 +7686,12 @@
          "game": "stats",
          "skills": [
           "Frequency tables: averages"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Averages and spread words"
          ]
         }
        ]
@@ -6187,6 +7706,12 @@
          "skills": [
           "Grouped frequency tables"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Averages and spread words"
+         ]
         }
        ]
       },
@@ -6200,6 +7725,12 @@
          "skills": [
           "Comparing distributions"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Averages and spread words"
+         ]
         }
        ]
       }
@@ -6207,7 +7738,8 @@
      "covered": 4,
      "total": 4,
      "games": [
-      "stats"
+      "stats",
+      "glossary"
      ],
      "status": "full"
     },
@@ -6225,6 +7757,12 @@
          "skills": [
           "Frequency polygons"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Frequency polygons and histograms words"
+         ]
         }
        ]
       },
@@ -6237,6 +7775,12 @@
          "game": "stats",
          "skills": [
           "Histograms"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Frequency polygons and histograms words"
          ]
         }
        ]
@@ -6251,6 +7795,12 @@
          "skills": [
           "Histograms"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Frequency polygons and histograms words"
+         ]
         }
        ]
       }
@@ -6258,7 +7808,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "stats"
+      "stats",
+      "glossary"
      ],
      "status": "full"
     },
@@ -6276,6 +7827,12 @@
          "skills": [
           "Cumulative frequency"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Cumulative frequency, quartiles and box plots words"
+         ]
         }
        ]
       },
@@ -6288,6 +7845,12 @@
          "game": "stats",
          "skills": [
           "Quartiles and IQR"
+         ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Cumulative frequency, quartiles and box plots words"
          ]
         }
        ]
@@ -6302,6 +7865,12 @@
          "skills": [
           "Box plots"
          ]
+        },
+        {
+         "game": "glossary",
+         "skills": [
+          "Cumulative frequency, quartiles and box plots words"
+         ]
         }
        ]
       }
@@ -6309,7 +7878,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "stats"
+      "stats",
+      "glossary"
      ],
      "status": "full"
     }

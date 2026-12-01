@@ -117,7 +117,7 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 116,"Brackets & BIDMAS · hard",7,7,,,fr-brackets fr-div fr-sub simplest-form,
 117,"Brackets & BIDMAS · hard",7,7,,,fr-add fr-brackets fr-mul simplest-form,
 118,"Brackets & BIDMAS · hard",7,7,,,fr-brackets fr-div fr-sub simplest-form,
-119,"Reverse problems · hard",7,7,,,fr-reverse,fr-remaining
+119,"Reverse problems · hard",7,7,,,fr-remaining fr-reverse,
 120,"Reverse problems · hard",7,7,,,fr-reverse,
 121,"Reverse problems · hard",7,7,,,fr-of-amount fr-reverse,
 122,"Reverse problems · hard",7,7,,,fr-remaining fr-reverse,

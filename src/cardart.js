@@ -85,6 +85,8 @@ A.quadratics={bg:'linear-gradient(160deg,#e5dbff,#5f3dc4)',ink:'#2b1a6b',svg:S(
  T(100,60,'y = x² − 4',24,'#fff')+T(100,110,'x = ±2',28,'#2b1a6b'))};
 A.logs={bg:'linear-gradient(160deg,#eebefa,#862e9c)',ink:'#3b0d4a',svg:S(
  T(100,60,'log₂ 8',26,'#fff')+T(100,115,'= 3',34,'#3b0d4a'))};
+A.glossary={bg:'linear-gradient(160deg,#e5dbff,#6741d9)',ink:'#2b1a66',svg:S(
+ T(100,60,'hypotenuse',26,'#fff')+T(100,110,'= longest side',20,'#fff')+T(100,160,'📚',34,'#2b1a66'))};
 A.sizeup={bg:'linear-gradient(160deg,#d0ebff,#1c7ed6)',ink:'#0b3d6b',svg:S(
  T(100,60,'1 l = 1000 ml',24,'#fff')+T(100,115,'7 &lt; 12',30,'#0b3d6b')+T(100,165,'prime · even',22,'#fff'))};
 A.standform={bg:'linear-gradient(160deg,#ffd8a8,#e8590c)',ink:'#6b2200',svg:S(

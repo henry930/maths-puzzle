@@ -17,50 +17,50 @@
 
 @ N ~ Number
 # N-place ~ Place value and decimals
-n-place-int ~ Place value and ordering of integers ~ F ~ numbers:^Place value;sizeup:^Comparing whole numbers
-n-place-dec ~ Place value and ordering of decimals ~ F ~ numbers:^Place value;sizeup:^Comparing decimals
-n-dec-addsub ~ Add and subtract decimals ~ F ~ numbers:^Adding and subtracting decimals
-n-dec-mul ~ Multiply decimals ~ F ~ numbers:^Multiplying decimals
-n-dec-div ~ Divide by decimals ~ F ~ numbers:^Dividing by decimals
+n-place-int ~ Place value and ordering of integers ~ F ~ numbers:^Place value;sizeup:^Comparing whole numbers;glossary:^Place\ value\ and\ decimals words
+n-place-dec ~ Place value and ordering of decimals ~ F ~ numbers:^Place value;sizeup:^Comparing decimals;glossary:^Place\ value\ and\ decimals words
+n-dec-addsub ~ Add and subtract decimals ~ F ~ numbers:^Adding and subtracting decimals;glossary:^Place\ value\ and\ decimals words
+n-dec-mul ~ Multiply decimals ~ F ~ numbers:^Multiplying decimals;glossary:^Place\ value\ and\ decimals words
+n-dec-div ~ Divide by decimals ~ F ~ numbers:^Dividing by decimals;glossary:^Place\ value\ and\ decimals words
 # N-mental ~ Mental arithmetic and times tables
-n-bonds ~ Number bonds and pairs to 10, 20, 100 ~ F ~ match:.
-n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.
-n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract))
-n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide))
+n-bonds ~ Number bonds and pairs to 10, 20, 100 ~ F ~ match:.;glossary:^Mental\ arithmetic\ and\ times\ tables words
+n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.;glossary:^Mental\ arithmetic\ and\ times\ tables words
+n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract));glossary:^Mental\ arithmetic\ and\ times\ tables words
+n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide));glossary:^Mental\ arithmetic\ and\ times\ tables words
 # N-neg ~ Negative numbers
-n-neg-order ~ Order and compare negative numbers ~ F ~ numbers:^Ordering negative;sizeup:^Comparing negative numbers
-n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtracting negatives
-n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives
+n-neg-order ~ Order and compare negative numbers ~ F ~ numbers:^Ordering negative;sizeup:^Comparing negative numbers;glossary:^Negative\ numbers words
+n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtracting negatives;glossary:^Negative\ numbers words
+n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives;glossary:^Negative\ numbers words
 # N-bidmas ~ Order of operations and calculator skills
-n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations
-n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator
-n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations
+n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations;glossary:^Order\ of\ operations\ and\ calculator\ skills words
+n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator;glossary:^Order\ of\ operations\ and\ calculator\ skills words
+n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations;glossary:^Order\ of\ operations\ and\ calculator\ skills words
 # N-pow ~ Powers and roots
-n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube
-n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube
-n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Evaluate powers|Find the missing base|Build a power|Powers of 10$|Powers in calculations|Negative bases|Compare powers|Prime factors as powers|Review powers and roots)
-n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power))
-n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices)
-n-index-frac ~ Fractional indices (roots and p/q) ~ H ~ indices:^(Fractional index|Roots written as indices|Fractional index of a fraction|Fractional index and powers|Review fractional indices|Build fractional index|Build roots)
-n-recip ~ Reciprocals ~ F ~ numbers:^Reciprocals
+n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words
+n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words
+n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Evaluate powers|Find the missing base|Build a power|Powers of 10$|Powers in calculations|Negative bases|Compare powers|Prime factors as powers|Review powers and roots);glossary:^Powers\ and\ roots words
+n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power));glossary:^Powers\ and\ roots words
+n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices);glossary:^Powers\ and\ roots words
+n-index-frac ~ Fractional indices (roots and p/q) ~ H ~ indices:^(Fractional index|Roots written as indices|Fractional index of a fraction|Fractional index and powers|Review fractional indices|Build fractional index|Build roots);glossary:^Powers\ and\ roots words
+n-recip ~ Reciprocals ~ F ~ numbers:^Reciprocals;glossary:^Powers\ and\ roots words
 # N-fm ~ Factors, multiples and primes
-n-multiples ~ Multiples of a number ~ F ~ numbers:^Multiples;sizeup:^Factors and multiples
-n-divisibility ~ Tests of divisibility ~ F ~ numbers:^Tests of divisibility
-n-factors ~ List all factors of a number ~ F ~ factors:.;sizeup:^Factors and multiples
-n-primes ~ Recognise prime numbers ~ F ~ factors:Factors of (7|11|13|17|19|23)$;sizeup:^Prime numbers
-n-factor-pairs ~ Factor pairs and composite numbers ~ F ~ factors:.
+n-multiples ~ Multiples of a number ~ F ~ numbers:^Multiples;sizeup:^Factors and multiples;glossary:^Factors,\ multiples\ and\ primes words
+n-divisibility ~ Tests of divisibility ~ F ~ numbers:^Tests of divisibility;glossary:^Factors,\ multiples\ and\ primes words
+n-factors ~ List all factors of a number ~ F ~ factors:.;sizeup:^Factors and multiples;glossary:^Factors,\ multiples\ and\ primes words
+n-primes ~ Recognise prime numbers ~ F ~ factors:Factors of (7|11|13|17|19|23)$;sizeup:^Prime numbers;glossary:^Factors,\ multiples\ and\ primes words
+n-factor-pairs ~ Factor pairs and composite numbers ~ F ~ factors:.;glossary:^Factors,\ multiples\ and\ primes words
 # N-pf ~ Prime factors, HCF and LCM
-n-prime-factors ~ Write a number as a product of prime factors ~ F ~ numbers:^Prime factors
-n-hcf ~ Highest common factor (HCF) ~ F ~ numbers:^Highest common factor
-n-lcm ~ Lowest common multiple (LCM) ~ F ~ numbers:^Lowest common multiple
-n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F ~ gaps:^HCF and LCM from
-n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F ~ numbers:^HCF and LCM problems
+n-prime-factors ~ Write a number as a product of prime factors ~ F ~ numbers:^Prime factors;glossary:^Prime\ factors,\ HCF\ and\ LCM words
+n-hcf ~ Highest common factor (HCF) ~ F ~ numbers:^Highest common factor;glossary:^Prime\ factors,\ HCF\ and\ LCM words
+n-lcm ~ Lowest common multiple (LCM) ~ F ~ numbers:^Lowest common multiple;glossary:^Prime\ factors,\ HCF\ and\ LCM words
+n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F ~ gaps:^HCF and LCM from;glossary:^Prime\ factors,\ HCF\ and\ LCM words
+n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F ~ numbers:^HCF and LCM problems;glossary:^Prime\ factors,\ HCF\ and\ LCM words
 # N-frac-basic ~ Fraction basics: naming, equivalent, simplifying, ordering
-n-frac-name ~ Name and write fractions from diagrams ~ F ~ fraction:^Name the fraction
-n-frac-equiv ~ Equivalent fractions ~ F ~ fraction:^Equivalent
-n-frac-simplify ~ Simplify fractions ~ F ~ fraction:^Simplify
-n-frac-order ~ Order and compare fractions ~ F ~ gaps:^Comparing fractions
-n-frac-mixed ~ Convert between mixed numbers and improper fractions ~ F ~ fraction:^Mixed
+n-frac-name ~ Name and write fractions from diagrams ~ F ~ fraction:^Name the fraction;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
+n-frac-equiv ~ Equivalent fractions ~ F ~ fraction:^Equivalent;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
+n-frac-simplify ~ Simplify fractions ~ F ~ fraction:^Simplify;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
+n-frac-order ~ Order and compare fractions ~ F ~ gaps:^Comparing fractions;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
+n-frac-mixed ~ Convert between mixed numbers and improper fractions ~ F ~ fraction:^Mixed;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
 # N-frac-addsub ~ Adding and subtracting fractions
 n-frac-add-same ~ Add and subtract fractions with the same denominator ~ F ~ fraction:^Add · same
 n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Subtract · different
@@ -75,51 +75,51 @@ n-frac-express ~ Write one quantity as a fraction of another ~ F ~ gaps:^One qua
 n-frac-reverse ~ Find the whole from a fraction of it ~ F ~ fraction:^Reverse
 n-frac-problems ~ Solve worded fraction problems ~ F ~ gaps:^Fraction problems
 # N-frd ~ Fractions, decimals and recurring decimals
-n-frac-dec ~ Convert between fractions and decimals ~ F ~ percent:^Convert
-n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating
-n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H ~ fraction:^Recurring decimals
+n-frac-dec ~ Convert between fractions and decimals ~ F ~ percent:^Convert;glossary:^Fractions,\ decimals\ and\ recurring\ decimals words
+n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating;glossary:^Fractions,\ decimals\ and\ recurring\ decimals words
+n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H ~ fraction:^Recurring decimals;glossary:^Fractions,\ decimals\ and\ recurring\ decimals words
 # N-pct-basic ~ Percentages of amounts
-n-pct-meaning ~ Percentages as parts of 100 (grids and diagrams) ~ F ~ percent:^Percent of a grid
-n-pct-easy ~ Find 10%, 25%, 50% and 1% of an amount ~ F ~ percent:^10%
-n-pct-any ~ Find any percentage of an amount ~ F ~ percent:^Any percentage
-n-pct-convert ~ Convert between percentages, fractions and decimals ~ F ~ percent:^Convert
-n-pct-express ~ Write one quantity as a percentage of another ~ F ~ percent:^Test scores
+n-pct-meaning ~ Percentages as parts of 100 (grids and diagrams) ~ F ~ percent:^Percent of a grid;glossary:^Percentages\ of\ amounts words
+n-pct-easy ~ Find 10%, 25%, 50% and 1% of an amount ~ F ~ percent:^10%;glossary:^Percentages\ of\ amounts words
+n-pct-any ~ Find any percentage of an amount ~ F ~ percent:^Any percentage;glossary:^Percentages\ of\ amounts words
+n-pct-convert ~ Convert between percentages, fractions and decimals ~ F ~ percent:^Convert;glossary:^Percentages\ of\ amounts words
+n-pct-express ~ Write one quantity as a percentage of another ~ F ~ percent:^Test scores;glossary:^Percentages\ of\ amounts words
 # N-pct-change ~ Percentage change and reverse percentages
-n-pct-incdec ~ Increase and decrease an amount by a percentage ~ F ~ percent:^Sale prices;percent:^Increase
-n-pct-multiplier ~ Percentage multipliers ~ F ~ gaps:^Percentage multipliers
-n-pct-change ~ Percentage change (profit, loss, increase, decrease) ~ F ~ percent:^Percentage change
-n-pct-reverse ~ Reverse percentages (find the original) ~ F ~ percent:^Reverse
+n-pct-incdec ~ Increase and decrease an amount by a percentage ~ F ~ percent:^Sale prices;percent:^Increase;glossary:^Percentage\ change\ and\ reverse\ percentages words
+n-pct-multiplier ~ Percentage multipliers ~ F ~ gaps:^Percentage multipliers;glossary:^Percentage\ change\ and\ reverse\ percentages words
+n-pct-change ~ Percentage change (profit, loss, increase, decrease) ~ F ~ percent:^Percentage change;glossary:^Percentage\ change\ and\ reverse\ percentages words
+n-pct-reverse ~ Reverse percentages (find the original) ~ F ~ percent:^Reverse;glossary:^Percentage\ change\ and\ reverse\ percentages words
 # N-pct-interest ~ Interest, growth and decay
-n-pct-simple-int ~ Simple interest ~ F ~ percent:^Interest
-n-pct-compound ~ Compound interest and repeated percentage change ~ H ~ percent:^(Successive changes|Compound growth)
-n-pct-growth ~ Growth and decay problems ~ H ~ percent:^(Compound growth|Depreciation)
+n-pct-simple-int ~ Simple interest ~ F ~ percent:^Interest;glossary:^Interest,\ growth\ and\ decay words
+n-pct-compound ~ Compound interest and repeated percentage change ~ H ~ percent:^(Successive changes|Compound growth);glossary:^Interest,\ growth\ and\ decay words
+n-pct-growth ~ Growth and decay problems ~ H ~ percent:^(Compound growth|Depreciation);glossary:^Interest,\ growth\ and\ decay words
 # N-std ~ Standard form
 n-std-big ~ Write large numbers in standard form ~ F ~ standform:^(Into standard form|Standard form to ordinary|Is it standard form|Significant figures)
 n-std-small ~ Write small numbers in standard form ~ F ~ standform:^(Into standard form|Standard form to ordinary|Is it standard form|Significant figures)
 n-std-calc ~ Calculate with numbers in standard form ~ F ~ standform:^(Multiplying|Dividing|Adding and subtracting|Powers and roots|Comparing|In real life|Missing values|Calculator questions)
 # N-idx ~ Indices
-n-idx-laws ~ Laws of indices for numbers ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Index laws with a missing index)
-n-idx-neg ~ Negative indices ~ F ~ indices:^(Index laws with negative indices|Negative index|Build negative index)
-n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional index and powers|Build fractional index)
+n-idx-laws ~ Laws of indices for numbers ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Index laws with a missing index);glossary:^Indices words
+n-idx-neg ~ Negative indices ~ F ~ indices:^(Index laws with negative indices|Negative index|Build negative index);glossary:^Indices words
+n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional index and powers|Build fractional index);glossary:^Indices words
 # N-surd ~ Surds and exact values
-n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds;surds:^(Square roots|Simplifying surds|Writing as one root)
-n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds);surds:^(Adding and subtracting|Multiplying surds|Dividing surds|Expanding brackets)
-n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising;surds:^Rationalising
-n-exact-pi ~ Leave answers exactly in terms of π ~ F ~ gaps:^Answers in terms
+n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds;glossary:^Surds\ and\ exact\ values words;surds:^(Square roots|Simplifying surds|Writing as one root)
+n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds);glossary:^Surds\ and\ exact\ values words;surds:^(Adding and subtracting|Multiplying surds|Dividing surds|Expanding brackets)
+n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising;glossary:^Surds\ and\ exact\ values words;surds:^Rationalising
+n-exact-pi ~ Leave answers exactly in terms of π ~ F ~ gaps:^Answers in terms;glossary:^Surds\ and\ exact\ values words
 # N-round ~ Rounding and estimating
-n-round-dp ~ Round to decimal places ~ F ~ numbers:^Rounding
-n-round-sf ~ Round to significant figures ~ F ~ numbers:^Significant figures
-n-estimate ~ Estimate answers by rounding to 1 significant figure ~ F ~ numbers:^Estimating
-n-trunc ~ Truncation ~ F ~ numbers:^Truncation
+n-round-dp ~ Round to decimal places ~ F ~ numbers:^Rounding;glossary:^Rounding\ and\ estimating words
+n-round-sf ~ Round to significant figures ~ F ~ numbers:^Significant figures;glossary:^Rounding\ and\ estimating words
+n-estimate ~ Estimate answers by rounding to 1 significant figure ~ F ~ numbers:^Estimating;glossary:^Rounding\ and\ estimating words
+n-trunc ~ Truncation ~ F ~ numbers:^Truncation;glossary:^Rounding\ and\ estimating words
 # N-bounds ~ Error intervals and bounds
-n-err-int ~ Error intervals ~ F ~ numbers:^Error intervals
-n-bounds ~ Upper and lower bounds ~ H ~ numbers:^Upper and lower bounds
-n-bounds-calc ~ Calculate with bounds ~ H ~ numbers:^Calculating with bounds
+n-err-int ~ Error intervals ~ F ~ numbers:^Error intervals;glossary:^Error\ intervals\ and\ bounds words
+n-bounds ~ Upper and lower bounds ~ H ~ numbers:^Upper and lower bounds;glossary:^Error\ intervals\ and\ bounds words
+n-bounds-calc ~ Calculate with bounds ~ H ~ numbers:^Calculating with bounds;glossary:^Error\ intervals\ and\ bounds words
 
 @ A ~ Algebra
 # A-notation ~ Algebraic notation and substitution
-a-notation ~ Algebraic notation (3x, x², a/b, ab) ~ F ~ algebra:^(Substituting|Collecting)
-a-subst ~ Substitute numbers into expressions ~ F ~ algebra:^(Substituting|Mixed substitution)
+a-notation ~ Algebraic notation (3x, x², a/b, ab) ~ F ~ algebra:^(Substituting|Collecting);glossary:^Algebraic\ notation\ and\ substitution words
+a-subst ~ Substitute numbers into expressions ~ F ~ algebra:^(Substituting|Mixed substitution);glossary:^Algebraic\ notation\ and\ substitution words
 # A-collect ~ Simplifying expressions
 a-collect ~ Collect like terms ~ F ~ algebra:^Collecting
 a-idx-laws ~ Simplify using the laws of indices ~ F ~ indices:^(Index laws with letters|Simplify: |Three-term index laws|Negative indices with letters|Missing index in brackets|Review algebraic indices|Mixed algebraic indices)
@@ -133,43 +133,43 @@ a-expand-triple ~ Expand three brackets ~ H ~ gaps:^Expanding brackets
 a-factorise-common ~ Factorise by taking out a common factor ~ F ~ factorise:.
 a-factorise-grouping ~ Factorise by grouping four terms ~ H ~ factorise:^Four terms
 # A-quadfact ~ Factorising quadratics
-a-factorise-quad1 ~ Factorise x² + bx + c ~ F ~ quad:^x² \+ 5x;quad:^All positive;quad:^Minus;quad:^Mixed;quadratics:^Factorising quadratics
-a-factorise-dots ~ Factorise a difference of two squares ~ F ~ quad:^Difference of two squares
-a-factorise-quad2 ~ Factorise ax² + bx + c ~ H ~ quad:^Number in front;quad:^Up to 4x²
+a-factorise-quad1 ~ Factorise x² + bx + c ~ F ~ quad:^x² \+ 5x;quad:^All positive;quad:^Minus;quad:^Mixed;quadratics:^Factorising quadratics;glossary:^Factorising\ quadratics words
+a-factorise-dots ~ Factorise a difference of two squares ~ F ~ quad:^Difference of two squares;glossary:^Factorising\ quadratics words
+a-factorise-quad2 ~ Factorise ax² + bx + c ~ H ~ quad:^Number in front;quad:^Up to 4x²;glossary:^Factorising\ quadratics words
 # A-algfrac ~ Algebraic fractions
 a-fractions-simplify ~ Simplify algebraic fractions ~ H ~ gaps:^Algebraic fractions;algfrac:^Simplifying fractions
 a-fractions-addsub ~ Add and subtract algebraic fractions ~ H ~ gaps:^Algebraic fractions;algfrac:^Adding and subtracting
 a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H ~ gaps:^Algebraic fractions;algfrac:^Multiplying and dividing
 # A-formula ~ Formulae, changing the subject, identities and proof
-a-formula-subst ~ Substitute into formulae ~ F ~ algebra:^Using formulae
-a-formula-derive ~ Write a formula from a situation ~ F ~ algebra:^Writing formulae
-a-subject-simple ~ Rearrange a formula (subject appears once) ~ F ~ algebra:^Rearranging formulae: simple
-a-subject-hard ~ Rearrange a formula (subject appears twice or in a power) ~ H ~ algebra:^Rearranging formulae: harder
-a-identity ~ Show two expressions are identical ~ H ~ algebra:^Identities
-a-proof ~ Algebraic proof (odd, even, consecutive numbers) ~ H ~ algebra:^Algebraic proof
+a-formula-subst ~ Substitute into formulae ~ F ~ algebra:^Using formulae;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-formula-derive ~ Write a formula from a situation ~ F ~ algebra:^Writing formulae;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-subject-simple ~ Rearrange a formula (subject appears once) ~ F ~ algebra:^Rearranging formulae: simple;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-subject-hard ~ Rearrange a formula (subject appears twice or in a power) ~ H ~ algebra:^Rearranging formulae: harder;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-identity ~ Show two expressions are identical ~ H ~ algebra:^Identities;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-proof ~ Algebraic proof (odd, even, consecutive numbers) ~ H ~ algebra:^Algebraic proof;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
 # A-eq-lin ~ Solving linear equations
-a-eq-onestep ~ Solve one-step equations ~ F ~ balance:^x \+ a;balance:^Multiples;balance:^x/a = b$
-a-eq-twostep ~ Solve two-step equations ~ F ~ balance:^Two-step;balance:^x/a [+−] b
-a-eq-neg ~ Solve equations with negative numbers and negative answers ~ F ~ balance:^Negatives;balance:^Negative answers
-a-eq-both ~ Solve equations with the unknown on both sides ~ F ~ balance:^x on both sides
-a-eq-brackets ~ Solve equations with brackets ~ F ~ algebra:^Equations with brackets
-a-eq-frac ~ Solve equations with fractions ~ F ~ balance:^Fractions;balance:^Fraction answers;balance:^x/a
-a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flipped
-a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions;algfrac:^Solving equations
+a-eq-onestep ~ Solve one-step equations ~ F ~ balance:^x \+ a;balance:^Multiples;balance:^x/a = b$;glossary:^Solving\ linear\ equations words
+a-eq-twostep ~ Solve two-step equations ~ F ~ balance:^Two-step;balance:^x/a [+−] b;glossary:^Solving\ linear\ equations words
+a-eq-neg ~ Solve equations with negative numbers and negative answers ~ F ~ balance:^Negatives;balance:^Negative answers;glossary:^Solving\ linear\ equations words
+a-eq-both ~ Solve equations with the unknown on both sides ~ F ~ balance:^x on both sides;glossary:^Solving\ linear\ equations words
+a-eq-brackets ~ Solve equations with brackets ~ F ~ algebra:^Equations with brackets;glossary:^Solving\ linear\ equations words
+a-eq-frac ~ Solve equations with fractions ~ F ~ balance:^Fractions;balance:^Fraction answers;balance:^x/a;glossary:^Solving\ linear\ equations words
+a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flipped;glossary:^Solving\ linear\ equations words
+a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions;algfrac:^Solving equations;glossary:^Solving\ linear\ equations words
 # A-eq-form ~ Forming equations, trial and improvement, iteration
 a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equations
 a-eq-trial ~ Solve equations by trial and improvement ~ F ~ gaps:^Trial and improvement
 a-iterate ~ Iteration to find approximate solutions ~ H ~ gaps:^Iteration
 # A-sim ~ Simultaneous equations
-a-sim-graph ~ Solve simultaneous equations from graphs ~ F ~ gaps:^Simultaneous equations from graphs;simult:^Solving from graphs
-a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations;simult:^(Elimination|Substitution|Forming from words|Finding unknown|Symmetric|Checking solutions)
-a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H ~ gaps:^Linear and quadratic;simult:^Linear and quadratic
+a-sim-graph ~ Solve simultaneous equations from graphs ~ F ~ gaps:^Simultaneous equations from graphs;simult:^Solving from graphs;glossary:^Simultaneous\ equations words
+a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations;simult:^(Elimination|Substitution|Forming from words|Finding unknown|Symmetric|Checking solutions);glossary:^Simultaneous\ equations words
+a-sim-quad ~ Solve simultaneous equations (one linear, one quadratic) ~ H ~ gaps:^Linear and quadratic;simult:^Linear and quadratic;glossary:^Simultaneous\ equations words
 # A-quadeq ~ Solving quadratic equations
-a-quad-factorise ~ Solve quadratic equations by factorising ~ F ~ solving:^Solving quadratics by factorising;quadratics:^Solving by factorising
-a-quad-square ~ Solve quadratic equations by completing the square ~ H ~ solving:^Completing the square;quadratics:^Completing the square
-a-quad-formula ~ Solve quadratic equations using the formula ~ H ~ solving:^Quadratic formula;quadratics:^The quadratic formula
-a-quad-graph ~ Solve quadratic equations from a graph ~ F ~ gaps:^Solving quadratics from graphs
-a-quad-form ~ Form and solve quadratic equations from a situation ~ H ~ solving:^Forming quadratic;quadratics:^Quadratic word problems
+a-quad-factorise ~ Solve quadratic equations by factorising ~ F ~ solving:^Solving quadratics by factorising;quadratics:^Solving by factorising;glossary:^Solving\ quadratic\ equations words
+a-quad-square ~ Solve quadratic equations by completing the square ~ H ~ solving:^Completing the square;quadratics:^Completing the square;glossary:^Solving\ quadratic\ equations words
+a-quad-formula ~ Solve quadratic equations using the formula ~ H ~ solving:^Quadratic formula;quadratics:^The quadratic formula;glossary:^Solving\ quadratic\ equations words
+a-quad-graph ~ Solve quadratic equations from a graph ~ F ~ gaps:^Solving quadratics from graphs;glossary:^Solving\ quadratic\ equations words
+a-quad-form ~ Form and solve quadratic equations from a situation ~ H ~ solving:^Forming quadratic;quadratics:^Quadratic word problems;glossary:^Solving\ quadratic\ equations words
 # A-ineq ~ Inequalities
 a-ineq-notation ~ Inequality notation and number lines ~ F ~ algebra:^Inequalities and integers
 a-ineq-solve ~ Solve linear inequalities ~ F ~ algebra:^Solving inequalities
@@ -177,46 +177,46 @@ a-ineq-int ~ List the integers that satisfy an inequality ~ F ~ algebra:^(Inequa
 a-ineq-quad ~ Solve quadratic inequalities ~ H ~ solving:^Quadratic inequalities;quadratics:^Quadratic inequalities
 a-ineq-region ~ Show inequalities as regions on a graph ~ H ~ gaps:^Inequality regions
 # A-seq ~ Sequences: patterns and rules
-a-seq-continue ~ Continue and describe sequences ~ F ~ sequences:^(Continuing sequences|Sequences with negatives|Longer sequences|Sums of terms|Pattern problems)
-a-seq-term ~ Term-to-term rules ~ F ~ sequences:^(Term-to-term rules|Missing terms|Arithmetic sequences from two terms)
-a-seq-special ~ Square, cube, triangular and Fibonacci-type sequences ~ F ~ sequences:^(Special sequences|Fibonacci-type)
-a-seq-geo ~ Geometric sequences ~ F ~ sequences:^(Geometric sequences|More geometric)
+a-seq-continue ~ Continue and describe sequences ~ F ~ sequences:^(Continuing sequences|Sequences with negatives|Longer sequences|Sums of terms|Pattern problems);glossary:^Sequences:\ patterns\ and\ rules words
+a-seq-term ~ Term-to-term rules ~ F ~ sequences:^(Term-to-term rules|Missing terms|Arithmetic sequences from two terms);glossary:^Sequences:\ patterns\ and\ rules words
+a-seq-special ~ Square, cube, triangular and Fibonacci-type sequences ~ F ~ sequences:^(Special sequences|Fibonacci-type);glossary:^Sequences:\ patterns\ and\ rules words
+a-seq-geo ~ Geometric sequences ~ F ~ sequences:^(Geometric sequences|More geometric);glossary:^Sequences:\ patterns\ and\ rules words
 # A-nth ~ nth term of a sequence
-a-seq-nth ~ Find the nth term of a linear sequence ~ F ~ sequences:^(Using the nth term|Finding the nth term|Terms of an nth term|Simple nth term|Nth terms with minus|Sequences in context)
-a-seq-test ~ Decide whether a number is in a sequence ~ F ~ sequences:^Is it in the sequence
-a-seq-quad ~ Find the nth term of a quadratic sequence ~ H ~ sequences:^(Second differences|Using a quadratic|Quadratic sequences)
+a-seq-nth ~ Find the nth term of a linear sequence ~ F ~ sequences:^(Using the nth term|Finding the nth term|Terms of an nth term|Simple nth term|Nth terms with minus|Sequences in context);glossary:^nth\ term\ of\ a\ sequence words
+a-seq-test ~ Decide whether a number is in a sequence ~ F ~ sequences:^Is it in the sequence;glossary:^nth\ term\ of\ a\ sequence words
+a-seq-quad ~ Find the nth term of a quadratic sequence ~ H ~ sequences:^(Second differences|Using a quadratic|Quadratic sequences);glossary:^nth\ term\ of\ a\ sequence words
 # A-coord ~ Coordinates and straight-line graphs
-a-coord ~ Coordinates in all four quadrants ~ F ~ gaps:^Coordinates in four
-a-line-plot ~ Plot straight-line graphs from a table of values ~ F ~ solving:^Tables for graphs
-a-line-grad ~ Find and use the gradient of a line ~ F ~ lines:^Gradient;lines:^Negative gradients;lines:^Fractional
-a-line-int ~ Find and use the y-intercept ~ F ~ lines:^Intercept
-a-line-eq ~ Understand and use y = mx + c ~ F ~ lines:^Both;lines:^Three stars;lines:^Boss;lines:^Horizontal
+a-coord ~ Coordinates in all four quadrants ~ F ~ gaps:^Coordinates in four;glossary:^Coordinates\ and\ straight\-line\ graphs words
+a-line-plot ~ Plot straight-line graphs from a table of values ~ F ~ solving:^Tables for graphs;glossary:^Coordinates\ and\ straight\-line\ graphs words
+a-line-grad ~ Find and use the gradient of a line ~ F ~ lines:^Gradient;lines:^Negative gradients;lines:^Fractional;glossary:^Coordinates\ and\ straight\-line\ graphs words
+a-line-int ~ Find and use the y-intercept ~ F ~ lines:^Intercept;glossary:^Coordinates\ and\ straight\-line\ graphs words
+a-line-eq ~ Understand and use y = mx + c ~ F ~ lines:^Both;lines:^Three stars;lines:^Boss;lines:^Horizontal;glossary:^Coordinates\ and\ straight\-line\ graphs words
 # A-lines ~ Equations of lines, midpoints and lengths
-a-line-through ~ Find the equation of a line through two points or a point and a gradient ~ H ~ solving:^Lines:
-a-line-parallel ~ Parallel lines ~ F ~ solving:^Lines:
-a-line-perp ~ Perpendicular lines ~ H ~ solving:^Lines:
-a-line-midpoint ~ Midpoint of a line segment ~ F ~ solving:^Lines:
-a-line-length ~ Length of a line segment ~ F ~ solving:^Lines:
+a-line-through ~ Find the equation of a line through two points or a point and a gradient ~ H ~ solving:^Lines:;glossary:^Equations\ of\ lines,\ midpoints\ and\ lengths words
+a-line-parallel ~ Parallel lines ~ F ~ solving:^Lines:;glossary:^Equations\ of\ lines,\ midpoints\ and\ lengths words
+a-line-perp ~ Perpendicular lines ~ H ~ solving:^Lines:;glossary:^Equations\ of\ lines,\ midpoints\ and\ lengths words
+a-line-midpoint ~ Midpoint of a line segment ~ F ~ solving:^Lines:;glossary:^Equations\ of\ lines,\ midpoints\ and\ lengths words
+a-line-length ~ Length of a line segment ~ F ~ solving:^Lines:;glossary:^Equations\ of\ lines,\ midpoints\ and\ lengths words
 # A-graphs ~ Quadratic, cubic, reciprocal and other graphs
-a-quad-plot ~ Plot and read quadratic graphs ~ F ~ solving:^(Quadratic graphs|Tables for graphs);quadratics:^Quadratic graphs
-a-quad-features ~ Roots, intercepts and turning points of quadratics ~ F ~ solving:^Quadratic graphs;quadratics:^(Roots from the graph|Turning points)
-a-cubic ~ Recognise and sketch cubic and reciprocal graphs ~ F ~ gaps:^Cubic, reciprocal
-a-exp ~ Exponential graphs ~ H ~ gaps:^Cubic, reciprocal
-a-trig-graph ~ Sine, cosine and tangent graphs ~ H ~ trig:^(Values from the graph|Solve (sin|cos|tan)|Graph features|Identity)
+a-quad-plot ~ Plot and read quadratic graphs ~ F ~ solving:^(Quadratic graphs|Tables for graphs);quadratics:^Quadratic graphs;glossary:^Quadratic,\ cubic,\ reciprocal\ and\ other\ graphs words
+a-quad-features ~ Roots, intercepts and turning points of quadratics ~ F ~ solving:^Quadratic graphs;quadratics:^(Roots from the graph|Turning points);glossary:^Quadratic,\ cubic,\ reciprocal\ and\ other\ graphs words
+a-cubic ~ Recognise and sketch cubic and reciprocal graphs ~ F ~ gaps:^Cubic, reciprocal;glossary:^Quadratic,\ cubic,\ reciprocal\ and\ other\ graphs words
+a-exp ~ Exponential graphs ~ H ~ gaps:^Cubic, reciprocal;glossary:^Quadratic,\ cubic,\ reciprocal\ and\ other\ graphs words
+a-trig-graph ~ Sine, cosine and tangent graphs ~ H ~ trig:^(Values from the graph|Solve (sin|cos|tan)|Graph features|Identity);glossary:^Quadratic,\ cubic,\ reciprocal\ and\ other\ graphs words
 # A-gtrans ~ Transforming graphs and circle equations
 a-graph-trans ~ Transformations of graphs ~ H ~ solving:^Transforming graphs;quadratics:^Transforming quadratic graphs
 a-circle-eq ~ Equation of a circle ~ H ~ solving:^Circle equations
 a-tangent-eq ~ Equation of a tangent to a circle ~ H ~ gaps:^Tangents to a circle
 # A-real ~ Real-life graphs and rates of change
-a-real-graphs ~ Interpret real-life graphs ~ F ~ solving:^Real-life graphs
-a-dist-time ~ Distance-time graphs ~ F ~ solving:^Real-life graphs
-a-vel-time ~ Velocity-time graphs ~ F ~ solving:^Real-life graphs
-a-gradient-curve ~ Gradient of a curve as a rate of change ~ H ~ solving:^Real-life graphs
-a-area-curve ~ Area under a graph ~ H ~ solving:^Real-life graphs
+a-real-graphs ~ Interpret real-life graphs ~ F ~ solving:^Real-life graphs;glossary:^Real\-life\ graphs\ and\ rates\ of\ change words
+a-dist-time ~ Distance-time graphs ~ F ~ solving:^Real-life graphs;glossary:^Real\-life\ graphs\ and\ rates\ of\ change words
+a-vel-time ~ Velocity-time graphs ~ F ~ solving:^Real-life graphs;glossary:^Real\-life\ graphs\ and\ rates\ of\ change words
+a-gradient-curve ~ Gradient of a curve as a rate of change ~ H ~ solving:^Real-life graphs;glossary:^Real\-life\ graphs\ and\ rates\ of\ change words
+a-area-curve ~ Area under a graph ~ H ~ solving:^Real-life graphs;glossary:^Real\-life\ graphs\ and\ rates\ of\ change words
 # A-func ~ Functions
-a-func-notation ~ Function notation ~ H ~ solving:^Function notation;funcs:^Function values
-a-func-compose ~ Composite functions ~ H ~ solving:^Composite functions;funcs:^Composite functions
-a-func-inverse ~ Inverse functions ~ H ~ solving:^Inverse functions;funcs:^Inverse functions
+a-func-notation ~ Function notation ~ H ~ solving:^Function notation;funcs:^Function values;glossary:^Functions words
+a-func-compose ~ Composite functions ~ H ~ solving:^Composite functions;funcs:^Composite functions;glossary:^Functions words
+a-func-inverse ~ Inverse functions ~ H ~ solving:^Inverse functions;funcs:^Inverse functions;glossary:^Functions words
 
 # X-log ~ Logarithms (extension beyond GCSE)
 x-log-def ~ Index form and log form, log values ~ X ~ logs:^(Index form and log form|Log values|Special logs|Negative and fractional logs|Fractional log values|Find the base)
@@ -225,9 +225,9 @@ x-log-eq ~ Solve index equations using logs ~ X ~ logs:^(Solve index equations w
 
 @ R ~ Ratio, proportion and rates of change
 # R-ratio ~ Simplifying and comparing ratios
-r-simplify ~ Simplify a ratio ~ F ~ ratio:^Simplifying ratios
-r-unit ~ Write a ratio in the form 1 : n ~ F ~ ratio:^Writing a ratio as
-r-compare ~ Compare ratios ~ F ~ ratio:^Equivalent and comparing
+r-simplify ~ Simplify a ratio ~ F ~ ratio:^Simplifying ratios;glossary:^Simplifying\ and\ comparing\ ratios words
+r-unit ~ Write a ratio in the form 1 : n ~ F ~ ratio:^Writing a ratio as;glossary:^Simplifying\ and\ comparing\ ratios words
+r-compare ~ Compare ratios ~ F ~ ratio:^Equivalent and comparing;glossary:^Simplifying\ and\ comparing\ ratios words
 # R-share ~ Sharing in a ratio and ratio problems
 r-share ~ Share an amount in a given ratio ~ F ~ ratio:^Sharing in a ratio
 r-from-share ~ Find an amount from a ratio when one part is known ~ F ~ ratio:^Ratios with one part known
@@ -235,187 +235,187 @@ r-diff ~ Ratio problems using a difference ~ F ~ ratio:^Ratios and differences
 r-frac ~ Link ratios and fractions ~ F ~ ratio:^Ratios and fractions
 r-three ~ Ratios with three parts ~ F ~ ratio:^Ratios with three parts
 # R-direct ~ Direct proportion, recipes and best buys
-r-direct ~ Direct proportion problems ~ F ~ ratio:^Direct proportion$
-r-recipe ~ Scale recipes and quantities ~ F ~ ratio:^Recipes
-r-best-buy ~ Best buys and unit prices ~ F ~ ratio:^Best buys
+r-direct ~ Direct proportion problems ~ F ~ ratio:^Direct proportion$;glossary:^Direct\ proportion,\ recipes\ and\ best\ buys words
+r-recipe ~ Scale recipes and quantities ~ F ~ ratio:^Recipes;glossary:^Direct\ proportion,\ recipes\ and\ best\ buys words
+r-best-buy ~ Best buys and unit prices ~ F ~ ratio:^Best buys;glossary:^Direct\ proportion,\ recipes\ and\ best\ buys words
 # R-inverse ~ Inverse proportion and proportion equations
 r-inverse ~ Inverse proportion problems ~ F ~ ratio:^Inverse proportion$
 r-direct-eq ~ Direct proportion equations (y = kx, y = kx²) ~ H ~ ratio:^Direct proportion equations
 r-inverse-eq ~ Inverse proportion equations (y = k/x) ~ H ~ ratio:^Inverse proportion equations
 r-prop-graph ~ Recognise proportion graphs ~ H ~ ratio:^Proportion graphs
 # R-units ~ Converting units, time, money and map scales
-r-metric ~ Convert metric units of length, mass and capacity ~ F ~ ratio:^Metric units;sizeup:^(Litres|Millilitres|Kilograms|Grams|Tonnes|Metres|Centimetres|Kilometres|Mixed units|Units in real)
-r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F ~ ratio:^Time$
-r-money ~ Money and currency conversion ~ F ~ ratio:^Money and currency
-r-conv-area ~ Convert units of area and volume ~ F ~ measure:^(Area units|Volume and capacity)
-r-conv-speed ~ Convert compound units ~ H ~ ratio:^Compound unit
-r-map-scale ~ Scale on maps and plans ~ F ~ ratio:^Map scales;sizeup:^(Map|Real distance|Finding the map|Plans and|Scale models|What does 1 cm)
+r-metric ~ Convert metric units of length, mass and capacity ~ F ~ ratio:^Metric units;sizeup:^(Litres|Millilitres|Kilograms|Grams|Tonnes|Metres|Centimetres|Kilometres|Mixed units|Units in real);glossary:^Converting\ units,\ time,\ money\ and\ map\ scales words
+r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F ~ ratio:^Time$;glossary:^Converting\ units,\ time,\ money\ and\ map\ scales words
+r-money ~ Money and currency conversion ~ F ~ ratio:^Money and currency;glossary:^Converting\ units,\ time,\ money\ and\ map\ scales words
+r-conv-area ~ Convert units of area and volume ~ F ~ measure:^(Area units|Volume and capacity);glossary:^Converting\ units,\ time,\ money\ and\ map\ scales words
+r-conv-speed ~ Convert compound units ~ H ~ ratio:^Compound unit;glossary:^Converting\ units,\ time,\ money\ and\ map\ scales words
+r-map-scale ~ Scale on maps and plans ~ F ~ ratio:^Map scales;sizeup:^(Map|Real distance|Finding the map|Plans and|Scale models|What does 1 cm);glossary:^Converting\ units,\ time,\ money\ and\ map\ scales words
 # R-compound ~ Speed, density and pressure
-r-speed ~ Speed, distance and time ~ F ~ ratio:^Speed, distance
-r-density ~ Density, mass and volume ~ F ~ ratio:^Density
-r-pressure ~ Pressure, force and area ~ F ~ ratio:^Pressure
+r-speed ~ Speed, distance and time ~ F ~ ratio:^Speed, distance;glossary:^Speed,\ density\ and\ pressure words
+r-density ~ Density, mass and volume ~ F ~ ratio:^Density;glossary:^Speed,\ density\ and\ pressure words
+r-pressure ~ Pressure, force and area ~ F ~ ratio:^Pressure;glossary:^Speed,\ density\ and\ pressure words
 # R-sim ~ Scale factors and similar shapes
 r-scale-factor ~ Scale factors for similar shapes ~ F ~ ratio:^Similar shapes
 r-scale-area ~ Scale factors for area and volume ~ H ~ ratio:^Area and volume scale
 
 @ G ~ Geometry and measures
 # G-vocab ~ Geometry vocabulary, measuring angles, turns and bearings
-g-vocab ~ Vocabulary of points, lines, angles and shapes ~ F ~ shapes:^Geometry words
-g-measure-angle ~ Measure and draw angles with a protractor ~ F ~ gaps:^Using a protractor
-g-estimate-angle ~ Estimate the size of an angle ~ F ~ angles:^Estimate
-g-angle-types ~ Types of angle (acute, obtuse, reflex) ~ F ~ angles:^Complementary
-g-turns ~ Turns, clock angles and compass points ~ F ~ angles:^Turns
-g-bearings ~ Bearings ~ F ~ angles:^Bearings
+g-vocab ~ Vocabulary of points, lines, angles and shapes ~ F ~ shapes:^Geometry words;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
+g-measure-angle ~ Measure and draw angles with a protractor ~ F ~ gaps:^Using a protractor;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
+g-estimate-angle ~ Estimate the size of an angle ~ F ~ angles:^Estimate;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
+g-angle-types ~ Types of angle (acute, obtuse, reflex) ~ F ~ angles:^Complementary;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
+g-turns ~ Turns, clock angles and compass points ~ F ~ angles:^Turns;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
+g-bearings ~ Bearings ~ F ~ angles:^Bearings;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
 # G-ang-basic ~ Basic angle facts
-g-ang-line ~ Angles on a straight line ~ F ~ angles:^Angles on a straight line
-g-ang-point ~ Angles around a point and vertically opposite angles ~ F ~ angles:^Straight line & around;angles:^Crossing lines
-g-ang-tri ~ Angles in a triangle ~ F ~ angles:^Angles in a triangle;angles:^Triangles II
-g-ang-iso ~ Isosceles and equilateral triangles ~ F ~ angles:^Isosceles
-g-ang-quad ~ Angles in quadrilaterals ~ F ~ angles:^Quadrilaterals
+g-ang-line ~ Angles on a straight line ~ F ~ angles:^Angles on a straight line;glossary:^Basic\ angle\ facts words
+g-ang-point ~ Angles around a point and vertically opposite angles ~ F ~ angles:^Straight line & around;angles:^Crossing lines;glossary:^Basic\ angle\ facts words
+g-ang-tri ~ Angles in a triangle ~ F ~ angles:^Angles in a triangle;angles:^Triangles II;glossary:^Basic\ angle\ facts words
+g-ang-iso ~ Isosceles and equilateral triangles ~ F ~ angles:^Isosceles;glossary:^Basic\ angle\ facts words
+g-ang-quad ~ Angles in quadrilaterals ~ F ~ angles:^Quadrilaterals;glossary:^Basic\ angle\ facts words
 # G-ang-par ~ Parallel lines and polygon angles
-g-ang-parallel ~ Angles in parallel lines ~ F ~ angles:^Parallel lines
-g-ang-polygon ~ Interior and exterior angles of polygons ~ F ~ angles:^Polygons;angles:^How many sides
+g-ang-parallel ~ Angles in parallel lines ~ F ~ angles:^Parallel lines;glossary:^Parallel\ lines\ and\ polygon\ angles words
+g-ang-polygon ~ Interior and exterior angles of polygons ~ F ~ angles:^Polygons;angles:^How many sides;glossary:^Parallel\ lines\ and\ polygon\ angles words
 # G-ang-alg ~ Angle problems: algebra, ratios and reasoning
 g-ang-algebra ~ Angle problems using algebra ~ F ~ angles:^Angles with algebra;angles:^Triangles with algebra;angles:^Parallel lines with algebra;angles:^Lines, points
 g-ang-ratio ~ Angles in a ratio ~ F ~ angles:^Angles in ratios
 g-ang-reason ~ Give reasons for angle calculations ~ F ~ reasons:^(Name the angle reason|Parallel lines with reasons|Angles and algebra)
 g-ang-mixed ~ Choose the right angle rule in mixed problems ~ F ~ angles:^Mixed angle rules;angles:^Boss;angles:^Angle facts
 # G-shapes ~ Properties of 2D shapes and symmetry
-g-shape-names ~ Name and describe polygons ~ F ~ shapes:^Shapes, symmetry
-g-tri-types ~ Properties of triangles ~ F ~ shapes:^Shapes, symmetry
-g-quad-types ~ Properties of quadrilaterals ~ F ~ shapes:^(Shapes, symmetry|Rhombus)
-g-symmetry ~ Line and rotational symmetry ~ F ~ shapes:^Shapes, symmetry
+g-shape-names ~ Name and describe polygons ~ F ~ shapes:^Shapes, symmetry;glossary:^Properties\ of\ 2D\ shapes\ and\ symmetry words
+g-tri-types ~ Properties of triangles ~ F ~ shapes:^Shapes, symmetry;glossary:^Properties\ of\ 2D\ shapes\ and\ symmetry words
+g-quad-types ~ Properties of quadrilaterals ~ F ~ shapes:^(Shapes, symmetry|Rhombus);glossary:^Properties\ of\ 2D\ shapes\ and\ symmetry words
+g-symmetry ~ Line and rotational symmetry ~ F ~ shapes:^Shapes, symmetry;glossary:^Properties\ of\ 2D\ shapes\ and\ symmetry words
 # G-3d ~ 3D shapes, plans and nets
-g-3d-names ~ Names and properties of 3D shapes ~ F ~ shapes:^3D shapes
-g-plans ~ Plans and elevations ~ F ~ shapes:^3D shapes
-g-nets ~ Nets of 3D shapes ~ F ~ shapes:^3D shapes
+g-3d-names ~ Names and properties of 3D shapes ~ F ~ shapes:^3D shapes;glossary:^3D\ shapes,\ plans\ and\ nets words
+g-plans ~ Plans and elevations ~ F ~ shapes:^3D shapes;glossary:^3D\ shapes,\ plans\ and\ nets words
+g-nets ~ Nets of 3D shapes ~ F ~ shapes:^3D shapes;glossary:^3D\ shapes,\ plans\ and\ nets words
 # G-congr ~ Congruence and similarity
-g-congruent ~ Congruent shapes and congruent triangles ~ F ~ shapes:^Congruence
-g-congruent-proof ~ Prove triangles are congruent ~ H ~ shapes:^Congruence
-g-similar ~ Similar shapes and similar triangles ~ F ~ shapes:^Similar shapes
-g-similar-ratio ~ Area and volume of similar shapes ~ H ~ shapes:^Similar shapes
+g-congruent ~ Congruent shapes and congruent triangles ~ F ~ shapes:^Congruence;glossary:^Congruence\ and\ similarity words
+g-congruent-proof ~ Prove triangles are congruent ~ H ~ shapes:^Congruence;glossary:^Congruence\ and\ similarity words
+g-similar ~ Similar shapes and similar triangles ~ F ~ shapes:^Similar shapes;glossary:^Congruence\ and\ similarity words
+g-similar-ratio ~ Area and volume of similar shapes ~ H ~ shapes:^Similar shapes;glossary:^Congruence\ and\ similarity words
 # G-constr ~ Constructions and loci
-g-constr-tri ~ Construct triangles with ruler and compasses ~ F ~ reasons:^Constructing triangles
-g-constr-bisect ~ Bisect an angle or a line ~ F ~ reasons:^Bisectors
-g-constr-perp ~ Construct perpendiculars ~ F ~ reasons:^Perpendiculars
-g-loci ~ Loci ~ F ~ shapes:^Loci;reasons:^Loci
-g-scale-draw ~ Scale drawings ~ F ~ shapes:^Scale drawings
+g-constr-tri ~ Construct triangles with ruler and compasses ~ F ~ reasons:^Constructing triangles;glossary:^Constructions\ and\ loci words
+g-constr-bisect ~ Bisect an angle or a line ~ F ~ reasons:^Bisectors;glossary:^Constructions\ and\ loci words
+g-constr-perp ~ Construct perpendiculars ~ F ~ reasons:^Perpendiculars;glossary:^Constructions\ and\ loci words
+g-loci ~ Loci ~ F ~ shapes:^Loci;reasons:^Loci;glossary:^Constructions\ and\ loci words
+g-scale-draw ~ Scale drawings ~ F ~ shapes:^Scale drawings;glossary:^Constructions\ and\ loci words
 # G-area ~ Perimeter and area of 2D shapes
-g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter
-g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F ~ measure:^Area of a (rectangle|triangle|parallelogram|trapezium)
-g-area-compound ~ Area of compound shapes ~ F ~ measure:^(Area of (L-shapes|compound shapes)|Shaded areas)
+g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter;glossary:^Perimeter\ and\ area\ of\ 2D\ shapes words
+g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F ~ measure:^Area of a (rectangle|triangle|parallelogram|trapezium);glossary:^Perimeter\ and\ area\ of\ 2D\ shapes words
+g-area-compound ~ Area of compound shapes ~ F ~ measure:^(Area of (L-shapes|compound shapes)|Shaded areas);glossary:^Perimeter\ and\ area\ of\ 2D\ shapes words
 # G-circle ~ Circles: circumference, area, arcs and sectors
-g-circle-parts ~ Parts of a circle ~ F ~ measure:^Parts of a circle
-g-circumference ~ Circumference of a circle ~ F ~ measure:^Circumference
-g-circle-area ~ Area of a circle ~ F ~ measure:^Area of a circle
-g-arc ~ Arc length ~ H ~ measure:^Arc length
-g-sector ~ Area of a sector ~ H ~ measure:^Area of a sector
+g-circle-parts ~ Parts of a circle ~ F ~ measure:^Parts of a circle;glossary:^Circles:\ circumference,\ area,\ arcs\ and\ sectors words
+g-circumference ~ Circumference of a circle ~ F ~ measure:^Circumference;glossary:^Circles:\ circumference,\ area,\ arcs\ and\ sectors words
+g-circle-area ~ Area of a circle ~ F ~ measure:^Area of a circle;glossary:^Circles:\ circumference,\ area,\ arcs\ and\ sectors words
+g-arc ~ Arc length ~ H ~ measure:^Arc length;glossary:^Circles:\ circumference,\ area,\ arcs\ and\ sectors words
+g-sector ~ Area of a sector ~ H ~ measure:^Area of a sector;glossary:^Circles:\ circumference,\ area,\ arcs\ and\ sectors words
 # G-vol ~ Volume and surface area of prisms and cylinders
-g-prism-vol ~ Volume of prisms and cuboids ~ F ~ measure:^Volume of a (cuboid|prism)
-g-cyl-vol ~ Volume of a cylinder ~ F ~ measure:^Volume of a cylinder
-g-sa-prism ~ Surface area of prisms ~ F ~ measure:^Surface area of a (cuboid|prism)
-g-sa-cyl ~ Surface area of a cylinder ~ F ~ measure:^Surface area of a cylinder
+g-prism-vol ~ Volume of prisms and cuboids ~ F ~ measure:^Volume of a (cuboid|prism);glossary:^Volume\ and\ surface\ area\ of\ prisms\ and\ cylinders words
+g-cyl-vol ~ Volume of a cylinder ~ F ~ measure:^Volume of a cylinder;glossary:^Volume\ and\ surface\ area\ of\ prisms\ and\ cylinders words
+g-sa-prism ~ Surface area of prisms ~ F ~ measure:^Surface area of a (cuboid|prism);glossary:^Volume\ and\ surface\ area\ of\ prisms\ and\ cylinders words
+g-sa-cyl ~ Surface area of a cylinder ~ F ~ measure:^Surface area of a cylinder;glossary:^Volume\ and\ surface\ area\ of\ prisms\ and\ cylinders words
 # G-solids ~ Pyramids, cones, spheres and composite solids
-g-pyr-cone-sph ~ Volume and surface area of pyramids, cones and spheres ~ H ~ measure:^(Volume of a pyramid|Cones|Spheres)
-g-frustum ~ Frustums and composite solids ~ H ~ measure:^(Frustums|Composite solids)
+g-pyr-cone-sph ~ Volume and surface area of pyramids, cones and spheres ~ H ~ measure:^(Volume of a pyramid|Cones|Spheres);glossary:^Pyramids,\ cones,\ spheres\ and\ composite\ solids words
+g-frustum ~ Frustums and composite solids ~ H ~ measure:^(Frustums|Composite solids);glossary:^Pyramids,\ cones,\ spheres\ and\ composite\ solids words
 # G-trans-a ~ Translations and reflections
-g-trans-translate ~ Translate a shape by a vector ~ F ~ transform:^Translations
-g-trans-reflect ~ Reflect a shape in a line ~ F ~ transform:^Reflect
+g-trans-translate ~ Translate a shape by a vector ~ F ~ transform:^Translations;glossary:^Translations\ and\ reflections words
+g-trans-reflect ~ Reflect a shape in a line ~ F ~ transform:^Reflect;glossary:^Translations\ and\ reflections words
 # G-trans-b ~ Rotations and enlargements
-g-trans-rotate ~ Rotate a shape about a point ~ F ~ transform:^Rotate
-g-trans-enlarge ~ Enlarge a shape by a positive whole-number scale factor ~ F ~ transform:^Enlarge
-g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H ~ shapes:^Fractional and negative
+g-trans-rotate ~ Rotate a shape about a point ~ F ~ transform:^Rotate;glossary:^Rotations\ and\ enlargements words
+g-trans-enlarge ~ Enlarge a shape by a positive whole-number scale factor ~ F ~ transform:^Enlarge;glossary:^Rotations\ and\ enlargements words
+g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H ~ shapes:^Fractional and negative;glossary:^Rotations\ and\ enlargements words
 # G-trans-c ~ Describing and combining transformations
 g-trans-describe ~ Describe a single transformation fully ~ F ~ transform:^Boss
 g-trans-combine ~ Combine transformations ~ H ~ gaps:^Combining transformations
 # G-vec ~ Vectors
-g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors;vectors:^(Reading vectors|Vectors from coordinates|Translations)
-g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors;vectors:^(Adding and subtracting|Multiplying by a number|Magnitude|Parallel vectors|Midpoints and ratios|Vector equations)
-g-vec-geom ~ Vector geometry and proofs ~ H ~ shapes:^Vectors;vectors:^(Vector geometry|Vectors in shapes|Collinear points|Vectors in context)
+g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors;vectors:^(Reading vectors|Vectors from coordinates|Translations);glossary:^Vectors words
+g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors;vectors:^(Adding and subtracting|Multiplying by a number|Magnitude|Parallel vectors|Midpoints and ratios|Vector equations);glossary:^Vectors words
+g-vec-geom ~ Vector geometry and proofs ~ H ~ shapes:^Vectors;vectors:^(Vector geometry|Vectors in shapes|Collinear points|Vectors in context);glossary:^Vectors words
 # G-pyth ~ Pythagoras' theorem
-g-pyth-hyp ~ Pythagoras: find the hypotenuse ~ F ~ shapes:^(Pythagoras: the hypotenuse|Pythagorean triples)
-g-pyth-side ~ Pythagoras: find a shorter side ~ F ~ shapes:^(Pythagoras: a shorter|Pythagoras and area)
-g-pyth-problems ~ Pythagoras in context and on coordinates ~ F ~ shapes:^(Pythagoras: problems|Rhombus)
+g-pyth-hyp ~ Pythagoras: find the hypotenuse ~ F ~ shapes:^(Pythagoras: the hypotenuse|Pythagorean triples);glossary:^Pythagoras'\ theorem words
+g-pyth-side ~ Pythagoras: find a shorter side ~ F ~ shapes:^(Pythagoras: a shorter|Pythagoras and area);glossary:^Pythagoras'\ theorem words
+g-pyth-problems ~ Pythagoras in context and on coordinates ~ F ~ shapes:^(Pythagoras: problems|Rhombus);glossary:^Pythagoras'\ theorem words
 # G-trig ~ Right-angled trigonometry
-g-trig-ratio ~ Trigonometric ratios (SOH CAH TOA): find a side ~ F ~ trig:^Label the sides;trig:^Choose the ratio;trig:^SOH CAH TOA;trig:^Write (sin|cos|tan) as a fraction;trig:^(sin|cos|tan) · find;trig:^Bearings
-g-trig-angle ~ Trigonometric ratios: find an angle ~ F ~ trig:^(sin|cos|tan)⁻¹ · find;trig:^Use the inverse button;trig:^Angle (in an isosceles|between the diagonal|of a ramp|of a ladder)
-g-trig-exact ~ Exact trigonometric values ~ F ~ trig:^Exact
-g-trig-elev ~ Angles of elevation and depression ~ F ~ trig:^Angle of (elevation|depression);trig:^Elevation and depression;trig:^sin in context;trig:^Ladder
+g-trig-ratio ~ Trigonometric ratios (SOH CAH TOA): find a side ~ F ~ trig:^Label the sides;trig:^Choose the ratio;trig:^SOH CAH TOA;trig:^Write (sin|cos|tan) as a fraction;trig:^(sin|cos|tan) · find;trig:^Bearings;glossary:^Right\-angled\ trigonometry words
+g-trig-angle ~ Trigonometric ratios: find an angle ~ F ~ trig:^(sin|cos|tan)⁻¹ · find;trig:^Use the inverse button;trig:^Angle (in an isosceles|between the diagonal|of a ramp|of a ladder);glossary:^Right\-angled\ trigonometry words
+g-trig-exact ~ Exact trigonometric values ~ F ~ trig:^Exact;glossary:^Right\-angled\ trigonometry words
+g-trig-elev ~ Angles of elevation and depression ~ F ~ trig:^Angle of (elevation|depression);trig:^Elevation and depression;trig:^sin in context;trig:^Ladder;glossary:^Right\-angled\ trigonometry words
 # G-trig2 ~ Sine rule, cosine rule and 3D trigonometry
-g-sine ~ The sine rule ~ H ~ trig:^Sine rule
-g-cosine ~ The cosine rule ~ H ~ trig:^Cosine rule
-g-area-sin ~ Area of a triangle using ½ab sin C ~ H ~ trig:^Area (=|formula)
-g-3d ~ Pythagoras and trigonometry in 3D ~ H ~ trig:^3D
+g-sine ~ The sine rule ~ H ~ trig:^Sine rule;glossary:^Sine\ rule,\ cosine\ rule\ and\ 3D\ trigonometry words
+g-cosine ~ The cosine rule ~ H ~ trig:^Cosine rule;glossary:^Sine\ rule,\ cosine\ rule\ and\ 3D\ trigonometry words
+g-area-sin ~ Area of a triangle using ½ab sin C ~ H ~ trig:^Area (=|formula);glossary:^Sine\ rule,\ cosine\ rule\ and\ 3D\ trigonometry words
+g-3d ~ Pythagoras and trigonometry in 3D ~ H ~ trig:^3D;glossary:^Sine\ rule,\ cosine\ rule\ and\ 3D\ trigonometry words
 # G-circ ~ Circle theorems
-g-circ-centre ~ Angle at the centre is twice the angle at the circumference ~ H ~ angles:^Circle theorems 1
-g-circ-semi ~ Angle in a semicircle ~ H ~ angles:^Circle theorems 1
-g-circ-seg ~ Angles in the same segment ~ H ~ angles:^Circle theorems
-g-circ-cyclic ~ Opposite angles of a cyclic quadrilateral ~ H ~ angles:^Cyclic
-g-circ-tangent ~ Tangents and radii ~ H ~ shapes:^Circle theorems
-g-circ-alt ~ Alternate segment theorem ~ H ~ reasons:^(Circle theorem reasons|Circle proofs)
-g-circ-chord ~ Chords and perpendicular bisectors ~ H ~ shapes:^Circle theorems
-g-circ-proof ~ Prove circle theorems ~ H ~ reasons:^Circle proofs
+g-circ-centre ~ Angle at the centre is twice the angle at the circumference ~ H ~ angles:^Circle theorems 1;glossary:^Circle\ theorems words
+g-circ-semi ~ Angle in a semicircle ~ H ~ angles:^Circle theorems 1;glossary:^Circle\ theorems words
+g-circ-seg ~ Angles in the same segment ~ H ~ angles:^Circle theorems;glossary:^Circle\ theorems words
+g-circ-cyclic ~ Opposite angles of a cyclic quadrilateral ~ H ~ angles:^Cyclic;glossary:^Circle\ theorems words
+g-circ-tangent ~ Tangents and radii ~ H ~ shapes:^Circle theorems;glossary:^Circle\ theorems words
+g-circ-alt ~ Alternate segment theorem ~ H ~ reasons:^(Circle theorem reasons|Circle proofs);glossary:^Circle\ theorems words
+g-circ-chord ~ Chords and perpendicular bisectors ~ H ~ shapes:^Circle theorems;glossary:^Circle\ theorems words
+g-circ-proof ~ Prove circle theorems ~ H ~ reasons:^Circle proofs;glossary:^Circle\ theorems words
 
 @ P ~ Probability
 # P-basic ~ Probability basics
-p-scale ~ The probability scale: impossible, certain, likely, unlikely ~ F ~ chance:^Certain
-p-single ~ Probability of a single event ~ F ~ chance:^Bag · one;chance:^Spinner events;chance:^Certain;chance:^Playing cards;chance:^Letters;chance:^One dice;chance:^Number cards
-p-not ~ Probability that an event does not happen ~ F ~ chance:^Bag · “not”;chance:^Probability rules
-p-sum-one ~ Probabilities of all outcomes add up to 1 ~ F ~ chance:^Probability rules;chance:^Missing probabilities
-p-fmt ~ Write probabilities as fractions, decimals and percentages ~ F ~ chance:^Fractions, decimals
+p-scale ~ The probability scale: impossible, certain, likely, unlikely ~ F ~ chance:^Certain;glossary:^Probability\ basics words
+p-single ~ Probability of a single event ~ F ~ chance:^Bag · one;chance:^Spinner events;chance:^Certain;chance:^Playing cards;chance:^Letters;chance:^One dice;chance:^Number cards;glossary:^Probability\ basics words
+p-not ~ Probability that an event does not happen ~ F ~ chance:^Bag · “not”;chance:^Probability rules;glossary:^Probability\ basics words
+p-sum-one ~ Probabilities of all outcomes add up to 1 ~ F ~ chance:^Probability rules;chance:^Missing probabilities;glossary:^Probability\ basics words
+p-fmt ~ Write probabilities as fractions, decimals and percentages ~ F ~ chance:^Fractions, decimals;glossary:^Probability\ basics words
 # P-exp ~ Relative frequency and expected outcomes
-p-rel-freq ~ Relative frequency ~ F ~ chance:^Relative frequency;chance:^Frequency tables;chance:^Estimates
-p-expected ~ Expected number of outcomes ~ F ~ chance:^Expected number;chance:^Estimates
-p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F ~ gaps:^Relative frequency
+p-rel-freq ~ Relative frequency ~ F ~ chance:^Relative frequency;chance:^Frequency tables;chance:^Estimates;glossary:^Relative\ frequency\ and\ expected\ outcomes words
+p-expected ~ Expected number of outcomes ~ F ~ chance:^Expected number;chance:^Estimates;glossary:^Relative\ frequency\ and\ expected\ outcomes words
+p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F ~ gaps:^Relative frequency;glossary:^Relative\ frequency\ and\ expected\ outcomes words
 # P-list ~ Listing outcomes, sample spaces and counting
-p-list ~ List outcomes systematically ~ F ~ chance:^Listing outcomes
-p-sample ~ Sample space diagrams ~ F ~ chance:^Two dice
-p-product ~ The product rule for counting ~ F ~ chance:^Counting · menus;chance:^Counting · codes;chance:^Pairs and handshakes;chance:^Counting extras
-p-arrange ~ Arrangements and permutations ~ H ~ chance:^Counting · arrangements
+p-list ~ List outcomes systematically ~ F ~ chance:^Listing outcomes;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
+p-sample ~ Sample space diagrams ~ F ~ chance:^Two dice;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
+p-product ~ The product rule for counting ~ F ~ chance:^Counting · menus;chance:^Counting · codes;chance:^Pairs and handshakes;chance:^Counting extras;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
+p-arrange ~ Arrangements and permutations ~ H ~ chance:^Counting · arrangements;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
 # P-tables ~ Two-way tables, Venn diagrams and frequency trees
-p-two-way ~ Two-way tables ~ F ~ chance:^Two-way tables
-p-venn ~ Venn diagrams ~ F ~ chance:^Venn diagrams
-p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H ~ gaps:^Set notation
-p-freq-tree ~ Frequency trees ~ F ~ chance:^Overlapping events;chance:^Frequency trees
+p-two-way ~ Two-way tables ~ F ~ chance:^Two-way tables;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
+p-venn ~ Venn diagrams ~ F ~ chance:^Venn diagrams;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
+p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H ~ gaps:^Set notation;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
+p-freq-tree ~ Frequency trees ~ F ~ chance:^Overlapping events;chance:^Frequency trees;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
 # P-comb ~ Combined events: and, or, at least one
 p-or ~ Mutually exclusive events: the “or” rule ~ F ~ chance:^Bag · “or”
 p-and ~ Independent events: the “and” rule ~ F ~ chance:^Two spinners;chance:^Combined events;chance:^Probability arithmetic
 p-at-least ~ “At least one” probabilities ~ H ~ chance:^Two dice · at least
 # P-tree ~ Tree diagrams and conditional probability
-p-tree-with ~ Tree diagrams with independent events ~ F ~ chance:^Tree diagrams · with;chance:^Two picks · with replacement
-p-tree-without ~ Tree diagrams with dependent events (without replacement) ~ H ~ chance:^Tree diagrams · without;chance:^Two picks · without;chance:^Dependent trees
-p-conditional ~ Conditional probability ~ H ~ gaps:^Conditional probability
+p-tree-with ~ Tree diagrams with independent events ~ F ~ chance:^Tree diagrams · with;chance:^Two picks · with replacement;glossary:^Tree\ diagrams\ and\ conditional\ probability words
+p-tree-without ~ Tree diagrams with dependent events (without replacement) ~ H ~ chance:^Tree diagrams · without;chance:^Two picks · without;chance:^Dependent trees;glossary:^Tree\ diagrams\ and\ conditional\ probability words
+p-conditional ~ Conditional probability ~ H ~ gaps:^Conditional probability;glossary:^Tree\ diagrams\ and\ conditional\ probability words
 
 @ S ~ Statistics
 # S-data ~ Types of data and collecting it
-s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F ~ gaps:^Types of data
-s-collect ~ Data collection methods and questionnaires ~ F ~ reasons:^Questionnaires
-s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts
+s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F ~ gaps:^Types of data;glossary:^Types\ of\ data\ and\ collecting\ it words
+s-collect ~ Data collection methods and questionnaires ~ F ~ reasons:^Questionnaires;glossary:^Types\ of\ data\ and\ collecting\ it words
+s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts;glossary:^Types\ of\ data\ and\ collecting\ it words
 # S-sample ~ Sampling
-s-sampling ~ Sampling methods and bias ~ F ~ stats:^Sampling
-s-stratified ~ Stratified sampling ~ H ~ stats:^Sampling
-s-capture ~ Capture–recapture estimates ~ H ~ stats:^Sampling
+s-sampling ~ Sampling methods and bias ~ F ~ stats:^Sampling;glossary:^Sampling words
+s-stratified ~ Stratified sampling ~ H ~ stats:^Sampling;glossary:^Sampling words
+s-capture ~ Capture–recapture estimates ~ H ~ stats:^Sampling;glossary:^Sampling words
 # S-charts ~ Pictograms, bar charts, pie charts and misleading graphs
-s-pictogram ~ Pictograms ~ F ~ stats:^Pictograms
-s-bar ~ Bar charts, dual and composite bar charts ~ F ~ stats:^Bar charts
-s-pie ~ Pie charts ~ F ~ stats:^Pie charts
-s-misleading ~ Spot misleading graphs and statistics ~ F ~ gaps:^Misleading graphs
+s-pictogram ~ Pictograms ~ F ~ stats:^Pictograms;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
+s-bar ~ Bar charts, dual and composite bar charts ~ F ~ stats:^Bar charts;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
+s-pie ~ Pie charts ~ F ~ stats:^Pie charts;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
+s-misleading ~ Spot misleading graphs and statistics ~ F ~ gaps:^Misleading graphs;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
 # S-line ~ Line graphs, time series and stem-and-leaf diagrams
-s-line ~ Line graphs and time series ~ F ~ stats:^Line graphs
-s-stem ~ Stem-and-leaf diagrams ~ F ~ stats:^Stem-and-leaf
+s-line ~ Line graphs and time series ~ F ~ stats:^Line graphs;glossary:^Line\ graphs,\ time\ series\ and\ stem\-and\-leaf\ diagrams words
+s-stem ~ Stem-and-leaf diagrams ~ F ~ stats:^Stem-and-leaf;glossary:^Line\ graphs,\ time\ series\ and\ stem\-and\-leaf\ diagrams words
 # S-scatter ~ Scatter graphs and lines of best fit
-s-scatter ~ Scatter graphs and correlation ~ F ~ stats:^Scatter graphs
-s-lobf ~ Lines of best fit ~ F ~ stats:^Scatter graphs
+s-scatter ~ Scatter graphs and correlation ~ F ~ stats:^Scatter graphs;glossary:^Scatter\ graphs\ and\ lines\ of\ best\ fit words
+s-lobf ~ Lines of best fit ~ F ~ stats:^Scatter graphs;glossary:^Scatter\ graphs\ and\ lines\ of\ best\ fit words
 # S-avg ~ Averages and spread
-s-mean ~ Mean, median, mode and range of a list ~ F ~ stats:^Mean, median, mode and range
-s-freq-table ~ Averages from a frequency table ~ F ~ stats:^Frequency tables
-s-grouped ~ Estimate the mean from a grouped frequency table ~ F ~ stats:^Grouped frequency
-s-compare ~ Compare two distributions using averages and spread ~ F ~ stats:^Comparing distributions
+s-mean ~ Mean, median, mode and range of a list ~ F ~ stats:^Mean, median, mode and range;glossary:^Averages\ and\ spread words
+s-freq-table ~ Averages from a frequency table ~ F ~ stats:^Frequency tables;glossary:^Averages\ and\ spread words
+s-grouped ~ Estimate the mean from a grouped frequency table ~ F ~ stats:^Grouped frequency;glossary:^Averages\ and\ spread words
+s-compare ~ Compare two distributions using averages and spread ~ F ~ stats:^Comparing distributions;glossary:^Averages\ and\ spread words
 # S-hist ~ Frequency polygons and histograms
-s-freq-poly ~ Frequency polygons ~ F ~ stats:^Frequency polygons
-s-hist-equal ~ Histograms with equal class widths ~ F ~ stats:^Histograms
-s-hist-unequal ~ Histograms with unequal class widths ~ H ~ stats:^Histograms
+s-freq-poly ~ Frequency polygons ~ F ~ stats:^Frequency polygons;glossary:^Frequency\ polygons\ and\ histograms words
+s-hist-equal ~ Histograms with equal class widths ~ F ~ stats:^Histograms;glossary:^Frequency\ polygons\ and\ histograms words
+s-hist-unequal ~ Histograms with unequal class widths ~ H ~ stats:^Histograms;glossary:^Frequency\ polygons\ and\ histograms words
 # S-cf ~ Cumulative frequency, quartiles and box plots
-s-cf ~ Cumulative frequency graphs ~ H ~ stats:^Cumulative frequency
-s-quartiles ~ Quartiles and the interquartile range ~ H ~ stats:^Quartiles and IQR
-s-box ~ Box plots ~ H ~ stats:^Box plots
+s-cf ~ Cumulative frequency graphs ~ H ~ stats:^Cumulative frequency;glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words
+s-quartiles ~ Quartiles and the interquartile range ~ H ~ stats:^Quartiles and IQR;glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words
+s-box ~ Box plots ~ H ~ stats:^Box plots;glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words

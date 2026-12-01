@@ -121,6 +121,9 @@ The animated, voiced lesson engine now lives in `src/tutor.js` (`openTut(lesson)
 ## Size It Up (`sizeup`, Basic Skills Practice)
 Unit conversion (l/ml, kg/g, tonnes, m/cm/mm, km/m, cm³ and ml), map scales and plans, number comparison (whole numbers, decimals, negatives, fractions, ordering, number lines) and naming number types (even/odd, prime, composite, square, cube, triangular, factors, multiples, integer/decimal, positive/negative, rational/irrational). 201 entries (easy/medium/hard) in `src/sizeup.js`; "tap the answer" questions use the Trig Trail multiple-choice mechanism, numeric ones the calculator pad. Check with `node tools/test-sizeup.js`.
 
+## Maths Word Bank (`glossary`)
+Every GCSE maths word with its meaning: 375 words in `src/glossdata.js` (topic id | word | tier | meaning | example), grouped by the topics in `data/gcse-spec.json`. Three tap-the-answer question kinds (find the word from its meaning, what does it mean, word from an example), 125 entries: area x kind x easy/medium/hard, one per topic, and boss mixes. Words that could both fit a meaning (nested shapes, near-synonyms) never appear as options together: see `GROUPS` in `src/glossary.js`. To add a word, add one line to `glossdata.js`, then run `node tools/test-glossary.js`.
+
 ## Next question (adaptive rule, `src/nextq.js`)
 After every cleared question the game picks the next one from the player's record (`u.st[game]`: `h` = last 40 attempts, `mode` = training setting) and `done`. Only games with `qmeta` use it; a game can override with `nextRule`, or tune `G.nq={struggle,secure,prior}`.
 - **Skill** = question name without ` · easy|medium|hard`. **Level** = difficulty band (Easy / Medium / Hard).
