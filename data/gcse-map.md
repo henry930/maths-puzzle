@@ -33,7 +33,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop |
 | ✅ | Standard form | 3/3 | Standard Form Sprint |
 | ✅ | Indices | 3/3 | Power Balance |
-| ✅ | Surds and exact values | 4/4 | Number Ninja, Gap Closer |
+| ✅ | Surds and exact values | 4/4 | Number Ninja, Surd Squad, Gap Closer |
 | ✅ | Rounding and estimating | 4/4 | Number Ninja |
 | ✅ | Error intervals and bounds | 3/3 | Number Ninja |
 
@@ -160,6 +160,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Vector Voyage: 15/16 skills mapped to a knowledge point
 - Fraction Fusion: 4/10 skills mapped to a knowledge point
 - Function Factory: 3/13 skills mapped to a knowledge point
+- Surd Squad: 8/15 skills mapped to a knowledge point
 
 ## Number
 
@@ -284,9 +285,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Surds and exact values (4/4 covered)
 
-- ✅ Simplify surds (H) — Number Ninja
-- ✅ Add, subtract and multiply surds (H) — Number Ninja
-- ✅ Rationalise a denominator (H) — Number Ninja
+- ✅ Simplify surds (H) — Number Ninja, Surd Squad
+- ✅ Add, subtract and multiply surds (H) — Number Ninja, Surd Squad
+- ✅ Rationalise a denominator (H) — Number Ninja, Surd Squad
 - ✅ Leave answers exactly in terms of π — Gap Closer
 
 ### Rounding and estimating (4/4 covered)
@@ -958,3 +959,10 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Function Factory: Values and machines boss mix
 - Function Factory: Composite and inverse boss mix
 - Function Factory: All functions boss mix
+- Surd Squad: Rational or irrational?
+- Surd Squad: Exact lengths and areas
+- Surd Squad: Solving with surds
+- Surd Squad: Basics boss mix
+- Surd Squad: Perimeter and area with surds
+- Surd Squad: Surd skills boss mix
+- Surd Squad: All surds boss mix

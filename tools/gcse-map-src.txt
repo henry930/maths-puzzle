@@ -102,9 +102,9 @@ n-idx-laws ~ Laws of indices for numbers ~ F ~ indices:^(Index law: (multiply|di
 n-idx-neg ~ Negative indices ~ F ~ indices:^(Index laws with negative indices|Negative index|Build negative index)
 n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional index and powers|Build fractional index)
 # N-surd ~ Surds and exact values
-n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds
-n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds)
-n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising
+n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds;surds:^(Square roots|Simplifying surds|Writing as one root)
+n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds);surds:^(Adding and subtracting|Multiplying surds|Dividing surds|Expanding brackets)
+n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising;surds:^Rationalising
 n-exact-pi ~ Leave answers exactly in terms of π ~ F ~ gaps:^Answers in terms
 # N-round ~ Rounding and estimating
 n-round-dp ~ Round to decimal places ~ F ~ numbers:^Rounding

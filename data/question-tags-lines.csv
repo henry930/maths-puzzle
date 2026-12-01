@@ -2,47 +2,47 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Gradient only (1 star)",2,2.3,,,ln-gradient-only,ln-neg-gradient
 2,"Gradient only (2 stars)",2,2.4,,,ln-gradient-only,ln-steep
 3,"Negative gradients",3,2.8,,,ln-gradient-only,ln-neg-gradient ln-steep
-4,"Intercept only",3,2.6,,,ln-intercept-only,ln-neg-gradient ln-neg-intercept
-5,"Intercept only · steeper",3,2.8,,,ln-intercept-only,ln-neg-gradient ln-neg-intercept
+4,"Intercept only",3,2.5,,,ln-intercept-only,ln-neg-gradient ln-neg-intercept
+5,"Intercept only · steeper",3,2.9,,,ln-intercept-only,ln-neg-gradient ln-neg-intercept ln-steep
 6,"Both m and c",4,4.1,,,ln-both,ln-neg-gradient ln-neg-intercept
-7,"Both · steeper & negative",4,4.5,,,ln-both,ln-neg-gradient ln-neg-intercept ln-steep
-8,"Fractional gradients",6,5.6,,,ln-both ln-frac-gradient,ln-neg-gradient ln-neg-intercept
-9,"Three stars",5,4.7,,,ln-both,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-10,"Three stars · tricky",6,5.5,,,ln-both ln-frac-gradient,ln-neg-gradient ln-neg-intercept
+7,"Both · steeper & negative",4,4.4,,,ln-both,ln-neg-gradient ln-neg-intercept ln-steep
+8,"Fractional gradients",5,5.5,,,ln-both ln-frac-gradient,ln-neg-gradient ln-neg-intercept
+9,"Three stars",5,4.6,,,ln-both,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+10,"Three stars · tricky",6,5.7,,,ln-both ln-frac-gradient,ln-neg-gradient ln-neg-intercept
 11,"Horizontal lines",4,3.7,,,ln-both ln-flat,ln-neg-intercept
-12,"Boss line",7,7.3,,,ln-both,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+12,"Boss line",7,7.2,,,ln-both,ln-frac-gradient ln-neg-gradient ln-neg-intercept
 13,"Read the graph · y = x and y = −x",5,5.3,,,ln-both ln-read-graph,ln-neg-gradient
-14,"Read the graph · y = mx through the origin",6,5.6,,,ln-both ln-read-graph,ln-neg-gradient ln-steep
+14,"Read the graph · y = mx through the origin",6,5.7,,,ln-both ln-read-graph,ln-neg-gradient ln-steep
 15,"Read the graph · y = x + c",5,5.3,,,ln-both ln-read-graph,ln-neg-intercept
-16,"Read the graph · y = −x + c",6,6,,,ln-both ln-neg-gradient ln-read-graph,ln-neg-intercept
-17,"Read the graph · positive gradients",6,5.5,,,ln-both ln-read-graph,ln-neg-intercept ln-steep
+16,"Read the graph · y = −x + c",6,6.1,,,ln-both ln-neg-gradient ln-read-graph,ln-neg-intercept
+17,"Read the graph · positive gradients",6,5.7,,,ln-both ln-read-graph,ln-neg-intercept ln-steep
 18,"Read the graph · negative gradients",6,6.4,,,ln-both ln-neg-gradient ln-read-graph,ln-neg-intercept ln-steep
-19,"Read the graph · fractional gradients",7,7.1,,,ln-both ln-frac-gradient ln-read-graph,ln-neg-gradient ln-neg-intercept
-20,"Read the graph · no hints",6,6.5,,,ln-both ln-read-graph,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-21,"Read the graph · horizontal lines",5,5.3,,,ln-both ln-flat ln-read-graph,ln-neg-intercept
-22,"Boss · read any line",9,8.7,,,ln-both ln-read-graph,ln-frac-gradient ln-neg-gradient ln-neg-intercept ln-steep
-23,"Parallel lines · same gradient",4,3.7,,,ln-intercept-only ln-parallel,ln-neg-gradient ln-neg-intercept
+19,"Read the graph · fractional gradients",7,7.2,,,ln-both ln-frac-gradient ln-read-graph,ln-neg-gradient ln-neg-intercept
+20,"Read the graph · no hints",6,6.3,,,ln-both ln-read-graph,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+21,"Read the graph · horizontal lines",5,5.2,,,ln-both ln-flat ln-read-graph,ln-neg-intercept
+22,"Boss · read any line",8,8.4,,,ln-both ln-read-graph,ln-frac-gradient ln-neg-gradient ln-neg-intercept ln-steep
+23,"Parallel lines · same gradient",4,3.6,,,ln-intercept-only ln-parallel,ln-neg-gradient ln-neg-intercept
 24,"Parallel · through the origin",4,3.7,,,ln-intercept-only ln-parallel,ln-neg-gradient ln-steep
-25,"Parallel · fractional gradients",5,5.2,,,ln-frac-gradient ln-intercept-only ln-parallel,ln-neg-gradient ln-neg-intercept
-26,"Parallel · steep lines",4,4.4,,,ln-intercept-only ln-parallel ln-steep,ln-neg-gradient ln-neg-intercept
-27,"Boss · parallel lines",6,6.5,,,ln-intercept-only ln-parallel,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-28,"Perpendicular · gradient 1 and −1",7,7.2,,,ln-both ln-perpendicular,ln-neg-gradient ln-neg-intercept
-29,"Perpendicular · gradient 2 and ½",8,7.9,,,ln-both ln-perpendicular,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-30,"Perpendicular · all the pairs",8,7.7,,,ln-both ln-perpendicular,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-31,"Boss · perpendicular lines",9,9.4,,,ln-both ln-perpendicular,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+25,"Parallel · fractional gradients",5,5.1,,,ln-frac-gradient ln-intercept-only ln-parallel,ln-neg-gradient ln-neg-intercept
+26,"Parallel · steep lines",4,4.3,,,ln-intercept-only ln-parallel ln-steep,ln-neg-gradient ln-neg-intercept
+27,"Boss · parallel lines",6,6.3,,,ln-intercept-only ln-parallel,ln-frac-gradient ln-neg-gradient ln-neg-intercept ln-steep
+28,"Perpendicular · gradient 1 and −1",7,7.1,,,ln-both ln-perpendicular,ln-neg-gradient ln-neg-intercept
+29,"Perpendicular · gradient 2 and ½",8,7.8,,,ln-both ln-perpendicular,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+30,"Perpendicular · all the pairs",8,7.6,,,ln-both ln-perpendicular,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+31,"Boss · perpendicular lines",10,9.6,,,ln-both ln-perpendicular,ln-frac-gradient ln-neg-gradient ln-neg-intercept
 32,"Rearrange · y = c + mx",7,6.9,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
-33,"Rearrange · y − c = mx",7,6.9,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
-34,"Rearrange · y − mx = c",7,6.9,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
+33,"Rearrange · y − c = mx",7,6.8,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
+34,"Rearrange · y − mx = c",7,7,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
 35,"Rearrange · x + y = k",7,6.8,,,ln-both ln-neg-gradient ln-rearrange ln-standard-form,
-36,"Rearrange · ax + y = k",7,7.3,,,ln-both ln-neg-gradient ln-rearrange ln-standard-form,ln-steep
-37,"Rearrange · mixed simple forms",7,7,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
-38,"Rearrange · 2y = …",9,8.5,,,ln-both ln-fraction-rearrange ln-rearrange,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-39,"Rearrange · 3y = …",8,8,,,ln-both ln-fraction-rearrange ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
+36,"Rearrange · ax + y = k",7,7.4,,,ln-both ln-neg-gradient ln-rearrange ln-standard-form,ln-steep
+37,"Rearrange · mixed simple forms",7,7,,,ln-both ln-rearrange,ln-neg-gradient ln-neg-intercept ln-standard-form ln-steep
+38,"Rearrange · 2y = …",9,8.8,,,ln-both ln-fraction-rearrange ln-rearrange,ln-frac-gradient ln-neg-gradient ln-neg-intercept
+39,"Rearrange · 3y = …",8,8.2,,,ln-both ln-fraction-rearrange ln-rearrange,ln-neg-gradient ln-neg-intercept ln-steep
 40,"Rearrange · ax + 2y = k",9,9.2,,,ln-both ln-neg-gradient ln-rearrange ln-standard-form,ln-frac-gradient ln-neg-intercept ln-steep
-41,"Rearrange · y = x/2 + c",9,9.2,,,ln-both ln-frac-gradient ln-fraction-rearrange ln-rearrange,ln-neg-gradient ln-neg-intercept
-42,"Boss · rearrange anything",10,9.5,,,ln-both ln-rearrange,ln-frac-gradient ln-fraction-rearrange ln-neg-gradient ln-neg-intercept ln-steep
+41,"Rearrange · y = x/2 + c",9,9.4,,,ln-both ln-frac-gradient ln-fraction-rearrange ln-rearrange,ln-neg-gradient ln-neg-intercept
+42,"Boss · rearrange anything",10,9.6,,,ln-both ln-rearrange,ln-fraction-rearrange ln-neg-gradient ln-neg-intercept ln-standard-form ln-steep
 43,"Two stars · steep lines",5,4.8,,,ln-both ln-steep,ln-neg-gradient ln-neg-intercept
-44,"Fractional gradient · through the origin",4,4,,,ln-frac-gradient ln-gradient-only,ln-neg-gradient
+44,"Fractional gradient · through the origin",4,3.9,,,ln-frac-gradient ln-gradient-only,ln-neg-gradient
 45,"Fixed gradient · big intercepts",3,3,,,ln-intercept-only,ln-neg-gradient ln-neg-intercept ln-steep
 46,"Three stars · all gradients",5,4.9,,,ln-both,ln-frac-gradient ln-neg-gradient ln-neg-intercept
-47,"Final boss · any kind of line puzzle",7,6.6,,,,ln-both ln-frac-gradient ln-neg-gradient ln-neg-intercept ln-read-graph ln-rearrange ln-steep
+47,"Final boss · any kind of line puzzle",7,6.6,,,,ln-both ln-frac-gradient ln-neg-gradient ln-neg-intercept ln-read-graph ln-rearrange

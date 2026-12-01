@@ -117,3 +117,6 @@ The animated, voiced lesson engine now lives in `src/tutor.js` (`openTut(lesson)
 
 ## Function Factory (functions)
 `src/funcs.js`, id `funcs`, 106 questions: function values, solving f(x) = k, composite and inverse functions, graphs of f(x), transformations, domain and range, function machines and context. Test with `node tools/test-funcs.js`.
+
+## Surd Squad (surds)
+`src/surds.js`, id `surds`, 102 questions: square roots, simplifying, adding, multiplying, dividing, expanding brackets, rationalising, exact lengths and areas, solving, and rational versus irrational. Test with `node tools/test-surds.js`.
