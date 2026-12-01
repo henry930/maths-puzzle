@@ -42,9 +42,12 @@ function recTry(id,lv,ok,q,perf,sg){
   const S=stOf(id);if(!S)return;
   const L=S.l[lv]=S.l[lv]||{a:0,ok:0,f:0,w:0,h:0,u:0};
   L.a++;if(ok)L.ok++;else L.f++;
+  (S.h=S.h||[]).push({l:lv,ok:ok?1:0,s:sg||0,t:Date.now()});if(S.h.length>40)S.h.splice(0,S.h.length-40);   /* recent attempts, newest last: used by the next-question rule (src/nextq.js) */
   if(perf){L.h+=perf.hints||0;L.u+=perf.undos||0;}
   ((q&&q.tags)||[]).forEach(t=>{const K=S.k[t]=S.k[t]||{a:0,ok:0,clean:0,w:0};K.a++;if(ok){K.ok++;if(!sg)K.clean++;}});
 }
+/* a question the student chose by hand (pill/menu), not one we recommended: its difficulty band goes into S.p (last 8) as a soft hint for the next-question rule */
+function notePick(id,lv){const S=stOf(id),G=REG.find(x=>x.id===id),m=G&&levelMeta(G,lv);if(!S||!m)return;(S.p=S.p||[]).push(BAND(m.diff));if(S.p.length>8)S.p.shift();}
 function recWrong(id,lv,q,detail){
   const S=stOf(id);if(!S)return;
   const L=S.l[lv]=S.l[lv]||{a:0,ok:0,f:0,w:0,h:0,u:0};L.w++;
@@ -58,40 +61,15 @@ function struggleOf(p){
   return Math.min(2,s);
 }
 const unitOf=g=>g.unit||'Question';                                              /* a game can call its steps something else, e.g. unit:'Question' */
-let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one level */
 function pickNext(id,lv,again,first){
   const G=REG.find(x=>x.id===id),N=G.levels.length,d=done[id]||{};
-  const key=id+'#'+lv;
-  if(G.nextRule){const o=G.nextRule({lv,N,done:d,again:!!again,first,score:l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;}});if(o)return o;}   /* a game can set its own rule: return {lv|again|none,label} or null for the default */
+    if(G.nextRule){const o=G.nextRule({lv,N,done:d,again:!!again,first,score:l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;}});if(o)return o;}   /* a game can set its own rule: return {lv|again|none,label} or null for the default */
   if(!G.qmeta){                                                              /* legacy behaviour */
     if(first&&lv<N)return{lv:lv+1,label:'Next: '+unitOf(G).toLowerCase()+' '+(lv+1)+' ▶'};
     if(again)return{again:true,label:'Next puzzle ▶'};
     return lv<N?{lv:lv+1,label:'Next: '+unitOf(G).toLowerCase()+' '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
   }
-  const score=l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;};
-  const grp=l=>String(G.levels[l-1]).replace(STAGE_RE,'');
-  const all=G.levels.map((_,i)=>i+1);
-  const r=d[lv]||{},total=all.reduce((a,l)=>a+(d[l]?(d[l].n||1):0),0);
-  const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' '+unitOf(G).toLowerCase()+' '+l+' ▶',why:tag};};
-  /* 1. struggled: one more question of the same kind (at most twice in a row) */
-  if(r.s===2&&again){_rep=_rep.k===key?{k:key,n:_rep.n+1}:{k:key,n:1};if(_rep.n<=2)return{again:true,label:'One more like this ▶',why:'practice'};}
-  /* 2. every 4th question: revisit the question that went worst */
-  if(total>0&&total%4===0){
-    const weak=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s||score(a)-score(b))[0];
-    if(weak)return lvl(weak,'Quick revisit:');
-  }
-  /* 3. ladder: easiest question not cleared yet, staying in the same skill if it is about as easy */
-  const open=all.filter(l=>!d[l]&&l!==lv).sort((a,b)=>score(a)-score(b)||a-b);
-  if(open.length){
-    const same=open.find(l=>grp(l)===grp(lv));
-    const pickL=same&&score(same)<=score(open[0])+1.5?same:open[0];
-    return lvl(pickL,'Next:');
-  }
-  /* 4. everything cleared: keep practising what went worst, otherwise a fresh question */
-  const worst=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s)[0];
-  if(worst)return lvl(worst,'Practice:');
-  if(again)return{again:true,label:'Next puzzle ▶'};
-  return{none:true,label:'All done! Tap to close'};
+  return nqPick(G,{lv,again,d,S:stOf(id)});                                 /* adaptive rule: see src/nextq.js */
 }
 const goNext=(id,nx,again)=>{if(nx.again&&again)again();else if(nx.lv)openGame(id,nx.lv);};
 const REG=[];
@@ -173,7 +151,7 @@ function openGame(id,lv,fromRoute){
   {const pb=$('#pbtn');pb.textContent='👤 '+(DB.cur||'Player');pb.onclick=()=>me()?showProfile(id):showLogin(true);}
   document.documentElement.style.setProperty('--gc',g.color);$('#gbar').style.setProperty('--c',g.color);
   const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent=unitOf(g)+'s '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
-  g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>openGame(id,i+1);pills.appendChild(b);});
+  g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>{notePick(id,i+1);openGame(id,i+1);};pills.appendChild(b);});
   if(N>24){const cur=pills.children[lv-1];if(cur)setTimeout(()=>{try{pills.scrollLeft=cur.offsetLeft-pills.clientWidth/2+cur.offsetWidth/2}catch(e){}},0);}
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
