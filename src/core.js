@@ -46,8 +46,6 @@ function recTry(id,lv,ok,q,perf,sg){
   if(perf){L.h+=perf.hints||0;L.u+=perf.undos||0;}
   ((q&&q.tags)||[]).forEach(t=>{const K=S.k[t]=S.k[t]||{a:0,ok:0,clean:0,w:0};K.a++;if(ok){K.ok++;if(!sg)K.clean++;}});
 }
-/* a question the student chose by hand (pill/menu), not one we recommended: its difficulty band goes into S.p (last 8) as a soft hint for the next-question rule */
-function notePick(id,lv){const S=stOf(id),G=REG.find(x=>x.id===id),m=G&&levelMeta(G,lv);if(!S||!m)return;(S.p=S.p||[]).push(BAND(m.diff));if(S.p.length>8)S.p.shift();}
 function recWrong(id,lv,q,detail){
   const S=stOf(id);if(!S)return;
   const L=S.l[lv]=S.l[lv]||{a:0,ok:0,f:0,w:0,h:0,u:0};L.w++;
@@ -151,7 +149,7 @@ function openGame(id,lv,fromRoute){
   {const pb=$('#pbtn');pb.textContent='👤 '+(DB.cur||'Player');pb.onclick=()=>me()?showProfile(id):showLogin(true);}
   document.documentElement.style.setProperty('--gc',g.color);$('#gbar').style.setProperty('--c',g.color);
   const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent=unitOf(g)+'s '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
-  g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>{notePick(id,i+1);openGame(id,i+1);};pills.appendChild(b);});
+  g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>openGame(id,i+1);pills.appendChild(b);});
   if(N>24){const cur=pills.children[lv-1];if(cur)setTimeout(()=>{try{pills.scrollLeft=cur.offsetLeft-pills.clientWidth/2+cur.offsetWidth/2}catch(e){}},0);}
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';

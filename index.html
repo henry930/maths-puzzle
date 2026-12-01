@@ -845,8 +845,6 @@ function recTry(id,lv,ok,q,perf,sg){
   if(perf){L.h+=perf.hints||0;L.u+=perf.undos||0;}
   ((q&&q.tags)||[]).forEach(t=>{const K=S.k[t]=S.k[t]||{a:0,ok:0,clean:0,w:0};K.a++;if(ok){K.ok++;if(!sg)K.clean++;}});
 }
-/* a question the student chose by hand (pill/menu), not one we recommended: its difficulty band goes into S.p (last 8) as a soft hint for the next-question rule */
-function notePick(id,lv){const S=stOf(id),G=REG.find(x=>x.id===id),m=G&&levelMeta(G,lv);if(!S||!m)return;(S.p=S.p||[]).push(BAND(m.diff));if(S.p.length>8)S.p.shift();}
 function recWrong(id,lv,q,detail){
   const S=stOf(id);if(!S)return;
   const L=S.l[lv]=S.l[lv]||{a:0,ok:0,f:0,w:0,h:0,u:0};L.w++;
@@ -950,7 +948,7 @@ function openGame(id,lv,fromRoute){
   {const pb=$('#pbtn');pb.textContent='👤 '+(DB.cur||'Player');pb.onclick=()=>me()?showProfile(id):showLogin(true);}
   document.documentElement.style.setProperty('--gc',g.color);$('#gbar').style.setProperty('--c',g.color);
   const pills=$('#glevels');pills.innerHTML='';pills.classList.toggle('long',N>24);pills.classList.remove('open');{const lb=$('#lvbtn');lb.textContent=unitOf(g)+'s '+lv+'/'+N+' ▾';lb.onclick=()=>{pills.classList.toggle('open');if(N>24&&pills.classList.contains('open')){const c=pills.children[lv-1];if(c)pills.scrollLeft=c.offsetLeft-pills.clientWidth/2+c.offsetWidth/2;}};}
-  g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>{notePick(id,i+1);openGame(id,i+1);};pills.appendChild(b);});
+  g.levels.forEach((n,i)=>{const b=el('button','pill'+(i+1===lv?' on':'')+(isDone(id,i+1)?' dn':''),String(i+1));b.title=n;b.onclick=()=>openGame(id,i+1);pills.appendChild(b);});
   if(N>24){const cur=pills.children[lv-1];if(cur)setTimeout(()=>{try{pills.scrollLeft=cur.offsetLeft-pills.clientWidth/2+cur.offsetWidth/2}catch(e){}},0);}
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
@@ -1059,26 +1057,25 @@ function showClassLocal(){
   $('#cclr',o).onclick=()=>{CLASS={};persist();o.remove();showClassLocal();};
 }
 
-/* ---------- adaptive next question: "state + fit" rule (replaces the old ladder + weak spots default) ----------
+/* ---------- adaptive next question ----------
    Pure logic, no page access (so tools/test-nextq.js can simulate students).  Used by pickNext() in core.js for every game with qmeta.
-   A game can still override with its own `nextRule`, and can tune the numbers below with `G.nq={target:.7,...}`.
+   A game can still override with its own `nextRule`, and tune the numbers below with `G.nq={struggle:.5,...}`.
 
-   For every SKILL (the knowledge point: the question name without " · easy|medium|hard") we work out a state from the student's recent attempts:
-     new        never tried
-     struggling recent accuracy < cfg.struggle over 3+ tries, or the last 3 tries all failed
-     learning   in between
-     secure     recent accuracy >= cfg.secure over 3+ tries
-   (accuracy = recent attempts, newest weigh most; a clear with hints counts less than a clean clear; a fail counts 0; few tries are pulled toward cfg.prior)
-   Then:  1 struggling (or this clear took many fails/hints) -> one step easier in the same skill (or an easier skill if there is none)
-          2 shaky (one fail or hint) but learning -> one more with fresh numbers (twice at most)
-          3 every cfg.reviewEvery-th question -> revisit another skill that is weak or has not been seen for a while
-          4 otherwise score every question: how close the predicted success is to cfg.target (75%) + how much the skill needs work
-            + time since last seen + a small bonus for the level the student usually picks by hand
-            - a penalty for questions already cleared cleanly, questions seen in the last 4, and a 4th question in a row from the same skill
-   and take one of the best three at random, so the same student does not always get the same next question.
-   S = u.st[game] (see recTry in core.js): S.h = last 40 attempts {l,ok,s,t}, S.p = difficulty bands of the last 8 hand-picked questions. */
-const NQ_DEF={target:.75,struggle:.5,secure:.8,maxRun:3,reviewEvery:5,prior:.6};
-let _nqRep={k:'',n:0};                                   /* how many times in a row we repeated one question with fresh numbers */
+   Skill = the question name without " · easy|medium|hard".  Level = how hard a question is (its difficulty band: Easy / Medium / Hard).
+   Is the student STRUGGLING?  Yes when, on this skill, recent accuracy is below cfg.struggle over 3+ tries, or the last 3 tries all failed,
+   or this clear took many fails / hints (not while the skill is already secure).  (Recent tries weigh most; a clear with hints counts
+   less than a clean one; a fail counts 0; few tries are pulled toward cfg.prior.)
+
+   The rule:
+     1  struggling                    -> stay on the same skill AND the same level: one more with fresh numbers, then a different
+                                         question of the same skill and level, and so on, until they stop struggling
+     2  not struggling, normal mode   -> stay on the same level, but move to a different skill (the one that needs work most / was seen least
+                                         recently).  When every question of this level in the other skills is cleared cleanly, go up one level.
+     3  not struggling, INTENSIVE mode (the student's setting for this game, S.mode==='intense')
+                                      -> stay on the same skill and go up one level.  At the top of the skill, move to the skill that needs work most.
+   S = u.st[game] (see recTry in core.js): S.h = last 40 attempts {l,ok,s,t}, S.mode = 'intense' or unset. */
+const NQ_DEF={struggle:.5,secure:.8,prior:.6};
+let _nqRep={k:'',n:0};                                   /* how many times in a row we repeated this question */
 const nqSkill=(G,l)=>String(G.levels[l-1]).replace(STAGE_RE,'');
 function nqStats(G,d,S,cfg){
   const N=G.levels.length,all=[...Array(N)].map((_,i)=>i+1),H=((S&&S.h)||[]).filter(h=>h.l>=1&&h.l<=N);
@@ -1092,55 +1089,56 @@ function nqStats(G,d,S,cfg){
     rows.forEach((r,i)=>{const w=Math.pow(.7,n-1-i);sw+=w;sv+=w*(r.ok?[1,.8,.6][Math.min(2,r.s||0)]:0);});
     const m=(sv+cfg.prior*2)/(sw+2),last3=rows.slice(-3);
     const state=!n?'new':((last3.length>=3&&last3.every(r=>!r.ok))||(n>=3&&m<cfg.struggle))?'struggling':(n>=3&&m>=cfg.secure)?'secure':'learning';
-    const clean=lvs.filter(l=>d[l]&&!d[l].s).map(sc);
-    stat[k]={n,m:n?m:cfg.prior,state,comfort:clean.length?Math.max(...clean):Math.min(...lvs.map(sc))-.5,last:n?rows[n-1].t:0};
+    stat[k]={n,m:n?m:cfg.prior,state,last:n?rows[n-1].t:0};
   });
   return{stat,sc,all,H};
 }
 function nqPick(G,o){
   const cfg=Object.assign({},NQ_DEF,G.nq||{}),{lv,again,d,S}=o,now=o.now||Date.now(),rnd=o.rnd||Math.random;
-  const unit=(G.unit||'Question').toLowerCase();
+  const unit=(G.unit||'Question').toLowerCase(),intense=!!(S&&S.mode==='intense');
   const {stat,sc,all,H}=nqStats(G,d,S,cfg);
-  const cur=nqSkill(G,lv),cs=stat[cur];
-  const lvl=(l,tag)=>{_nqRep={k:'',n:0};return{lv:l,label:tag+' '+unit+' '+l+' ▶',why:tag,skill:nqSkill(G,l),state:stat[nqSkill(G,l)].state};};
-  const clean=l=>d[l]&&!d[l].s;
-  let runN=0;for(let i=H.length-1;i>=0&&nqSkill(G,H[i].l)===cur;i--)if(H[i].ok)runN++;          /* clears in a row from this skill */
-  const stuck=runN>=cfg.maxRun;                                                                    /* spent enough time here: let the scoring move on (a weak skill comes back through the review slot) */
-  /* 1. struggling: one step easier in this skill; if there is no easier question here, the easiest question of an easier skill */
-  const lastFails=H.length>=3&&H.slice(-3).every(h=>!h.ok),hardWon=d[lv]&&d[lv].s===2&&cs.state!=='secure';   /* hardWon: this clear took many fails/hints */
-  if(!stuck&&(cs.state==='struggling'||lastFails||hardWon)){
-    const easier=all.filter(l=>l!==lv&&nqSkill(G,l)===cur&&sc(l)<sc(lv)-.01).sort((a,b)=>(clean(a)?1:0)-(clean(b)?1:0)||sc(b)-sc(a));
-    if(easier.length)return lvl(easier[0],'Easier:');            /* prefers one not cleared cleanly yet, else a clean one to rebuild confidence */
-    const back=all.filter(l=>nqSkill(G,l)!==cur&&!clean(l)&&stat[nqSkill(G,l)].state!=='struggling'&&sc(l)<=sc(lv)).sort((a,b)=>sc(a)-sc(b));
-    if(back.length)return lvl(back[0],'Warm-up:');
-  }
-  /* 2. shaky clear while still learning: one more with fresh numbers, at most twice in a row */
-  const r=d[lv]||{};
-  if(again&&!stuck&&r.s>=1&&cs.state!=='secure'){_nqRep=_nqRep.k===G.id+'#'+lv?{k:_nqRep.k,n:_nqRep.n+1}:{k:G.id+'#'+lv,n:1};if(_nqRep.n<=2)return{again:true,label:'One more like this ▶',why:'practice'};}
-  /* 3. scoring */
+  const cur=nqSkill(G,lv),cs=stat[cur],clean=l=>d[l]&&!d[l].s;
+  const bandOf=l=>{const m=levelMeta(G,l);return m?BAND(m.diff):1;},curBand=bandOf(lv);
+  const lvl=(l,tag,keep)=>{if(!keep)_nqRep={k:'',n:0};return{lv:l,label:tag+' '+unit+' '+l+' ▶',why:tag,skill:nqSkill(G,l),state:stat[nqSkill(G,l)].state};};
   const recentL=H.slice(-4).map(h=>h.l);
-  const picks=(S&&S.p)||[],pb=picks.length>=3?[...picks].sort((a,b)=>a-b)[picks.length>>1]:null;
-  const total=all.reduce((a,l)=>a+(d[l]?(d[l].n||1):0),0);
-  const cand=all.filter(l=>l!==lv).map(l=>{
-    const k=nqSkill(G,l),st=stat[k],stale=st.n&&st.last?Math.min(1,(now-st.last)/(5*864e5)):0;
-    const p=Math.max(.05,Math.min(.98,st.m+.1*(st.comfort-sc(l)))),fit=1-Math.abs(p-cfg.target)/cfg.target;
-    let s=fit+(st.n?(1-st.m)*.8:.35)+stale*.3;
-    if(clean(l))s-=.5;
-    if(runN>=cfg.maxRun&&k===cur)s-=1;
-    if(recentL.includes(l))s-=.8;
-    const m=levelMeta(G,l);if(pb!=null&&m&&BAND(m.diff)===pb)s+=.12;
-    return{l,k,s,st,stale};
-  });
-  if(!cand.length){if(again)return{again:true,label:'Next puzzle ▶'};return{none:true,label:'All done! Tap to close'};}
-  /* every few questions: revisit another skill that is weak or has not been seen for a while */
-  if(total>0&&total%cfg.reviewEvery===cfg.reviewEvery-1){
-    const rev=cand.filter(c=>c.st.n>0&&c.k!==cur&&(c.st.state!=='secure'||c.stale>=.6)).sort((a,b)=>((1-b.st.m)+b.stale)-((1-a.st.m)+a.stale)||b.s-a.s)[0];
-    if(rev)return lvl(rev.l,'Quick revisit:');
+  /* pick one of the best three (by score) so the same situation does not always give the same question */
+  const choose=(pool,score)=>{const c=pool.map(l=>({l,s:score(l)})).sort((a,b)=>b.s-a.s),top=c.filter(x=>x.s>=c[0].s-.25).slice(0,3);return top[Math.floor(rnd()*top.length)].l;};
+  /* which skill needs work most: weak, or not seen for a while; unseen skills count as medium need */
+  const need=l=>{const st=stat[nqSkill(G,l)],stale=st.n&&st.last?Math.min(1,(now-st.last)/(5*864e5)):0;return(st.n?(1-st.m):.45)*.8+stale*.3+(recentL.includes(l)?-.8:0)+(clean(l)?-.3:0);};
+  const near=l=>-Math.abs(sc(l)-sc(lv))*.15;
+
+  /* 1. struggling: same skill, same level */
+  const lastFails=H.length>=3&&H.slice(-3).every(h=>!h.ok),hardWon=d[lv]&&d[lv].s===2&&cs.state!=='secure';
+  if(cs.state==='struggling'||lastFails||hardWon){
+    const key=G.id+'#'+lv,rep=_nqRep.k===key?_nqRep.n:0;
+    const sameLevel=all.filter(l=>l!==lv&&nqSkill(G,l)===cur&&bandOf(l)===curBand);
+    /* alternate: fresh numbers of this question, then another question of the same skill and level (if there is one) */
+    if(again&&(rep%2===0||!sameLevel.length)){_nqRep={k:key,n:rep+1};return{again:true,label:'Stay on this: one more like it ▶',why:'practice'};}
+    if(sameLevel.length){const pick=choose(sameLevel,l=>-(clean(l)?1:0)+near(l)-(recentL.includes(l)?.8:0));_nqRep={k:G.id+'#'+pick,n:1};return lvl(pick,'Stay on this:',true);}
+    _nqRep={k:key,n:rep+1};return lvl(lv,'Stay on this:',true);
   }
-  cand.sort((a,b)=>b.s-a.s);
-  const pool=cand.filter(c=>c.s>=cand[0].s-.25).slice(0,3),ch=pool[Math.floor(rnd()*pool.length)];
-  const tag=ch.st.n===0?'New skill:':ch.k===cur&&sc(ch.l)<sc(lv)?'Easier:':sc(ch.l)>sc(lv)&&ch.st.state==='secure'||ch.k===cur&&sc(ch.l)>sc(lv)&&cs.state==='secure'?'Step up:':'Next:';
-  return lvl(ch.l,tag);
+  _nqRep={k:'',n:0};
+
+  /* 3. intensive training: same skill, one level up */
+  const harder=all.filter(l=>nqSkill(G,l)===cur&&sc(l)>sc(lv)+.01).sort((a,b)=>sc(a)-sc(b));
+  if(intense&&harder.length)return lvl(harder.find(l=>!clean(l))||harder[0],'Step up:');
+  /* intensive, top of the skill: go to the skill that needs work most and start at its easiest question not cleared cleanly yet */
+  if(intense){
+    const first=[...new Set(all.filter(l=>nqSkill(G,l)!==cur).map(l=>nqSkill(G,l)))].map(k=>all.filter(l=>nqSkill(G,l)===k&&!clean(l)).sort((a,b)=>sc(a)-sc(b))[0]).filter(Boolean);
+    if(first.length)return lvl(choose(first,need),'New skill:');
+  }
+
+  /* 2. normal: same level, different skill; if this level is finished everywhere else, go up a level */
+  const others=all.filter(l=>nqSkill(G,l)!==cur);
+  for(let b=curBand;b<=2;b++){
+    const pool=others.filter(l=>bandOf(l)===b&&!clean(l));
+    if(pool.length)return lvl(choose(pool,l=>need(l)+near(l)),b===curBand&&!intense?'Next skill:':b>curBand?'Next level:':'New skill:');
+  }
+  const rest=others.filter(l=>!clean(l));
+  if(rest.length)return lvl(choose(rest,l=>need(l)+near(l)),'Catch up:');           /* nothing new at this level or above: something not cleared cleanly at a lower level */
+  if(others.length)return lvl(choose(others,l=>need(l)+near(l)),'Practice:');           /* everything cleared cleanly: keep practising */
+  if(again)return{again:true,label:'Next puzzle ▶'};
+  return{none:true,label:'All done! Tap to close'};
 }
 
 /* Shared calculator library (used by every game that wants a calculator-style number pad).
@@ -1390,7 +1388,10 @@ function mergeData(a,b){
     for(const g in (src.st||{})){const o=out.st[g]=out.st[g]||{l:{},k:{},e:{}},s=src.st[g];   /* counters only grow: keep the larger of each */
       for(const part of['l','k','e'])for(const x in (s[part]||{})){const v=s[part][x];
         if(typeof v==='number')o[part][x]=Math.max(o[part][x]||0,v);
-        else{const c=o[part][x]=o[part][x]||{};for(const f in v)c[f]=Math.max(c[f]||0,v[f]||0);}}}
+        else{const c=o[part][x]=o[part][x]||{};for(const f in v)c[f]=Math.max(c[f]||0,v[f]||0);}}
+      if(s.mode&&!o.mode)o.mode=s.mode;                                         /* setting: the first source (this device) wins */
+      if(s.h&&s.h.length){const seen=new Set((o.h||[]).map(x=>x.l+'@'+x.t));o.h=(o.h||[]).concat(s.h.filter(x=>!seen.has(x.l+'@'+x.t))).sort((x,y)=>x.t-y.t).slice(-40);}   /* recent attempts: union, newest 40 */
+   }
   });
   return out;
 }
@@ -1511,10 +1512,14 @@ function skillHtml(G){
 function syncLabel(){return !CLOUD?'📱 Saved on this device':SYNC==='ok'?'☁ Saved online':SYNC==='pending'?'⏳ Saving…':'⚠ Offline — will sync when you are back online';}
 function showProfile(gid){
   const u=me(),G=gid&&REG.find(x=>x.id===gid);
-  const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3><div class="sk">${skillHtml(G)}</div>`:'';
+  const intenseOn=()=>{const S=G&&stOf(G.id);return !!(S&&S.mode==='intense');};
+  const modeBtn=G&&G.qmeta?`<div class="row"><button class="btn alt" id="pmode"></button></div><p class="small">Normal: when a skill goes well you move to a different skill at the same level. Intensive: you stay on one skill and get harder questions. If you are struggling you always stay on the same skill and level.</p>`:'';
+  const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3>${modeBtn}<div class="sk">${skillHtml(G)}</div>`:'';
   const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
    <p class="small">Points: first clear of a question = 50 + 10 × question number (up to question 20). Replaying a question gives +5.</p>
    <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
+  {const mb=$('#pmode',o);if(mb){const paint=()=>{mb.textContent=intenseOn()?'🔥 Intensive training: ON':'🎯 Normal training (tap for intensive)';};paint();
+    mb.onclick=()=>{const S=stOf(G.id);if(!S)return;if(S.mode==='intense')delete S.mode;else S.mode='intense';persist();paint();};}}
   $('#pcx',o).onclick=()=>o.remove();
   $('#psw',o).onclick=()=>{o.remove();logout();};
   const sh=$('#psh',o);if(sh)sh.onclick=()=>copyText(progressCode(),'Progress code copied — send it to your teacher');
