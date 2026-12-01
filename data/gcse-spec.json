@@ -3323,6 +3323,12 @@
          "skills": [
           "Function notation"
          ]
+        },
+        {
+         "game": "funcs",
+         "skills": [
+          "Function values"
+         ]
         }
        ]
       },
@@ -3333,6 +3339,12 @@
        "games": [
         {
          "game": "solving",
+         "skills": [
+          "Composite functions"
+         ]
+        },
+        {
+         "game": "funcs",
          "skills": [
           "Composite functions"
          ]
@@ -3349,6 +3361,12 @@
          "skills": [
           "Inverse functions"
          ]
+        },
+        {
+         "game": "funcs",
+         "skills": [
+          "Inverse functions"
+         ]
         }
        ]
       }
@@ -3356,7 +3374,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "solving"
+      "solving",
+      "funcs"
      ],
      "status": "full"
     },
