@@ -21,6 +21,12 @@
          "skills": [
           "Place value"
          ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Comparing whole numbers"
+         ]
         }
        ]
       },
@@ -33,6 +39,12 @@
          "game": "numbers",
          "skills": [
           "Place value"
+         ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Comparing decimals"
          ]
         }
        ]
@@ -80,7 +92,8 @@
      "covered": 5,
      "total": 5,
      "games": [
-      "numbers"
+      "numbers",
+      "sizeup"
      ],
      "status": "full"
     },
@@ -266,6 +279,12 @@
          "skills": [
           "Ordering negative numbers"
          ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Comparing negative numbers"
+         ]
         }
        ]
       },
@@ -299,7 +318,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "numbers"
+      "numbers",
+      "sizeup"
      ],
      "status": "full"
     },
@@ -370,6 +390,12 @@
           "Squares and cubes",
           "Square and cube roots"
          ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Square and cube numbers"
+         ]
         }
        ]
       },
@@ -383,6 +409,12 @@
          "skills": [
           "Squares and cubes",
           "Square and cube roots"
+         ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Square and cube numbers"
          ]
         }
        ]
@@ -485,6 +517,7 @@
      "total": 7,
      "games": [
       "indices",
+      "sizeup",
       "numbers"
      ],
      "status": "full"
@@ -502,6 +535,12 @@
          "game": "numbers",
          "skills": [
           "Multiples"
+         ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Factors and multiples"
          ]
         }
        ]
@@ -628,6 +667,12 @@
           "Factors of 114",
           "Factors of 116"
          ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Factors and multiples"
+         ]
         }
        ]
       },
@@ -645,6 +690,12 @@
           "Factors of 17",
           "Factors of 19",
           "Factors of 23"
+         ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Prime numbers"
          ]
         }
        ]
@@ -766,6 +817,7 @@
      "total": 5,
      "games": [
       "numbers",
+      "sizeup",
       "factors"
      ],
      "status": "full"
@@ -3793,6 +3845,21 @@
          "skills": [
           "Metric units"
          ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Litres to millilitres",
+          "Kilograms to grams",
+          "Metres and centimetres",
+          "Centimetres and millimetres",
+          "Millilitres to litres",
+          "Grams to kilograms",
+          "Kilometres and metres",
+          "Tonnes and kilograms",
+          "Units in real life",
+          "Mixed units"
+         ]
         }
        ]
       },
@@ -3859,6 +3926,19 @@
          "skills": [
           "Map scales"
          ]
+        },
+        {
+         "game": "sizeup",
+         "skills": [
+          "Plans and scales",
+          "Map distance to real metres",
+          "What does 1 cm stand for?",
+          "Map distance to real kilometres",
+          "Real distance to map length",
+          "Scale models",
+          "Finding the map scale",
+          "Map problems"
+         ]
         }
        ]
       }
@@ -3867,6 +3947,7 @@
      "total": 6,
      "games": [
       "ratio",
+      "sizeup",
       "measure"
      ],
      "status": "full"

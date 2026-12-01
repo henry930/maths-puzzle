@@ -16,12 +16,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ✅ | Place value and decimals | 5/5 | Number Ninja |
+| ✅ | Place value and decimals | 5/5 | Number Ninja, Size It Up |
 | ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Times Table Tricks, Quick Sums |
-| ✅ | Negative numbers | 3/3 | Number Ninja |
+| ✅ | Negative numbers | 3/3 | Number Ninja, Size It Up |
 | ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Gap Closer |
-| ✅ | Powers and roots | 7/7 | Power Balance, Number Ninja |
-| ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Ball Factory |
+| ✅ | Powers and roots | 7/7 | Power Balance, Size It Up, Number Ninja |
+| ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Ball Factory |
 | ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Gap Closer |
 | ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Gap Closer |
 | ✅ | Adding and subtracting fractions | 3/3 | Fraction Factory, Gap Closer |
@@ -71,7 +71,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Sharing in a ratio and ratio problems | 5/5 | Ratio Rally |
 | ✅ | Direct proportion, recipes and best buys | 3/3 | Ratio Rally |
 | ✅ | Inverse proportion and proportion equations | 4/4 | Ratio Rally |
-| ✅ | Converting units, time, money and map scales | 6/6 | Ratio Rally, Measure Master |
+| ✅ | Converting units, time, money and map scales | 6/6 | Ratio Rally, Size It Up, Measure Master |
 | ✅ | Speed, density and pressure | 3/3 | Ratio Rally |
 | ✅ | Scale factors and similar shapes | 2/2 | Ratio Rally |
 
@@ -160,13 +160,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Vector Voyage: 15/16 skills mapped to a knowledge point
 - Fraction Fusion: 4/10 skills mapped to a knowledge point
 - Function Factory: 3/13 skills mapped to a knowledge point
+- Size It Up: 24/45 skills mapped to a knowledge point
 
 ## Number
 
 ### Place value and decimals (5/5 covered)
 
-- ✅ Place value and ordering of integers — Number Ninja
-- ✅ Place value and ordering of decimals — Number Ninja
+- ✅ Place value and ordering of integers — Number Ninja, Size It Up
+- ✅ Place value and ordering of decimals — Number Ninja, Size It Up
 - ✅ Add and subtract decimals — Number Ninja
 - ✅ Multiply decimals — Number Ninja
 - ✅ Divide by decimals — Number Ninja
@@ -180,7 +181,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Negative numbers (3/3 covered)
 
-- ✅ Order and compare negative numbers — Number Ninja
+- ✅ Order and compare negative numbers — Number Ninja, Size It Up
 - ✅ Add and subtract negative numbers — Number Ninja
 - ✅ Multiply and divide negative numbers — Number Ninja
 
@@ -192,8 +193,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Powers and roots (7/7 covered)
 
-- ✅ Square numbers and square roots — Power Balance
-- ✅ Cube numbers and cube roots — Power Balance
+- ✅ Square numbers and square roots — Power Balance, Size It Up
+- ✅ Cube numbers and cube roots — Power Balance, Size It Up
 - ✅ Powers and index notation — Power Balance
 - ✅ Laws of indices (multiply, divide, power of a power) — Power Balance
 - ✅ Zero and negative indices (H) — Power Balance
@@ -202,10 +203,10 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Factors, multiples and primes (5/5 covered)
 
-- ✅ Multiples of a number — Number Ninja
+- ✅ Multiples of a number — Number Ninja, Size It Up
 - ✅ Tests of divisibility — Number Ninja
-- ✅ List all factors of a number — Ball Factory
-- ✅ Recognise prime numbers — Ball Factory
+- ✅ List all factors of a number — Ball Factory, Size It Up
+- ✅ Recognise prime numbers — Ball Factory, Size It Up
 - ✅ Factor pairs and composite numbers — Ball Factory
 
 ### Prime factors, HCF and LCM (5/5 covered)
@@ -481,12 +482,12 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Converting units, time, money and map scales (6/6 covered)
 
-- ✅ Convert metric units of length, mass and capacity — Ratio Rally
+- ✅ Convert metric units of length, mass and capacity — Ratio Rally, Size It Up
 - ✅ Time: 12 and 24 hour clock, durations, timetables — Ratio Rally
 - ✅ Money and currency conversion — Ratio Rally
 - ✅ Convert units of area and volume — Measure Master
 - ✅ Convert compound units (H) — Ratio Rally
-- ✅ Scale on maps and plans — Ratio Rally
+- ✅ Scale on maps and plans — Ratio Rally, Size It Up
 
 ### Speed, density and pressure (3/3 covered)
 
@@ -958,3 +959,24 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Function Factory: Values and machines boss mix
 - Function Factory: Composite and inverse boss mix
 - Function Factory: All functions boss mix
+- Size It Up: Choosing the best unit
+- Size It Up: Even and odd numbers
+- Size It Up: Positive and negative numbers
+- Size It Up: Choosing < > or =
+- Size It Up: Integers and decimals
+- Size It Up: Fraction, decimal or percentage
+- Size It Up: Which amount is bigger?
+- Size It Up: Putting numbers in order
+- Size It Up: Comparing fractions
+- Size It Up: Reading a number line
+- Size It Up: Name the type of number
+- Size It Up: Which word describes it?
+- Size It Up: Numbers in between
+- Size It Up: Counting whole numbers
+- Size It Up: Putting amounts in order
+- Size It Up: Cubic centimetres and litres
+- Size It Up: Triangular numbers
+- Size It Up: Units boss mix
+- Size It Up: Compare and name boss mix
+- Size It Up: Rational and irrational
+- Size It Up: Size It Up boss mix

@@ -17,8 +17,8 @@
 
 @ N ~ Number
 # N-place ~ Place value and decimals
-n-place-int ~ Place value and ordering of integers ~ F ~ numbers:^Place value
-n-place-dec ~ Place value and ordering of decimals ~ F ~ numbers:^Place value
+n-place-int ~ Place value and ordering of integers ~ F ~ numbers:^Place value;sizeup:^Comparing whole numbers
+n-place-dec ~ Place value and ordering of decimals ~ F ~ numbers:^Place value;sizeup:^Comparing decimals
 n-dec-addsub ~ Add and subtract decimals ~ F ~ numbers:^Adding and subtracting decimals
 n-dec-mul ~ Multiply decimals ~ F ~ numbers:^Multiplying decimals
 n-dec-div ~ Divide by decimals ~ F ~ numbers:^Dividing by decimals
@@ -28,7 +28,7 @@ n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.
 n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract))
 n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide))
 # N-neg ~ Negative numbers
-n-neg-order ~ Order and compare negative numbers ~ F ~ numbers:^Ordering negative
+n-neg-order ~ Order and compare negative numbers ~ F ~ numbers:^Ordering negative;sizeup:^Comparing negative numbers
 n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtracting negatives
 n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives
 # N-bidmas ~ Order of operations and calculator skills
@@ -36,18 +36,18 @@ n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations
 n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator
 n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations
 # N-pow ~ Powers and roots
-n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
-n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots)
+n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube
+n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube
 n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Evaluate powers|Find the missing base|Build a power|Powers of 10$|Powers in calculations|Negative bases|Compare powers|Prime factors as powers|Review powers and roots)
 n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power))
 n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices)
 n-index-frac ~ Fractional indices (roots and p/q) ~ H ~ indices:^(Fractional index|Roots written as indices|Fractional index of a fraction|Fractional index and powers|Review fractional indices|Build fractional index|Build roots)
 n-recip ~ Reciprocals ~ F ~ numbers:^Reciprocals
 # N-fm ~ Factors, multiples and primes
-n-multiples ~ Multiples of a number ~ F ~ numbers:^Multiples
+n-multiples ~ Multiples of a number ~ F ~ numbers:^Multiples;sizeup:^Factors and multiples
 n-divisibility ~ Tests of divisibility ~ F ~ numbers:^Tests of divisibility
-n-factors ~ List all factors of a number ~ F ~ factors:.
-n-primes ~ Recognise prime numbers ~ F ~ factors:Factors of (7|11|13|17|19|23)$
+n-factors ~ List all factors of a number ~ F ~ factors:.;sizeup:^Factors and multiples
+n-primes ~ Recognise prime numbers ~ F ~ factors:Factors of (7|11|13|17|19|23)$;sizeup:^Prime numbers
 n-factor-pairs ~ Factor pairs and composite numbers ~ F ~ factors:.
 # N-pf ~ Prime factors, HCF and LCM
 n-prime-factors ~ Write a number as a product of prime factors ~ F ~ numbers:^Prime factors
@@ -244,12 +244,12 @@ r-direct-eq ~ Direct proportion equations (y = kx, y = kx²) ~ H ~ ratio:^Direct
 r-inverse-eq ~ Inverse proportion equations (y = k/x) ~ H ~ ratio:^Inverse proportion equations
 r-prop-graph ~ Recognise proportion graphs ~ H ~ ratio:^Proportion graphs
 # R-units ~ Converting units, time, money and map scales
-r-metric ~ Convert metric units of length, mass and capacity ~ F ~ ratio:^Metric units
+r-metric ~ Convert metric units of length, mass and capacity ~ F ~ ratio:^Metric units;sizeup:^(Litres|Millilitres|Kilograms|Grams|Tonnes|Metres|Centimetres|Kilometres|Mixed units|Units in real)
 r-time ~ Time: 12 and 24 hour clock, durations, timetables ~ F ~ ratio:^Time$
 r-money ~ Money and currency conversion ~ F ~ ratio:^Money and currency
 r-conv-area ~ Convert units of area and volume ~ F ~ measure:^(Area units|Volume and capacity)
 r-conv-speed ~ Convert compound units ~ H ~ ratio:^Compound unit
-r-map-scale ~ Scale on maps and plans ~ F ~ ratio:^Map scales
+r-map-scale ~ Scale on maps and plans ~ F ~ ratio:^Map scales;sizeup:^(Map|Real distance|Finding the map|Plans and|Scale models|What does 1 cm)
 # R-compound ~ Speed, density and pressure
 r-speed ~ Speed, distance and time ~ F ~ ratio:^Speed, distance
 r-density ~ Density, mass and volume ~ F ~ ratio:^Density

@@ -118,6 +118,9 @@ The animated, voiced lesson engine now lives in `src/tutor.js` (`openTut(lesson)
 ## Function Factory (functions)
 `src/funcs.js`, id `funcs`, 106 questions: function values, solving f(x) = k, composite and inverse functions, graphs of f(x), transformations, domain and range, function machines and context. Test with `node tools/test-funcs.js`.
 
+## Size It Up (`sizeup`, Basic Skills Practice)
+Unit conversion (l/ml, kg/g, tonnes, m/cm/mm, km/m, cm³ and ml), map scales and plans, number comparison (whole numbers, decimals, negatives, fractions, ordering, number lines) and naming number types (even/odd, prime, composite, square, cube, triangular, factors, multiples, integer/decimal, positive/negative, rational/irrational). 201 entries (easy/medium/hard) in `src/sizeup.js`; "tap the answer" questions use the Trig Trail multiple-choice mechanism, numeric ones the calculator pad. Check with `node tools/test-sizeup.js`.
+
 ## Next question (adaptive rule, `src/nextq.js`)
 After every cleared question the game picks the next one from the player's record (`u.st[game]`: `h` = last 40 attempts, `mode` = training setting) and `done`. Only games with `qmeta` use it; a game can override with `nextRule`, or tune `G.nq={struggle,secure,prior}`.
 - **Skill** = question name without ` · easy|medium|hard`. **Level** = difficulty band (Easy / Medium / Hard).
