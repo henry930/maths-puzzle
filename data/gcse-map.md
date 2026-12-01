@@ -60,7 +60,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Quadratic, cubic, reciprocal and other graphs | 5/5 | Equation Engine, Quadratic Quest, Gap Closer, Trig Trail |
 | ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Quadratic Quest, Gap Closer |
 | ✅ | Real-life graphs and rates of change | 5/5 | Equation Engine |
-| ✅ | Functions | 3/3 | Equation Engine |
+| ✅ | Functions | 3/3 | Equation Engine, Function Factory |
 | ✅ | Logarithms (extension beyond GCSE) | 3/3 | Log Lab |
 
 ### Ratio, proportion and rates of change
@@ -159,6 +159,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Standard Form Sprint: 12/15 skills mapped to a knowledge point
 - Vector Voyage: 15/16 skills mapped to a knowledge point
 - Fraction Fusion: 4/10 skills mapped to a knowledge point
+- Function Factory: 3/13 skills mapped to a knowledge point
 
 ## Number
 
@@ -439,9 +440,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Functions (3/3 covered)
 
-- ✅ Function notation (H) — Equation Engine
-- ✅ Composite functions (H) — Equation Engine
-- ✅ Inverse functions (H) — Equation Engine
+- ✅ Function notation (H) — Equation Engine, Function Factory
+- ✅ Composite functions (H) — Equation Engine, Function Factory
+- ✅ Inverse functions (H) — Equation Engine, Function Factory
 
 ### Logarithms (extension beyond GCSE) (3/3 covered)
 
@@ -947,3 +948,13 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Fraction Fusion: Simplify, add and multiply boss mix
 - Fraction Fusion: Equations and values boss mix
 - Fraction Fusion: All fractions boss mix
+- Function Factory: Reading graphs of f(x)
+- Function Factory: Function machines
+- Function Factory: Solving f(x) = k
+- Function Factory: Domain and range
+- Function Factory: Equations with functions
+- Function Factory: Functions in context
+- Function Factory: Transforming graphs
+- Function Factory: Values and machines boss mix
+- Function Factory: Composite and inverse boss mix
+- Function Factory: All functions boss mix

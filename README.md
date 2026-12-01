@@ -114,3 +114,6 @@ The animated, voiced lesson engine now lives in `src/tutor.js` (`openTut(lesson)
 
 ## Fraction Fusion (algebraic fractions)
 `src/algfrac.js`, id `algfrac`, 102 questions: simplifying (factorise and cancel), adding and subtracting, multiplying and dividing, equations with fractions, values that are not allowed, substitution and word problems. Test with `node tools/test-algfrac.js`. The old "how to play" text box under each game was removed.
+
+## Function Factory (functions)
+`src/funcs.js`, id `funcs`, 106 questions: function values, solving f(x) = k, composite and inverse functions, graphs of f(x), transformations, domain and range, function machines and context. Test with `node tools/test-funcs.js`.

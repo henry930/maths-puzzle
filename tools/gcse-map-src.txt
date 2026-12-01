@@ -214,9 +214,9 @@ a-vel-time ~ Velocity-time graphs ~ F ~ solving:^Real-life graphs
 a-gradient-curve ~ Gradient of a curve as a rate of change ~ H ~ solving:^Real-life graphs
 a-area-curve ~ Area under a graph ~ H ~ solving:^Real-life graphs
 # A-func ~ Functions
-a-func-notation ~ Function notation ~ H ~ solving:^Function notation
-a-func-compose ~ Composite functions ~ H ~ solving:^Composite functions
-a-func-inverse ~ Inverse functions ~ H ~ solving:^Inverse functions
+a-func-notation ~ Function notation ~ H ~ solving:^Function notation;funcs:^Function values
+a-func-compose ~ Composite functions ~ H ~ solving:^Composite functions;funcs:^Composite functions
+a-func-inverse ~ Inverse functions ~ H ~ solving:^Inverse functions;funcs:^Inverse functions
 
 # X-log ~ Logarithms (extension beyond GCSE)
 x-log-def ~ Index form and log form, log values ~ X ~ logs:^(Index form and log form|Log values|Special logs|Negative and fractional logs|Fractional log values|Find the base)
