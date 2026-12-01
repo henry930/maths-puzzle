@@ -93,6 +93,8 @@ A.simult={bg:'linear-gradient(160deg,#c5f6fa,#0b7285)',ink:'#053b46',svg:S(
  T(100,60,'x + y = 7',24,'#fff')+T(100,110,'x − y = 1',24,'#fff')+T(100,160,'(4, 3)',28,'#053b46'))};
 A.solving={bg:'linear-gradient(160deg,#ffdeeb,#c2255c)',ink:'#6b0f2f',svg:S(
  T(55,66,'x² = 9',26,'#fff')+T(145,66,'f(x)',26,'#6b0f2f')+T(100,118,'x = ±3',28,'#fff'))};
+A.surds={bg:'linear-gradient(160deg,#dbe4ff,#364fc7)',ink:'#1b2a6b',svg:S(
+ T(100,70,'3√2',34,'#fff')+T(100,125,'√18',28,'#1b2a6b'))};
 A.funcs={bg:'linear-gradient(160deg,#ffe8cc,#e8590c)',ink:'#6b2a02',svg:S(
  T(100,70,'f(x)',34,'#fff')+T(100,125,'f⁻¹ · fg',26,'#6b2a02'))};
 A.algfrac={bg:'linear-gradient(160deg,#f3d9fa,#9c36b5)',ink:'#4a1560',svg:S(

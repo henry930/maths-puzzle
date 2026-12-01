@@ -1542,6 +1542,14 @@
          "skills": [
           "Simplifying surds"
          ]
+        },
+        {
+         "game": "surds",
+         "skills": [
+          "Square roots",
+          "Simplifying surds",
+          "Writing as one root"
+         ]
         }
        ]
       },
@@ -1556,6 +1564,15 @@
           "Multiplying surds",
           "Adding and subtracting surds"
          ]
+        },
+        {
+         "game": "surds",
+         "skills": [
+          "Adding and subtracting surds",
+          "Multiplying surds",
+          "Dividing surds",
+          "Expanding brackets with surds"
+         ]
         }
        ]
       },
@@ -1566,6 +1583,12 @@
        "games": [
         {
          "game": "numbers",
+         "skills": [
+          "Rationalising the denominator"
+         ]
+        },
+        {
+         "game": "surds",
          "skills": [
           "Rationalising the denominator"
          ]
@@ -1590,6 +1613,7 @@
      "total": 4,
      "games": [
       "numbers",
+      "surds",
       "gaps"
      ],
      "status": "full"

@@ -129,3 +129,6 @@ After every cleared question the game picks the next one from the player's recor
 - **Stuck too long:** after 6 "stay on this" in a row (same skill and level; `G.nq.stuckAfter`) the win screen does not auto-advance but asks *Do you want to play other games for a bit?* with three buttons: ✏️ Basic skills practice (opens that menu category), 🎮 Other games, Keep going ▶. The counter then restarts.
 - **Setting:** each player has *Normal / Intensive training* per game, in the 👤 profile inside the game (`u.st[game].mode`, synced).
 - `node tools/test-nextq.js [students] [--show]` simulates strong / weak-at-one-skill / weak-overall / middling students in both modes and checks every recommendation against the rules above.
+
+## Surd Squad (surds)
+`src/surds.js`, id `surds`, 102 questions: square roots, simplifying, adding, multiplying, dividing, expanding brackets, rationalising, exact lengths and areas, solving, and rational versus irrational. Test with `node tools/test-surds.js`.
