@@ -16,7 +16,8 @@ const ord=x=>{const s=dec(x);return /^\d{5,}$/.test(s)?s.replace(/\B(?=(\d{3})+(
 const MA=[1.2,1.5,1.8,2,2.4,2.5,3,3.2,3.6,4,4.5,5,5.6,6,6.4,7,7.5,8,8.2,9,9.5];
 const mant=()=>pick(MA),mi=()=>R(2,9);
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
-const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
+const QT={},VN={};const TM={};const att=(r,id,i)=>{const k=TM[id+'~'+i]||TM[id];if(k)r.vis=(r.vis||'')+tutBtn(k);return r;};
+const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return att(r,id,i);};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return att(r,id,i);};});};
 const mk=arr=>arr.map(g=>()=>int(g));
 const mv=(n)=>n>0?`${n} place${n>1?'s':''} to the left`:`${-n} place${-n>1?'s':''} to the right`;
 
@@ -182,6 +183,92 @@ const SK=[
  ['Significant figures','SF',[5,6,6,4,4,5]],['Missing values','IV',[4,3,5,5,6,4,6,4]],['Calculator questions','CA',[5,5,5,5,6,6]],
  ['Basics boss mix','F1',null,4],['Calculations boss mix','F2',null,6],['Higher standard form boss mix','F3',null,8]
 ];
+
+/* ---- animated lessons ("Show me how"): the decimal point slides, digits appear; or the working builds line by line ---- */
+const c1=t=>`<span class="ec1">${t}</span>`,c2=t=>`<span class="ec2">${t}</span>`;
+const L0=22,sfx=(a,n)=>`${a} × 10<sup>${sg(n)}</sup>`;
+/* a row of digit blocks with a movable decimal point; pos = number of digits to the left of the point; shown(i) says whether digit i is visible */
+const digRow=(D,col,pos,shown,y)=>{const x0=Math.round((330-D.length*GP)/2),it=D.map((d,i)=>tb('d'+i,d,col[i],x0+i*GP,y,shown(i)?{}:{o:0}));it.push(tt('pt','•',x0+pos*GP-9,y-8,{sz:34}));return it;};
+const GP=31;
+const eqN=D=>D.join('').replace(/^(\d*)$/,'$1');
+TUTREG['sf-move']={name:'big number to standard form',tags:['sf-to'],gen:()=>({a:pick([4.5,3.2,6.1,7.5,2.8,8.4]),n:R(3,5)}),frames:({a,n})=>{
+  const D=String(a).replace('.','').split('').concat(Array(n-1).fill('0')),L=D.length,col=D.map((d,i)=>i<2?1:2),N=ord(a*Math.pow(10,n)),F=[];
+  F.push(TF(`${N} is a big number. We want to write it as a number between 1 and 10, times a power of 10.`,`${N}`,digRow(D,col,L,()=>true,60).filter(x=>x.id!=='pt')));
+  F.push(TF(`Every whole number has a hidden decimal point at the end.`,`${N}.`,digRow(D,col,L,()=>true,60)));
+  for(let s=1;s<=n;s++)F.push(TF(s<n?`Jump ${s}: slide the point one place left.`:`Jump ${s}: the point now sits after the first digit.`,`${s} jump${s>1?'s':''} left`,[...digRow(D,col,L-s,()=>true,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`The number is now ${a}, between 1 and 10. The point jumped ${n} places left, so the power of ten is ${n}.`,`${N} = ${sfx(a,n)}`,[...digRow(D,col,L-n,()=>true,40),ctr(tt('r',`${N}`,0,100,{sz:24})),ctr(tt('r2',`= ${sfx(c1(a),n).replace(`10<sup>${n}</sup>`,`10<sup class="ec2">${n}</sup>`)}`,0,136,{sz:34}))]));
+  return{title:`Standard form: ${N}`,frames:F};}};
+TUTREG['sf-small']={name:'small number to standard form',tags:['sf-to'],gen:()=>({a:pick([3.2,4.5,6.1,7.5,2.8,8.4]),k:R(2,5)}),frames:({a,k})=>{
+  const D=['0'].concat(Array(k-1).fill('0'),String(a).replace('.','').split('')),L=D.length,col=D.map((d,i)=>i<k?2:1),N=dec(a/Math.pow(10,k)),F=[];
+  F.push(TF(`${N} is a tiny number. We still want a number between 1 and 10, times a power of 10.`,`${N}`,digRow(D,col,1,()=>true,60)));
+  for(let s=1;s<=k;s++)F.push(TF(s<k?`Jump ${s}: slide the point one place right.`:`Jump ${s}: the point now sits after the first non-zero digit.`,`${s} jump${s>1?'s':''} right`,[...digRow(D,col,1+s,()=>true,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`The number is now ${a}. The point moved ${k} places right, so the index is negative: −${k}.`,`${N} = ${sfx(a,-k)}`,[...digRow(D,col,1+k,()=>true,40),ctr(tt('r',`= ${sfx(c1(a),-k)}`,0,110,{sz:34}))]));
+  F.push(TF(`Tiny numbers get a negative index. Count the jumps right, then put a minus on the index.`,`${sfx(a,-k)}`,[ctr(tt('a',`${N}`,0,40,{sz:28})),ctr(tt('b','⬇ jump right',0,84,{sz:20})),ctr(tt('c',sfx(a,-k),0,124,{sz:36}))]));
+  return{title:`Standard form: ${N}`,frames:F};}};
+TUTREG['sf-expand']={name:'standard form to a big number',tags:['sf-from'],gen:()=>({a:pick([4.5,3.2,6.1,7.5,2.8,8.4]),n:R(3,5)}),frames:({a,n})=>{
+  const D=String(a).replace('.','').split('').concat(Array(n-1).fill('0')),L=D.length,col=D.map((d,i)=>i<2?1:2),N=ord(a*Math.pow(10,n)),F=[];
+  F.push(TF(`${sfx(a,n)}: the index ${n} says move the decimal point ${n} places to the right.`,sfx(a,n),digRow(D,col,1,i=>i<2,60)));
+  for(let s=1;s<=n;s++)F.push(TF(s<2?`Jump ${s}: the point moves one place right.`:`Jump ${s}: the point moves again. Empty places are filled with zeros.`,`${s} jump${s>1?'s':''} right`,[...digRow(D,col,1+s,i=>i<2||s>=i,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`${n} jumps done: ${sfx(a,n)} = ${N}.`,`${sfx(a,n)} = ${N}`,[...digRow(D,col,L,()=>true,40),ctr(tt('r',`= ${N}`,0,110,{sz:36}))]));
+  return{title:`Standard form to ordinary: ${sfx(a,n)}`,frames:F};}};
+TUTREG['sf-expand-small']={name:'standard form to a tiny number',tags:['sf-from'],gen:()=>({a:pick([3.2,4.5,6.1,7.5,2.8,8.4]),k:R(2,4)}),frames:({a,k})=>{
+  const D=['0'].concat(Array(k-1).fill('0'),String(a).replace('.','').split('')),col=D.map((d,i)=>i<k?2:1),N=dec(a/Math.pow(10,k)),F=[];
+  F.push(TF(`${sfx(a,-k)}: the index −${k} says move the decimal point ${k} places to the left.`,sfx(a,-k),digRow(D,col,k+1,i=>i>=k,60)));
+  for(let s=1;s<=k;s++)F.push(TF(s<2?`Jump ${s}: the point moves one place left. Fill the gap with a zero.`:`Jump ${s}: the point moves again, leaving another zero.`,`${s} jump${s>1?'s':''} left`,[...digRow(D,col,k+1-s,i=>i>=k||i>=k-s,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`${k} jumps left: ${sfx(a,-k)} = ${N}. A negative index makes a small number.`,`${sfx(a,-k)} = ${N}`,[...digRow(D,col,1,()=>true,40),ctr(tt('r',`= ${N}`,0,110,{sz:34}))]));
+  return{title:`Standard form to ordinary: ${sfx(a,-k)}`,frames:F};}};
+TUTREG['sf-rule']={name:'what standard form means',tags:['sf-check'],gen:()=>({}),frames:()=>{
+  const row=(id,y,t,m,ok)=>[ctr(tt(id,`${t} &nbsp; ${ok?'✅':'❌'}`,0,y,{sz:26}))];
+  return{title:'What is standard form?',frames:[
+   TF(`Standard form is written a × 10<sup>n</sup>. The first number, a, must be between 1 and 10.`,`a × 10<sup>n</sup>`,[ctr(tt('a',`a × 10<sup>n</sup>`,0,30,{sz:40})),ctr(tt('b',`1 ≤ a &lt; 10`,0,100,{sz:30}))]),
+   TF(`${sfx(4.5,6)}: 4.5 is between 1 and 10. Yes, this is standard form.`,`${sfx(4.5,6)} ✅`,[...row('r1',30,sfx(4.5,6),0,1)]),
+   TF(`${sfx(45,5)}: 45 is bigger than 10. Not standard form. Move one place: 4.5 × 10<sup>6</sup>.`,`${sfx(45,5)} ❌`,[...row('r1',30,sfx(4.5,6),0,1),...row('r2',80,sfx(45,5),0,0)]),
+   TF(`${sfx(0.45,7)}: 0.45 is smaller than 1. Not standard form. Move the other way: 4.5 × 10<sup>6</sup>.`,`${sfx(0.45,7)} ❌`,[...row('r1',30,sfx(4.5,6),0,1),...row('r2',80,sfx(45,5),0,0),...row('r3',130,sfx(0.45,7),0,0)]),
+   TF(`Making the front number 10 times smaller means the index must go up by 1. Bigger front number: index goes down.`,`÷10 in front, +1 on the index`,[ctr(tt('a',`${sfx(45,5)}`,0,30,{sz:30})),ctr(tt('b',`↓ front ÷ 10, index + 1`,0,80,{sz:20})),ctr(tt('c',sfx(4.5,6),0,120,{sz:34}))])]};}};
+TUTREG['sf-cmp']={name:'comparing standard form numbers',tags:['sf-compare'],gen:()=>{let m=R(3,7),n=m-R(1,3);return{a:pick([2.4,3.6,5,7.5,8.2]),b:pick([1.5,4,6.2,9]),m,n};},frames:({a,b,m,n})=>({title:`Which is bigger: ${sfx(a,m)} or ${sfx(b,n)}?`,frames:[
+   TF(`Two numbers in standard form. Compare the powers of 10 first.`,`${sfx(a,m)} &nbsp; ${sfx(b,n)}`,[ctr(tt('a',`1:  ${sfx(a,m)}`,0,30,{sz:30})),ctr(tt('b',`2:  ${sfx(b,n)}`,0,90,{sz:30}))]),
+   TF(`Look at the indices: ${m} and ${n}. A bigger index means a much bigger number.`,`${m} &gt; ${n}`,[ctr(tt('a',`1:  ${a} × 10<sup class="ec2">${m}</sup>`,0,30,{sz:30})),ctr(tt('b',`2:  ${b} × 10<sup class="ec2">${n}</sup>`,0,90,{sz:30})),ctr(tt('c',`${m} &gt; ${n}`,0,140,{sz:26}))]),
+   TF(`So ${sfx(a,m)} is the bigger number, whatever the front numbers are.`,`1 is bigger ✅`,[ctr(tt('a',`1:  ${sfx(a,m)}  ✅`,0,50,{sz:32})),ctr(tt('b',`2:  ${sfx(b,n)}`,0,110,{sz:26,o:.5}))]),
+   TF(`If the indices are the same, then compare the front numbers instead. Example: ${sfx(3,5)} and ${sfx(7,5)}: 7 is bigger.`,`same index: compare the front numbers`,[ctr(tt('a',`${sfx(3,5)}`,0,30,{sz:30})),ctr(tt('b',`${sfx(7,5)}  ✅`,0,90,{sz:30}))])]})};
+const lineT=(id,y,h,sz,o)=>ctr(tt(id,h,0,y,Object.assign({sz:sz||26},o||{})));
+TUTREG['sf-mul']={name:'multiplying in standard form',tags:['sf-mul'],gen:()=>{const carry=R(0,1)===1,a=carry?pick([4,5,6,7]):pick([1,2,3]),b=carry?pick([3,4,5,6]):pick([2,3]);return{a,b,m:R(2,6),n:R(2,6)};},frames:({a,b,m,n})=>{const p=a*b,F=[],big=p>=10;
+  F.push(TF(`Multiply the numbers in front, and add the indices.`,`(${sfx(a,m)}) × (${sfx(b,n)})`,[lineT('a',50,`(${sfx(a,m)}) × (${sfx(b,n)})`,28)]));
+  F.push(TF(`Multiplication can go in any order. Group the numbers together, and the powers of ten together.`,`(${a} × ${b}) × (10<sup>${m}</sup> × 10<sup>${n}</sup>)`,[lineT('a',20,`(${sfx(a,m)}) × (${sfx(b,n)})`,20,{o:.5}),lineT('b',70,`(${c1(a+' × '+b)}) × (${c2(`10<sup>${m}</sup> × 10<sup>${n}</sup>`)})`,26)]));
+  F.push(TF(`Numbers first: ${a} × ${b} = ${p}.`,`${a} × ${b} = ${p}`,[lineT('b',20,`(${c1(a+' × '+b)}) × (${c2(`10<sup>${m}</sup> × 10<sup>${n}</sup>`)})`,20,{o:.5}),lineT('c',80,`${c1(`${a} × ${b} = ${p}`)}`,34)]));
+  F.push(TF(`Powers of ten: when you multiply, add the indices. ${m} + ${n} = ${m+n}.`,`10<sup>${m}</sup> × 10<sup>${n}</sup> = 10<sup>${m+n}</sup>`,[lineT('c',20,`${c1(`${a} × ${b} = ${p}`)}`,22,{o:.5}),lineT('d',80,`${c2(`10<sup>${m}</sup> × 10<sup>${n}</sup> = 10<sup>${m+n}</sup>`)}`,28)]));
+  F.push(TF(`Put them together: ${p} × 10<sup>${m+n}</sup>.`,`${sfx(p,m+n)}`,[lineT('e',70,`${c1(p)} × 10<sup class="ec2">${m+n}</sup>`,40)]));
+  if(big){F.push(TF(`But ${p} is bigger than 10, so this is not standard form yet. Write ${p} as ${p/10} × 10.`,`${p} = ${p/10} × 10`,[lineT('e',20,`${sfx(p,m+n)}`,24,{o:.6}),lineT('f',80,`${p} = ${p/10} × 10`,30)]));
+   F.push(TF(`Now 10 × 10<sup>${m+n}</sup> = 10<sup>${m+n+1}</sup>. The index goes up by 1.`,`${sfx(p/10,m+n+1)}`,[lineT('f',20,`${p/10} × 10 × 10<sup>${m+n}</sup>`,24,{o:.6}),lineT('g',80,`${c1(p/10)} × 10<sup class="ec2">${m+n+1}</sup>`,40)]));}
+  F.push(TF(`Answer: ${sfx(big?p/10:p,big?m+n+1:m+n)}, in standard form.`,`${sfx(big?p/10:p,big?m+n+1:m+n)} ✅`,[lineT('h',60,`${sfx(big?p/10:p,big?m+n+1:m+n)} ✅`,38)]));
+  return{title:`Multiply: (${sfx(a,m)}) × (${sfx(b,n)})`,frames:F};}};
+TUTREG['sf-div']={name:'dividing in standard form',tags:['sf-div'],gen:()=>{const small=R(0,1)===1,b=pick([2,3,5]),a=small?pick([2,3,4].filter(x=>x<b)):pick([2,3,4])*b;if(small&&!a)return{a:6,b:3,m:8,n:3};return{a,b,m:R(6,10),n:R(2,4)};},frames:({a,b,m,n})=>{const q=r12(a/b),sm=q<1,F=[],fin=sm?r12(q*10):q,fi=sm?m-n-1:m-n;
+  F.push(TF(`Divide the numbers in front, and subtract the indices.`,`(${sfx(a,m)}) ÷ (${sfx(b,n)})`,[lineT('a',50,`(${sfx(a,m)}) ÷ (${sfx(b,n)})`,28)]));
+  F.push(TF(`Numbers first: ${a} ÷ ${b} = ${dec(q)}.`,`${a} ÷ ${b} = ${dec(q)}`,[lineT('a',20,`(${sfx(a,m)}) ÷ (${sfx(b,n)})`,20,{o:.5}),lineT('b',80,c1(`${a} ÷ ${b} = ${dec(q)}`),34)]));
+  F.push(TF(`Powers of ten: when you divide, subtract the indices. ${m} − ${n} = ${m-n}.`,`10<sup>${m}</sup> ÷ 10<sup>${n}</sup> = 10<sup>${m-n}</sup>`,[lineT('b',20,c1(`${a} ÷ ${b} = ${dec(q)}`),22,{o:.5}),lineT('c',80,c2(`10<sup>${m}</sup> ÷ 10<sup>${n}</sup> = 10<sup>${m-n}</sup>`),28)]));
+  F.push(TF(`Put them together: ${dec(q)} × 10<sup>${m-n}</sup>.`,`${sfx(dec(q),m-n)}`,[lineT('d',70,`${c1(dec(q))} × 10<sup class="ec2">${m-n}</sup>`,40)]));
+  if(sm){F.push(TF(`But ${dec(q)} is smaller than 1, so this is not standard form yet. Write ${dec(q)} as ${dec(q*10)} × 10<sup>−1</sup>.`,`${dec(q)} = ${dec(q*10)} × 10<sup>−1</sup>`,[lineT('d',20,`${sfx(dec(q),m-n)}`,24,{o:.6}),lineT('e',80,`${dec(q)} = ${dec(q*10)} × 10<sup>−1</sup>`,28)]));
+   F.push(TF(`Now 10<sup>−1</sup> × 10<sup>${m-n}</sup> = 10<sup>${m-n-1}</sup>. The index goes down by 1.`,`${sfx(dec(q*10),m-n-1)}`,[lineT('e',20,`${dec(q*10)} × 10<sup>−1</sup> × 10<sup>${m-n}</sup>`,22,{o:.6}),lineT('f',80,`${c1(dec(q*10))} × 10<sup class="ec2">${m-n-1}</sup>`,40)]));}
+  F.push(TF(`Answer: ${sfx(dec(fin),fi)}, in standard form.`,`${sfx(dec(fin),fi)} ✅`,[lineT('g',60,`${sfx(dec(fin),fi)} ✅`,38)]));
+  return{title:`Divide: (${sfx(a,m)}) ÷ (${sfx(b,n)})`,frames:F};}};
+TUTREG['sf-add']={name:'adding in standard form',tags:['sf-add'],gen:()=>({a:R(2,8),b:R(1,9),n:R(4,8)}),frames:({a,b,n})=>{const t=r12(a+b/10),F=[];
+  F.push(TF(`${sfx(a,n)} + ${sfx(b,n-1)}. The powers of ten are different, so we cannot add the front numbers yet.`,`${sfx(a,n)} + ${sfx(b,n-1)}`,[lineT('a',50,`${sfx(a,n)} + ${sfx(b,n-1)}`,26)]));
+  F.push(TF(`Make the powers the same. ${b} × 10<sup>${n-1}</sup> is ${dec(b/10)} × 10<sup>${n}</sup>, because 10<sup>${n-1}</sup> is ten times smaller.`,`${sfx(b,n-1)} = ${sfx(dec(b/10),n)}`,[lineT('a',20,`${sfx(a,n)} + ${sfx(b,n-1)}`,20,{o:.5}),lineT('b',80,`${sfx(b,n-1)} = ${c1(dec(b/10))} × 10<sup class="ec2">${n}</sup>`,26)]));
+  F.push(TF(`Now both have 10<sup>${n}</sup>: ${sfx(a,n)} + ${sfx(dec(b/10),n)}.`,`${sfx(a,n)} + ${sfx(dec(b/10),n)}`,[lineT('c',60,`${sfx(a,n)} + ${sfx(dec(b/10),n)}`,28)]));
+  F.push(TF(`Add the front numbers: ${a} + ${dec(b/10)} = ${dec(t)}. Keep the power of ten.`,`(${a} + ${dec(b/10)}) × 10<sup>${n}</sup>`,[lineT('c',20,`${sfx(a,n)} + ${sfx(dec(b/10),n)}`,20,{o:.5}),lineT('d',80,`(${c1(`${a} + ${dec(b/10)}`)}) × 10<sup class="ec2">${n}</sup>`,28)]));
+  F.push(TF(`Answer: ${sfx(dec(t),n)}.`,`${sfx(dec(t),n)} ✅`,[lineT('e',60,`${sfx(dec(t),n)} ✅`,38)]));
+  return{title:`Add: ${sfx(a,n)} + ${sfx(b,n-1)}`,frames:F};}};
+TUTREG['sf-pow']={name:'powers in standard form',tags:['sf-pow'],gen:()=>({a:pick([2,3,4,5]),n:R(2,5)}),frames:({a,n})=>{const p=a*a,big=p>=10,F=[];
+  F.push(TF(`(${sfx(a,n)})² means ${sfx(a,n)} × ${sfx(a,n)}.`,`(${sfx(a,n)})²`,[lineT('a',50,`(${sfx(a,n)})² = (${sfx(a,n)}) × (${sfx(a,n)})`,22)]));
+  F.push(TF(`Square the front number: ${a}² = ${p}.`,`${a}² = ${p}`,[lineT('a',20,`(${sfx(a,n)})²`,22,{o:.5}),lineT('b',80,c1(`${a}² = ${p}`),36)]));
+  F.push(TF(`Square the power of ten: (10<sup>${n}</sup>)² = 10<sup>${2*n}</sup>. Double the index: 2 × ${n} = ${2*n}.`,`(10<sup>${n}</sup>)² = 10<sup>${2*n}</sup>`,[lineT('b',20,c1(`${a}² = ${p}`),22,{o:.5}),lineT('c',80,c2(`(10<sup>${n}</sup>)² = 10<sup>${2*n}</sup>`),30)]));
+  F.push(TF(`Put them together: ${p} × 10<sup>${2*n}</sup>.`,`${sfx(p,2*n)}`,[lineT('d',70,`${c1(p)} × 10<sup class="ec2">${2*n}</sup>`,40)]));
+  if(big)F.push(TF(`${p} is bigger than 10, so write ${p} as ${p/10} × 10. The index goes up by 1: ${sfx(p/10,2*n+1)}.`,`${sfx(p/10,2*n+1)}`,[lineT('d',20,`${sfx(p,2*n)}`,22,{o:.5}),lineT('e',80,`${c1(p/10)} × 10<sup class="ec2">${2*n+1}</sup>`,40)]));
+  F.push(TF(`Answer: ${sfx(big?p/10:p,big?2*n+1:2*n)} ✅`,`${sfx(big?p/10:p,big?2*n+1:2*n)} ✅`,[lineT('f',60,`${sfx(big?p/10:p,big?2*n+1:2*n)} ✅`,38)]));
+  return{title:`Power: (${sfx(a,n)})²`,frames:F};}};
+Object.assign(TM,{TO:'sf-move','TO~2':'sf-small','TO~3':'sf-small','TO~5':'sf-small','TO~6':'sf-move','TO~7':'sf-rule','TO~8':'sf-rule','TO~9':'sf-rule','TO~10':'sf-rule','TO~11':'sf-move',
+ FR:'sf-expand','FR~2':'sf-expand-small','FR~3':'sf-expand-small','FR~6':'sf-expand-small','FR~7':'sf-add','FR~9':'sf-expand-small',CK:'sf-rule',CP:'sf-cmp',ML:'sf-mul',DV:'sf-div',PW:'sf-pow',AD:'sf-add',
+ 'WD~0':'sf-mul','WD~1':'sf-mul','WD~2':'sf-mul','WD~3':'sf-mul','WD~4':'sf-div','WD~5':'sf-div','WD~6':'sf-mul','WD~7':'sf-mul','WD~8':'sf-div','WD~9':'sf-cmp','WD~10':'sf-cmp',
+ 'IV~0':'sf-mul','IV~3':'sf-pow','IV~4':'sf-div','IV~6':'sf-div','IV~7':'sf-add','CA~0':'sf-mul','CA~1':'sf-div','CA~2':'sf-add','CA~3':'sf-pow','CA~4':'sf-pow','CA~5':'sf-div'});
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';
 const ENT=[];SK.forEach(([nm,k,ds,dd])=>{if(ds){if(ds.length!==VN[k])throw new Error('difficulty count mismatch for '+k+': '+ds.length+' vs '+VN[k]);ds.forEach((d,v)=>ENT.push({nm:nm+' · '+stage(d),k:k+'~'+v,d,i:ENT.length}));}else ENT.push({nm:nm+' · '+stage(dd),k,d:dd,i:ENT.length});});
 ENT.sort((a,b)=>a.d-b.d||a.i-b.i);

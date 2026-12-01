@@ -5820,6 +5820,75 @@ REG.push({id:'quad',name:'Quadratic Factoriser',emoji:'🔷',color:'#d6336c',cat
  }});
 })();
 
+/* ---------- shared animated lessons (“🎓 Show me how”) ----------
+   A lesson is {name,tags,make(){return{title,frames:[{cap,eq,items}],ifr?}}}.  Items are blocks / text / bars / boxes that slide between frames.
+   Games call openTut(lesson) from a button.  The caption of each frame is read aloud (recorded clip if one exists, else the browser voice). */
+const TOPY=40,tb=(id,t,c,x,y,o)=>Object.assign({id,k:'b',t,c,x,y},o||{}),tt=(id,h,x,y,o)=>Object.assign({id,k:'t',h,x,y},o||{}),
+  tbar=(id,x,y,w,o)=>Object.assign({id,k:'bar',x,y,w},o||{}),tbox=(id,x,y,w,h,o)=>Object.assign({id,k:'box',x,y,w,h},o||{});
+const TF=(cap,eq,items)=>({cap,eq,items}),ctr=it=>Object.assign(it,{ctr:1});
+const SPK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
+const ixh=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
+const spokenT=h=>String(h).replace(/<span class="xf"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g,' $1 over $2 ').replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,' $1 over $2 ').replace(/<sup[^>]*>(.*?)<\/sup>/g,' to the power $1 ').replace(/<sub>(.*?)<\/sub>/g,' base $1 ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/⇄/g,' is the same as ').replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\s+/g,' ').trim();
+function openTut(T,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remove());
+  const ov=document.createElement('div');ov.className='overlay tutpop';ov.innerHTML='<div class="tutcard"><button class="tutx" aria-label="Close">✕</button><div class="tutbody"></div></div>';document.body.appendChild(ov);
+  let h=null;const close=()=>{try{h&&h.stop();}catch(e){}ov.remove();};ov.querySelector('.tutx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  if(ctx&&ctx.cleanups)ctx.cleanups.push(()=>{try{h&&h.stop();}catch(e){}});
+  h=tutMount(ov.querySelector('.tutbody'),T,{win:close,q:null,log(){}});}
+function tutMount(root,T,ctx){
+  let tut=T.make(),fi=0,playing=true,sp=1,timer=null,fb=null,els={},voiceOn=SPK||typeof IXA!=='undefined',tok=0,mode='b',AUD=null;
+  const FR=()=>mode==='i'&&tut.ifr?tut.ifr:tut.frames;
+  const stopT=()=>{clearTimeout(timer);clearTimeout(fb);timer=fb=null;};
+  const hush=()=>{tok++;if(AUD){try{AUD.onended=AUD.onerror=null;AUD.pause();}catch(e){}}if(SPK)try{speechSynthesis.cancel();}catch(e){}};
+  const stop=()=>{stopT();hush();clearInterval(wd);};const wd=setInterval(()=>{if(!root.isConnected)stop();},500);
+  const voice=()=>{if(!SPK)return null;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return null;
+    const sc=v=>(/en-GB/i.test(v.lang)?4:/en-US|en-AU|en-IE|en-IN/i.test(v.lang)?2:0)+(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?6:0)+(/google|samantha|serena|daniel|karen|libby|sonia|aria|jenny|ava|allison|moira|tessa|kate|stephanie/i.test(v.name)?3:0)-(/espeak|compact|novelty|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|pipe organ|trinoids|whisper|zarvox|albert|fred|junior|kathy|ralph/i.test(v.name)?8:0)+(v.localService===false?1:0);
+    return vs.slice().sort((a,b)=>sc(b)-sc(a))[0];};
+  /* the same recorded 'Heart' voice as every game intro; browser voice only if a clip is missing */
+  const clip=(text,my,done)=>{if(typeof IXA==='undefined'||typeof ROOT==='undefined')return false;const h=ixh(text);if(!IXA.has(h))return false;
+    try{if(!AUD)AUD=new Audio();AUD.onended=()=>done();AUD.onerror=()=>{if(my===tok)tts(text,my,done);};AUD.src=ROOT+'audio/indices/'+h+'.mp3';AUD.playbackRate=sp;AUD.preservesPitch=true;
+      const pr=AUD.play();if(pr&&pr.catch)pr.catch(()=>{if(my===tok)tts(text,my,done);});return true;}catch(e){return false;}};
+  const draw=()=>{stop();els={};root.innerHTML=`<div class="ch tutc"><div class="tut-title">${tut.title}</div>${tut.ifr?`<div class="tut-tabs"><button id="tmb" class="${mode==='b'?'on':''}">🧱 Blocks</button><button id="tmi" class="${mode==='i'?'on':''}">🔢 Index operations</button></div>`:''}<div class="tstage" id="tst"><div class="tut-eq" id="teq"></div></div><div class="tut-cap" id="tcap"></div><div class="tut-dots" id="tdots"></div>
+    <div class="tut-ctl"><button id="tprev">◀</button><button id="tplay">⏸</button><button id="tnext">▶</button><button id="tspd" class="sm">1×</button>${(SPK||typeof IXA!=='undefined')?'<button id="tvox" class="sm">🔊</button>':''}</div>
+    <div class="toolrow"><button class="btn" id="tdone" style="visibility:hidden">✅ I understand</button><button class="btn" id="tagain" style="background:#868e96">🔄 Another example</button></div></div>`;
+    const sw=m=>()=>{mode=m;fi=0;playing=true;draw();};const tb1=root.querySelector('#tmb'),ti1=root.querySelector('#tmi');if(tb1){tb1.onclick=sw('b');ti1.onclick=sw('i');}
+    root.querySelector('#tprev').onclick=()=>{playing=false;show(fi-1);};root.querySelector('#tnext').onclick=()=>{playing=false;show(fi+1);};
+    root.querySelector('#tplay').onclick=()=>{if(playing){playing=false;stop();upd();}else{playing=true;if(fi>=FR().length-1)show(0);else show(fi);upd();}};
+    root.querySelector('#tspd').onclick=e=>{sp=sp===1?.75:sp===.75?1.4:1;e.target.textContent=({1:'1×',.75:'¾×',1.4:'1.4×'})[sp];};
+    const vx=root.querySelector('#tvox');if(vx)vx.onclick=()=>{voiceOn=!voiceOn;vx.textContent=voiceOn?'🔊':'🔇';if(voiceOn)show(fi);else{hush();stopT();sched(0);}};
+    root.querySelector('#tagain').onclick=()=>{tut=T.make();fi=0;playing=true;draw();};
+    root.querySelector('#tdone').onclick=()=>{stop();ctx.win('Lesson complete!',T.name,()=>{},'');};
+    root.querySelector('#tdots').innerHTML=FR().map((_,i)=>`<i data-i="${i}"></i>`).join('');root.querySelectorAll('#tdots i').forEach(d=>d.onclick=()=>{playing=false;show(+d.dataset.i);});
+    show(0);};
+  const upd=()=>{const pb=root.querySelector('#tplay');if(pb)pb.textContent=playing?'⏸':'▶';};
+  /* move on after the voice finishes (or after a fixed time when the voice is off / unavailable) */
+  const next=()=>{if(!root.isConnected||!playing)return;if(fi<FR().length-1)show(fi+1);else if(mode==='b'&&tut.ifr){mode='i';fi=0;draw();}};
+  const sched=(speechMs)=>{stopT();if(!playing||(fi>=FR().length-1&&!(mode==='b'&&tut.ifr)))return;timer=setTimeout(next,(speechMs?speechMs*2+3000:3200)/sp);};
+  function tts(text,my,done){if(!SPK)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.95*sp;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
+  function speak(text,my){if(!voiceOn)return false;const done=()=>{if(my!==tok||!root.isConnected)return;clearTimeout(fb);if(playing){clearTimeout(timer);timer=setTimeout(next,900/sp);}};
+    return clip(text,my,done)||tts(text,my,done);}
+  function show(i){if(i<0||i>=FR().length){return;}fi=i;const f=FR()[i],st=root.querySelector('#tst');if(!st)return;const seen={};
+    f.items.forEach(it=>{seen[it.id]=1;let el=els[it.id],fresh=false;if(!el){el=document.createElement('div');els[it.id]=el;st.appendChild(el);el.style.opacity='0';fresh=true;}
+      el.className=`ti ti-${it.k}${it.c?' c'+it.c:''}${it.cx?' cx':''}${it.hi?' hi':''}`;if(it.k==='b'||it.k==='t')el.innerHTML=it.k==='b'?it.t:it.h;
+      if(it.ctr){el.style.left='0px';el.style.width='100%';el.style.textAlign='center';}else{el.style.left=it.x+'px';el.style.textAlign='';if(it.w==null)el.style.width='';}el.style.top=(it.y+TOPY)+'px';if(it.w!=null)el.style.width=it.w+'px';if(it.h!=null&&it.k==='box')el.style.height=it.h+'px';if(it.sz)el.style.fontSize=it.sz+'px';
+      const o=it.o==null?1:it.o;el._want=o;if(fresh)setTimeout(()=>{el.style.opacity=el._want;},30);else el.style.opacity=o;});
+    Object.keys(els).forEach(id=>{if(!seen[id]){els[id]._want=0;els[id].style.opacity='0';}});
+    const eq=root.querySelector('#teq');if(eq.innerHTML!==f.eq){eq.innerHTML=f.eq;eq.classList.remove('flash');void eq.offsetWidth;eq.classList.add('flash');}root.querySelector('#tcap').innerHTML=f.cap;
+    root.querySelectorAll('#tdots i').forEach((d,k)=>d.className=k===i?'on':k<i?'dn':'');
+    const last=i>=FR().length-1&&!(mode==='b'&&tut.ifr),dn=root.querySelector('#tdone');if(dn)dn.style.visibility=last?'visible':'hidden';
+    upd();stopT();hush();const my=tok;const text=spokenT(f.cap);
+    if(speak(text,my)){fb=setTimeout(()=>{if(my===tok&&playing)next();},Math.max(4000,text.length*130)/sp+2500);}else sched(0);
+    if(last){ctx.q={v:1,tags:T.tags,diff:1,score:1,qt:'T',eq:T.name};}}
+  draw();
+  return{stop};
+}
+
+/* lessons that live outside a game's own list: registered by id, opened from any “Show me how” button
+   TUTREG[id]={name,tags,gen(),frames(params)}  — gen() picks random example numbers; frames(params) builds the animation. */
+const TUTREG={};
+const tutBtn=id=>`<button class="tutb" type="button" data-tut="${id}">🎓 Show me how</button>`;
+if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-tut]');if(!b)return;const Rg=TUTREG[b.dataset.tut];if(!Rg)return;
+  openTut({name:Rg.name,tags:Rg.tags||[],make(){return Rg.frames(Rg.gen());}});});
+
 /* ---------- Power Balance: powers, indices and logs, shown on a balance ----------
    Every question is an equation with a "?" on one pan. The pans show the two sides and the beam tilts as you type, so
    you SEE when both sides are equal. A button swaps the equation between its index form and its log form (or, for the
@@ -6015,7 +6084,7 @@ function Q(o){
       svg.setAttribute('viewBox',`0 0 ${w} ${sc.clientHeight||260}`);svg.innerHTML=sv+`<circle cx="${cx}" cy="${fy}" r="9" class="sc-pin big"/>`;};
     const step=()=>{vel+=(tgt-ang)*.11;vel*=.84;ang+=vel;place();if(Math.abs(vel)>.01||Math.abs(tgt-ang)>.04)q._raf=requestAnimationFrame(step);else{ang=tgt;place();}};
     place();q._raf=requestAnimationFrame(step);
-    {const tbn=root.querySelector('#tutb');if(tbn)tbn.onclick=()=>openTut(TUTMAP[o.k],null);}
+    {const tbn=root.querySelector('#tutb');if(tbn)tbn.onclick=()=>openTutI(TUTMAP[o.k],null);}
     if(q.solve&&api){const lg=root.querySelector('#bklog');if(lg)lg.scrollTop=1e5;
       if(!api.done){const op=()=>openOps(q,api);['#bklog','#opsb'].forEach(i=>{const e=root.querySelector(i);if(e){e.style.cursor='pointer';e.onclick=op;}});root.querySelectorAll('.sc-pan .t.chip').forEach(e=>{e.style.cursor='pointer';e.onclick=op;});}
       const un=root.querySelector('#sun');if(un)un.onclick=()=>{const h=q.shist.pop();if(h){q.sv=h.snap;q.hint='';api.set(api.buf());}};}
@@ -6595,11 +6664,9 @@ const LVS=[
  ...LBK.map(key=>{const t=key[2],r=key.slice(3),nm={V:'Log values',N:'Negative and fractional logs',X:'Solve log equations',B:'Find the base',A:'Log law: add',S:'Log law: subtract',P:'Log law: powers',E:'Log equations with laws',Q:'Log equations: x + k',F:'Fractional log values'}[t];return[nm+(t==='B'||t==='F'?' · set '+(+r+1):' · base '+r),[key]];})];
 
 /* ---- animated tutorials: blocks slide, group, cancel and regroup on a small stage ---- */
-const TOPY=40,GAP=31,tb=(id,t,c,x,y,o)=>Object.assign({id,k:'b',t,c,x,y},o||{}),tt=(id,h,x,y,o)=>Object.assign({id,k:'t',h,x,y},o||{}),
-  tbar=(id,x,y,w,o)=>Object.assign({id,k:'bar',x,y,w},o||{}),tbox=(id,x,y,w,h,o)=>Object.assign({id,k:'box',x,y,w,h},o||{});
-const TF=(cap,eq,items)=>({cap,eq,items}),BLK=(pre,b,n,c,x0,y,o)=>Array.from({length:n},(_,i)=>tb(pre+i,bv(b),typeof c==='function'?c(i):c,x0+i*GAP,y,o));
+const GAP=31,BLK=(pre,b,n,c,x0,y,o)=>Array.from({length:n},(_,i)=>tb(pre+i,bv(b),typeof c==='function'?c(i):c,x0+i*GAP,y,o));
 const pwc=(b,e,c)=>`<span class="pwr">${bv(b)}<sup class="ec${c}">${e}</sup></span>`;
-const ctr=it=>Object.assign(it,{ctr:1}),e1=t=>`<span class="ec1">${t}</span>`,e2=t=>`<span class="ec2">${t}</span>`;
+const e1=t=>`<span class="ec1">${t}</span>`,e2=t=>`<span class="ec2">${t}</span>`;
 const rpt=(v,n)=>Array(n).fill(v).join(' × ');
 const TUTS=[
 {name:'make the same base',tags:['ix-find-base'],make(){const[b1,b2,c,u,v]=pick([[8,4,2,3,2],[9,27,3,2,3],[4,32,2,2,5],[25,125,5,2,3],[16,8,2,4,3],[27,9,3,3,2],[4,8,2,2,3]]);
@@ -6705,62 +6772,8 @@ const TUTS=[
 ];
 
 /* ---- voice guide: the caption of each step is read aloud (Web Speech) ---- */
-const SPK=typeof speechSynthesis!=='undefined'&&typeof SpeechSynthesisUtterance!=='undefined';
-const ixh=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0;}return h.toString(16).padStart(8,'0');};
-const spokenT=h=>String(h).replace(/<span class="xf"><b>(.*?)<\/b><b>(.*?)<\/b><\/span>/g,' $1 over $2 ').replace(/<span class="fr"><i>(.*?)<\/i><i>(.*?)<\/i><\/span>/g,' $1 over $2 ').replace(/<sup[^>]*>(.*?)<\/sup>/g,' to the power $1 ').replace(/<sub>(.*?)<\/sub>/g,' base $1 ').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/×/g,' times ').replace(/÷/g,' divided by ').replace(/−/g,' minus ').replace(/⇄/g,' is the same as ').replace(/=/g,' equals ').replace(/\+/g,' plus ').replace(/(\d)\/(\d)/g,'$1 over $2').replace(/\s+/g,' ').trim();
+const openTutI=(ti,ctx)=>openTut(TUTS[ti],ctx);
 const TUTMAP={P1:0,P2:0,P3:0,P4:5,P5:0,P7:4,P9:0,Z4:4,N6:4,N9:4,F7:5,F9:5,F10:3,F11:1,F12:5,A1:1,A2:1,A3:2,A4:2,A5:3,A6:3,A7:3,A8:2,A9:4,A12:3,E2:7,E3:7,E4:7,E5:0,E6:7,E7:7,E10:7,LG4:7,LG6:6,LG7:8,LG8:8,LG9:8,LG10:8,LG14:8,LG15:7,LG16:8,LG17:6,L1:1,L2:2,L8:2,L3:3,L4:4,L5:1,L6:1,L7:1,Z1:4,Z2:4,Z3:4,N1:4,N2:4,N3:4,N4:4,N5:4,F1:5,F2:5,F3:5,F4:5,F5:5,F6:7,C1:6,C2:6,C3:6,C4:6,C5:6,C6:7,C8:7,G1:8,G2:8,G3:8,G4:8,G5:8,G6:8,G7:8,G8:8,S1:7,S2:7,S3:7,S4:7,S5:7,S6:7,SB1:0,SB2:0,LC1:6,LC2:6,IL1:1,IL2:1,IL3:3,IL4:5,R3:0,B3:1,B2:2,B7:2,B8:3,B9:5,B10:5,B4:4,B5:4};
-function openTut(ti,ctx){document.querySelectorAll('.tutpop').forEach(o=>o.remove());
-  const ov=document.createElement('div');ov.className='overlay tutpop';ov.innerHTML='<div class="tutcard"><button class="tutx" aria-label="Close">✕</button><div class="tutbody"></div></div>';document.body.appendChild(ov);
-  let h=null;const close=()=>{try{h&&h.stop();}catch(e){}ov.remove();};ov.querySelector('.tutx').onclick=close;ov.addEventListener('click',e=>{if(e.target===ov)close();});
-  if(ctx&&ctx.cleanups)ctx.cleanups.push(()=>{try{h&&h.stop();}catch(e){}});
-  h=tutMount(ov.querySelector('.tutbody'),ti,{win:close,q:null,log(){}});}
-function tutMount(root,ti,ctx){
-  const T=TUTS[ti];let tut=T.make(),fi=0,playing=true,sp=1,timer=null,fb=null,els={},voiceOn=SPK||typeof IXA!=='undefined',tok=0,mode='b',AUD=null;
-  const FR=()=>mode==='i'&&tut.ifr?tut.ifr:tut.frames;
-  const stopT=()=>{clearTimeout(timer);clearTimeout(fb);timer=fb=null;};
-  const hush=()=>{tok++;if(AUD){try{AUD.onended=AUD.onerror=null;AUD.pause();}catch(e){}}if(SPK)try{speechSynthesis.cancel();}catch(e){}};
-  const stop=()=>{stopT();hush();clearInterval(wd);};const wd=setInterval(()=>{if(!root.isConnected)stop();},500);
-  const voice=()=>{if(!SPK)return null;const vs=speechSynthesis.getVoices().filter(v=>/^en/i.test(v.lang));if(!vs.length)return null;
-    const sc=v=>(/en-GB/i.test(v.lang)?4:/en-US|en-AU|en-IE|en-IN/i.test(v.lang)?2:0)+(/natural|neural|online|premium|enhanced|siri/i.test(v.name)?6:0)+(/google|samantha|serena|daniel|karen|libby|sonia|aria|jenny|ava|allison|moira|tessa|kate|stephanie/i.test(v.name)?3:0)-(/espeak|compact|novelty|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|pipe organ|trinoids|whisper|zarvox|albert|fred|junior|kathy|ralph/i.test(v.name)?8:0)+(v.localService===false?1:0);
-    return vs.slice().sort((a,b)=>sc(b)-sc(a))[0];};
-  /* the same recorded 'Heart' voice as every game intro; browser voice only if a clip is missing */
-  const clip=(text,my,done)=>{if(typeof IXA==='undefined'||typeof ROOT==='undefined')return false;const h=ixh(text);if(!IXA.has(h))return false;
-    try{if(!AUD)AUD=new Audio();AUD.onended=()=>done();AUD.onerror=()=>{if(my===tok)tts(text,my,done);};AUD.src=ROOT+'audio/indices/'+h+'.mp3';AUD.playbackRate=sp;AUD.preservesPitch=true;
-      const pr=AUD.play();if(pr&&pr.catch)pr.catch(()=>{if(my===tok)tts(text,my,done);});return true;}catch(e){return false;}};
-  const draw=()=>{stop();els={};root.innerHTML=`<div class="ch tutc"><div class="tut-title">${tut.title}</div>${tut.ifr?`<div class="tut-tabs"><button id="tmb" class="${mode==='b'?'on':''}">🧱 Blocks</button><button id="tmi" class="${mode==='i'?'on':''}">🔢 Index operations</button></div>`:''}<div class="tstage" id="tst"><div class="tut-eq" id="teq"></div></div><div class="tut-cap" id="tcap"></div><div class="tut-dots" id="tdots"></div>
-    <div class="tut-ctl"><button id="tprev">◀</button><button id="tplay">⏸</button><button id="tnext">▶</button><button id="tspd" class="sm">1×</button>${(SPK||typeof IXA!=='undefined')?'<button id="tvox" class="sm">🔊</button>':''}</div>
-    <div class="toolrow"><button class="btn" id="tdone" style="visibility:hidden">✅ I understand</button><button class="btn" id="tagain" style="background:#868e96">🔄 Another example</button></div></div>`;
-    const sw=m=>()=>{mode=m;fi=0;playing=true;draw();};const tb1=root.querySelector('#tmb'),ti1=root.querySelector('#tmi');if(tb1){tb1.onclick=sw('b');ti1.onclick=sw('i');}
-    root.querySelector('#tprev').onclick=()=>{playing=false;show(fi-1);};root.querySelector('#tnext').onclick=()=>{playing=false;show(fi+1);};
-    root.querySelector('#tplay').onclick=()=>{if(playing){playing=false;stop();upd();}else{playing=true;if(fi>=FR().length-1)show(0);else show(fi);upd();}};
-    root.querySelector('#tspd').onclick=e=>{sp=sp===1?.75:sp===.75?1.4:1;e.target.textContent=({1:'1×',.75:'¾×',1.4:'1.4×'})[sp];};
-    const vx=root.querySelector('#tvox');if(vx)vx.onclick=()=>{voiceOn=!voiceOn;vx.textContent=voiceOn?'🔊':'🔇';if(voiceOn)show(fi);else{hush();stopT();sched(0);}};
-    root.querySelector('#tagain').onclick=()=>{tut=T.make();fi=0;playing=true;draw();};
-    root.querySelector('#tdone').onclick=()=>{stop();ctx.win('Lesson complete!',T.name,()=>{},'');};
-    root.querySelector('#tdots').innerHTML=FR().map((_,i)=>`<i data-i="${i}"></i>`).join('');root.querySelectorAll('#tdots i').forEach(d=>d.onclick=()=>{playing=false;show(+d.dataset.i);});
-    show(0);};
-  const upd=()=>{const pb=root.querySelector('#tplay');if(pb)pb.textContent=playing?'⏸':'▶';};
-  /* move on after the voice finishes (or after a fixed time when the voice is off / unavailable) */
-  const next=()=>{if(!root.isConnected||!playing)return;if(fi<FR().length-1)show(fi+1);else if(mode==='b'&&tut.ifr){mode='i';fi=0;draw();}};
-  const sched=(speechMs)=>{stopT();if(!playing||(fi>=FR().length-1&&!(mode==='b'&&tut.ifr)))return;timer=setTimeout(next,(speechMs?speechMs*2+3000:3200)/sp);};
-  function tts(text,my,done){if(!SPK)return false;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);const v=voice();if(v){u.voice=v;u.lang=v.lang;}else u.lang='en-GB';u.rate=.95*sp;u.onend=done;u.onerror=done;speechSynthesis.speak(u);return true;}catch(e){return false;}}
-  function speak(text,my){if(!voiceOn)return false;const done=()=>{if(my!==tok||!root.isConnected)return;clearTimeout(fb);if(playing){clearTimeout(timer);timer=setTimeout(next,900/sp);}};
-    return clip(text,my,done)||tts(text,my,done);}
-  function show(i){if(i<0||i>=FR().length){return;}fi=i;const f=FR()[i],st=root.querySelector('#tst');if(!st)return;const seen={};
-    f.items.forEach(it=>{seen[it.id]=1;let el=els[it.id],fresh=false;if(!el){el=document.createElement('div');els[it.id]=el;st.appendChild(el);el.style.opacity='0';fresh=true;}
-      el.className=`ti ti-${it.k}${it.c?' c'+it.c:''}${it.cx?' cx':''}${it.hi?' hi':''}`;if(it.k==='b'||it.k==='t')el.innerHTML=it.k==='b'?it.t:it.h;
-      if(it.ctr){el.style.left='0px';el.style.width='100%';el.style.textAlign='center';}else{el.style.left=it.x+'px';el.style.textAlign='';if(it.w==null)el.style.width='';}el.style.top=(it.y+TOPY)+'px';if(it.w!=null)el.style.width=it.w+'px';if(it.h!=null&&it.k==='box')el.style.height=it.h+'px';if(it.sz)el.style.fontSize=it.sz+'px';
-      const o=it.o==null?1:it.o;el._want=o;if(fresh)setTimeout(()=>{el.style.opacity=el._want;},30);else el.style.opacity=o;});
-    Object.keys(els).forEach(id=>{if(!seen[id]){els[id]._want=0;els[id].style.opacity='0';}});
-    const eq=root.querySelector('#teq');if(eq.innerHTML!==f.eq){eq.innerHTML=f.eq;eq.classList.remove('flash');void eq.offsetWidth;eq.classList.add('flash');}root.querySelector('#tcap').innerHTML=f.cap;
-    root.querySelectorAll('#tdots i').forEach((d,k)=>d.className=k===i?'on':k<i?'dn':'');
-    const last=i>=FR().length-1&&!(mode==='b'&&tut.ifr),dn=root.querySelector('#tdone');if(dn)dn.style.visibility=last?'visible':'hidden';
-    upd();stopT();hush();const my=tok;const text=spokenT(f.cap);
-    if(speak(text,my)){fb=setTimeout(()=>{if(my===tok&&playing)next();},Math.max(4000,text.length*130)/sp+2500);}else sched(0);
-    if(last){ctx.q={v:1,tags:T.tags,diff:1,score:1,qt:'T',eq:T.name};}}
-  draw();
-  return{stop};
-}
 const LVS2=[['Operate: same base, spot it',['SB1']],['Operate: same base, rewrite a power',['SB2']],['Operate: log ⇄ power, translate',['LC1']],['Operate: log ⇄ power, find the value',['LC2']],['Operate: index laws, choose the law',['IL1']],['Operate: index laws, in a chain',['IL2']],['Operate: different bases, then laws',['IL3']],['Operate: roots and fractional indices',['IL4']],['Operate: + − × ÷ on both sides',['O4']],['Operate: two-step + − × ÷',['O5']],['Solve with operations',['S1']],['Solve with operations',['S2']],['Solve with operations',['S3','S4']],['Solve with operations',['S5','S6']]];
 const stg2=([sk,pool])=>{const d=Math.round(clamp(pool.reduce((t,k)=>t+D[k][0],0)/pool.length));return[sk+' · '+(d<=3?'easy':d<=6?'medium':'hard'),pool];};
 const LV=LVS.map(stg2).concat(LVS2.map(stg2));
@@ -10080,7 +10093,8 @@ const ord=x=>{const s=dec(x);return /^\d{5,}$/.test(s)?s.replace(/\B(?=(\d{3})+(
 const MA=[1.2,1.5,1.8,2,2.4,2.5,3,3.2,3.6,4,4.5,5,5.6,6,6.4,7,7.5,8,8.2,9,9.5];
 const mant=()=>pick(MA),mi=()=>R(2,9);
 const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]];}return a;};
-const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
+const QT={},VN={};const TM={};const att=(r,id,i)=>{const k=TM[id+'~'+i]||TM[id];if(k)r.vis=(r.vis||'')+tutBtn(k);return r;};
+const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return att(r,id,i);};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return att(r,id,i);};});};
 const mk=arr=>arr.map(g=>()=>int(g));
 const mv=(n)=>n>0?`${n} place${n>1?'s':''} to the left`:`${-n} place${-n>1?'s':''} to the right`;
 
@@ -10246,6 +10260,92 @@ const SK=[
  ['Significant figures','SF',[5,6,6,4,4,5]],['Missing values','IV',[4,3,5,5,6,4,6,4]],['Calculator questions','CA',[5,5,5,5,6,6]],
  ['Basics boss mix','F1',null,4],['Calculations boss mix','F2',null,6],['Higher standard form boss mix','F3',null,8]
 ];
+
+/* ---- animated lessons ("Show me how"): the decimal point slides, digits appear; or the working builds line by line ---- */
+const c1=t=>`<span class="ec1">${t}</span>`,c2=t=>`<span class="ec2">${t}</span>`;
+const L0=22,sfx=(a,n)=>`${a} × 10<sup>${sg(n)}</sup>`;
+/* a row of digit blocks with a movable decimal point; pos = number of digits to the left of the point; shown(i) says whether digit i is visible */
+const digRow=(D,col,pos,shown,y)=>{const x0=Math.round((330-D.length*GP)/2),it=D.map((d,i)=>tb('d'+i,d,col[i],x0+i*GP,y,shown(i)?{}:{o:0}));it.push(tt('pt','•',x0+pos*GP-9,y-8,{sz:34}));return it;};
+const GP=31;
+const eqN=D=>D.join('').replace(/^(\d*)$/,'$1');
+TUTREG['sf-move']={name:'big number to standard form',tags:['sf-to'],gen:()=>({a:pick([4.5,3.2,6.1,7.5,2.8,8.4]),n:R(3,5)}),frames:({a,n})=>{
+  const D=String(a).replace('.','').split('').concat(Array(n-1).fill('0')),L=D.length,col=D.map((d,i)=>i<2?1:2),N=ord(a*Math.pow(10,n)),F=[];
+  F.push(TF(`${N} is a big number. We want to write it as a number between 1 and 10, times a power of 10.`,`${N}`,digRow(D,col,L,()=>true,60).filter(x=>x.id!=='pt')));
+  F.push(TF(`Every whole number has a hidden decimal point at the end.`,`${N}.`,digRow(D,col,L,()=>true,60)));
+  for(let s=1;s<=n;s++)F.push(TF(s<n?`Jump ${s}: slide the point one place left.`:`Jump ${s}: the point now sits after the first digit.`,`${s} jump${s>1?'s':''} left`,[...digRow(D,col,L-s,()=>true,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`The number is now ${a}, between 1 and 10. The point jumped ${n} places left, so the power of ten is ${n}.`,`${N} = ${sfx(a,n)}`,[...digRow(D,col,L-n,()=>true,40),ctr(tt('r',`${N}`,0,100,{sz:24})),ctr(tt('r2',`= ${sfx(c1(a),n).replace(`10<sup>${n}</sup>`,`10<sup class="ec2">${n}</sup>`)}`,0,136,{sz:34}))]));
+  return{title:`Standard form: ${N}`,frames:F};}};
+TUTREG['sf-small']={name:'small number to standard form',tags:['sf-to'],gen:()=>({a:pick([3.2,4.5,6.1,7.5,2.8,8.4]),k:R(2,5)}),frames:({a,k})=>{
+  const D=['0'].concat(Array(k-1).fill('0'),String(a).replace('.','').split('')),L=D.length,col=D.map((d,i)=>i<k?2:1),N=dec(a/Math.pow(10,k)),F=[];
+  F.push(TF(`${N} is a tiny number. We still want a number between 1 and 10, times a power of 10.`,`${N}`,digRow(D,col,1,()=>true,60)));
+  for(let s=1;s<=k;s++)F.push(TF(s<k?`Jump ${s}: slide the point one place right.`:`Jump ${s}: the point now sits after the first non-zero digit.`,`${s} jump${s>1?'s':''} right`,[...digRow(D,col,1+s,()=>true,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`The number is now ${a}. The point moved ${k} places right, so the index is negative: −${k}.`,`${N} = ${sfx(a,-k)}`,[...digRow(D,col,1+k,()=>true,40),ctr(tt('r',`= ${sfx(c1(a),-k)}`,0,110,{sz:34}))]));
+  F.push(TF(`Tiny numbers get a negative index. Count the jumps right, then put a minus on the index.`,`${sfx(a,-k)}`,[ctr(tt('a',`${N}`,0,40,{sz:28})),ctr(tt('b','⬇ jump right',0,84,{sz:20})),ctr(tt('c',sfx(a,-k),0,124,{sz:36}))]));
+  return{title:`Standard form: ${N}`,frames:F};}};
+TUTREG['sf-expand']={name:'standard form to a big number',tags:['sf-from'],gen:()=>({a:pick([4.5,3.2,6.1,7.5,2.8,8.4]),n:R(3,5)}),frames:({a,n})=>{
+  const D=String(a).replace('.','').split('').concat(Array(n-1).fill('0')),L=D.length,col=D.map((d,i)=>i<2?1:2),N=ord(a*Math.pow(10,n)),F=[];
+  F.push(TF(`${sfx(a,n)}: the index ${n} says move the decimal point ${n} places to the right.`,sfx(a,n),digRow(D,col,1,i=>i<2,60)));
+  for(let s=1;s<=n;s++)F.push(TF(s<2?`Jump ${s}: the point moves one place right.`:`Jump ${s}: the point moves again. Empty places are filled with zeros.`,`${s} jump${s>1?'s':''} right`,[...digRow(D,col,1+s,i=>i<2||s>=i,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`${n} jumps done: ${sfx(a,n)} = ${N}.`,`${sfx(a,n)} = ${N}`,[...digRow(D,col,L,()=>true,40),ctr(tt('r',`= ${N}`,0,110,{sz:36}))]));
+  return{title:`Standard form to ordinary: ${sfx(a,n)}`,frames:F};}};
+TUTREG['sf-expand-small']={name:'standard form to a tiny number',tags:['sf-from'],gen:()=>({a:pick([3.2,4.5,6.1,7.5,2.8,8.4]),k:R(2,4)}),frames:({a,k})=>{
+  const D=['0'].concat(Array(k-1).fill('0'),String(a).replace('.','').split('')),col=D.map((d,i)=>i<k?2:1),N=dec(a/Math.pow(10,k)),F=[];
+  F.push(TF(`${sfx(a,-k)}: the index −${k} says move the decimal point ${k} places to the left.`,sfx(a,-k),digRow(D,col,k+1,i=>i>=k,60)));
+  for(let s=1;s<=k;s++)F.push(TF(s<2?`Jump ${s}: the point moves one place left. Fill the gap with a zero.`:`Jump ${s}: the point moves again, leaving another zero.`,`${s} jump${s>1?'s':''} left`,[...digRow(D,col,k+1-s,i=>i>=k||i>=k-s,60),ctr(tt('j',`${s} jump${s>1?'s':''}`,0,120,{sz:22}))]));
+  F.push(TF(`${k} jumps left: ${sfx(a,-k)} = ${N}. A negative index makes a small number.`,`${sfx(a,-k)} = ${N}`,[...digRow(D,col,1,()=>true,40),ctr(tt('r',`= ${N}`,0,110,{sz:34}))]));
+  return{title:`Standard form to ordinary: ${sfx(a,-k)}`,frames:F};}};
+TUTREG['sf-rule']={name:'what standard form means',tags:['sf-check'],gen:()=>({}),frames:()=>{
+  const row=(id,y,t,m,ok)=>[ctr(tt(id,`${t} &nbsp; ${ok?'✅':'❌'}`,0,y,{sz:26}))];
+  return{title:'What is standard form?',frames:[
+   TF(`Standard form is written a × 10<sup>n</sup>. The first number, a, must be between 1 and 10.`,`a × 10<sup>n</sup>`,[ctr(tt('a',`a × 10<sup>n</sup>`,0,30,{sz:40})),ctr(tt('b',`1 ≤ a &lt; 10`,0,100,{sz:30}))]),
+   TF(`${sfx(4.5,6)}: 4.5 is between 1 and 10. Yes, this is standard form.`,`${sfx(4.5,6)} ✅`,[...row('r1',30,sfx(4.5,6),0,1)]),
+   TF(`${sfx(45,5)}: 45 is bigger than 10. Not standard form. Move one place: 4.5 × 10<sup>6</sup>.`,`${sfx(45,5)} ❌`,[...row('r1',30,sfx(4.5,6),0,1),...row('r2',80,sfx(45,5),0,0)]),
+   TF(`${sfx(0.45,7)}: 0.45 is smaller than 1. Not standard form. Move the other way: 4.5 × 10<sup>6</sup>.`,`${sfx(0.45,7)} ❌`,[...row('r1',30,sfx(4.5,6),0,1),...row('r2',80,sfx(45,5),0,0),...row('r3',130,sfx(0.45,7),0,0)]),
+   TF(`Making the front number 10 times smaller means the index must go up by 1. Bigger front number: index goes down.`,`÷10 in front, +1 on the index`,[ctr(tt('a',`${sfx(45,5)}`,0,30,{sz:30})),ctr(tt('b',`↓ front ÷ 10, index + 1`,0,80,{sz:20})),ctr(tt('c',sfx(4.5,6),0,120,{sz:34}))])]};}};
+TUTREG['sf-cmp']={name:'comparing standard form numbers',tags:['sf-compare'],gen:()=>{let m=R(3,7),n=m-R(1,3);return{a:pick([2.4,3.6,5,7.5,8.2]),b:pick([1.5,4,6.2,9]),m,n};},frames:({a,b,m,n})=>({title:`Which is bigger: ${sfx(a,m)} or ${sfx(b,n)}?`,frames:[
+   TF(`Two numbers in standard form. Compare the powers of 10 first.`,`${sfx(a,m)} &nbsp; ${sfx(b,n)}`,[ctr(tt('a',`1:  ${sfx(a,m)}`,0,30,{sz:30})),ctr(tt('b',`2:  ${sfx(b,n)}`,0,90,{sz:30}))]),
+   TF(`Look at the indices: ${m} and ${n}. A bigger index means a much bigger number.`,`${m} &gt; ${n}`,[ctr(tt('a',`1:  ${a} × 10<sup class="ec2">${m}</sup>`,0,30,{sz:30})),ctr(tt('b',`2:  ${b} × 10<sup class="ec2">${n}</sup>`,0,90,{sz:30})),ctr(tt('c',`${m} &gt; ${n}`,0,140,{sz:26}))]),
+   TF(`So ${sfx(a,m)} is the bigger number, whatever the front numbers are.`,`1 is bigger ✅`,[ctr(tt('a',`1:  ${sfx(a,m)}  ✅`,0,50,{sz:32})),ctr(tt('b',`2:  ${sfx(b,n)}`,0,110,{sz:26,o:.5}))]),
+   TF(`If the indices are the same, then compare the front numbers instead. Example: ${sfx(3,5)} and ${sfx(7,5)}: 7 is bigger.`,`same index: compare the front numbers`,[ctr(tt('a',`${sfx(3,5)}`,0,30,{sz:30})),ctr(tt('b',`${sfx(7,5)}  ✅`,0,90,{sz:30}))])]})};
+const lineT=(id,y,h,sz,o)=>ctr(tt(id,h,0,y,Object.assign({sz:sz||26},o||{})));
+TUTREG['sf-mul']={name:'multiplying in standard form',tags:['sf-mul'],gen:()=>{const carry=R(0,1)===1,a=carry?pick([4,5,6,7]):pick([1,2,3]),b=carry?pick([3,4,5,6]):pick([2,3]);return{a,b,m:R(2,6),n:R(2,6)};},frames:({a,b,m,n})=>{const p=a*b,F=[],big=p>=10;
+  F.push(TF(`Multiply the numbers in front, and add the indices.`,`(${sfx(a,m)}) × (${sfx(b,n)})`,[lineT('a',50,`(${sfx(a,m)}) × (${sfx(b,n)})`,28)]));
+  F.push(TF(`Multiplication can go in any order. Group the numbers together, and the powers of ten together.`,`(${a} × ${b}) × (10<sup>${m}</sup> × 10<sup>${n}</sup>)`,[lineT('a',20,`(${sfx(a,m)}) × (${sfx(b,n)})`,20,{o:.5}),lineT('b',70,`(${c1(a+' × '+b)}) × (${c2(`10<sup>${m}</sup> × 10<sup>${n}</sup>`)})`,26)]));
+  F.push(TF(`Numbers first: ${a} × ${b} = ${p}.`,`${a} × ${b} = ${p}`,[lineT('b',20,`(${c1(a+' × '+b)}) × (${c2(`10<sup>${m}</sup> × 10<sup>${n}</sup>`)})`,20,{o:.5}),lineT('c',80,`${c1(`${a} × ${b} = ${p}`)}`,34)]));
+  F.push(TF(`Powers of ten: when you multiply, add the indices. ${m} + ${n} = ${m+n}.`,`10<sup>${m}</sup> × 10<sup>${n}</sup> = 10<sup>${m+n}</sup>`,[lineT('c',20,`${c1(`${a} × ${b} = ${p}`)}`,22,{o:.5}),lineT('d',80,`${c2(`10<sup>${m}</sup> × 10<sup>${n}</sup> = 10<sup>${m+n}</sup>`)}`,28)]));
+  F.push(TF(`Put them together: ${p} × 10<sup>${m+n}</sup>.`,`${sfx(p,m+n)}`,[lineT('e',70,`${c1(p)} × 10<sup class="ec2">${m+n}</sup>`,40)]));
+  if(big){F.push(TF(`But ${p} is bigger than 10, so this is not standard form yet. Write ${p} as ${p/10} × 10.`,`${p} = ${p/10} × 10`,[lineT('e',20,`${sfx(p,m+n)}`,24,{o:.6}),lineT('f',80,`${p} = ${p/10} × 10`,30)]));
+   F.push(TF(`Now 10 × 10<sup>${m+n}</sup> = 10<sup>${m+n+1}</sup>. The index goes up by 1.`,`${sfx(p/10,m+n+1)}`,[lineT('f',20,`${p/10} × 10 × 10<sup>${m+n}</sup>`,24,{o:.6}),lineT('g',80,`${c1(p/10)} × 10<sup class="ec2">${m+n+1}</sup>`,40)]));}
+  F.push(TF(`Answer: ${sfx(big?p/10:p,big?m+n+1:m+n)}, in standard form.`,`${sfx(big?p/10:p,big?m+n+1:m+n)} ✅`,[lineT('h',60,`${sfx(big?p/10:p,big?m+n+1:m+n)} ✅`,38)]));
+  return{title:`Multiply: (${sfx(a,m)}) × (${sfx(b,n)})`,frames:F};}};
+TUTREG['sf-div']={name:'dividing in standard form',tags:['sf-div'],gen:()=>{const small=R(0,1)===1,b=pick([2,3,5]),a=small?pick([2,3,4].filter(x=>x<b)):pick([2,3,4])*b;if(small&&!a)return{a:6,b:3,m:8,n:3};return{a,b,m:R(6,10),n:R(2,4)};},frames:({a,b,m,n})=>{const q=r12(a/b),sm=q<1,F=[],fin=sm?r12(q*10):q,fi=sm?m-n-1:m-n;
+  F.push(TF(`Divide the numbers in front, and subtract the indices.`,`(${sfx(a,m)}) ÷ (${sfx(b,n)})`,[lineT('a',50,`(${sfx(a,m)}) ÷ (${sfx(b,n)})`,28)]));
+  F.push(TF(`Numbers first: ${a} ÷ ${b} = ${dec(q)}.`,`${a} ÷ ${b} = ${dec(q)}`,[lineT('a',20,`(${sfx(a,m)}) ÷ (${sfx(b,n)})`,20,{o:.5}),lineT('b',80,c1(`${a} ÷ ${b} = ${dec(q)}`),34)]));
+  F.push(TF(`Powers of ten: when you divide, subtract the indices. ${m} − ${n} = ${m-n}.`,`10<sup>${m}</sup> ÷ 10<sup>${n}</sup> = 10<sup>${m-n}</sup>`,[lineT('b',20,c1(`${a} ÷ ${b} = ${dec(q)}`),22,{o:.5}),lineT('c',80,c2(`10<sup>${m}</sup> ÷ 10<sup>${n}</sup> = 10<sup>${m-n}</sup>`),28)]));
+  F.push(TF(`Put them together: ${dec(q)} × 10<sup>${m-n}</sup>.`,`${sfx(dec(q),m-n)}`,[lineT('d',70,`${c1(dec(q))} × 10<sup class="ec2">${m-n}</sup>`,40)]));
+  if(sm){F.push(TF(`But ${dec(q)} is smaller than 1, so this is not standard form yet. Write ${dec(q)} as ${dec(q*10)} × 10<sup>−1</sup>.`,`${dec(q)} = ${dec(q*10)} × 10<sup>−1</sup>`,[lineT('d',20,`${sfx(dec(q),m-n)}`,24,{o:.6}),lineT('e',80,`${dec(q)} = ${dec(q*10)} × 10<sup>−1</sup>`,28)]));
+   F.push(TF(`Now 10<sup>−1</sup> × 10<sup>${m-n}</sup> = 10<sup>${m-n-1}</sup>. The index goes down by 1.`,`${sfx(dec(q*10),m-n-1)}`,[lineT('e',20,`${dec(q*10)} × 10<sup>−1</sup> × 10<sup>${m-n}</sup>`,22,{o:.6}),lineT('f',80,`${c1(dec(q*10))} × 10<sup class="ec2">${m-n-1}</sup>`,40)]));}
+  F.push(TF(`Answer: ${sfx(dec(fin),fi)}, in standard form.`,`${sfx(dec(fin),fi)} ✅`,[lineT('g',60,`${sfx(dec(fin),fi)} ✅`,38)]));
+  return{title:`Divide: (${sfx(a,m)}) ÷ (${sfx(b,n)})`,frames:F};}};
+TUTREG['sf-add']={name:'adding in standard form',tags:['sf-add'],gen:()=>({a:R(2,8),b:R(1,9),n:R(4,8)}),frames:({a,b,n})=>{const t=r12(a+b/10),F=[];
+  F.push(TF(`${sfx(a,n)} + ${sfx(b,n-1)}. The powers of ten are different, so we cannot add the front numbers yet.`,`${sfx(a,n)} + ${sfx(b,n-1)}`,[lineT('a',50,`${sfx(a,n)} + ${sfx(b,n-1)}`,26)]));
+  F.push(TF(`Make the powers the same. ${b} × 10<sup>${n-1}</sup> is ${dec(b/10)} × 10<sup>${n}</sup>, because 10<sup>${n-1}</sup> is ten times smaller.`,`${sfx(b,n-1)} = ${sfx(dec(b/10),n)}`,[lineT('a',20,`${sfx(a,n)} + ${sfx(b,n-1)}`,20,{o:.5}),lineT('b',80,`${sfx(b,n-1)} = ${c1(dec(b/10))} × 10<sup class="ec2">${n}</sup>`,26)]));
+  F.push(TF(`Now both have 10<sup>${n}</sup>: ${sfx(a,n)} + ${sfx(dec(b/10),n)}.`,`${sfx(a,n)} + ${sfx(dec(b/10),n)}`,[lineT('c',60,`${sfx(a,n)} + ${sfx(dec(b/10),n)}`,28)]));
+  F.push(TF(`Add the front numbers: ${a} + ${dec(b/10)} = ${dec(t)}. Keep the power of ten.`,`(${a} + ${dec(b/10)}) × 10<sup>${n}</sup>`,[lineT('c',20,`${sfx(a,n)} + ${sfx(dec(b/10),n)}`,20,{o:.5}),lineT('d',80,`(${c1(`${a} + ${dec(b/10)}`)}) × 10<sup class="ec2">${n}</sup>`,28)]));
+  F.push(TF(`Answer: ${sfx(dec(t),n)}.`,`${sfx(dec(t),n)} ✅`,[lineT('e',60,`${sfx(dec(t),n)} ✅`,38)]));
+  return{title:`Add: ${sfx(a,n)} + ${sfx(b,n-1)}`,frames:F};}};
+TUTREG['sf-pow']={name:'powers in standard form',tags:['sf-pow'],gen:()=>({a:pick([2,3,4,5]),n:R(2,5)}),frames:({a,n})=>{const p=a*a,big=p>=10,F=[];
+  F.push(TF(`(${sfx(a,n)})² means ${sfx(a,n)} × ${sfx(a,n)}.`,`(${sfx(a,n)})²`,[lineT('a',50,`(${sfx(a,n)})² = (${sfx(a,n)}) × (${sfx(a,n)})`,22)]));
+  F.push(TF(`Square the front number: ${a}² = ${p}.`,`${a}² = ${p}`,[lineT('a',20,`(${sfx(a,n)})²`,22,{o:.5}),lineT('b',80,c1(`${a}² = ${p}`),36)]));
+  F.push(TF(`Square the power of ten: (10<sup>${n}</sup>)² = 10<sup>${2*n}</sup>. Double the index: 2 × ${n} = ${2*n}.`,`(10<sup>${n}</sup>)² = 10<sup>${2*n}</sup>`,[lineT('b',20,c1(`${a}² = ${p}`),22,{o:.5}),lineT('c',80,c2(`(10<sup>${n}</sup>)² = 10<sup>${2*n}</sup>`),30)]));
+  F.push(TF(`Put them together: ${p} × 10<sup>${2*n}</sup>.`,`${sfx(p,2*n)}`,[lineT('d',70,`${c1(p)} × 10<sup class="ec2">${2*n}</sup>`,40)]));
+  if(big)F.push(TF(`${p} is bigger than 10, so write ${p} as ${p/10} × 10. The index goes up by 1: ${sfx(p/10,2*n+1)}.`,`${sfx(p/10,2*n+1)}`,[lineT('d',20,`${sfx(p,2*n)}`,22,{o:.5}),lineT('e',80,`${c1(p/10)} × 10<sup class="ec2">${2*n+1}</sup>`,40)]));
+  F.push(TF(`Answer: ${sfx(big?p/10:p,big?2*n+1:2*n)} ✅`,`${sfx(big?p/10:p,big?2*n+1:2*n)} ✅`,[lineT('f',60,`${sfx(big?p/10:p,big?2*n+1:2*n)} ✅`,38)]));
+  return{title:`Power: (${sfx(a,n)})²`,frames:F};}};
+Object.assign(TM,{TO:'sf-move','TO~2':'sf-small','TO~3':'sf-small','TO~5':'sf-small','TO~6':'sf-move','TO~7':'sf-rule','TO~8':'sf-rule','TO~9':'sf-rule','TO~10':'sf-rule','TO~11':'sf-move',
+ FR:'sf-expand','FR~2':'sf-expand-small','FR~3':'sf-expand-small','FR~6':'sf-expand-small','FR~7':'sf-add','FR~9':'sf-expand-small',CK:'sf-rule',CP:'sf-cmp',ML:'sf-mul',DV:'sf-div',PW:'sf-pow',AD:'sf-add',
+ 'WD~0':'sf-mul','WD~1':'sf-mul','WD~2':'sf-mul','WD~3':'sf-mul','WD~4':'sf-div','WD~5':'sf-div','WD~6':'sf-mul','WD~7':'sf-mul','WD~8':'sf-div','WD~9':'sf-cmp','WD~10':'sf-cmp',
+ 'IV~0':'sf-mul','IV~3':'sf-pow','IV~4':'sf-div','IV~6':'sf-div','IV~7':'sf-add','CA~0':'sf-mul','CA~1':'sf-div','CA~2':'sf-add','CA~3':'sf-pow','CA~4':'sf-pow','CA~5':'sf-div'});
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';
 const ENT=[];SK.forEach(([nm,k,ds,dd])=>{if(ds){if(ds.length!==VN[k])throw new Error('difficulty count mismatch for '+k+': '+ds.length+' vs '+VN[k]);ds.forEach((d,v)=>ENT.push({nm:nm+' · '+stage(d),k:k+'~'+v,d,i:ENT.length}));}else ENT.push({nm:nm+' · '+stage(dd),k,d:dd,i:ENT.length});});
 ENT.sort((a,b)=>a.d-b.d||a.i-b.i);
