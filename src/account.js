@@ -49,7 +49,10 @@ function mergeData(a,b){
     for(const g in (src.st||{})){const o=out.st[g]=out.st[g]||{l:{},k:{},e:{}},s=src.st[g];   /* counters only grow: keep the larger of each */
       for(const part of['l','k','e'])for(const x in (s[part]||{})){const v=s[part][x];
         if(typeof v==='number')o[part][x]=Math.max(o[part][x]||0,v);
-        else{const c=o[part][x]=o[part][x]||{};for(const f in v)c[f]=Math.max(c[f]||0,v[f]||0);}}}
+        else{const c=o[part][x]=o[part][x]||{};for(const f in v)c[f]=Math.max(c[f]||0,v[f]||0);}}
+      if(s.mode&&!o.mode)o.mode=s.mode;                                         /* setting: the first source (this device) wins */
+      if(s.h&&s.h.length){const seen=new Set((o.h||[]).map(x=>x.l+'@'+x.t));o.h=(o.h||[]).concat(s.h.filter(x=>!seen.has(x.l+'@'+x.t))).sort((x,y)=>x.t-y.t).slice(-40);}   /* recent attempts: union, newest 40 */
+   }
   });
   return out;
 }
@@ -170,10 +173,14 @@ function skillHtml(G){
 function syncLabel(){return !CLOUD?'📱 Saved on this device':SYNC==='ok'?'☁ Saved online':SYNC==='pending'?'⏳ Saving…':'⚠ Offline — will sync when you are back online';}
 function showProfile(gid){
   const u=me(),G=gid&&REG.find(x=>x.id===gid);
-  const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3><div class="sk">${skillHtml(G)}</div>`:'';
+  const intenseOn=()=>{const S=G&&stOf(G.id);return !!(S&&S.mode==='intense');};
+  const modeBtn=G&&G.qmeta?`<div class="row"><button class="btn alt" id="pmode"></button></div><p class="small">Normal: when a skill goes well you move to a different skill at the same level. Intensive: you stay on one skill and get harder questions. If you are struggling you always stay on the same skill and level.</p>`:'';
+  const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3>${modeBtn}<div class="sk">${skillHtml(G)}</div>`:'';
   const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
    <p class="small">Points: first clear of a question = 50 + 10 × question number (up to question 20). Replaying a question gives +5.</p>
    <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
+  {const mb=$('#pmode',o);if(mb){const paint=()=>{mb.textContent=intenseOn()?'🔥 Intensive training: ON':'🎯 Normal training (tap for intensive)';};paint();
+    mb.onclick=()=>{const S=stOf(G.id);if(!S)return;if(S.mode==='intense')delete S.mode;else S.mode='intense';persist();paint();};}}
   $('#pcx',o).onclick=()=>o.remove();
   $('#psw',o).onclick=()=>{o.remove();logout();};
   const sh=$('#psh',o);if(sh)sh.onclick=()=>copyText(progressCode(),'Progress code copied — send it to your teacher');

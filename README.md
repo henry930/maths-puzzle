@@ -117,3 +117,12 @@ The animated, voiced lesson engine now lives in `src/tutor.js` (`openTut(lesson)
 
 ## Function Factory (functions)
 `src/funcs.js`, id `funcs`, 106 questions: function values, solving f(x) = k, composite and inverse functions, graphs of f(x), transformations, domain and range, function machines and context. Test with `node tools/test-funcs.js`.
+
+## Next question (adaptive rule, `src/nextq.js`)
+After every cleared question the game picks the next one from the player's record (`u.st[game]`: `h` = last 40 attempts, `mode` = training setting) and `done`. Only games with `qmeta` use it; a game can override with `nextRule`, or tune `G.nq={struggle,secure,prior}`.
+- **Skill** = question name without ` · easy|medium|hard`. **Level** = difficulty band (Easy / Medium / Hard).
+- **Struggling** (on this skill): recent accuracy < 50% over 3+ tries, or the last 3 tries failed, or this clear took many fails/hints (unless the skill is already secure).
+- **Rules:** struggling -> stay on the same skill and level (fresh numbers, then another question of the same skill and level) · not struggling, normal -> same level, different skill (the one needing work most / seen longest ago; when that level is finished everywhere, *Next level*) · not struggling, intensive -> same skill, one level up (at the top of the skill, start the neediest other skill at its easiest unfinished question).
+- **Stuck too long:** after 6 "stay on this" in a row (same skill and level; `G.nq.stuckAfter`) the win screen does not auto-advance but asks *Do you want to play other games for a bit?* with three buttons: ✏️ Basic skills practice (opens that menu category), 🎮 Other games, Keep going ▶. The counter then restarts.
+- **Setting:** each player has *Normal / Intensive training* per game, in the 👤 profile inside the game (`u.st[game].mode`, synced).
+- `node tools/test-nextq.js [students] [--show]` simulates strong / weak-at-one-skill / weak-overall / middling students in both modes and checks every recommendation against the rules above.

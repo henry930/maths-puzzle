@@ -42,6 +42,7 @@ function recTry(id,lv,ok,q,perf,sg){
   const S=stOf(id);if(!S)return;
   const L=S.l[lv]=S.l[lv]||{a:0,ok:0,f:0,w:0,h:0,u:0};
   L.a++;if(ok)L.ok++;else L.f++;
+  (S.h=S.h||[]).push({l:lv,ok:ok?1:0,s:sg||0,t:Date.now()});if(S.h.length>40)S.h.splice(0,S.h.length-40);   /* recent attempts, newest last: used by the next-question rule (src/nextq.js) */
   if(perf){L.h+=perf.hints||0;L.u+=perf.undos||0;}
   ((q&&q.tags)||[]).forEach(t=>{const K=S.k[t]=S.k[t]||{a:0,ok:0,clean:0,w:0};K.a++;if(ok){K.ok++;if(!sg)K.clean++;}});
 }
@@ -58,40 +59,15 @@ function struggleOf(p){
   return Math.min(2,s);
 }
 const unitOf=g=>g.unit||'Question';                                              /* a game can call its steps something else, e.g. unit:'Question' */
-let _rep={k:'',n:0};                                                         /* how many times in a row we repeated one level */
 function pickNext(id,lv,again,first){
   const G=REG.find(x=>x.id===id),N=G.levels.length,d=done[id]||{};
-  const key=id+'#'+lv;
-  if(G.nextRule){const o=G.nextRule({lv,N,done:d,again:!!again,first,score:l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;}});if(o)return o;}   /* a game can set its own rule: return {lv|again|none,label} or null for the default */
+    if(G.nextRule){const o=G.nextRule({lv,N,done:d,again:!!again,first,score:l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;}});if(o)return o;}   /* a game can set its own rule: return {lv|again|none,label} or null for the default */
   if(!G.qmeta){                                                              /* legacy behaviour */
     if(first&&lv<N)return{lv:lv+1,label:'Next: '+unitOf(G).toLowerCase()+' '+(lv+1)+' ▶'};
     if(again)return{again:true,label:'Next puzzle ▶'};
     return lv<N?{lv:lv+1,label:'Next: '+unitOf(G).toLowerCase()+' '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
   }
-  const score=l=>{const m=levelMeta(G,l);return m?(m.score||m.diff):5;};
-  const grp=l=>String(G.levels[l-1]).replace(STAGE_RE,'');
-  const all=G.levels.map((_,i)=>i+1);
-  const r=d[lv]||{},total=all.reduce((a,l)=>a+(d[l]?(d[l].n||1):0),0);
-  const lvl=(l,tag)=>{_rep={k:'',n:0};return{lv:l,label:tag+' '+unitOf(G).toLowerCase()+' '+l+' ▶',why:tag};};
-  /* 1. struggled: one more question of the same kind (at most twice in a row) */
-  if(r.s===2&&again){_rep=_rep.k===key?{k:key,n:_rep.n+1}:{k:key,n:1};if(_rep.n<=2)return{again:true,label:'One more like this ▶',why:'practice'};}
-  /* 2. every 4th question: revisit the question that went worst */
-  if(total>0&&total%4===0){
-    const weak=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s||score(a)-score(b))[0];
-    if(weak)return lvl(weak,'Quick revisit:');
-  }
-  /* 3. ladder: easiest question not cleared yet, staying in the same skill if it is about as easy */
-  const open=all.filter(l=>!d[l]&&l!==lv).sort((a,b)=>score(a)-score(b)||a-b);
-  if(open.length){
-    const same=open.find(l=>grp(l)===grp(lv));
-    const pickL=same&&score(same)<=score(open[0])+1.5?same:open[0];
-    return lvl(pickL,'Next:');
-  }
-  /* 4. everything cleared: keep practising what went worst, otherwise a fresh question */
-  const worst=all.filter(l=>l!==lv&&d[l]&&d[l].s>=1).sort((a,b)=>d[b].s-d[a].s)[0];
-  if(worst)return lvl(worst,'Practice:');
-  if(again)return{again:true,label:'Next puzzle ▶'};
-  return{none:true,label:'All done! Tap to close'};
+  return nqPick(G,{lv,again,d,S:stOf(id)});                                 /* adaptive rule: see src/nextq.js */
 }
 const goNext=(id,nx,again)=>{if(nx.again&&again)again();else if(nx.lv)openGame(id,nx.lv);};
 const REG=[];
@@ -190,6 +166,13 @@ function openGame(id,lv,fromRoute){
 }
 function showWin(title,text,again,nx,stay){
   confetti();const id=ctx.id;
+  if(nx.suggest){                                                              /* stuck on one skill and level for a long time: offer a break (set by nqPick) */
+    const o=ov(`<h2>💪 This one is tricky!</h2><p>You have been working hard on this for a while. Do you want to play other games for a bit? Basic skills practice can help.</p><div class="row"><button class="btn" id="sg1">✏️ Basic skills practice</button><button class="btn alt" id="sg2">🎮 Other games</button><button class="btn alt" id="sg3">Keep going ▶</button></div>`);
+    $('#sg1',o).onclick=()=>{o.remove();curCat='Basic Skills Practice';curTag='All';goMenu();};
+    $('#sg2',o).onclick=()=>{o.remove();curCat='General Puzzles';curTag='All';goMenu();};
+    $('#sg3',o).onclick=()=>{o.remove();goNext(id,nx,again);};
+    return;
+  }
   const o=el('div','overlay soft');
   o.innerHTML=`<div class="winbar"><div class="wb-t"><span>🎉</span> ${title}</div><div class="wb-x">${text}</div><div class="wb-n">${esc(nx.label)}</div><i class="wb-bar"></i></div>`;
   document.body.appendChild(o);
