@@ -2141,6 +2141,12 @@
          "skills": [
           "Algebraic fractions"
          ]
+        },
+        {
+         "game": "algfrac",
+         "skills": [
+          "Simplifying fractions"
+         ]
         }
        ]
       },
@@ -2153,6 +2159,12 @@
          "game": "gaps",
          "skills": [
           "Algebraic fractions"
+         ]
+        },
+        {
+         "game": "algfrac",
+         "skills": [
+          "Adding and subtracting"
          ]
         }
        ]
@@ -2167,6 +2179,12 @@
          "skills": [
           "Algebraic fractions"
          ]
+        },
+        {
+         "game": "algfrac",
+         "skills": [
+          "Multiplying and dividing"
+         ]
         }
        ]
       }
@@ -2174,7 +2192,8 @@
      "covered": 3,
      "total": 3,
      "games": [
-      "gaps"
+      "gaps",
+      "algfrac"
      ],
      "status": "full"
     },
@@ -2401,6 +2420,12 @@
          "skills": [
           "Algebraic fractions"
          ]
+        },
+        {
+         "game": "algfrac",
+         "skills": [
+          "Solving equations"
+         ]
         }
        ]
       }
@@ -2410,7 +2435,8 @@
      "games": [
       "balance",
       "algebra",
-      "solving"
+      "solving",
+      "algfrac"
      ],
      "status": "full"
     },

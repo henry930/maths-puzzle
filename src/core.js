@@ -99,7 +99,7 @@ const REG=[];
 const STUDENT_HIDDEN=['angles','lines','fraction','quad'];
 const SHOW_ALL=/[?&]preview=all\b/.test(location.search);
 /* games added recently: shown first in their list with a NEW badge (remove an id once it is no longer new) */
-const NEW_GAMES=['vectors','standform','logs','simult','quadratics','reasons','gaps','shapes','solving','algebra','sequences','numbers','ratio','stats','measure','trig'];
+const NEW_GAMES=['algfrac','vectors','standform','logs','simult','quadratics','reasons','gaps','shapes','solving','algebra','sequences','numbers','ratio','stats','measure','trig'];
 const visibleGame=G=>SHOW_ALL||!STUDENT_HIDDEN.includes(G.id);
 let ctx=null;
 const CATS=['All','GCSE Maths','General Puzzles','Basic Skills Practice','News and Video'];let curCat='GCSE Maths',curTag='All';
@@ -108,7 +108,7 @@ const CAT_EMO={'GCSE Maths':'🎓','General Puzzles':'🧩','Basic Skills Practi
 /* every game belongs to ONE category and can carry several tags */
 const CATALOG={
  balance:['GCSE Maths',['Algebra']],indices:['GCSE Maths',['Algebra','Number and Arithmetic']],expand:['GCSE Maths',['Algebra']],lines:['GCSE Maths',['Algebra','Geometry']],
- angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],vectors:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],sequences:['GCSE Maths',['Algebra']],algebra:['GCSE Maths',['Algebra']],solving:['GCSE Maths',['Algebra']],shapes:['GCSE Maths',['Geometry']],gaps:['GCSE Maths',['Number and Arithmetic']],reasons:['GCSE Maths',['Geometry']],quadratics:['GCSE Maths',['Algebra']],simult:['GCSE Maths',['Algebra']],logs:['GCSE Maths',['Algebra']],standform:['GCSE Maths',['Number and Arithmetic']],
+ angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],vectors:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],sequences:['GCSE Maths',['Algebra']],algebra:['GCSE Maths',['Algebra']],solving:['GCSE Maths',['Algebra']],shapes:['GCSE Maths',['Geometry']],gaps:['GCSE Maths',['Number and Arithmetic']],reasons:['GCSE Maths',['Geometry']],quadratics:['GCSE Maths',['Algebra']],simult:['GCSE Maths',['Algebra']],logs:['GCSE Maths',['Algebra']],standform:['GCSE Maths',['Number and Arithmetic']],algfrac:['GCSE Maths',['Algebra']],
  fraction:['GCSE Maths',['Number and Arithmetic']],percent:['GCSE Maths',['Number and Arithmetic']],factors:['GCSE Maths',['Number and Arithmetic']],
  chance:['GCSE Maths',['Probability / Statistics']],
  factorise:['GCSE Maths',['Algebra','Number and Arithmetic']],quad:['GCSE Maths',['Algebra']],times:['Basic Skills Practice',['Number and Arithmetic']],quicksums:['Basic Skills Practice',['Number and Arithmetic']],digits:['Basic Skills Practice',['Number and Arithmetic']],grid:['Basic Skills Practice',['Number and Arithmetic']],
@@ -182,7 +182,7 @@ function openGame(id,lv,fromRoute){
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},
     timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h},
     win(title,text,again,againLabel,opt){const gain=markDone(id,lv),first=gain===lvPts(lv);const chip=pills.children[lv-1];if(chip)chip.classList.add('dn');const nx=pickNext(id,lv,again,first);if(opt&&opt.stay){const nb=$('#nw');if(nb&&!nx.none){nb.textContent=nx.label;nb.onclick=()=>goNext(id,nx,again);}}showWin(title,text+(gain?` <b class="gain">+${gain} pts ⭐</b>`:''),again,nx,opt&&opt.stay);}};
-  {const hw=$('#howto'),hb=$('#hbtn');hw.classList.remove('anim');if(g.anim){hw.hidden=true;hb.hidden=false;hb.onclick=()=>showIntro(g);}else{hw.hidden=!g.how;hw.textContent=g.how;hb.hidden=true;}}
+  {const hw=$('#howto'),hb=$('#hbtn');hw.classList.remove('anim');if(g.anim){hw.hidden=true;hb.hidden=false;hb.onclick=()=>showIntro(g);}else{hw.hidden=true;hw.textContent="";hb.hidden=true;}}
   window.scrollTo(0,0);
   try{const base=ROOT+id+'/',hs='#'+lv;if(location.pathname!==base||location.hash!==hs){const u=base+location.search.replace(/[?&]l=\d+/,'')+hs;history[fromRoute?'replaceState':'pushState'](null,'',u);}}catch(e){}
   document.title=g.name+' · '+unitOf(g)+' '+lv+' · Maths Puzzle Arcade';

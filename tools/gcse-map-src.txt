@@ -137,9 +137,9 @@ a-factorise-quad1 ~ Factorise x² + bx + c ~ F ~ quad:^x² \+ 5x;quad:^All posit
 a-factorise-dots ~ Factorise a difference of two squares ~ F ~ quad:^Difference of two squares
 a-factorise-quad2 ~ Factorise ax² + bx + c ~ H ~ quad:^Number in front;quad:^Up to 4x²
 # A-algfrac ~ Algebraic fractions
-a-fractions-simplify ~ Simplify algebraic fractions ~ H ~ gaps:^Algebraic fractions
-a-fractions-addsub ~ Add and subtract algebraic fractions ~ H ~ gaps:^Algebraic fractions
-a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H ~ gaps:^Algebraic fractions
+a-fractions-simplify ~ Simplify algebraic fractions ~ H ~ gaps:^Algebraic fractions;algfrac:^Simplifying fractions
+a-fractions-addsub ~ Add and subtract algebraic fractions ~ H ~ gaps:^Algebraic fractions;algfrac:^Adding and subtracting
+a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H ~ gaps:^Algebraic fractions;algfrac:^Multiplying and dividing
 # A-formula ~ Formulae, changing the subject, identities and proof
 a-formula-subst ~ Substitute into formulae ~ F ~ algebra:^Using formulae
 a-formula-derive ~ Write a formula from a situation ~ F ~ algebra:^Writing formulae
@@ -155,7 +155,7 @@ a-eq-both ~ Solve equations with the unknown on both sides ~ F ~ balance:^x on b
 a-eq-brackets ~ Solve equations with brackets ~ F ~ algebra:^Equations with brackets
 a-eq-frac ~ Solve equations with fractions ~ F ~ balance:^Fractions;balance:^Fraction answers;balance:^x/a
 a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flipped
-a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions
+a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions;algfrac:^Solving equations
 # A-eq-form ~ Forming equations, trial and improvement, iteration
 a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equations
 a-eq-trial ~ Solve equations by trial and improvement ~ F ~ gaps:^Trial and improvement

@@ -46,9 +46,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer, Quadratic Quest |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser, Quadratic Quest |
-| ✅ | Algebraic fractions | 3/3 | Gap Closer |
+| ✅ | Algebraic fractions | 3/3 | Gap Closer, Fraction Fusion |
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena |
-| ✅ | Solving linear equations | 8/8 | Balance Scale, Algebra Arena, Equation Engine |
+| ✅ | Solving linear equations | 8/8 | Balance Scale, Algebra Arena, Equation Engine, Fraction Fusion |
 | ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer |
 | ✅ | Simultaneous equations | 3/3 | Gap Closer, Simultaneous Showdown, Equation Engine |
 | ✅ | Solving quadratic equations | 5/5 | Equation Engine, Quadratic Quest, Gap Closer |
@@ -158,6 +158,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Simultaneous Showdown: 8/14 skills mapped to a knowledge point
 - Standard Form Sprint: 12/15 skills mapped to a knowledge point
 - Vector Voyage: 15/16 skills mapped to a knowledge point
+- Fraction Fusion: 4/10 skills mapped to a knowledge point
 
 ## Number
 
@@ -333,9 +334,9 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Algebraic fractions (3/3 covered)
 
-- ✅ Simplify algebraic fractions (H) — Gap Closer
-- ✅ Add and subtract algebraic fractions (H) — Gap Closer
-- ✅ Multiply and divide algebraic fractions (H) — Gap Closer
+- ✅ Simplify algebraic fractions (H) — Gap Closer, Fraction Fusion
+- ✅ Add and subtract algebraic fractions (H) — Gap Closer, Fraction Fusion
+- ✅ Multiply and divide algebraic fractions (H) — Gap Closer, Fraction Fusion
 
 ### Formulae, changing the subject, identities and proof (6/6 covered)
 
@@ -355,7 +356,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Solve equations with brackets — Algebra Arena
 - ✅ Solve equations with fractions — Balance Scale
 - ✅ Solve equations with the unknown on the right — Balance Scale
-- ✅ Solve equations with algebraic fractions (H) — Equation Engine
+- ✅ Solve equations with algebraic fractions (H) — Equation Engine, Fraction Fusion
 
 ### Forming equations, trial and improvement, iteration (3/3 covered)
 
@@ -940,3 +941,9 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Standard Form Sprint: Calculations boss mix
 - Standard Form Sprint: Higher standard form boss mix
 - Vector Voyage: Basics boss mix
+- Fraction Fusion: Values not allowed
+- Fraction Fusion: Substituting into fractions
+- Fraction Fusion: Fractions in context
+- Fraction Fusion: Simplify, add and multiply boss mix
+- Fraction Fusion: Equations and values boss mix
+- Fraction Fusion: All fractions boss mix
