@@ -380,7 +380,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### 3D shapes, plans and nets
 
-- ✅ Names and properties of 3D shapes — 3D shapes
+- ✅ Names and properties of 3D shapes — faces, edges and vertices of 3D shapes
 - ✅ Plans and elevations — plans and elevations
 - ✅ Nets of 3D shapes — nets
 
@@ -473,7 +473,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Angle in a semicircle — angle in a semicircle
 - ✅ Angles in the same segment — angles in the same segment
 - ✅ Opposite angles of a cyclic quadrilateral — cyclic quadrilateral
-- ✅ Tangents and radii — tangent and radius
+- ✅ Tangents and radii — tangents and radii
 - ✅ Alternate segment theorem — alternate segment theorem
 - ✅ Chords and perpendicular bisectors — chords
 - ✅ Prove circle theorems — proving a circle theorem
@@ -568,6 +568,6 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 - ✅ Cumulative frequency graphs — cumulative frequency
 - ✅ Quartiles and the interquartile range — quartiles and the IQR
-- ✅ Box plots — box plots
+- ✅ Box plots — reading and drawing a box plot; box plots
 
-340 lessons linked to 310 points.
+341 lessons linked to 310 points.
