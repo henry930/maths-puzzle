@@ -469,3 +469,78 @@ KSL.loci=[
  [/./,'loci',[[K,[4]]]]
 ];
 })();
+(function(){
+const PB='l-pb-full',PC='l-pc2-full',ST='l-st-full';
+KSL.chance=[
+ [/boss mix/,'probability',[[PB,[0,1,2,5]],[PC,[4,6]]]],
+ [/^Bag · .not|^Certain/,'probability of "not" and certain events',[[PB,[0,2]]]],
+ [/^(Bag · one|One dice|Spinner|Playing cards|Letters|Number cards)/,'single-event probability',[[PB,[0,1]]]],
+ [/^Fractions, decimals/,'probability as a fraction, decimal or percentage',[[PB,[4]]]],
+ [/^Bag · .or/,'"or" events',[[PB,[5]]]],
+ [/^(Relative frequency|Frequency tables)/,'relative frequency',[[PB,[6]]]],
+ [/^(Expected number|Estimates and expected)/,'expected number',[[PB,[6,7]]]],
+ [/^(Probability arithmetic|Missing probabilities|Probability rules)/,'probability rules',[[PB,[2,3,5]]]],
+ [/^(Listing outcomes|Counting · menus|Counting extras|Counting · codes)/,'counting outcomes',[[PC,[0,2]]]],
+ [/^Counting · arrangements|^Pairs and handshakes/,'arrangements',[[PC,[0,3]]]],
+ [/^(Two dice|Two spinners)/,'two-event sample spaces',[[PC,[1,4]]]],
+ [/^Two-way tables/,'two-way tables',[[PC,[9]]]],
+ [/^(Venn|Overlapping)/,'Venn diagrams',[[PC,[10]]]],
+ [/without replacement|^Dependent trees/,'trees without replacement',[[PC,[7]]]],
+ [/^Tree diagrams · with/,'trees with replacement',[[PC,[6]]]],
+ [/^Two picks · without/,'picks without replacement',[[PC,[7]]]],
+ [/^(Two picks|Combined events)/,'combined events',[[PC,[4,6]]]],
+ [/^Frequency trees/,'frequency trees',[[PC,[12]]]],
+ [/^Conditional/,'conditional probability',[[PC,[8]]]],
+ [/./,'probability',[[PB,[0,1,2]]]]
+];
+KSL.stats=[
+ [/Foundation boss/,'foundation statistics',[[ST,[0,1,5,10]]]],
+ [/Averages and spread boss/,'averages and spread',[[ST,[10,11,12,13]]]],
+ [/Higher boss/,'higher statistics',[[ST,[15,16,17,18,19]]]],
+ [/^Tally/,'tally charts and frequency tables',[[ST,[0,1]]]],
+ [/^(Pictograms|Bar charts|Pie charts)/,'drawing and reading charts',[[ST,[5]]]],
+ [/^Line graphs/,'line graphs',[[ST,[7]]]],
+ [/^Mean, median/,'mean, median, mode and range',[[ST,[10]]]],
+ [/^Stem/,'stem-and-leaf diagrams',[[ST,[8]]]],
+ [/^Frequency tables: averages/,'averages from a frequency table',[[ST,[11]]]],
+ [/^Grouped/,'grouped data',[[ST,[12]]]],
+ [/^Scatter/,'scatter graphs',[[ST,[9]]]],
+ [/^Frequency polygons/,'frequency polygons',[[ST,[14]]]],
+ [/^(Quartiles)/,'quartiles and IQR',[[ST,[18]]]],
+ [/^Box plots/,'box plots',[[ST,[18,19]]]],
+ [/^Comparing/,'comparing distributions',[[ST,[13]]]],
+ [/^Cumulative/,'cumulative frequency',[[ST,[17]]]],
+ [/^Sampling/,'sampling',[[ST,[2,3,4]]]],
+ [/^Histograms/,'histograms',[[ST,[15,16]]]],
+ [/./,'statistics',[[ST,[10]]]]
+];
+KSL.sets=[
+ [/boss mix/,'sets and Venn diagrams',[[PC,[10,11]]]],
+ [/^Probability from/,'probability from a Venn diagram',[[PC,[10,11]],[PB,[1]]]],
+ [/./,'sets and Venn diagrams',[[PC,[10,11]]]]
+];
+KSL.hist=[
+ [/boss mix/,'histograms and frequency polygons',[[ST,[14,15,16,17]]]],
+ [/^(Frequency polygons|Plotting frequency)/,'frequency polygons',[[ST,[14]]]],
+ [/^(Reading histograms|More histogram)/,'reading histograms',[[ST,[15]]]],
+ [/^(Frequency density|Unequal)/,'frequency density',[[ST,[16]]]],
+ [/^Cumulative/,'cumulative frequency',[[ST,[17]]]],
+ [/^Estimates/,'estimates from grouped data',[[ST,[12]]]],
+ [/./,'histograms',[[ST,[15,16]]]]
+];
+KSL.datadoubts=[
+ [/^Types of data/,'types of data',[[ST,[0]]]],
+ [/^Misleading/,'misleading graphs',[[ST,[6]]]],
+ [/^Fair or biased/,'fair or biased',[[PB,[8]]]],
+ [/^Conditional/,'conditional probability',[[PC,[8]]]],
+ [/Probability boss/,'probability',[[PB,[1,2,8]],[PC,[8]]]],
+ [/./,'data and graphs',[[ST,[0,6]],[PB,[8]]]]
+];
+KSL.gaps=(typeof KSL.gaps!=='undefined'?KSL.gaps:[]).concat([
+ [/^Types of data/,'types of data',[[ST,[0]]]],
+ [/^Misleading graphs/,'misleading graphs',[[ST,[6]]]],
+ [/^Relative frequency/,'relative frequency',[[PB,[6]]]],
+ [/^Set notation/,'set notation',[[PC,[10,11]]]],
+ [/^Conditional probability/,'conditional probability',[[PC,[8]]]]
+]);
+})();
