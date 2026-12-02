@@ -16,7 +16,8 @@ const TRI=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[4,3,5],[12,5,13],[7,2
 const trip=()=>TRI[R(0,TRI.length-1)];
 const rp=R;
 const QT={},VN={},DS={};
-const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return r;};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
+const att=(r,id,i)=>{const k=typeof TM_FW!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_FW[id+'~'+i]||TM_FW[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};
+const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return att(r,id,i);};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return att(r,id,i);};});};
 const pl=(x0,x1,y0,y1)=>FG.plane({x0,x1,y0,y1});
 const pt=(x,y)=>`(${sg(x)}, ${sg(y)})`;
 
