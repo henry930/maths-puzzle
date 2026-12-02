@@ -151,6 +151,9 @@ After every cleared question the game picks the next one from the player's recor
 ## Histogram Hunt (hist)
 `src/hist.js`, id `hist`, 103 questions: frequency polygons, reading histograms, frequency density, unequal class widths, cumulative frequency graphs, estimates from grouped data. Almost every question shows a graph. Test: `node tools/test-hist.js`.
 
+## Graph Gallery (graphgal)
+`src/graphgal.js`, id `graphgal`, 101 questions, every one with a figure: cubic, reciprocal and exponential graphs, coordinates in four quadrants, inequality regions, quadratics read from a graph, tangents to a circle. Test: `node tools/test-graphgal.js 300`.
+
 ## Fraction Workout (fracwork)
 `src/fracwork.js`, id `fracwork`, 100 questions: comparing and ordering fractions, adding/subtracting and multiplying/dividing mixed numbers, one quantity as a fraction of another, worded fraction problems, percentage multipliers. Test: `node tools/test-fracwork.js`.
 

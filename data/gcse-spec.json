@@ -3450,6 +3450,12 @@
          "skills": [
           "Inequality regions"
          ]
+        },
+        {
+         "game": "graphgal",
+         "skills": [
+          "Inequality regions"
+         ]
         }
        ]
       }
@@ -3460,7 +3466,8 @@
       "algebra",
       "solving",
       "quadratics",
-      "gaps"
+      "gaps",
+      "graphgal"
      ],
      "status": "full"
     },
@@ -3656,6 +3663,12 @@
          ]
         },
         {
+         "game": "graphgal",
+         "skills": [
+          "Coordinates in four quadrants"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Coordinates and straight-line graphs words"
@@ -3759,6 +3772,7 @@
      "total": 5,
      "games": [
       "gaps",
+      "graphgal",
       "glossary",
       "solving",
       "lines"
@@ -3915,6 +3929,12 @@
          ]
         },
         {
+         "game": "graphgal",
+         "skills": [
+          "Quadratics from a graph"
+         ]
+        },
+        {
          "game": "quadratics",
          "skills": [
           "Roots from the graph",
@@ -3941,6 +3961,13 @@
          ]
         },
         {
+         "game": "graphgal",
+         "skills": [
+          "Cubic graphs",
+          "Reciprocal graphs"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Quadratic, cubic, reciprocal and other graphs words"
@@ -3957,6 +3984,12 @@
          "game": "gaps",
          "skills": [
           "Cubic, reciprocal and exponential graphs"
+         ]
+        },
+        {
+         "game": "graphgal",
+         "skills": [
+          "Exponential graphs"
          ]
         },
         {
@@ -4010,6 +4043,7 @@
       "solving",
       "quadratics",
       "glossary",
+      "graphgal",
       "gaps",
       "trig"
      ],
@@ -4061,6 +4095,12 @@
          "skills": [
           "Tangents to a circle"
          ]
+        },
+        {
+         "game": "graphgal",
+         "skills": [
+          "Tangent to a circle"
+         ]
         }
        ]
       }
@@ -4070,7 +4110,8 @@
      "games": [
       "solving",
       "quadratics",
-      "gaps"
+      "gaps",
+      "graphgal"
      ],
      "status": "full"
     },

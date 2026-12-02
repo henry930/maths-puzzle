@@ -91,7 +91,7 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 90,"Add mixed numbers · medium",6,6,,,fr-add fr-diff-denom fr-mixed simplest-form,
 91,"Mixed numbers + / − · medium",6,6,,,fr-add fr-mixed fr-same-denom simplest-form,
 92,"Mixed numbers + / − · medium",6,6,,,fr-mixed fr-same-denom fr-sub simplest-form,
-93,"Mixed numbers + / − · medium",6,6,,,fr-mixed simplest-form,fr-add fr-diff-denom
+93,"Mixed numbers + / − · medium",6,6,,,fr-mixed simplest-form,fr-add fr-diff-denom fr-sub
 94,"Mixed numbers + / − · medium",6,6,,,fr-diff-denom fr-mixed fr-sub simplest-form,
 95,"Mixed numbers + / − · medium",6,6,,,fr-mixed fr-sub simplest-form,
 96,"Mixed numbers + / − · medium",6,6,,,fr-diff-denom fr-mixed fr-sub simplest-form,
