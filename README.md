@@ -159,3 +159,6 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Show-me-how lessons: Surd Squad
 `src/tutsurd.js` holds five animated lessons (simplifying, adding, multiplying, rationalising, expanding with surds). `TM_SD` maps groups SM, AD, MU, RT and EB onto them; `surds.js` appends the button through `att()`.
+
+## Show-me-how lessons: Function Factory and Fraction Fusion
+`src/tutfunc.js` (function values, composite functions, inverse functions; `TM_FN` maps groups FV, CP, IN) and `src/tutaf.js` (simplifying, adding, multiplying algebraic fractions and solving equations with fractions; `TM_AF` maps SM, AS, MD, EQ). `funcs.js` and `algfrac.js` append the button through `att()`.
