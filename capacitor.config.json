@@ -1,8 +1,0 @@
-{
-  "appId": "com.henry930.mathsarcade",
-  "appName": "Maths Arcade",
-  "webDir": "www",
-  "backgroundColor": "#f4f2ff",
-  "ios": { "contentInset": "always", "scrollEnabled": true },
-  "server": { "iosScheme": "capacitor" }
-}

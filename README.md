@@ -145,11 +145,6 @@ After every cleared question the game picks the next one from the player's recor
 ## Locus Lab (loci)
 `src/loci.js`, id `loci`, 102 questions: construction facts, perpendicular and angle bisectors, circles and arcs, loci, goat-on-a-rope areas, scale drawings, points equidistant from lines, and loci on a coordinate grid. Many questions show a diagram. Test: `node tools/test-loci.js`.
 
-## Phone app (install now, App Store later)
+## Phone app
 - **Install from the website (PWA):** open the site on a phone → Share → *Add to Home Screen* (iPhone Safari) or *Install app* (Android Chrome). It opens full screen with its own icon, and voice audio is kept offline after first play. Files: `manifest.webmanifest`, `sw.js`, `icons/` (the `<head>` tags and service-worker registration come from `build.py`).
-- **Native iOS app (Capacitor)** – the `ios/` folder is an Xcode project that wraps the same site:
-  1. On the Mac: `npm install`, then `npm run ios` (builds the site into `www/`, copies it into the app and opens Xcode; if CocoaPods is missing: `sudo gem install cocoapods` or `brew install cocoapods`).
-  2. In Xcode pick the *App* target → *Signing & Capabilities* → choose your Apple developer team; bundle id is `com.henry930.mathsarcade` (change it in `capacitor.config.json` and in Xcode if you want another).
-  3. Pick an iPhone simulator or your plugged-in iPhone → ▶ Run. For the App Store: Product → Archive.
-  After any website change, run `npm run sync` again before building. `www/` and `ios/App/App/public` are generated and not committed.
-- The app bundles the menu page and the voice audio (about 23 MB) and talks to the same Supabase database as the website, so accounts and scores are shared.
+- **Native iOS app:** lives in its own repo, `henry930/maths-puzzle-app` (Capacitor shell that loads this website, so every game update reaches the app automatically; no App Store release needed for website changes).
