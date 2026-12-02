@@ -638,6 +638,25 @@
        ]
       },
       {
+       "id": "n-index-eq",
+       "name": "Solve index equations (same base, rewrite as a power)",
+       "tier": "H",
+       "games": [
+        {
+         "game": "indices",
+         "skills": [
+          "Index equations: find x",
+          "Index equations: x + k",
+          "Index equations: 2x and 3x",
+          "Index equations: different bases",
+          "Index equations: negative answers",
+          "Review index equations",
+          "Mixed index equations"
+         ]
+        }
+       ]
+      },
+      {
        "id": "n-recip",
        "name": "Reciprocals",
        "tier": "F",
@@ -657,8 +676,8 @@
        ]
       }
      ],
-     "covered": 7,
-     "total": 7,
+     "covered": 8,
+     "total": 8,
      "games": [
       "indices",
       "sizeup",

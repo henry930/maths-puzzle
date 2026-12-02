@@ -42,6 +42,7 @@ n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Eva
 n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power));glossary:^Powers\ and\ roots words
 n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices);glossary:^Powers\ and\ roots words
 n-index-frac ~ Fractional indices (roots and p/q) ~ H ~ indices:^(Fractional index|Roots written as indices|Fractional index of a fraction|Fractional index and powers|Review fractional indices|Build fractional index|Build roots);glossary:^Powers\ and\ roots words
+n-index-eq ~ Solve index equations (same base, rewrite as a power) ~ H ~ indices:^(Index equations|Review index equations|Mixed index equations)
 n-recip ~ Reciprocals ~ F ~ numbers:^Reciprocals;glossary:^Powers\ and\ roots words
 # N-fm ~ Factors, multiples and primes
 n-multiples ~ Multiples of a number ~ F ~ numbers:^Multiples;sizeup:^Factors and multiples;glossary:^Factors,\ multiples\ and\ primes words
