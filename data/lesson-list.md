@@ -28,7 +28,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 ### Order of operations and calculator skills
 
 - ✅ Order of operations (BIDMAS) — order of operations
-- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — using a calculator
+- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — using a calculator; calculator brackets, powers and roots
 - ✅ Use inverse operations to check an answer — inverse operations
 
 ### Powers and roots
@@ -128,7 +128,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Simplify surds — simplifying a surd
 - ✅ Add, subtract and multiply surds — adding surds; multiplying surds; expanding brackets with surds
 - ✅ Rationalise a denominator — rationalising the denominator
-- ✅ Leave answers exactly in terms of π — answers in terms of π
+- ✅ Leave answers exactly in terms of π — answers in terms of π; exact answers in terms of π
 
 ### Rounding and estimating
 
@@ -142,6 +142,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Error intervals — error intervals
 - ✅ Upper and lower bounds — upper and lower bounds
 - ✅ Calculate with bounds — calculating with bounds
+
 ## Algebra
 
 ### Algebraic notation and substitution
@@ -160,7 +161,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Expand brackets with a negative outside — expanding with a negative
 - ✅ Expand brackets with letters outside and inside — expanding with letters outside
 - ✅ Expand and simplify two brackets — expanding double brackets
-- ✅ Expand three brackets — expanding three brackets
+- ✅ Expand three brackets — expanding three brackets; expanding three brackets
 
 ### Factorising: common factors
 
@@ -202,8 +203,8 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 ### Forming equations, trial and improvement, iteration
 
 - ✅ Form and solve equations from a situation — forming equations
-- ✅ Solve equations by trial and improvement — trial and improvement
-- ✅ Iteration to find approximate solutions — iteration
+- ✅ Solve equations by trial and improvement — trial and improvement; trial and improvement
+- ✅ Iteration to find approximate solutions — iteration; iteration step by step
 
 ### Simultaneous equations
 
@@ -225,7 +226,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Solve linear inequalities — solving inequalities
 - ✅ List the integers that satisfy an inequality — listing integers
 - ✅ Solve quadratic inequalities — quadratic inequalities
-- ✅ Show inequalities as regions on a graph — inequalities as regions
+- ✅ Show inequalities as regions on a graph — inequalities as regions; inequality regions on a graph
 
 ### Sequences: patterns and rules
 
@@ -242,7 +243,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Coordinates and straight-line graphs
 
-- ✅ Coordinates in all four quadrants — coordinates in four quadrants
+- ✅ Coordinates in all four quadrants — coordinates in four quadrants; coordinates in all four quadrants
 - ✅ Plot straight-line graphs from a table of values — plotting a straight line
 - ✅ Find and use the gradient of a line — gradient of a line
 - ✅ Find and use the y-intercept — the y-intercept
@@ -259,16 +260,16 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 ### Quadratic, cubic, reciprocal and other graphs
 
 - ✅ Plot and read quadratic graphs — plotting a quadratic
-- ✅ Roots, intercepts and turning points of quadratics — roots, intercepts and turning point
-- ✅ Recognise and sketch cubic and reciprocal graphs — cubic and reciprocal graphs
-- ✅ Exponential graphs — exponential graphs
+- ✅ Roots, intercepts and turning points of quadratics — roots, intercepts and turning point; reading a quadratic graph
+- ✅ Recognise and sketch cubic and reciprocal graphs — cubic and reciprocal graphs; the shape of a cubic; reciprocal graphs and asymptotes
+- ✅ Exponential graphs — exponential graphs; exponential graphs
 - ✅ Sine, cosine and tangent graphs — sine and cosine graphs
 
 ### Transforming graphs and circle equations
 
 - ✅ Transformations of graphs — transforming graphs
 - ✅ Equation of a circle — equation of a circle
-- ✅ Equation of a tangent to a circle — tangent to a circle
+- ✅ Equation of a tangent to a circle — tangent to a circle; the tangent to a circle
 
 ### Real-life graphs and rates of change
 
@@ -289,6 +290,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Index form and log form, log values — what a logarithm is
 - ✅ Laws of logarithms — laws of logarithms
 - ✅ Solve index equations using logs — solving index equations with logs
+
 ## Ratio, proportion and rates of change
 
 ### Simplifying and comparing ratios
@@ -337,12 +339,13 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 - ✅ Scale factors for similar shapes — scale factors
 - ✅ Scale factors for area and volume — scale factors for area and volume
+
 ## Geometry and measures
 
 ### Geometry vocabulary, measuring angles, turns and bearings
 
 - ✅ Vocabulary of points, lines, angles and shapes — geometry words
-- ✅ Measure and draw angles with a protractor — measuring angles with a protractor
+- ✅ Measure and draw angles with a protractor — measuring angles with a protractor; using a protractor
 - ✅ Estimate the size of an angle — estimating angles
 - ✅ Types of angle (acute, obtuse, reflex) — types of angle
 - ✅ Turns, clock angles and compass points — turns, clocks and compass points
@@ -436,7 +439,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 ### Describing and combining transformations
 
 - ✅ Describe a single transformation fully — describing a transformation
-- ✅ Combine transformations — combining transformations
+- ✅ Combine transformations — combining transformations; combining two transformations
 
 ### Vectors
 
@@ -474,6 +477,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Alternate segment theorem — alternate segment theorem
 - ✅ Chords and perpendicular bisectors — chords
 - ✅ Prove circle theorems — proving a circle theorem
+
 ## Probability
 
 ### Probability basics
@@ -488,7 +492,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 - ✅ Relative frequency — relative frequency
 - ✅ Expected number of outcomes — expected outcomes
-- ✅ Fair and biased: compare experimental and theoretical probability — fair or biased?
+- ✅ Fair and biased: compare experimental and theoretical probability — fair or biased?; fair or biased?
 
 ### Listing outcomes, sample spaces and counting
 
@@ -514,12 +518,13 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 - ✅ Tree diagrams with independent events — tree diagrams
 - ✅ Tree diagrams with dependent events (without replacement) — dependent events
-- ✅ Conditional probability — conditional probability
+- ✅ Conditional probability — conditional probability from a table; conditional probability
+
 ## Statistics
 
 ### Types of data and collecting it
 
-- ✅ Types of data (qualitative, quantitative, discrete, continuous) — types of data
+- ✅ Types of data (qualitative, quantitative, discrete, continuous) — types of data; types of data
 - ✅ Data collection methods and questionnaires — collecting data
 - ✅ Tally charts and frequency tables — tally charts and frequency tables
 
@@ -534,7 +539,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Pictograms — pictograms
 - ✅ Bar charts, dual and composite bar charts — bar charts
 - ✅ Pie charts — pie charts
-- ✅ Spot misleading graphs and statistics — misleading graphs
+- ✅ Spot misleading graphs and statistics — misleading graphs; misleading graphs
 
 ### Line graphs, time series and stem-and-leaf diagrams
 
@@ -565,4 +570,4 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Quartiles and the interquartile range — quartiles and the IQR
 - ✅ Box plots — box plots
 
-322 lessons linked to 310 points.
+340 lessons linked to 310 points.
