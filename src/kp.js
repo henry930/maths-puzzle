@@ -12,7 +12,7 @@ const KPL={
 };
 const kpSkill=(g,lv)=>String(g.levels[lv-1]).replace(/ · (warm-up|easy|medium|hard|tough)$/,'');
 const kpPoints=(gid,skill)=>((KPM.map[gid]||{})[skill]||[]);
-const kpBtn=(g,lv)=>{const ps=kpPoints(g.id,kpSkill(g,lv));return ps.length?`<button class="tutb kpb" type="button" data-kp="${ps.join(',')}">🎓 Need help? ${ps.some(p=>KPL[p])?'':'(lessons coming)'}</button>`:'';};
+const kpBtn=(g,lv)=>{const ps=kpPoints(g.id,kpSkill(g,lv));return ps.length?`<button class="tutb kpb" type="button" data-kp="${ps.join(',')}">🎓 Learn the maths ${ps.some(p=>KPL[p])?'':'(lessons coming)'}</button>`:'';};
 if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kp]');if(!b)return;
   const ps=b.dataset.kp.split(',');document.querySelectorAll('.kppop').forEach(o=>o.remove());
   const o=document.createElement('div');o.className='overlay kppop';
