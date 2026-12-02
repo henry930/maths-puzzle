@@ -168,3 +168,94 @@ KSL.algebra=[
  [/^Inequalit|^Solving inequalities/,'inequalities',[[A,[11,12]]]]
 ];
 })();
+(function(){
+const Q='l-qe-full',S='l-sim-full',F='l-af-full',N='l-sq-full',U='l-fn-full',L='l-ln-full',QF='l-qf-full',X='l-exp-full';
+KSL.quadratics=[
+ [/boss mix/,'quadratics',[[Q,[0,3,4,7]],[QF,[1]]]],
+ [/^Expanding/,'expanding brackets',[[X,[0,1,4]]]],
+ [/^Factorising quadratics/,'factorising a quadratic',[[QF,[0,1,2,3,4,5]]]],
+ [/^Solving by factorising/,'solving by factorising',[[QF,[8]],[QF,[1]]]],
+ [/^Equations from roots/,'equations from roots',[[Q,[1]]]],
+ [/^Square roots/,'a simple quadratic',[[Q,[0]]]],
+ [/^(Roots from|Quadratic graphs|Turning)/,'quadratic graphs',[[Q,[7]]]],
+ [/^Function values/,'function values',[[U,[1]]]],
+ [/^Transforming/,'transforming graphs',[[Q,[8]]]],
+ [/^Lines meeting/,'a line meeting a curve',[[Q,[9]]]],
+ [/^Completing/,'completing the square',[[Q,[2]]]],
+ [/^The discriminant/,'the discriminant',[[Q,[4]]]],
+ [/^The quadratic formula/,'the quadratic formula',[[Q,[3]]]],
+ [/^Quadratic word/,'a quadratic word problem',[[Q,[5]]]],
+ [/^Quadratic inequalities/,'a quadratic inequality',[[Q,[6]]]]
+];
+KSL.simult=[
+ [/boss mix/,'simultaneous equations',[[S,[2,3,4,5]]]],
+ [/^Solving from graphs|^Lines and shapes/,'a crossing point',[[S,[8,9]]]],
+ [/^Checking/,'checking a solution',[[S,[1]]]],
+ [/^Elimination/,'elimination',[[S,[2,3,4]]]],
+ [/^Substitution/,'substitution',[[S,[5]]]],
+ [/^Forming/,'forming from words',[[S,[6]]]],
+ [/^(Finding unknown|Symmetric)/,'a trickier system',[[S,[4,5]]]],
+ [/^(How many|Parallel)/,'how many solutions',[[S,[7]]]],
+ [/^Linear and quadratic/,'linear and quadratic',[[S,[9]]]]
+];
+KSL.algfrac=[
+ [/boss mix/,'algebraic fractions',[[F,[1,2,3,5]]]],
+ [/^Simplifying/,'simplifying',[[F,[1]]]],
+ [/^Adding/,'adding and subtracting',[[F,[2]]]],
+ [/^Multiplying/,'multiplying and dividing',[[F,[3,4]]]],
+ [/^(Solving|Fractions in context)/,'solving with fractions',[[F,[5]]]],
+ [/^Values not/,'values not allowed',[[F,[6]]]],
+ [/^Substituting/,'substituting',[[F,[7]]]]
+];
+KSL.sequences=[
+ [/boss mix/,'sequences',[[N,[0,4,6]]]],
+ [/^(Second differences|Quadratic sequences|Using a quadratic|Higher)/,'a quadratic sequence',[[N,[8,9]]]],
+ [/^(Special|Fibonacci)/,'special sequences',[[N,[2]]]],
+ [/Geometric/,'a geometric sequence',[[N,[3]]]],
+ [/^(Is it in)/,'is it in the sequence?',[[N,[6]]]],
+ [/^(Using the nth|Terms of an nth)/,'using the nth term',[[N,[5]]]],
+ [/^(Finding the nth|Simple nth|Arithmetic sequences from|Nth terms with minus)/,'the nth term',[[N,[4,7]]]],
+ [/^(Term-to-term|Missing)/,'a term-to-term rule',[[N,[0,1]]]],
+ [/^Sums/,'sums of terms',[[N,[0,4]]]],
+ [/./,'continuing a sequence',[[N,[0,1]]]]
+];
+KSL.funcs=[
+ [/boss mix/,'functions',[[U,[1,4,5]]]],
+ [/^(Function values|Functions in context)/,'function values',[[U,[0,1]]]],
+ [/^Reading graphs/,'reading f(x)',[[U,[0]]]],
+ [/^Function machines/,'function machines',[[U,[3]]]],
+ [/^(Solving f|Equations with)/,'solving f(x) = k',[[U,[2]]]],
+ [/^Inverse/,'inverse functions',[[U,[5]]]],
+ [/^Composite/,'composite functions',[[U,[4]]]],
+ [/^Domain/,'domain and range',[[U,[6]]]],
+ [/^Transforming/,'transforming graphs',[[U,[7]]]]
+];
+KSL.lines=[
+ [/^(Boss|Final)/,'straight lines',[[L,[0,1,2,3]]]],
+ [/Horizontal/,'a horizontal line',[[L,[6]]]],
+ [/^(Parallel)/,'parallel lines',[[L,[4]]]],
+ [/Perpendicular/,'perpendicular lines',[[L,[5]]]],
+ [/^Rearrange/,'rearranging',[[L,[3]]]],
+ [/^(Gradient only|Negative gradients|Fractional)/,'the gradient',[[L,[1]]]],
+ [/^Intercept/,'the intercept',[[L,[2]]]],
+ [/./,'reading m and c',[[L,[0,1,2]]]]
+];
+KSL.solving=[
+ [/boss mix/,'algebra',[[Q,[3]],[S,[2,5]],[U,[4,5]]]],
+ [/^(Quadratic graphs)/,'quadratic graphs',[[Q,[7]]]],
+ [/^Function notation/,'function notation',[[U,[1]]]],
+ [/^Tables for/,'a table of values',[[L,[0]]]],
+ [/^Simultaneous equations in/,'simultaneous in context',[[S,[6]]]],
+ [/^Simultaneous/,'simultaneous equations',[[S,[2,3,5]]]],
+ [/^Solving quadratics by/,'solving by factorising',[[QF,[8]],[QF,[1]]]],
+ [/^Lines/,'lines',[[L,[1,7,8]]]],
+ [/^Algebraic/,'algebraic fractions',[[F,[1,2,5]]]],
+ [/^Quadratic formula/,'the quadratic formula',[[Q,[3,4]]]],
+ [/^Forming quad/,'forming a quadratic',[[Q,[5]]]],
+ [/^Inverse/,'inverse functions',[[U,[5]]]],
+ [/^Completing/,'completing the square',[[Q,[2]]]],
+ [/^Composite/,'composite functions',[[U,[4]]]],
+ [/^Quadratic inequalities/,'a quadratic inequality',[[Q,[6]]]],
+ [/^Transforming/,'transforming graphs',[[Q,[8]]]]
+];
+})();

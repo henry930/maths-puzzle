@@ -177,9 +177,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Algebraic fractions
 
-- ✅ Simplify algebraic fractions — simplifying an algebraic fraction
-- ✅ Add and subtract algebraic fractions — adding algebraic fractions
-- ✅ Multiply and divide algebraic fractions — multiplying algebraic fractions
+- ✅ Simplify algebraic fractions — algebraic fractions
+- ✅ Add and subtract algebraic fractions — algebraic fractions
+- ✅ Multiply and divide algebraic fractions — algebraic fractions
 
 ### Formulae, changing the subject, identities and proof
 
@@ -199,7 +199,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Solve equations with brackets — working with algebra
 - ✅ Solve equations with fractions — solving a linear equation
 - ✅ Solve equations with the unknown on the right — solving a linear equation
-- ✅ Solve equations with algebraic fractions — solving an equation with a fraction
+- ✅ Solve equations with algebraic fractions — algebraic fractions
 
 ### Forming equations, trial and improvement, iteration
 
@@ -209,66 +209,66 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Simultaneous equations
 
-- ✅ Solve simultaneous equations from graphs — simultaneous equations from graphs
-- ✅ Solve linear simultaneous equations algebraically — solving simultaneous equations by adding; solving simultaneous equations by subtracting; solving simultaneous equations by matching a letter first; solving simultaneous equations by substitution
-- ✅ Solve simultaneous equations (one linear, one quadratic) — one linear and one quadratic
+- ✅ Solve simultaneous equations from graphs — solving simultaneous equations
+- ✅ Solve linear simultaneous equations algebraically — solving simultaneous equations
+- ✅ Solve simultaneous equations (one linear, one quadratic) — solving simultaneous equations
 
 ### Solving quadratic equations
 
 - ✅ Solve quadratic equations by factorising — factorising a quadratic
-- ✅ Solve quadratic equations by completing the square — completing the square
-- ✅ Solve quadratic equations using the formula — the quadratic formula
-- ✅ Solve quadratic equations from a graph — solving quadratics from a graph
-- ✅ Form and solve quadratic equations from a situation — forming and solving quadratics
+- ✅ Solve quadratic equations by completing the square — solving and sketching quadratics
+- ✅ Solve quadratic equations using the formula — solving and sketching quadratics
+- ✅ Solve quadratic equations from a graph — solving and sketching quadratics
+- ✅ Form and solve quadratic equations from a situation — solving and sketching quadratics
 
 ### Inequalities
 
 - ✅ Inequality notation and number lines — working with algebra
 - ✅ Solve linear inequalities — working with algebra
 - ✅ List the integers that satisfy an inequality — working with algebra
-- ✅ Solve quadratic inequalities — quadratic inequalities
+- ✅ Solve quadratic inequalities — solving and sketching quadratics
 - ✅ Show inequalities as regions on a graph — inequalities as regions; inequality regions on a graph
 
 ### Sequences: patterns and rules
 
-- ✅ Continue and describe sequences — continuing sequences
-- ✅ Term-to-term rules — term-to-term rules
-- ✅ Square, cube, triangular and Fibonacci-type sequences — special sequences
-- ✅ Geometric sequences — geometric sequences
+- ✅ Continue and describe sequences — sequences and nth terms
+- ✅ Term-to-term rules — sequences and nth terms
+- ✅ Square, cube, triangular and Fibonacci-type sequences — sequences and nth terms
+- ✅ Geometric sequences — sequences and nth terms
 
 ### nth term of a sequence
 
-- ✅ Find the nth term of a linear sequence — the nth term
-- ✅ Decide whether a number is in a sequence — is a number in the sequence?
-- ✅ Find the nth term of a quadratic sequence — nth term of a quadratic sequence
+- ✅ Find the nth term of a linear sequence — sequences and nth terms
+- ✅ Decide whether a number is in a sequence — sequences and nth terms
+- ✅ Find the nth term of a quadratic sequence — sequences and nth terms
 
 ### Coordinates and straight-line graphs
 
 - ✅ Coordinates in all four quadrants — coordinates in four quadrants; coordinates in all four quadrants
-- ✅ Plot straight-line graphs from a table of values — plotting a straight line
-- ✅ Find and use the gradient of a line — gradient of a line
-- ✅ Find and use the y-intercept — the y-intercept
-- ✅ Understand and use y = mx + c — y = mx + c
+- ✅ Plot straight-line graphs from a table of values — straight lines
+- ✅ Find and use the gradient of a line — straight lines
+- ✅ Find and use the y-intercept — straight lines
+- ✅ Understand and use y = mx + c — straight lines
 
 ### Equations of lines, midpoints and lengths
 
-- ✅ Find the equation of a line through two points or a point and a gradient — equation of a line through two points
-- ✅ Parallel lines — parallel lines
-- ✅ Perpendicular lines — perpendicular lines
-- ✅ Midpoint of a line segment — midpoint of a line segment
-- ✅ Length of a line segment — length of a line segment
+- ✅ Find the equation of a line through two points or a point and a gradient — straight lines
+- ✅ Parallel lines — straight lines
+- ✅ Perpendicular lines — straight lines
+- ✅ Midpoint of a line segment — straight lines
+- ✅ Length of a line segment — straight lines
 
 ### Quadratic, cubic, reciprocal and other graphs
 
-- ✅ Plot and read quadratic graphs — plotting a quadratic
-- ✅ Roots, intercepts and turning points of quadratics — roots, intercepts and turning point; reading a quadratic graph
+- ✅ Plot and read quadratic graphs — solving and sketching quadratics
+- ✅ Roots, intercepts and turning points of quadratics — solving and sketching quadratics
 - ✅ Recognise and sketch cubic and reciprocal graphs — cubic and reciprocal graphs; the shape of a cubic; reciprocal graphs and asymptotes
 - ✅ Exponential graphs — exponential graphs; exponential graphs
 - ✅ Sine, cosine and tangent graphs — sine and cosine graphs
 
 ### Transforming graphs and circle equations
 
-- ✅ Transformations of graphs — transforming graphs
+- ✅ Transformations of graphs — solving and sketching quadratics
 - ✅ Equation of a circle — equation of a circle
 - ✅ Equation of a tangent to a circle — tangent to a circle; the tangent to a circle
 
@@ -282,9 +282,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Functions
 
-- ✅ Function notation — finding a function value
-- ✅ Composite functions — composite functions
-- ✅ Inverse functions — inverse functions
+- ✅ Function notation — functions
+- ✅ Composite functions — functions
+- ✅ Inverse functions — functions
 
 ### Logarithms (extension beyond GCSE)
 
@@ -571,4 +571,4 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Quartiles and the interquartile range — quartiles and the IQR
 - ✅ Box plots — reading and drawing a box plot; box plots
 
-342 lessons linked to 311 points.
+338 lessons linked to 311 points.
