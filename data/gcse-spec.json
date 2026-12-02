@@ -433,6 +433,13 @@
          ]
         },
         {
+         "game": "iterate",
+         "skills": [
+          "Calculator skills",
+          "Calculator and brackets boss mix"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Order of operations and calculator skills words"
@@ -465,7 +472,8 @@
      "games": [
       "numbers",
       "glossary",
-      "gaps"
+      "gaps",
+      "iterate"
      ],
      "status": "full"
     },
@@ -2508,6 +2516,12 @@
          "skills": [
           "Expanding brackets"
          ]
+        },
+        {
+         "game": "iterate",
+         "skills": [
+          "Expand three brackets"
+         ]
         }
        ]
       }
@@ -2517,7 +2531,8 @@
      "games": [
       "expand",
       "gaps",
-      "quadratics"
+      "quadratics",
+      "iterate"
      ],
      "status": "full"
     },
@@ -3122,6 +3137,13 @@
          "skills": [
           "Trial and improvement"
          ]
+        },
+        {
+         "game": "iterate",
+         "skills": [
+          "Trial and improvement",
+          "Trial and iteration boss mix"
+         ]
         }
        ]
       },
@@ -3135,6 +3157,12 @@
          "skills": [
           "Iteration"
          ]
+        },
+        {
+         "game": "iterate",
+         "skills": [
+          "Iteration"
+         ]
         }
        ]
       }
@@ -3143,7 +3171,8 @@
      "total": 3,
      "games": [
       "algebra",
-      "gaps"
+      "gaps",
+      "iterate"
      ],
      "status": "full"
     },

@@ -9,7 +9,7 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 8,"Equivalent fractions · easy",3,3,,,fr-equivalent,
 9,"Equivalent fractions · easy",3,3,,,fr-equivalent,
 10,"Equivalent fractions · easy",3,3,,,fr-equivalent,
-11,"Equivalent fractions · easy",3,3,,,fr-equivalent,
+11,"Equivalent fractions · easy",3,3,,,fr-equivalent,fr-algebra
 12,"Equivalent fractions · easy",3,3,,,fr-algebra fr-equivalent,
 13,"Simplify & HCF · easy",3,3,,,fr-simplify simplest-form,
 14,"Simplify & HCF · easy",3,3,,,fr-simplify simplest-form,
@@ -91,7 +91,7 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 90,"Add mixed numbers · medium",6,6,,,fr-add fr-diff-denom fr-mixed simplest-form,
 91,"Mixed numbers + / − · medium",6,6,,,fr-add fr-mixed fr-same-denom simplest-form,
 92,"Mixed numbers + / − · medium",6,6,,,fr-mixed fr-same-denom fr-sub simplest-form,
-93,"Mixed numbers + / − · medium",6,6,,,fr-mixed simplest-form,fr-add fr-diff-denom fr-sub
+93,"Mixed numbers + / − · medium",6,6,,,fr-mixed simplest-form,fr-add fr-diff-denom
 94,"Mixed numbers + / − · medium",6,6,,,fr-diff-denom fr-mixed fr-sub simplest-form,
 95,"Mixed numbers + / − · medium",6,6,,,fr-mixed fr-sub simplest-form,
 96,"Mixed numbers + / − · medium",6,6,,,fr-diff-denom fr-mixed fr-sub simplest-form,

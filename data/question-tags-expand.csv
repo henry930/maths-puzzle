@@ -1,107 +1,107 @@
 question,name,difficulty,score,steps,ops,tags,sometimes
 1,"a(x + b)",3,2.5,,,bk-letters-1 bk-num-outside bk-terms-2,big-numbers bk-coef-inside
 2,"a(x − b)",3,3.1,,,bk-letters-1 bk-neg-inside bk-num-outside bk-terms-2,big-numbers bk-coef-inside
-3,"a(bx + c)",3,2.7,,,bk-coef-inside bk-letters-1 bk-num-outside bk-terms-2,big-numbers
+3,"a(bx + c)",3,2.6,,,bk-coef-inside bk-letters-1 bk-num-outside bk-terms-2,big-numbers
 4,"a(bx − c)",3,3.1,,,bk-coef-inside bk-letters-1 bk-neg-inside bk-num-outside bk-terms-2,big-numbers
 5,"Bigger numbers",3,3.1,,,bk-coef-inside bk-letters-1 bk-num-outside bk-terms-2,big-numbers bk-neg-inside
-6,"Negative outside: −a(x + b)",4,3.6,,,bk-letters-1 bk-neg-outside bk-num-outside bk-terms-2,big-numbers bk-coef-inside
-7,"Negative outside: −a(x − b)",5,4.9,,,bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-terms-2,big-numbers bk-coef-inside
-8,"Negative outside · mixed",4,4.2,,,bk-coef-inside bk-letters-1 bk-neg-outside bk-num-outside bk-terms-2,big-numbers bk-neg-inside bk-neg-times-neg
-9,"Variable outside: x(x + b)",4,3.8,,,bk-gives-square bk-letters-1 bk-terms-2 bk-var-outside,bk-coef-inside
-10,"Variable outside: x(x − b)",4,4.3,,,bk-gives-square bk-letters-1 bk-neg-inside bk-terms-2 bk-var-outside,bk-coef-inside
+6,"Negative outside: −a(x + b)",4,3.5,,,bk-letters-1 bk-neg-outside bk-num-outside bk-terms-2,big-numbers bk-coef-inside
+7,"Negative outside: −a(x − b)",5,4.8,,,bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-terms-2,big-numbers bk-coef-inside
+8,"Negative outside · mixed",5,4.6,,,bk-coef-inside bk-letters-1 bk-neg-outside bk-num-outside bk-terms-2,big-numbers bk-neg-inside bk-neg-times-neg
+9,"Variable outside: x(x + b)",4,3.7,,,bk-gives-square bk-letters-1 bk-terms-2 bk-var-outside,bk-coef-inside
+10,"Variable outside: x(x − b)",4,4.2,,,bk-gives-square bk-letters-1 bk-neg-inside bk-terms-2 bk-var-outside,bk-coef-inside
 11,"ax(x + b)",4,4.1,,,bk-gives-square bk-letters-1 bk-terms-2 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside
-12,"−x(bx + c)",5,5.5,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-terms-2 bk-var-outside,bk-neg-inside bk-neg-times-neg
+12,"−x(bx + c)",5,5.4,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-terms-2 bk-var-outside,bk-neg-inside bk-neg-times-neg
 13,"Three terms: a(x² + bx + c)",4,4.3,,,bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-coef-inside
-14,"Three terms · mixed signs",5,4.8,,,bk-coef-inside bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-neg-inside
-15,"Three terms · negative outside",6,6.2,,,bk-gives-square bk-letters-1 bk-neg-outside bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-coef-inside bk-neg-inside bk-neg-times-neg
-16,"a(bx² + cx + d)",5,4.6,,,bk-coef-inside bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-neg-inside
-17,"−a(bx² ± cx ± d)",6,6.4,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-neg-inside bk-neg-times-neg
-18,"ax(bx + c)",4,4.2,,,bk-coef-inside bk-gives-square bk-letters-1 bk-terms-2 bk-var-outside,bk-neg-inside
-19,"−ax(bx − c)",6,5.5,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-terms-2 bk-var-outside,big-numbers bk-neg-inside bk-neg-times-neg
-20,"Boss: anything goes!",5,4.8,,,bk-letters-1,big-numbers bk-coef-inside bk-gives-square bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-sq-inside bk-terms-2 bk-terms-3 bk-var-outside
+14,"Three terms · mixed signs",5,4.7,,,bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-coef-inside bk-neg-inside
+15,"Three terms · negative outside",6,6.4,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-neg-inside bk-neg-times-neg
+16,"a(bx² + cx + d)",5,4.8,,,bk-coef-inside bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-neg-inside
+17,"−a(bx² ± cx ± d)",6,6.3,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-num-outside bk-sq-inside bk-terms-3,big-numbers bk-neg-inside bk-neg-times-neg
+18,"ax(bx + c)",4,4.2,,,bk-coef-inside bk-gives-square bk-letters-1 bk-terms-2 bk-var-outside,big-numbers bk-neg-inside
+19,"−ax(bx − c)",6,5.6,,,bk-coef-inside bk-gives-square bk-letters-1 bk-neg-outside bk-terms-2 bk-var-outside,big-numbers bk-neg-inside bk-neg-times-neg
+20,"Boss: anything goes!",5,4.9,,,bk-coef-inside bk-letters-1,big-numbers bk-gives-square bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-sq-inside bk-terms-2 bk-terms-3 bk-var-outside
 21,"Two letters: a(x + y)",3,2.7,,,bk-letters-2 bk-num-outside bk-terms-2,
 22,"Two letters: a(x − y)",3,3.2,,,bk-letters-2 bk-neg-inside bk-num-outside bk-terms-2,
-23,"Two letters: a(bx + cy)",3,3.3,,,bk-coef-inside bk-letters-2 bk-num-outside bk-terms-2,
-24,"Two letters · mixed signs",4,4.5,,,bk-coef-inside bk-letters-2 bk-num-outside bk-terms-2,big-numbers bk-neg-inside bk-neg-outside bk-neg-times-neg
+23,"Two letters: a(bx + cy)",3,3.4,,,bk-coef-inside bk-letters-2 bk-num-outside bk-terms-2,big-numbers
+24,"Two letters · mixed signs",4,4.4,,,bk-coef-inside bk-letters-2 bk-num-outside bk-terms-2,big-numbers bk-neg-inside bk-neg-outside bk-neg-times-neg
 25,"Letter outside: x(x + y)",4,4.1,,,bk-gives-square bk-letters-2 bk-terms-2 bk-var-outside,
 26,"Letter outside: x(y ± b)",5,4.8,,,bk-letters-2 bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
 27,"Letter outside: y(x − y)",5,4.6,,,bk-gives-square bk-letters-2 bk-neg-inside bk-terms-2 bk-var-outside,
-28,"Negative letter outside",6,5.8,,,bk-neg-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-gives-square bk-letters-1 bk-letters-2 bk-neg-inside bk-neg-times-neg
-29,"ax(y + b)",5,5.1,,,bk-coef-inside bk-letters-2 bk-terms-2 bk-var-outside,big-numbers bk-neg-inside
-30,"xy outside: xy(x + y)",5,5.3,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,bk-neg-inside
+28,"Negative letter outside",6,5.9,,,bk-neg-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-gives-square bk-letters-1 bk-letters-2 bk-neg-inside bk-neg-times-neg
+29,"ax(y + b)",5,5.1,,,bk-letters-2 bk-terms-2 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside
+30,"xy outside: xy(x + y)",5,5.4,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,bk-neg-inside
 31,"Three terms: a(x + y + b)",4,4.2,,,bk-letters-2 bk-num-outside bk-terms-3,big-numbers bk-coef-inside
-32,"Three terms: a(bx ± cy ± d)",5,4.8,,,bk-coef-inside bk-letters-2 bk-num-outside bk-terms-3,big-numbers bk-neg-inside
-33,"Two letters · three terms · negative outside",6,6.3,,,bk-coef-inside bk-letters-2 bk-neg-outside bk-num-outside bk-terms-3,big-numbers bk-neg-inside bk-neg-times-neg
+32,"Three terms: a(bx ± cy ± d)",5,4.7,,,bk-coef-inside bk-letters-2 bk-num-outside bk-terms-3,big-numbers bk-neg-inside
+33,"Two letters · three terms · negative outside",7,6.5,,,bk-coef-inside bk-letters-2 bk-neg-outside bk-num-outside bk-terms-3,big-numbers bk-neg-inside bk-neg-times-neg
 34,"x(x + y + b)",6,5.8,,,bk-gives-square bk-letters-2 bk-terms-3 bk-var-outside,bk-coef-inside bk-neg-inside
-35,"y(bx + cy + d)",7,6.7,,,bk-gives-square bk-letters-2 bk-terms-3 bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg
-36,"−x(bx − cy + d)",7,7.5,,,bk-coef-inside bk-gives-square bk-letters-2 bk-neg-outside bk-terms-3 bk-var-outside,bk-neg-inside bk-neg-times-neg
+35,"y(bx + cy + d)",7,6.6,,,bk-coef-inside bk-gives-square bk-letters-2 bk-terms-3 bk-var-outside,bk-neg-inside bk-neg-outside bk-neg-times-neg
+36,"−x(bx − cy + d)",8,7.6,,,bk-gives-square bk-letters-2 bk-neg-outside bk-terms-3 bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-times-neg
 37,"ax(bx + cy + d)",6,6,,,bk-coef-inside bk-gives-square bk-letters-2 bk-terms-3 bk-var-outside,big-numbers bk-neg-inside
 38,"Three letters: a(x + y + z)",4,4.4,,,bk-letters-3 bk-num-outside bk-terms-3,
-39,"Four terms: a(bx ± cy ± dz ± e)",7,7.3,,,bk-coef-inside bk-letters-3 bk-num-outside bk-terms-4,big-numbers bk-neg-inside bk-neg-outside bk-neg-times-neg
-40,"Boss: four terms, anything goes!",9,8.5,,,bk-coef-inside bk-letters-3 bk-terms-4,big-numbers bk-gives-square bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-var-outside
-41,"x²(x + b)",5,4.7,,,bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside
+39,"Four terms: a(bx ± cy ± dz ± e)",7,7.4,,,bk-coef-inside bk-letters-3 bk-num-outside bk-terms-4,big-numbers bk-neg-inside bk-neg-outside bk-neg-times-neg
+40,"Boss: four terms, anything goes!",8,8.4,,,bk-coef-inside bk-letters-3 bk-terms-4,bk-gives-square bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-var-outside
+41,"x²(x + b)",5,4.8,,,bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside
 42,"x²(x − b)",5,5.2,,,bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,bk-coef-inside
-43,"x³(x + b)",6,5.6,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside
-44,"x²(bx + c)",5,5,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-neg-inside
-45,"x²(x² + b)",7,6.6,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
+43,"x³(x + b)",6,5.5,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside
+44,"x²(bx + c)",5,5.1,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-neg-inside
+45,"x²(x² + b)",7,6.5,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
 46,"x²(x² − bx)",7,6.9,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-inside bk-sq-inside bk-terms-2 bk-var-outside,
 47,"x³(x² ± b)",7,6.6,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
-48,"ax²(x + b)",5,5.2,,,bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside
-49,"ax²(bx − c)",6,5.5,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,big-numbers
+48,"ax²(x + b)",5,5.3,,,bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside
+49,"ax²(bx − c)",6,5.6,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,big-numbers
 50,"−x²(x + b)",6,5.7,,,bk-gives-square bk-letters-1 bk-multi-outside bk-neg-outside bk-terms-2 bk-var-outside,bk-coef-inside
-51,"−ax²(x − b)",7,7.2,,,bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-terms-2 bk-var-outside,big-numbers bk-coef-inside
+51,"−ax²(x − b)",7,7.3,,,bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-terms-2 bk-var-outside,big-numbers bk-coef-inside
 52,"x²(x² + bx + c)",7,7.3,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-3 bk-var-outside,bk-coef-inside
 53,"x²(ax² − bx + c)",8,7.8,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-inside bk-sq-inside bk-terms-3 bk-var-outside,
-54,"ax²(bx + c)",5,5.3,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,big-numbers bk-neg-inside
-55,"x³(x² − x + b)",8,7.7,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-inside bk-sq-inside bk-terms-3 bk-var-outside,bk-coef-inside
+54,"ax²(bx + c)",5,5.2,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,big-numbers bk-neg-inside
+55,"x³(x² − x + b)",8,7.8,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-inside bk-sq-inside bk-terms-3 bk-var-outside,bk-coef-inside
 56,"x(x² + bx + c)",5,5.5,,,bk-gives-square bk-letters-1 bk-sq-inside bk-terms-3 bk-var-outside,bk-coef-inside
 57,"x(x³ − bx² + c)",7,6.8,,,bk-gives-square bk-high-power bk-letters-1 bk-neg-inside bk-sq-inside bk-terms-3 bk-var-outside,bk-coef-inside
 58,"−x(x² + bx − c)",8,7.8,,,bk-gives-square bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-3 bk-var-outside,bk-coef-inside
-59,"ax³(bx − c)",6,6.3,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,big-numbers
-60,"ax²(bx² + cx + d)",8,7.9,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-3 bk-var-outside,big-numbers bk-neg-inside
+59,"ax³(bx − c)",6,6.2,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,big-numbers
+60,"ax²(bx² + cx + d)",8,7.8,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-3 bk-var-outside,big-numbers bk-neg-inside
 61,"x²(x³ + x² + x)",7,6.8,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-3 bk-var-outside,
-62,"Four terms: x(x³ + bx² + cx + d)",8,7.6,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-sq-inside bk-terms-4 bk-var-outside,bk-neg-inside
+62,"Four terms: x(x³ + bx² + cx + d)",8,7.6,,,bk-gives-square bk-high-power bk-letters-1 bk-sq-inside bk-terms-4 bk-var-outside,bk-coef-inside bk-neg-inside
 63,"Four terms: ax(bx³ ± cx² ± dx ± e)",8,7.8,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-sq-inside bk-terms-4 bk-var-outside,big-numbers bk-neg-inside
-64,"Four terms · negative outside",10,9.8,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-outside bk-sq-inside bk-terms-4 bk-var-outside,bk-neg-inside bk-neg-times-neg
-65,"Five terms: a(bx⁴ ± cx³ ± dx² ± ex ± f)",9,8.9,,,bk-gives-square bk-high-power bk-letters-1 bk-num-outside bk-sq-inside bk-terms-4,big-numbers bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg
-66,"x⁴(x ± b)",6,5.8,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
-67,"ax⁴(x² ± b)",7,6.7,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
-68,"−x³(x² ± bx)",8,8.1,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-neg-inside bk-neg-times-neg
-69,"Cubes: x³(x³ ± b)",7,6.7,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
-70,"Large numbers: a(bx − c)",3,3.1,,,big-numbers bk-coef-inside bk-letters-1 bk-num-outside bk-terms-2,bk-neg-inside
+64,"Four terms · negative outside",10,9.9,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-outside bk-sq-inside bk-terms-4 bk-var-outside,bk-neg-inside bk-neg-times-neg
+65,"Five terms: a(bx⁴ ± cx³ ± dx² ± ex ± f)",9,8.7,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-num-outside bk-sq-inside bk-terms-4,big-numbers bk-neg-inside bk-neg-outside bk-neg-times-neg
+66,"x⁴(x ± b)",6,5.7,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
+67,"ax⁴(x² ± b)",7,6.6,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
+68,"−x³(x² ± bx)",8,7.9,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-neg-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-neg-inside bk-neg-times-neg
+69,"Cubes: x³(x³ ± b)",7,6.5,,,bk-gives-square bk-high-power bk-letters-1 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
+70,"Large numbers: a(bx − c)",3,3.2,,,big-numbers bk-coef-inside bk-letters-1 bk-num-outside bk-terms-2,bk-neg-inside
 71,"Large numbers · negative outside",5,4.6,,,big-numbers bk-coef-inside bk-letters-1 bk-neg-outside bk-num-outside bk-terms-2,bk-neg-inside bk-neg-times-neg
-72,"Large numbers: ax²(bx − c)",6,5.5,,,big-numbers bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-neg-inside
-73,"Large numbers · three terms",6,5.6,,,big-numbers bk-coef-inside bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,bk-neg-inside bk-neg-outside bk-neg-times-neg
-74,"Boss: powers of x",8,8,,,bk-gives-square bk-high-power bk-letters-1 bk-var-outside,bk-coef-inside bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-2 bk-terms-3 bk-terms-4
+72,"Large numbers: ax²(bx − c)",6,5.6,,,big-numbers bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-terms-2 bk-var-outside,bk-neg-inside
+73,"Large numbers · three terms",6,5.8,,,big-numbers bk-coef-inside bk-gives-square bk-letters-1 bk-num-outside bk-sq-inside bk-terms-3,bk-neg-inside bk-neg-outside bk-neg-times-neg
+74,"Boss: powers of x",8,7.7,,,bk-gives-square bk-high-power bk-letters-1 bk-var-outside,bk-coef-inside bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-2 bk-terms-3
 75,"x²(y + b)",6,5.8,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
 76,"x²(x + y)",5,5.1,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,
 77,"xy(x² + y)",6,5.9,,,bk-gives-square bk-letters-2 bk-multi-outside bk-sq-inside bk-terms-2 bk-var-outside,
-78,"xy(ax + by)",6,5.8,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
+78,"xy(ax + by)",6,5.9,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
 79,"x²y(x + y)",5,5.1,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,
 80,"xy²(x − y)",6,5.6,,,bk-gives-square bk-letters-2 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,
-81,"x²y(ax + by + c)",7,6.9,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-3 bk-var-outside,bk-coef-inside bk-neg-inside
+81,"x²y(ax + by + c)",7,6.8,,,bk-coef-inside bk-gives-square bk-letters-2 bk-multi-outside bk-terms-3 bk-var-outside,bk-neg-inside
 82,"y²(x² + xy + y²)",8,7.6,,,bk-gives-square bk-high-power bk-letters-2 bk-multi-outside bk-sq-inside bk-terms-3 bk-var-outside,
 83,"x(x² + xy + y²)",6,5.8,,,bk-gives-square bk-letters-2 bk-sq-inside bk-terms-3 bk-var-outside,
 84,"−xy(x² ± xy ± y²)",9,8.8,,,bk-gives-square bk-letters-2 bk-multi-outside bk-neg-outside bk-sq-inside bk-terms-3 bk-var-outside,bk-neg-inside bk-neg-times-neg
-85,"ax²(y + bx − c)",7,7.1,,,bk-gives-square bk-letters-2 bk-multi-outside bk-neg-inside bk-terms-3 bk-var-outside,big-numbers bk-coef-inside
+85,"ax²(y + bx − c)",7,7.2,,,bk-gives-square bk-letters-2 bk-multi-outside bk-neg-inside bk-terms-3 bk-var-outside,big-numbers bk-coef-inside
 86,"x²y²(x + y)",5,5.1,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,
-87,"ax²(by ± cx ± d)",8,7.9,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-3 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg
+87,"ax²(by ± cx ± d)",8,7.8,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-3 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg
 88,"ax²y(bx + cy)",6,5.8,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-2 bk-var-outside,bk-coef-inside bk-neg-inside
-89,"−ax²y(bx ± cy ± d)",9,8.6,,,bk-gives-square bk-letters-2 bk-multi-outside bk-neg-outside bk-terms-3 bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-times-neg
+89,"−ax²y(bx ± cy ± d)",9,8.7,,,bk-coef-inside bk-gives-square bk-letters-2 bk-multi-outside bk-neg-outside bk-terms-3 bk-var-outside,big-numbers bk-neg-inside bk-neg-times-neg
 90,"Large numbers: ax(by − c)",5,5.4,,,big-numbers bk-coef-inside bk-letters-2 bk-terms-2 bk-var-outside,bk-neg-inside
-91,"Boss: two letters with powers",8,8.1,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-3 bk-var-outside,bk-coef-inside bk-high-power bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside
+91,"Boss: two letters with powers",8,7.9,,,bk-gives-square bk-letters-2 bk-multi-outside bk-terms-3 bk-var-outside,bk-coef-inside bk-high-power bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside
 92,"xy(x + y + z)",7,6.8,,,bk-gives-square bk-letters-3 bk-multi-outside bk-terms-3 bk-var-outside,
 93,"xyz(x + y + z)",7,6.8,,,bk-gives-square bk-letters-3 bk-multi-outside bk-terms-3 bk-var-outside,
 94,"x²(x + y + z)",7,6.8,,,bk-gives-square bk-letters-3 bk-multi-outside bk-terms-3 bk-var-outside,
-95,"ax(by ± cz ± d)",7,6.9,,,bk-letters-3 bk-terms-3 bk-var-outside,big-numbers bk-coef-inside bk-neg-inside
+95,"ax(by ± cz ± d)",7,6.8,,,bk-coef-inside bk-letters-3 bk-terms-3 bk-var-outside,big-numbers bk-neg-inside
 96,"xz(xy − z)",6,6.4,,,bk-gives-square bk-letters-3 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,
 97,"−xyz(ax ± by ± cz)",9,9.2,,,bk-gives-square bk-letters-3 bk-multi-outside bk-neg-outside bk-terms-3 bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-times-neg
-98,"Four terms with powers",10,9.7,,,bk-coef-inside bk-gives-square bk-letters-3 bk-multi-outside bk-sq-inside bk-terms-4 bk-var-outside,bk-neg-inside bk-neg-outside bk-neg-times-neg
-99,"Boss: three letters with powers",9,8.8,,,bk-gives-square bk-letters-3 bk-multi-outside bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-3 bk-terms-4
+98,"Four terms with powers",10,9.7,,,bk-gives-square bk-letters-3 bk-multi-outside bk-sq-inside bk-terms-4 bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg
+99,"Boss: three letters with powers",9,8.9,,,bk-gives-square bk-letters-3 bk-multi-outside bk-var-outside,bk-coef-inside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-3 bk-terms-4
 100,"x²(−bx − c)",5,5.3,,,bk-coef-inside bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,
 101,"a(−bx − c)",3,3.2,,,bk-coef-inside bk-letters-1 bk-neg-inside bk-num-outside bk-terms-2,big-numbers
-102,"−a(−bx − c)",5,4.9,,,bk-coef-inside bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-terms-2,big-numbers
+102,"−a(−bx − c)",5,5,,,bk-coef-inside bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-terms-2,big-numbers
 103,"−x²(−x − b)",7,7,,,bk-gives-square bk-letters-1 bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-terms-2 bk-var-outside,bk-coef-inside
-104,"−ax(−bx² − cx − d)",8,7.9,,,bk-gives-square bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-3 bk-var-outside,big-numbers bk-coef-inside
+104,"−ax(−bx² − cx − d)",8,8,,,bk-gives-square bk-letters-1 bk-neg-inside bk-neg-outside bk-neg-times-neg bk-sq-inside bk-terms-3 bk-var-outside,big-numbers bk-coef-inside
 105,"xyz(xy − yz)",6,6.4,,,bk-gives-square bk-letters-3 bk-multi-outside bk-neg-inside bk-terms-2 bk-var-outside,
-106,"Mega boss: anything so far",6,6,,,,bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-letters-2 bk-multi-outside bk-neg-inside bk-neg-outside bk-neg-times-neg bk-num-outside bk-sq-inside bk-terms-2 bk-terms-3 bk-var-outside
+106,"Mega boss: anything so far",6,6,,,,big-numbers bk-coef-inside bk-gives-square bk-high-power bk-letters-1 bk-letters-2 bk-multi-outside bk-neg-inside bk-neg-outside bk-num-outside bk-sq-inside bk-terms-2 bk-terms-3 bk-var-outside

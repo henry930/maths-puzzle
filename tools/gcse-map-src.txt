@@ -33,7 +33,7 @@ n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtr
 n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives;glossary:^Negative\ numbers words
 # N-bidmas ~ Order of operations and calculator skills
 n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations;glossary:^Order\ of\ operations\ and\ calculator\ skills words
-n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator;glossary:^Order\ of\ operations\ and\ calculator\ skills words
+n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator;iterate:^Calculator;glossary:^Order\ of\ operations\ and\ calculator\ skills words
 n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations;glossary:^Order\ of\ operations\ and\ calculator\ skills words
 # N-pow ~ Powers and roots
 n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words
@@ -128,7 +128,7 @@ a-expand-single ~ Expand a single bracket ~ F ~ expand:.
 a-expand-neg ~ Expand brackets with a negative outside ~ F ~ expand:^Negative;expand:^−
 a-expand-letters ~ Expand brackets with letters outside and inside ~ F ~ expand:^Two letters;expand:^Letter outside;expand:^Variable outside
 a-expand-double ~ Expand and simplify two brackets ~ F ~ gaps:^Expanding brackets;quadratics:^Expanding brackets
-a-expand-triple ~ Expand three brackets ~ H ~ gaps:^Expanding brackets
+a-expand-triple ~ Expand three brackets ~ H ~ gaps:^Expanding brackets;iterate:^Expand\ three
 # A-factor ~ Factorising: common factors
 a-factorise-common ~ Factorise by taking out a common factor ~ F ~ factorise:.
 a-factorise-grouping ~ Factorise by grouping four terms ~ H ~ factorise:^Four terms
@@ -158,8 +158,8 @@ a-eq-flipped ~ Solve equations with the unknown on the right ~ F ~ balance:^Flip
 a-eq-algfrac ~ Solve equations with algebraic fractions ~ H ~ solving:^Algebraic fractions;algfrac:^Solving equations;glossary:^Solving\ linear\ equations words
 # A-eq-form ~ Forming equations, trial and improvement, iteration
 a-eq-form ~ Form and solve equations from a situation ~ F ~ algebra:^Forming equations
-a-eq-trial ~ Solve equations by trial and improvement ~ F ~ gaps:^Trial and improvement
-a-iterate ~ Iteration to find approximate solutions ~ H ~ gaps:^Iteration
+a-eq-trial ~ Solve equations by trial and improvement ~ F ~ gaps:^Trial and improvement;iterate:^Trial
+a-iterate ~ Iteration to find approximate solutions ~ H ~ gaps:^Iteration;iterate:^Iteration
 # A-sim ~ Simultaneous equations
 a-sim-graph ~ Solve simultaneous equations from graphs ~ F ~ gaps:^Simultaneous equations from graphs;simult:^Solving from graphs;glossary:^Simultaneous\ equations words
 a-sim-linear ~ Solve linear simultaneous equations algebraically ~ H ~ solving:^Simultaneous equations;simult:^(Elimination|Substitution|Forming from words|Finding unknown|Symmetric|Checking solutions);glossary:^Simultaneous\ equations words

@@ -19,7 +19,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Place value and decimals | 5/5 | Number Ninja, Size It Up, Maths Word Bank |
 | ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Maths Word Bank, Times Table Tricks, Quick Sums |
 | ✅ | Negative numbers | 3/3 | Number Ninja, Size It Up, Maths Word Bank |
-| ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer |
+| ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer, Iteration Station |
 | ✅ | Powers and roots | 7/7 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Ball Factory |
 | ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer, Set Sorter |
@@ -43,13 +43,13 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 |---|---|---|---|
 | ✅ | Algebraic notation and substitution | 2/2 | Algebra Arena, Maths Word Bank |
 | ✅ | Simplifying expressions | 2/2 | Algebra Arena, Power Balance |
-| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer, Quadratic Quest |
+| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer, Quadratic Quest, Iteration Station |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser, Quadratic Quest, Maths Word Bank |
 | ✅ | Algebraic fractions | 3/3 | Gap Closer, Fraction Fusion |
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena, Maths Word Bank |
 | ✅ | Solving linear equations | 8/8 | Balance Scale, Maths Word Bank, Algebra Arena, Equation Engine, Fraction Fusion |
-| ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer |
+| ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer, Iteration Station |
 | ✅ | Simultaneous equations | 3/3 | Gap Closer, Simultaneous Showdown, Maths Word Bank, Equation Engine |
 | ✅ | Solving quadratic equations | 5/5 | Equation Engine, Quadratic Quest, Maths Word Bank, Gap Closer |
 | ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Quadratic Quest, Gap Closer, Graph Gallery |
@@ -168,6 +168,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Histogram Hunt: 11/13 skills mapped to a knowledge point
 - Fraction Workout: 7/9 skills mapped to a knowledge point
 - Graph Gallery: 7/10 skills mapped to a knowledge point
+- Iteration Station: 6/7 skills mapped to a knowledge point
 
 ## Number
 
@@ -195,7 +196,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Order of operations and calculator skills (3/3 covered)
 
 - ✅ Order of operations (BIDMAS) — Number Ninja, Maths Word Bank
-- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — Gap Closer, Maths Word Bank
+- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — Gap Closer, Iteration Station, Maths Word Bank
 - ✅ Use inverse operations to check an answer — Number Ninja, Maths Word Bank
 
 ### Powers and roots (7/7 covered)
@@ -328,7 +329,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Expand brackets with a negative outside — Break Bracket
 - ✅ Expand brackets with letters outside and inside — Break Bracket
 - ✅ Expand and simplify two brackets — Gap Closer, Quadratic Quest
-- ✅ Expand three brackets (H) — Gap Closer
+- ✅ Expand three brackets (H) — Gap Closer, Iteration Station
 
 ### Factorising: common factors (2/2 covered)
 
@@ -370,8 +371,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Forming equations, trial and improvement, iteration (3/3 covered)
 
 - ✅ Form and solve equations from a situation — Algebra Arena
-- ✅ Solve equations by trial and improvement — Gap Closer
-- ✅ Iteration to find approximate solutions (H) — Gap Closer
+- ✅ Solve equations by trial and improvement — Gap Closer, Iteration Station
+- ✅ Iteration to find approximate solutions (H) — Gap Closer, Iteration Station
 
 ### Simultaneous equations (3/3 covered)
 
@@ -1032,3 +1033,4 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Graph Gallery: Curve shapes boss mix
 - Graph Gallery: Coordinates and regions boss mix
 - Graph Gallery: All graphs boss mix
+- Iteration Station: All iteration boss mix
