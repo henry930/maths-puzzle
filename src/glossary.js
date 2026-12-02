@@ -105,5 +105,5 @@ REG.push({id:'glossary',name:'Maths Word Bank',emoji:'📚',color:'#6741d9',cat:
  skills:['maths vocabulary','number words','algebra words','ratio words','geometry words','probability and statistics words'],levels:ENT.map(e=>e.nm),unit:'Question',
  how:'Read the question and tap the answer you think is right. A wrong tap greys out that choice, so try again. After three tries you get a hint.',
  art:'<div class="minibal" style="font-size:30px;color:#fff;font-weight:800">prime?</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:()=>null,slash:false,minus:true,dot:true,compact:true,calc:false,retry:true,winTitle:'Word wizard!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:s=>{const v=parseFloat(String(s));return isNaN(v)?null:{v,n:null,d:1};},slash:false,minus:true,dot:true,compact:true,calc:false,retry:true,winTitle:'Word wizard!'});}});
 })();
