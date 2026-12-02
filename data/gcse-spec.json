@@ -2025,6 +2025,12 @@
          ]
         },
         {
+         "game": "precision",
+         "skills": [
+          "Answers in terms of π"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Surds and exact values words"
@@ -2039,7 +2045,8 @@
       "numbers",
       "glossary",
       "surds",
-      "gaps"
+      "gaps",
+      "precision"
      ],
      "status": "full"
     },
@@ -5086,6 +5093,12 @@
          ]
         },
         {
+         "game": "precision",
+         "skills": [
+          "Using a protractor"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Geometry vocabulary, measuring angles, turns and bearings words"
@@ -5176,6 +5189,7 @@
       "shapes",
       "glossary",
       "gaps",
+      "precision",
       "angles"
      ],
      "status": "full"
@@ -6341,6 +6355,12 @@
          "skills": [
           "Combining transformations"
          ]
+        },
+        {
+         "game": "precision",
+         "skills": [
+          "Combining transformations"
+         ]
         }
        ]
       }
@@ -6349,7 +6369,8 @@
      "total": 2,
      "games": [
       "transform",
-      "gaps"
+      "gaps",
+      "precision"
      ],
      "status": "full"
     },

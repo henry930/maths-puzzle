@@ -105,7 +105,7 @@ n-idx-frac ~ Fractional indices ~ H ~ indices:^(Fractional index|Fractional inde
 n-surd-simplify ~ Simplify surds ~ H ~ numbers:^Simplifying surds;glossary:^Surds\ and\ exact\ values words;surds:^(Square roots|Simplifying surds|Writing as one root)
 n-surd-calc ~ Add, subtract and multiply surds ~ H ~ numbers:^(Adding and subtracting surds|Multiplying surds);glossary:^Surds\ and\ exact\ values words;surds:^(Adding and subtracting|Multiplying surds|Dividing surds|Expanding brackets)
 n-surd-rat ~ Rationalise a denominator ~ H ~ numbers:^Rationalising;glossary:^Surds\ and\ exact\ values words;surds:^Rationalising
-n-exact-pi ~ Leave answers exactly in terms of π ~ F ~ gaps:^Answers in terms;glossary:^Surds\ and\ exact\ values words
+n-exact-pi ~ Leave answers exactly in terms of π ~ F ~ gaps:^Answers in terms;precision:^Answers\ in\ terms;glossary:^Surds\ and\ exact\ values words
 # N-round ~ Rounding and estimating
 n-round-dp ~ Round to decimal places ~ F ~ numbers:^Rounding;glossary:^Rounding\ and\ estimating words
 n-round-sf ~ Round to significant figures ~ F ~ numbers:^Significant figures;glossary:^Rounding\ and\ estimating words
@@ -261,7 +261,7 @@ r-scale-area ~ Scale factors for area and volume ~ H ~ ratio:^Area and volume sc
 @ G ~ Geometry and measures
 # G-vocab ~ Geometry vocabulary, measuring angles, turns and bearings
 g-vocab ~ Vocabulary of points, lines, angles and shapes ~ F ~ shapes:^Geometry words;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
-g-measure-angle ~ Measure and draw angles with a protractor ~ F ~ gaps:^Using a protractor;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
+g-measure-angle ~ Measure and draw angles with a protractor ~ F ~ gaps:^Using a protractor;precision:^Using\ a\ protractor;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
 g-estimate-angle ~ Estimate the size of an angle ~ F ~ angles:^Estimate;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
 g-angle-types ~ Types of angle (acute, obtuse, reflex) ~ F ~ angles:^Complementary;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
 g-turns ~ Turns, clock angles and compass points ~ F ~ angles:^Turns;glossary:^Geometry\ vocabulary,\ measuring\ angles,\ turns\ and\ bearings words
@@ -327,7 +327,7 @@ g-trans-enlarge ~ Enlarge a shape by a positive whole-number scale factor ~ F ~ 
 g-trans-enlarge-frac ~ Enlarge by a fractional or negative scale factor ~ H ~ shapes:^Fractional and negative;glossary:^Rotations\ and\ enlargements words
 # G-trans-c ~ Describing and combining transformations
 g-trans-describe ~ Describe a single transformation fully ~ F ~ transform:^Boss
-g-trans-combine ~ Combine transformations ~ H ~ gaps:^Combining transformations
+g-trans-combine ~ Combine transformations ~ H ~ gaps:^Combining transformations;precision:^Combining
 # G-vec ~ Vectors
 g-vec-column ~ Column vectors ~ F ~ shapes:^Vectors;vectors:^(Reading vectors|Vectors from coordinates|Translations);glossary:^Vectors words
 g-vec-arith ~ Add, subtract and multiply vectors by a number ~ H ~ shapes:^Vectors;vectors:^(Adding and subtracting|Multiplying by a number|Magnitude|Parallel vectors|Midpoints and ratios|Vector equations);glossary:^Vectors words

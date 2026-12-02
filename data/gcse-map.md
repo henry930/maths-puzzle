@@ -33,7 +33,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop, Maths Word Bank |
 | ✅ | Standard form | 3/3 | Standard Form Sprint |
 | ✅ | Indices | 3/3 | Power Balance, Maths Word Bank |
-| ✅ | Surds and exact values | 4/4 | Number Ninja, Maths Word Bank, Surd Squad, Gap Closer |
+| ✅ | Surds and exact values | 4/4 | Number Ninja, Maths Word Bank, Surd Squad, Gap Closer, Precision Workshop |
 | ✅ | Rounding and estimating | 4/4 | Number Ninja, Maths Word Bank |
 | ✅ | Error intervals and bounds | 3/3 | Number Ninja, Maths Word Bank |
 
@@ -79,7 +79,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ✅ | Geometry vocabulary, measuring angles, turns and bearings | 6/6 | Shape Sleuth, Maths Word Bank, Gap Closer, Angle Hunter |
+| ✅ | Geometry vocabulary, measuring angles, turns and bearings | 6/6 | Shape Sleuth, Maths Word Bank, Gap Closer, Precision Workshop, Angle Hunter |
 | ✅ | Basic angle facts | 5/5 | Angle Hunter, Maths Word Bank |
 | ✅ | Parallel lines and polygon angles | 2/2 | Angle Hunter, Maths Word Bank |
 | ✅ | Angle problems: algebra, ratios and reasoning | 4/4 | Angle Hunter, Why Wizard |
@@ -93,7 +93,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Pyramids, cones, spheres and composite solids | 2/2 | Measure Master, Maths Word Bank |
 | ✅ | Translations and reflections | 2/2 | Transform Quest, Maths Word Bank |
 | ✅ | Rotations and enlargements | 3/3 | Transform Quest, Maths Word Bank, Shape Sleuth |
-| ✅ | Describing and combining transformations | 2/2 | Transform Quest, Gap Closer |
+| ✅ | Describing and combining transformations | 2/2 | Transform Quest, Gap Closer, Precision Workshop |
 | ✅ | Vectors | 3/3 | Shape Sleuth, Vector Voyage, Maths Word Bank |
 | ✅ | Pythagoras' theorem | 3/3 | Shape Sleuth, Maths Word Bank |
 | ✅ | Right-angled trigonometry | 4/4 | Trig Trail, Maths Word Bank |
@@ -170,6 +170,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Graph Gallery: 7/10 skills mapped to a knowledge point
 - Iteration Station: 6/7 skills mapped to a knowledge point
 - Data Doubts: 4/7 skills mapped to a knowledge point
+- Precision Workshop: 3/6 skills mapped to a knowledge point
 
 ## Number
 
@@ -297,7 +298,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Simplify surds (H) — Number Ninja, Maths Word Bank, Surd Squad
 - ✅ Add, subtract and multiply surds (H) — Number Ninja, Maths Word Bank, Surd Squad
 - ✅ Rationalise a denominator (H) — Number Ninja, Maths Word Bank, Surd Squad
-- ✅ Leave answers exactly in terms of π — Gap Closer, Maths Word Bank
+- ✅ Leave answers exactly in terms of π — Gap Closer, Precision Workshop, Maths Word Bank
 
 ### Rounding and estimating (4/4 covered)
 
@@ -514,7 +515,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Geometry vocabulary, measuring angles, turns and bearings (6/6 covered)
 
 - ✅ Vocabulary of points, lines, angles and shapes — Shape Sleuth, Maths Word Bank
-- ✅ Measure and draw angles with a protractor — Gap Closer, Maths Word Bank
+- ✅ Measure and draw angles with a protractor — Gap Closer, Precision Workshop, Maths Word Bank
 - ✅ Estimate the size of an angle — Angle Hunter, Maths Word Bank
 - ✅ Types of angle (acute, obtuse, reflex) — Angle Hunter, Maths Word Bank
 - ✅ Turns, clock angles and compass points — Angle Hunter, Maths Word Bank
@@ -608,7 +609,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Describing and combining transformations (2/2 covered)
 
 - ✅ Describe a single transformation fully — Transform Quest
-- ✅ Combine transformations (H) — Gap Closer
+- ✅ Combine transformations (H) — Gap Closer, Precision Workshop
 
 ### Vectors (3/3 covered)
 
@@ -1038,3 +1039,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Data Doubts: Data and graphs boss mix
 - Data Doubts: Probability boss mix
 - Data Doubts: All data doubts boss mix
+- Precision Workshop: Angles and moves boss mix
+- Precision Workshop: Moves and π boss mix
+- Precision Workshop: All precision boss mix
