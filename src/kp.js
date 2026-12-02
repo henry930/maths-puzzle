@@ -10,6 +10,9 @@ const KPL={
  'n-surd-simplify':['sd-simplify'],'n-surd-calc':['sd-addsub','sd-multiply','sd-expand'],'n-surd-rat':['sd-rationalise'],
  'n-frac-order':['fw-compare'],'n-frac-mixed-addsub':['fw-mixadd'],'n-frac-mixed-muldiv':['fw-mixmul'],'n-frac-express':['fw-express'],'n-frac-problems':['fw-word'],'n-pct-multiplier':['fw-mult']
 };
+const kpSet=(gid,sk)=>{try{const ps=kpPoints(gid,sk);const b=document.querySelector('.kpb');if(b&&ps.length)b.setAttribute('data-kp',ps.join(','));}catch(e){}};
+const kpMixRe=/boss|mix|everything|anything|challenge|review|final|mixed/i;
+const kpTags=(ctx,tags)=>{try{const g=REG.find(x=>x.id===ctx.id);if(!g||!kpMixRe.test(kpSkill(g,ctx.lv)))return;const T=TPM[ctx.id]||{},sc={};tags.forEach(t=>(T[t]||[]).forEach(([p,w])=>{sc[p]=(sc[p]||0)+w;}));const best=Math.max(0,...Object.values(sc));if(best<=0)return;const ps=Object.keys(sc).filter(p=>sc[p]>=best*.6).sort((a,b)=>sc[b]-sc[a]).slice(0,3);const b=document.querySelector('.kpb');if(b&&ps.length)b.setAttribute('data-kp',ps.join(','));}catch(e){}};
 const kpSkill=(g,lv)=>String(g.levels[lv-1]).replace(/ · (warm-up|easy|medium|hard|tough)$/,'');
 const kpPoints=(gid,skill)=>((KPM.map[gid]||{})[skill]||[]);
 const kpBtn=(g,lv)=>{const ps=kpPoints(g.id,kpSkill(g,lv));return ps.length?`<button class="tutb kpb" type="button" data-kp="${ps.join(',')}">🎓 Learn the maths ${ps.some(p=>KPL[p])?'':'(lessons coming)'}</button>`:'';};

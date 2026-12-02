@@ -92,7 +92,7 @@ const dice=(n)=>{const f=[0,0,0,0,0,0];let r=n;for(let i=0;i<5;i++){const m=Math
 [[.6,50],[.7,40],[.55,200]].forEach(([p,n],i)=>FB.push([4+i,()=>{return O('',`A biased coin lands on heads with probability ${p}. How many heads would you expect in ${n} flips?`,p*n,[`${n} × ${p}`],`${rd(p*n,2)}`,TF2,2);}]));
 defV('TY',TY);defV('MG',MG);defV('CP',CP);defV('FB',FB);
 const MIXES={B1:['TY','MG'],B2:['CP','FB'],B3:['TY','MG','CP','FB']};
-Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
+Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;r.sk=(SK.find(s=>s[1]===g)||[])[0];return r;};});
 const SK=[['Types of data','TY',DS.TY],['Misleading graphs','MG',DS.MG],['Conditional probability','CP',DS.CP],['Fair or biased','FB',DS.FB],
  ['Data and graphs boss mix','B1',null,6],['Probability boss mix','B2',null,6],['All data doubts boss mix','B3',null,7]];
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';
