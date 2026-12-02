@@ -168,3 +168,379 @@ KSL.algebra=[
  [/^Inequalit|^Solving inequalities/,'inequalities',[[A,[11,12]]]]
 ];
 })();
+(function(){
+const Q='l-qe-full',S='l-sim-full',F='l-af-full',N='l-sq-full',U='l-fn-full',L='l-ln-full',QF='l-qf-full',X='l-exp-full';
+KSL.quadratics=[
+ [/boss mix/,'quadratics',[[Q,[0,3,4,7]],[QF,[1]]]],
+ [/^Expanding/,'expanding brackets',[[X,[0,1,4]]]],
+ [/^Factorising quadratics/,'factorising a quadratic',[[QF,[0,1,2,3,4,5]]]],
+ [/^Solving by factorising/,'solving by factorising',[[QF,[8]],[QF,[1]]]],
+ [/^Equations from roots/,'equations from roots',[[Q,[1]]]],
+ [/^Square roots/,'a simple quadratic',[[Q,[0]]]],
+ [/^(Roots from|Quadratic graphs|Turning)/,'quadratic graphs',[[Q,[7]]]],
+ [/^Function values/,'function values',[[U,[1]]]],
+ [/^Transforming/,'transforming graphs',[[Q,[8]]]],
+ [/^Lines meeting/,'a line meeting a curve',[[Q,[9]]]],
+ [/^Completing/,'completing the square',[[Q,[2]]]],
+ [/^The discriminant/,'the discriminant',[[Q,[4]]]],
+ [/^The quadratic formula/,'the quadratic formula',[[Q,[3]]]],
+ [/^Quadratic word/,'a quadratic word problem',[[Q,[5]]]],
+ [/^Quadratic inequalities/,'a quadratic inequality',[[Q,[6]]]]
+];
+KSL.simult=[
+ [/boss mix/,'simultaneous equations',[[S,[2,3,4,5]]]],
+ [/^Solving from graphs|^Lines and shapes/,'a crossing point',[[S,[8,9]]]],
+ [/^Checking/,'checking a solution',[[S,[1]]]],
+ [/^Elimination/,'elimination',[[S,[2,3,4]]]],
+ [/^Substitution/,'substitution',[[S,[5]]]],
+ [/^Forming/,'forming from words',[[S,[6]]]],
+ [/^(Finding unknown|Symmetric)/,'a trickier system',[[S,[4,5]]]],
+ [/^(How many|Parallel)/,'how many solutions',[[S,[7]]]],
+ [/^Linear and quadratic/,'linear and quadratic',[[S,[9]]]]
+];
+KSL.algfrac=[
+ [/boss mix/,'algebraic fractions',[[F,[1,2,3,5]]]],
+ [/^Simplifying/,'simplifying',[[F,[1]]]],
+ [/^Adding/,'adding and subtracting',[[F,[2]]]],
+ [/^Multiplying/,'multiplying and dividing',[[F,[3,4]]]],
+ [/^(Solving|Fractions in context)/,'solving with fractions',[[F,[5]]]],
+ [/^Values not/,'values not allowed',[[F,[6]]]],
+ [/^Substituting/,'substituting',[[F,[7]]]]
+];
+KSL.sequences=[
+ [/boss mix/,'sequences',[[N,[0,4,6]]]],
+ [/^(Second differences|Quadratic sequences|Using a quadratic|Higher)/,'a quadratic sequence',[[N,[8,9]]]],
+ [/^(Special|Fibonacci)/,'special sequences',[[N,[2]]]],
+ [/Geometric/,'a geometric sequence',[[N,[3]]]],
+ [/^(Is it in)/,'is it in the sequence?',[[N,[6]]]],
+ [/^(Using the nth|Terms of an nth)/,'using the nth term',[[N,[5]]]],
+ [/^(Finding the nth|Simple nth|Arithmetic sequences from|Nth terms with minus)/,'the nth term',[[N,[4,7]]]],
+ [/^(Term-to-term|Missing)/,'a term-to-term rule',[[N,[0,1]]]],
+ [/^Sums/,'sums of terms',[[N,[0,4]]]],
+ [/./,'continuing a sequence',[[N,[0,1]]]]
+];
+KSL.funcs=[
+ [/boss mix/,'functions',[[U,[1,4,5]]]],
+ [/^(Function values|Functions in context)/,'function values',[[U,[0,1]]]],
+ [/^Reading graphs/,'reading f(x)',[[U,[0]]]],
+ [/^Function machines/,'function machines',[[U,[3]]]],
+ [/^(Solving f|Equations with)/,'solving f(x) = k',[[U,[2]]]],
+ [/^Inverse/,'inverse functions',[[U,[5]]]],
+ [/^Composite/,'composite functions',[[U,[4]]]],
+ [/^Domain/,'domain and range',[[U,[6]]]],
+ [/^Transforming/,'transforming graphs',[[U,[7]]]]
+];
+KSL.lines=[
+ [/^(Boss|Final)/,'straight lines',[[L,[0,1,2,3]]]],
+ [/Horizontal/,'a horizontal line',[[L,[6]]]],
+ [/^(Parallel)/,'parallel lines',[[L,[4]]]],
+ [/Perpendicular/,'perpendicular lines',[[L,[5]]]],
+ [/^Rearrange/,'rearranging',[[L,[3]]]],
+ [/^(Gradient only|Negative gradients|Fractional)/,'the gradient',[[L,[1]]]],
+ [/^Intercept/,'the intercept',[[L,[2]]]],
+ [/./,'reading m and c',[[L,[0,1,2]]]]
+];
+KSL.solving=[
+ [/boss mix/,'algebra',[[Q,[3]],[S,[2,5]],[U,[4,5]]]],
+ [/^(Quadratic graphs)/,'quadratic graphs',[[Q,[7]]]],
+ [/^Function notation/,'function notation',[[U,[1]]]],
+ [/^Tables for/,'a table of values',[[L,[0]]]],
+ [/^Simultaneous equations in/,'simultaneous in context',[[S,[6]]]],
+ [/^Simultaneous/,'simultaneous equations',[[S,[2,3,5]]]],
+ [/^Solving quadratics by/,'solving by factorising',[[QF,[8]],[QF,[1]]]],
+ [/^Lines/,'lines',[[L,[1,7,8]]]],
+ [/^Algebraic/,'algebraic fractions',[[F,[1,2,5]]]],
+ [/^Quadratic formula/,'the quadratic formula',[[Q,[3,4]]]],
+ [/^Forming quad/,'forming a quadratic',[[Q,[5]]]],
+ [/^Inverse/,'inverse functions',[[U,[5]]]],
+ [/^Completing/,'completing the square',[[Q,[2]]]],
+ [/^Composite/,'composite functions',[[U,[4]]]],
+ [/^Quadratic inequalities/,'a quadratic inequality',[[Q,[6]]]],
+ [/^Transforming/,'transforming graphs',[[Q,[8]]]]
+];
+})();
+(function(){
+const D='l-nd-full',N='l-nn-full',FC='l-nf-full',RD='l-nr-full',S='l-ns-full',SU='l-nsu-full';
+KSL.numbers=[
+ [/Number basics boss/,'number skills',[[D,[2,3]],[N,[1,3]],[FC,[2,5,6]]]],
+ [/Rounding, factors and primes boss/,'rounding and factors',[[RD,[0,1]],[FC,[3,4,5,6]]]],
+ [/Higher number boss/,'higher number',[[SU,[1,3,4]],[RD,[4,5,6]]]],
+ [/^Place value/,'place value',[[D,[0,1]]]],
+ [/^Adding and subtracting decimals/,'adding decimals',[[D,[2]]]],
+ [/^Ordering negative/,'ordering negatives',[[N,[0]]]],
+ [/^Order of operations/,'BIDMAS',[[N,[3]]]],
+ [/^Rounding/,'rounding',[[RD,[0,1]]]],
+ [/^Multiples/,'multiples',[[FC,[0]]]],
+ [/^Multiplying decimals/,'multiplying decimals',[[D,[3]]]],
+ [/^Adding and subtracting negatives/,'adding negatives',[[N,[1]]]],
+ [/^Inverse/,'inverse operations',[[N,[4]]]],
+ [/^Reciprocals/,'reciprocals',[[N,[5]]]],
+ [/^Dividing by decimals/,'dividing by a decimal',[[D,[4]]]],
+ [/^Multiplying and dividing negatives/,'× ÷ negatives',[[N,[2]]]],
+ [/^Significant/,'significant figures',[[RD,[1]]]],
+ [/^Estimating/,'estimating',[[RD,[2]]]],
+ [/^Truncation/,'truncation',[[RD,[3]]]],
+ [/^Tests of/,'divisibility tests',[[FC,[1]]]],
+ [/^Prime factors/,'prime factors',[[FC,[4]]]],
+ [/^Highest common/,'highest common factor',[[FC,[5]]]],
+ [/^Lowest common/,'lowest common multiple',[[FC,[6]]]],
+ [/^HCF and LCM/,'HCF and LCM problems',[[FC,[5,6,8]]]],
+ [/^Error intervals/,'error intervals',[[RD,[4]]]],
+ [/^Upper and lower/,'bounds',[[RD,[5]]]],
+ [/^Calculating with bounds/,'calculating with bounds',[[RD,[5,6]]]],
+ [/^Simplifying surds/,'simplifying a surd',[[SU,[1]]]],
+ [/^Multiplying surds/,'multiplying surds',[[SU,[3]]]],
+ [/^Adding and subtracting surds/,'adding surds',[[SU,[2]]]],
+ [/^Rationalising/,'rationalising',[[SU,[4]]]]
+];
+KSL.standform=[
+ [/boss mix/,'standard form',[[S,[0,1,2,4,5]]]],
+ [/^Standard form to/,'standard form to ordinary',[[S,[3]]]],
+ [/^Is it/,'is it standard form?',[[S,[0]]]],
+ [/^Into standard/,'into standard form',[[S,[1,2]]]],
+ [/^Comparing/,'comparing',[[S,[7]]]],
+ [/^Multiplying/,'multiplying',[[S,[4]]]],
+ [/^Dividing/,'dividing',[[S,[5]]]],
+ [/^Adding/,'adding and subtracting',[[S,[6]]]],
+ [/^Significant/,'significant figures',[[RD,[1]]]],
+ [/^(Powers|Missing|Calculator|In real)/,'calculating in standard form',[[S,[4,5]]]]
+];
+KSL.surds=[
+ [/boss mix/,'surds',[[SU,[1,2,3,4]]]],
+ [/^Square roots/,'square roots',[[N,[6]]]],
+ [/^Simplifying/,'simplifying',[[SU,[1]]]],
+ [/^Adding/,'adding and subtracting',[[SU,[2]]]],
+ [/^(Multiplying|Writing as|Expanding|Solving)/,'multiplying surds',[[SU,[3]]]],
+ [/^Rational/,'rational or irrational?',[[SU,[0]]]],
+ [/^(Dividing|Rationalising)/,'dividing and rationalising',[[SU,[4]]]],
+ [/^(Exact|Perimeter)/,'exact lengths and areas',[[SU,[2,3,5]]]]
+];
+})();
+(function(){
+const A='l-ra-full',P='l-rp-full',U='l-ru-full';
+KSL.ratio=[
+ [/^Ratio boss/,'ratio',[[A,[0,3,4]]]],
+ [/^Proportion and units boss/,'proportion and units',[[P,[0,3]],[U,[0,6]]]],
+ [/^Higher boss/,'higher ratio and proportion',[[P,[4,5]],[U,[9]]]],
+ [/^Simplifying/,'simplifying a ratio',[[A,[0]]]],
+ [/^Writing a ratio/,'the form 1 : n',[[A,[1]]]],
+ [/^Equivalent and comparing/,'comparing ratios',[[A,[0,2]]]],
+ [/^Sharing/,'sharing in a ratio',[[A,[3]]]],
+ [/^Ratios with one part/,'one part known',[[A,[4]]]],
+ [/^Ratios and differences/,'a difference given',[[A,[5]]]],
+ [/^Ratios and fractions/,'ratios and fractions',[[A,[6]]]],
+ [/^Ratios with three/,'three-part ratios',[[A,[7]]]],
+ [/^Direct proportion equations/,'direct proportion equations',[[P,[4,5]]]],
+ [/^Direct proportion/,'direct proportion',[[P,[0]]]],
+ [/^Recipes/,'scaling a recipe',[[P,[1]]]],
+ [/^Best buys/,'best buys',[[P,[2]]]],
+ [/^Inverse proportion equations/,'inverse proportion equations',[[P,[6]]]],
+ [/^Inverse proportion/,'inverse proportion',[[P,[3]]]],
+ [/^Proportion graphs/,'proportion graphs',[[P,[4,6]]]],
+ [/^Metric/,'metric units',[[U,[0]]]],
+ [/^Time/,'time',[[U,[1]]]],
+ [/^Money/,'currency',[[U,[2]]]],
+ [/^Compound unit/,'compound units',[[U,[4]]]],
+ [/^Area and volume scale/,'area and volume scale factors',[[U,[9]]]],
+ [/^Similar shapes/,'scale factors',[[U,[9]]]],
+ [/^Map scales/,'map scales',[[U,[5]]]],
+ [/^Speed/,'speed',[[U,[6]]]],
+ [/^Density/,'density',[[U,[7]]]],
+ [/^Pressure/,'pressure',[[U,[8]]]]
+];
+})();
+(function(){
+const M='l-gm-full',V='l-g3-full',P='l-gp-full',T='l-gt-full',TF='l-gtf-full',VC='l-gv-full',A='l-ga-full',C='l-gc-full',S='l-gs-full';
+KSL.measure=[
+ [/^Area boss/,'area',[[M,[1,2,3,7]]]],
+ [/^Volume boss/,'volume',[[V,[0,1,4,5,6]]]],
+ [/^Surface area and circles boss/,'surface area and circles',[[V,[2,3]],[M,[6,7]]]],
+ [/^Perimeter with algebra|^Perimeter/,'perimeter',[[M,[0]]]],
+ [/^Area of a (rectangle|triangle|parallelogram)/,'area',[[M,[1]]]],
+ [/^Area of a trapezium/,'a trapezium',[[M,[2]]]],
+ [/^(Area of L|Area of compound|Shaded)/,'compound shapes',[[M,[3]]]],
+ [/^Area units/,'area units',[[M,[4]]]],
+ [/^Parts of a circle/,'parts of a circle',[[M,[5]]]],
+ [/^Circumference/,'circumference',[[M,[6]]]],
+ [/^Area of a circle/,'area of a circle',[[M,[7]]]],
+ [/^Arc/,'arc length',[[M,[8]]]],
+ [/^Area of a sector/,'a sector',[[M,[9]]]],
+ [/^Volume of a (cuboid|prism)/,'volume of a prism',[[V,[0]]]],
+ [/^Volume and capacity/,'volume units',[[V,[8]]]],
+ [/^Volume of a cylinder/,'volume of a cylinder',[[V,[1]]]],
+ [/^Surface area of a cuboid/,'surface area',[[V,[2]]]],
+ [/^Surface area of a (prism|cylinder)/,'surface area',[[V,[3]]]],
+ [/^Volume of a pyramid/,'a pyramid',[[V,[4]]]],
+ [/^Cones/,'a cone',[[V,[5]]]],
+ [/^Spheres/,'a sphere',[[V,[6]]]],
+ [/^(Composite|Frustums)/,'composite solids and frustums',[[V,[7]]]]
+];
+KSL.shapes=[
+ [/^Pythagoras boss/,'Pythagoras',[[P,[1,2,4,5]]]],
+ [/^Pythagoras: the hypotenuse/,'the hypotenuse',[[P,[0,1]]]],
+ [/^Pythagoras: a shorter/,'a shorter side',[[P,[2]]]],
+ [/^Pythagorean triples/,'Pythagorean triples',[[P,[3]]]],
+ [/^(Pythagoras: problems|Pythagoras and area|Rhombus)/,'Pythagoras in a problem',[[P,[4,5]]]],
+ [/^Congruence/,'congruence',[[S,[0,1]]]],
+ [/^Similar shapes/,'similar shapes',[[S,[2,3,4]]]],
+ [/^Fractional and negative/,'fractional and negative enlargements',[[TF,[6,7]]]],
+ [/^Vectors/,'vectors',[[VC,[0,2,3]]]],
+ [/^Circle theorems/,'circle theorems',[[C,[0,1,2,3,4]]]],
+ [/^Shapes and similarity boss/,'shapes and similarity',[[S,[2,3,4]],[P,[1,2]]]],
+ [/^Higher geometry boss/,'higher geometry',[[C,[0,3]],[P,[3]],[T,[9]]]]
+];
+KSL.angles=[
+ [/^Boss/,'angles',[[A,[0,1,3,4]]]],
+ [/^(Straight line|Complementary|Turns|Angle facts|Lines, points)/,'angles on a line and around a point',[[A,[0]]]],
+ [/^(Triangles II|Isosceles|Angles in a triangle)/,'triangles',[[A,[1]]]],
+ [/^Triangles with algebra/,'triangles with algebra',[[A,[1,5]]]],
+ [/^Quadrilaterals/,'quadrilaterals',[[A,[2]]]],
+ [/^Crossing/,'crossing lines and exterior angles',[[A,[0,4]]]],
+ [/^Parallel lines with algebra/,'parallel lines with algebra',[[A,[3,5]]]],
+ [/^Parallel lines &/,'parallel lines and triangles',[[A,[1,3]]]],
+ [/^Parallel/,'parallel lines',[[A,[3]]]],
+ [/^(Polygons|How many)/,'polygons',[[A,[4]]]],
+ [/^Mixed angle/,'choosing the angle rule',[[A,[0,1,2,3,4]]]],
+ [/^Angles with algebra/,'angles with algebra',[[A,[5]]]],
+ [/^Angles in ratios/,'angles in a ratio',[[A,[6]]]],
+ [/^Circle theorems 1/,'circle theorems',[[C,[0,1,2]]]],
+ [/^(Circle theorems 2|Cyclic)/,'cyclic quadrilaterals and tangents',[[C,[3,4,5]]]],
+ [/^Bearings/,'bearings',[[A,[7]]]]
+];
+KSL.reasons=[
+ [/boss mix/,'reasons',[[A,[0,1,3,8]]]],
+ [/^(Angle facts|Name the angle|True or false)/,'giving reasons',[[A,[0,8]]]],
+ [/^Parallel lines with reasons/,'reasons for parallel lines',[[A,[3,8]]]],
+ [/^Angles and algebra/,'angles and algebra',[[A,[5]]]],
+ [/^Polygons and angles/,'polygons',[[A,[4]]]],
+ [/^Circle theorem reasons/,'circle theorem reasons',[[C,[0,1,2,3,4,5]]]],
+ [/^Circle proofs/,'proving a circle theorem',[[C,[7]]]]
+];
+KSL.transform=[
+ [/^Boss/,'transformations',[[TF,[8,9]]]],
+ [/^Translations/,'translations',[[TF,[0]]]],
+ [/^Reflect in (the x|the y|either)/,'reflecting in an axis',[[TF,[1]]]],
+ [/^(Reflect in x = k|Reflect in y = k|Reflect in any|Reflect ·|Reflect$|Reflections in x|Reflections in y = k)/,'reflecting in x = k or y = k',[[TF,[2]]]],
+ [/^(Reflect in y = x|Reflections in y = ±x)/,'reflecting in y = x',[[TF,[3]]]],
+ [/^Rotate 90° about the origin|^Rotate 90° or 180°|^Rotate 270° about the origin|^Rotations about the origin/,'rotating about the origin',[[TF,[4]]]],
+ [/^(Rotate|Rotations)/,'rotating about any point',[[TF,[4,5]]]],
+ [/^(Enlargements|Enlarge) ?·? ?(negative|fractional|Negative)|^Negative and fractional/,'negative and fractional enlargement',[[TF,[7]]]],
+ [/^Enlarg/,'enlargement',[[TF,[6]]]],
+ [/^Describe/,'describing a transformation',[[TF,[8]]]],
+ [/^(Two steps|Undo|Combining)/,'combining transformations',[[TF,[9]]]]
+];
+KSL.vectors=[
+ [/boss mix/,'vectors',[[VC,[1,2,6]]]],
+ [/^(Reading|Translations)/,'column vectors',[[VC,[0]]]],
+ [/^Vectors from coordinates/,'vectors from coordinates',[[VC,[1]]]],
+ [/^Adding/,'adding and subtracting vectors',[[VC,[2]]]],
+ [/^Multiplying/,'multiplying a vector',[[VC,[3]]]],
+ [/^Magnitude/,'magnitude',[[VC,[4]]]],
+ [/^Parallel/,'parallel vectors',[[VC,[5]]]],
+ [/^Midpoints/,'midpoints and ratios',[[VC,[7]]]],
+ [/^Collinear/,'collinear points',[[VC,[8]]]],
+ [/^(Vectors in|Vector )/,'vector geometry',[[VC,[6]]]]
+];
+KSL.trig=[
+ [/^Label the sides/,'labelling the sides',[[T,[0]]]],
+ [/^(Choose the ratio|SOH CAH TOA|Write (sin|cos|tan))/,'choosing the ratio',[[T,[1,2]]]],
+ [/^(sin⁻¹|cos⁻¹|tan⁻¹|Use the inverse|Angle (in|between|of a))/,'finding an angle',[[T,[5]]]],
+ [/^(sin|cos|tan)($| )/,'finding a side',[[T,[2,3,4]]]],
+ [/^(Exact)/,'exact values',[[T,[6]]]],
+ [/^(Angle of|Elevation and|Ladder|sin in context)/,'elevation and depression',[[T,[7]]]],
+ [/^Sine rule/,'the sine rule',[[T,[8]]]],
+ [/^Cosine rule/,'the cosine rule',[[T,[9]]]],
+ [/^Area/,'area with sin C',[[T,[10]]]],
+ [/^3D/,'3D Pythagoras and trig',[[P,[6]],[T,[2,3]]]]
+];
+})();
+(function(){
+const A='l-ga-full',SH='l-gsh-full',K='l-gk-full',TG='l-gtg-full',T='l-gt-full';
+KSL.angles.unshift([/^Angles on a straight|^Estimate/,'angles on a line',[[A,[0]]]]);
+KSL.shapes.push([/^(Shapes, symmetry|Geometry words|3D shapes)/,'shapes and solids',[[SH,[0,2,3,4,5]]]],[/^(Loci|Scale drawings)/,'loci and scale drawings',[[K,[4,5]]]]);
+KSL.reasons.push([/^(Perpendiculars|Bisectors|Constructing|Mixed constructions|Loci)/,'constructions',[[K,[0,1,2,3]]]]);
+KSL.trig.push([/^Bearings/,'bearings with trigonometry',[[TG,[4]]]],[/^(Values from the graph|Graph features)/,'reading a trig graph',[[TG,[0,1]]]],[/^Solve (sin|cos|tan)/,'solving a trig equation',[[TG,[2,3]]]],[/^Identity/,'trig identities',[[TG,[5]]]]);
+KSL.loci=[
+ [/boss mix/,'loci and constructions',[[K,[0,1,2,4]]]],
+ [/^(Construction facts|Mixed loci)/,'constructions',[[K,[0,1,2,3]]]],
+ [/^(Perpendicular bisectors)/,'a perpendicular bisector',[[K,[1]]]],
+ [/^Angle bisectors/,'an angle bisector',[[K,[2]]]],
+ [/^Scale drawings/,'scale drawings',[[K,[5]]]],
+ [/./,'loci',[[K,[4]]]]
+];
+})();
+(function(){
+const PB='l-pb-full',PC='l-pc2-full',ST='l-st-full';
+KSL.chance=[
+ [/boss mix/,'probability',[[PB,[0,1,2,5]],[PC,[4,6]]]],
+ [/^Bag · .not|^Certain/,'probability of "not" and certain events',[[PB,[0,2]]]],
+ [/^(Bag · one|One dice|Spinner|Playing cards|Letters|Number cards)/,'single-event probability',[[PB,[0,1]]]],
+ [/^Fractions, decimals/,'probability as a fraction, decimal or percentage',[[PB,[4]]]],
+ [/^Bag · .or/,'"or" events',[[PB,[5]]]],
+ [/^(Relative frequency|Frequency tables)/,'relative frequency',[[PB,[6]]]],
+ [/^(Expected number|Estimates and expected)/,'expected number',[[PB,[6,7]]]],
+ [/^(Probability arithmetic|Missing probabilities|Probability rules)/,'probability rules',[[PB,[2,3,5]]]],
+ [/^(Listing outcomes|Counting · menus|Counting extras|Counting · codes)/,'counting outcomes',[[PC,[0,2]]]],
+ [/^Counting · arrangements|^Pairs and handshakes/,'arrangements',[[PC,[0,3]]]],
+ [/^(Two dice|Two spinners)/,'two-event sample spaces',[[PC,[1,4]]]],
+ [/^Two-way tables/,'two-way tables',[[PC,[9]]]],
+ [/^(Venn|Overlapping)/,'Venn diagrams',[[PC,[10]]]],
+ [/without replacement|^Dependent trees/,'trees without replacement',[[PC,[7]]]],
+ [/^Tree diagrams · with/,'trees with replacement',[[PC,[6]]]],
+ [/^Two picks · without/,'picks without replacement',[[PC,[7]]]],
+ [/^(Two picks|Combined events)/,'combined events',[[PC,[4,6]]]],
+ [/^Frequency trees/,'frequency trees',[[PC,[12]]]],
+ [/^Conditional/,'conditional probability',[[PC,[8]]]],
+ [/./,'probability',[[PB,[0,1,2]]]]
+];
+KSL.stats=[
+ [/Foundation boss/,'foundation statistics',[[ST,[0,1,5,10]]]],
+ [/Averages and spread boss/,'averages and spread',[[ST,[10,11,12,13]]]],
+ [/Higher boss/,'higher statistics',[[ST,[15,16,17,18,19]]]],
+ [/^Tally/,'tally charts and frequency tables',[[ST,[0,1]]]],
+ [/^(Pictograms|Bar charts|Pie charts)/,'drawing and reading charts',[[ST,[5]]]],
+ [/^Line graphs/,'line graphs',[[ST,[7]]]],
+ [/^Mean, median/,'mean, median, mode and range',[[ST,[10]]]],
+ [/^Stem/,'stem-and-leaf diagrams',[[ST,[8]]]],
+ [/^Frequency tables: averages/,'averages from a frequency table',[[ST,[11]]]],
+ [/^Grouped/,'grouped data',[[ST,[12]]]],
+ [/^Scatter/,'scatter graphs',[[ST,[9]]]],
+ [/^Frequency polygons/,'frequency polygons',[[ST,[14]]]],
+ [/^(Quartiles)/,'quartiles and IQR',[[ST,[18]]]],
+ [/^Box plots/,'box plots',[[ST,[18,19]]]],
+ [/^Comparing/,'comparing distributions',[[ST,[13]]]],
+ [/^Cumulative/,'cumulative frequency',[[ST,[17]]]],
+ [/^Sampling/,'sampling',[[ST,[2,3,4]]]],
+ [/^Histograms/,'histograms',[[ST,[15,16]]]],
+ [/./,'statistics',[[ST,[10]]]]
+];
+KSL.sets=[
+ [/boss mix/,'sets and Venn diagrams',[[PC,[10,11]]]],
+ [/^Probability from/,'probability from a Venn diagram',[[PC,[10,11]],[PB,[1]]]],
+ [/./,'sets and Venn diagrams',[[PC,[10,11]]]]
+];
+KSL.hist=[
+ [/boss mix/,'histograms and frequency polygons',[[ST,[14,15,16,17]]]],
+ [/^(Frequency polygons|Plotting frequency)/,'frequency polygons',[[ST,[14]]]],
+ [/^(Reading histograms|More histogram)/,'reading histograms',[[ST,[15]]]],
+ [/^(Frequency density|Unequal)/,'frequency density',[[ST,[16]]]],
+ [/^Cumulative/,'cumulative frequency',[[ST,[17]]]],
+ [/^Estimates/,'estimates from grouped data',[[ST,[12]]]],
+ [/./,'histograms',[[ST,[15,16]]]]
+];
+KSL.datadoubts=[
+ [/^Types of data/,'types of data',[[ST,[0]]]],
+ [/^Misleading/,'misleading graphs',[[ST,[6]]]],
+ [/^Fair or biased/,'fair or biased',[[PB,[8]]]],
+ [/^Conditional/,'conditional probability',[[PC,[8]]]],
+ [/Probability boss/,'probability',[[PB,[1,2,8]],[PC,[8]]]],
+ [/./,'data and graphs',[[ST,[0,6]],[PB,[8]]]]
+];
+KSL.gaps=(typeof KSL.gaps!=='undefined'?KSL.gaps:[]).concat([
+ [/^Types of data/,'types of data',[[ST,[0]]]],
+ [/^Misleading graphs/,'misleading graphs',[[ST,[6]]]],
+ [/^Relative frequency/,'relative frequency',[[PB,[6]]]],
+ [/^Set notation/,'set notation',[[PC,[10,11]]]],
+ [/^Conditional probability/,'conditional probability',[[PC,[8]]]]
+]);
+})();
