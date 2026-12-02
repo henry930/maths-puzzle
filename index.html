@@ -6769,6 +6769,172 @@ LES('n-index-eq','l-idx-eq','solving index equations',()=>({b:R(2,5),x:R(2,4),k:
 /* tidy the old thin entries that would otherwise still be offered for the same levels */
 })();
 
+/* ---------- full worked lessons: fractions family. Each step is one idea, so a level can pick just the steps it needs (see lessec.js) ---------- */
+(function(){
+const H=LH,G=LG,F=LF;
+const swap=(pt,old)=>{KPL[pt]=(KPL[pt]||[]).filter(x=>x!==old);};
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+const sm=(n,d)=>{const g=gcd(Math.abs(n),d);return[n/g,d/g];};
+const FS=(n,d)=>{const[a,b]=sm(n,d);return b===1?String(a):F(a,b);};
+const mx=(w,n,d)=>`${w} ${F(n,d)}`;
+const bar=(k,n,col)=>{const f=FG.free(280,56),w=240/n;for(let i=0;i<n;i++)f.poly([[20+i*w,10],[20+(i+1)*w,10],[20+(i+1)*w,44],[20+i*w,44]],i<k?(col||'#74c0fc'):'#fff','#343a40');return f.svg();};
+const PAIRS=[[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,7],[5,8],[7,10]];
+const dec=(n,d)=>{let s=String(Math.round(n/d*1e6)/1e6);return s;};
+
+/* ===== 1. fraction basics: naming, equivalent, simplify, mixed numbers, ordering ===== */
+const basicsGen=()=>{const d=R(4,9),k=R(1,d-1),m=R(2,5),h=R(2,6),pr=pick(PAIRS),w=R(2,5),d2=R(3,7),k2=R(1,d2-1);
+ let q=pick([3,4,5,6]),s=pick([4,6,8,10,12]);while(q===s)s=pick([4,6,8,10,12]);let p=R(1,q-1),r=R(1,s-1);if(p*s===r*q)r=r===1?2:r-1;
+ return{d,k,m,h,a:pr[0],b:pr[1],w,d2,k2,q,s,p,r};};
+const basics=({d,k,m,h,a,b,w,d2,k2,q,s,p,r})=>{
+ const L=lcm(q,s),x=p*L/q,y=r*L/s;
+ return[
+ [`Naming a fraction. The BOTTOM says how many equal parts the whole is cut into. The TOP says how many of those parts you have. Here ${k} of ${d} equal parts are shaded.`,[`${F(k,d)} = ${k} parts out of ${d}`],`top = parts taken · bottom = parts in the whole`,bar(k,d)],
+ [`Equivalent fractions: multiply the top AND the bottom by the same number. ${F(k,d)} × ${m}/${m} = ${G(F(k*m,d*m))}. It is the same amount cut into smaller pieces. To check: divide both back.`,[`${F(k,d)} = ${F(k*m,d*m)}`,`× ${m} on the top and the bottom`],`same number top and bottom`],
+ [`Simplify: divide the top and the bottom by their highest common factor. ${F(a*h,b*h)}: both numbers go into ${h}. ${a*h} ÷ ${h} = ${a} and ${b*h} ÷ ${h} = ${b}, so it simplifies to ${G(F(a,b))}. It is finished when no number divides both.`,[`HCF of ${a*h} and ${b*h} is ${h}`,`${F(a*h,b*h)} = ${F(a,b)}`],`÷ top and bottom by the HCF`],
+ [`Mixed number → improper fraction: whole × bottom + top, over the same bottom. ${mx(w,k2,d2)}: ${w} × ${d2} = ${w*d2}, plus ${k2} = ${w*d2+k2}. So ${G(F(w*d2+k2,d2))}.`,[`${w} × ${d2} + ${k2} = ${w*d2+k2}`,`${mx(w,k2,d2)} = ${F(w*d2+k2,d2)}`]],
+ [`Improper → mixed number: divide the top by the bottom. ${F(w*d2+k2,d2)}: ${w*d2+k2} ÷ ${d2} = ${w} remainder ${k2}. The whole part is ${w}; the remainder goes over ${d2}. Answer ${G(mx(w,k2,d2))}.`,[`${w*d2+k2} ÷ ${d2} = ${w} r ${k2}`,`= ${mx(w,k2,d2)}`]],
+ [`Comparing: give both fractions the SAME bottom. ${F(p,q)} and ${F(r,s)}. The lowest common multiple of ${q} and ${s} is ${L}. ${F(p,q)} = ${F(x,L)} and ${F(r,s)} = ${F(y,L)}. So ${x>y?F(p,q)+' is bigger':F(r,s)+' is bigger'}.`,[`${F(p,q)} = ${F(x,L)}`,`${F(r,s)} = ${F(y,L)}`,`compare ${x} and ${y}`],`same bottom, then compare the tops`]];};
+LES('n-frac-name','l-frb-full','fraction basics',basicsGen,basics);
+LES('n-frac-equiv','l-frb-full2','equivalent fractions',basicsGen,basics);
+LES('n-frac-simplify','l-frb-full3','simplifying fractions',basicsGen,basics);
+LES('n-frac-order','l-frb-full4','ordering fractions',basicsGen,basics);
+LES('n-frac-mixed','l-frb-full5','mixed numbers',basicsGen,basics);
+
+/* ===== 2. adding and subtracting ===== */
+const asGen=()=>{const pr=pick([[3,4],[2,5],[3,5],[4,6],[6,8],[4,5],[2,3]]);const q=pr[0],s=pr[1];let p=R(1,q-1),r=R(1,s-1);const d=R(5,9);
+ const w1=R(1,4),w2=R(1,3),a1=R(1,q-1),b1=R(1,s-1);
+ return{q,s,p,r,d,a:R(1,d-2),b:R(1,d-2),w1,w2,a1,b1};};
+const addsub=({q,s,p,r,d,a,b,w1,w2,a1,b1})=>{
+ const L=lcm(q,s),x=p*L/q,y=r*L/s,big=x>=y,hi=big?[x,L,p,q]:[y,L,r,s];
+ const sumN=a1*(L/q)+b1*(L/s),whole=w1+w2+Math.floor(sumN/L),rem=sumN%L;
+ const A=w1*q+a1,B=w2*s+b1,subx=w1*L/q*q/q;
+ return[
+ [`Same bottom: add the TOPS and keep the bottom the same. ${F(a,d)} + ${F(b,d)} = ${F(a+'+'+b,d)} = ${G(FS(a+b,d))}. Never add the bottoms: the pieces stay the same size.`,[`${F(a,d)} + ${F(b,d)}`,`= ${F(a+b,d)}`,`= ${FS(a+b,d)}`],`add the tops, keep the bottom`,bar(a,d)],
+ [`Different bottoms: first make them the SAME. ${F(p,q)} + ${F(r,s)}: the lowest common multiple of ${q} and ${s} is ${L}. Change both: ${F(p,q)} = ${F(x,L)} and ${F(r,s)} = ${F(y,L)}.`,[`LCM of ${q} and ${s} = ${L}`,`${F(p,q)} = ${F(x,L)}`,`${F(r,s)} = ${F(y,L)}`]],
+ [`Then add the tops: ${F(x,L)} + ${F(y,L)} = ${F(x+y,L)}. Simplify (or write as a mixed number if the top is bigger): ${G(FS(x+y,L))}.`,[`${x} + ${y} = ${x+y}`,`${F(x+y,L)} = ${FS(x+y,L)}`]],
+ [`Subtracting is the same, with the common bottom first. ${F(hi[2],hi[3])} − ${F(big?r:p,big?s:q)} = ${F(hi[0],L)} − ${F(big?y:x,L)} = ${F(hi[0]-(big?y:x),L)} = ${G(FS(hi[0]-(big?y:x),L))}. Put the larger fraction first.`,[`${F(hi[0],L)} − ${F(big?y:x,L)}`,`= ${F(hi[0]-(big?y:x),L)}`]],
+ [`Adding mixed numbers: add the WHOLE numbers, then the fractions. ${mx(w1,a1,q)} + ${mx(w2,b1,s)}. Wholes: ${w1} + ${w2} = ${w1+w2}. Fractions: ${F(a1,q)} + ${F(b1,s)} = ${F(a1*(L/q),L)} + ${F(b1*(L/s),L)} = ${F(sumN,L)}${sumN>=L?'. That is more than 1, so carry 1 to the wholes.':'.'} Answer ${G(rem?mx(whole,...sm(rem,L)):String(whole))}.`,[`wholes ${w1+w2}`,`fractions ${F(sumN,L)}`,`total ${rem?mx(whole,...sm(rem,L)):whole}`]],
+ [`Mixed subtraction, the safe way: turn both into improper fractions. ${mx(w1+2,a1,q)} − ${F(b1,s)}: ${mx(w1+2,a1,q)} = ${F((w1+2)*q+a1,q)}. Then subtract with a common bottom ${L}: ${F(((w1+2)*q+a1)*(L/q),L)} − ${F(b1*(L/s),L)} = ${F(((w1+2)*q+a1)*(L/q)-b1*(L/s),L)} = ${G(FS(((w1+2)*q+a1)*(L/q)-b1*(L/s),L))}.`,[`${mx(w1+2,a1,q)} = ${F((w1+2)*q+a1,q)}`,`common bottom ${L}`]]];};
+LES('n-frac-add-same','l-fras-full','adding fractions',asGen,addsub);
+LES('n-frac-add-diff','l-fras-full2','adding and subtracting fractions',asGen,addsub);
+LES('n-frac-mixed-addsub','l-fras-full3','adding and subtracting mixed numbers',asGen,addsub);
+
+/* ===== 3. multiplying and dividing ===== */
+const mdGen=()=>{const a=R(1,5),b=R(a+1,8),c=R(1,5),d=R(c+1,8),w1=R(1,3),n1=R(1,3),m1=R(n1+1,5),w2=R(1,3),n2=R(1,3),m2=R(n2+1,5);return{a,b,c,d,w1,n1,m1,w2,n2,m2};};
+const muldiv=({a,b,c,d,w1,n1,m1,w2,n2,m2})=>{
+ const A=w1*m1+n1,B=w2*m2+n2;
+ return[
+ [`Multiply fractions: TOP × TOP and BOTTOM × BOTTOM. ${F(a,b)} × ${F(c,d)} = ${F(a+' × '+c,b+' × '+d)} = ${F(a*c,b*d)} = ${G(FS(a*c,b*d))}. Simplify at the end. (Or cancel first: a top and a bottom with a common factor can be divided down before multiplying.)`,[`${a} × ${c} = ${a*c}`,`${b} × ${d} = ${b*d}`,`${FS(a*c,b*d)}`],`tops × tops, bottoms × bottoms`],
+ [`Mixed numbers: turn them into improper fractions FIRST. ${mx(w1,n1,m1)} × ${mx(w2,n2,m2)} = ${F(A,m1)} × ${F(B,m2)} = ${F(A*B,m1*m2)} = ${G(FS(A*B,m1*m2))}. Never multiply the wholes and fractions separately.`,[`${mx(w1,n1,m1)} = ${F(A,m1)}`,`${mx(w2,n2,m2)} = ${F(B,m2)}`,`${F(A*B,m1*m2)} = ${FS(A*B,m1*m2)}`]],
+ [`The reciprocal of a fraction is the fraction flipped: the reciprocal of ${F(a,b)} is ${G(F(b,a))}. A whole number is a fraction over 1, so the reciprocal of ${b} is ${F(1,b)}.`,[`${F(a,b)} → ${F(b,a)}`,`${b} → ${F(1,b)}`],`flip it`],
+ [`Divide fractions: KEEP the first, CHANGE ÷ to ×, FLIP the second. ${F(a,b)} ÷ ${F(c,d)} = ${F(a,b)} × ${F(d,c)} = ${F(a*d,b*c)} = ${G(FS(a*d,b*c))}.`,[`${F(a,b)} ÷ ${F(c,d)}`,`= ${F(a,b)} × ${F(d,c)}`,`= ${FS(a*d,b*c)}`],`keep · change · flip`],
+ [`Divide mixed numbers: improper fractions, then keep-change-flip. ${mx(w1,n1,m1)} ÷ ${mx(w2,n2,m2)} = ${F(A,m1)} ÷ ${F(B,m2)} = ${F(A,m1)} × ${F(m2,B)} = ${G(FS(A*m2,m1*B))}.`,[`${F(A,m1)} × ${F(m2,B)}`,`= ${FS(A*m2,m1*B)}`]],
+ [`A fraction of a fraction means MULTIPLY. ${F(a,b)} of ${F(c,d)} = ${F(a,b)} × ${F(c,d)} = ${G(FS(a*c,b*d))}. A unit fraction has top 1: ${F(1,b)} of ${F(c,d)} = ${F(c,d*b)}.`,[`"of" → ×`,`${F(a,b)} × ${F(c,d)} = ${FS(a*c,b*d)}`]]];};
+LES('n-frac-mul','l-frmd-full','multiplying fractions',mdGen,muldiv);
+LES('n-frac-div','l-frmd-full2','dividing fractions',mdGen,muldiv);
+LES('n-frac-mixed-muldiv','l-frmd-full3','multiplying and dividing mixed numbers',mdGen,muldiv);
+
+/* ===== 4. fractions of amounts and word problems ===== */
+const amGen=()=>{const d=pick([3,4,5,6,8]),n=R(1,d-1),t=R(3,12),x=R(2,9),y=pick([20,25,30,40,50,60]);
+ const a2=pick([3,4,5]),b2=pick([3,4,5,6]);return{d,n,t,x:R(5,40),y:pick([50,60,80,120]),a2,b2,v:R(2,9)};};
+const amounts=({d,n,t,x,y,a2,b2,v})=>{
+ const N=d*t,part=n*t,tot=N*2,spent=tot/4,left=tot-spent,second=left/3;
+ const Y=y,X=Math.floor(Math.random()*0)+Math.min(x,Y-1);
+ return[
+ [`Fraction of an amount: DIVIDE by the bottom, then MULTIPLY by the top. ${F(n,d)} of ${N}: ${N} ÷ ${d} = ${t}, then × ${n} = ${G(part)}. The divide finds one part; the multiply takes the number of parts you want.`,[`${N} ÷ ${d} = ${t}`,`${t} × ${n} = ${part}`],`÷ bottom, × top`,bar(n,d)],
+ [`One quantity as a fraction of another: put "the part" over "the whole" and simplify. ${X} out of ${Y} is ${F(X,Y)} = ${G(FS(X,Y))}. Both quantities must be in the same units first.`,[`${F(X,Y)}`,`= ${FS(X,Y)}`],`part over whole, then simplify`],
+ [`Find the whole: ${F(n,d)} of a number is ${part}. ${n} parts are worth ${part}, so ONE part is ${part} ÷ ${n} = ${t}. The whole is ${d} parts: ${t} × ${d} = ${G(N)}. Check: ${F(n,d)} of ${N} = ${part} ✓.`,[`${n} parts = ${part}`,`1 part = ${t}`,`${d} parts = ${N}`],`÷ top, × bottom`],
+ [`Two-stage problems: do them in order, working with what is LEFT. A shop has £${tot}. It spends ${F(1,4)}: £${spent}, leaving £${left}. Then it spends ${F(1,3)} of what is left: £${second}. Left now: £${left-second}. The second fraction is of the NEW amount.`,[`${F(1,4)} of ${tot} = ${spent}, left ${left}`,`${F(1,3)} of ${left} = ${second}, left ${left-second}`]],
+ [`Fractions and ratio. A ratio ${a2} : ${b2} splits a whole into ${a2+b2} equal parts. The first share is ${F(a2,a2+b2)} of the whole and the second is ${F(b2,a2+b2)}. So ${F(a2,a2+b2)} of ${(a2+b2)*v*3} is ${G(a2*v*3)}.`,[`${a2} + ${b2} = ${a2+b2} parts`,`${F(a2,a2+b2)} and ${F(b2,a2+b2)}`]]];};
+LES('n-frac-of','l-fram-full','fraction of an amount',amGen,amounts);
+LES('n-frac-express','l-fram-full2','one quantity as a fraction of another',amGen,amounts);
+LES('n-frac-reverse','l-fram-full3','finding the whole from a fraction',amGen,amounts);
+LES('n-frac-problems','l-fram-full4','worded fraction problems',amGen,amounts);
+
+/* ===== 5. fractions, decimals, percentages ===== */
+const fdGen=()=>{const q=pick([2,4,5,8,10,20,25]),p=R(1,q-1),rp=pick([[1,3],[2,3],[1,6],[5,6],[4,9],[1,7],[5,12]]),t=R(1,8),a=R(1,8),dd=pick([[4,11],[7,11],[3,11]]);return{q,p,rp,a,t};};
+const fdec=({q,p,rp,a,t})=>{
+ const dp=dec(p,q),pc=Math.round(p/q*1000)/10;
+ const isT=n=>{let m=n;while(m%2===0)m/=2;while(m%5===0)m/=5;return m===1;};
+ const q2=[12,15,16,25,30,40,9,7][R(0,7)];
+ return[
+ [`Fraction → decimal: divide the top by the bottom. ${F(p,q)} = ${p} ÷ ${q} = ${G(dp)}. If it will not divide neatly, use a calculator and keep the digits.`,[`${p} ÷ ${q}`,`= ${dp}`],`top ÷ bottom`],
+ [`Fraction → percentage: turn it into a decimal and multiply by 100 (or make the bottom 100). ${F(p,q)} = ${dp} = ${G(pc+'%')}. Going back: ${pc}% = ${F(pc,100)}, then simplify.`,[`${dp} × 100 = ${pc}`,`${F(p,q)} = ${pc}%`],`÷ then × 100`],
+ [`Terminating or recurring? Simplify the fraction. Look at the BOTTOM's prime factors. Only 2s and 5s → the decimal STOPS (terminating). Any other prime factor → it repeats forever. ${F(1,q2)}: ${q2} = ${[2,3,5,7].filter(f=>q2%f===0).join(' × ')}… ${isT(q2)?'only 2s and 5s, so terminating':'has another prime, so recurring'}.`,[`${F(7,20)}: 20 = 2×2×5 → terminating`,`${F(5,12)}: 12 = 2×2×3 → recurring`],`bottom only 2s and 5s ⇒ terminating`],
+ [`A recurring decimal: ${F(rp[0],rp[1])} = ${dec(rp[0],rp[1])}… The dots mean the pattern repeats forever: ${F(1,3)} = 0.333… = 0.3̇.`,[`${F(1,3)} = 0.333…`,`${F(5,6)} = 0.8333…`],`repeating digits get a dot`],
+ [`Recurring → fraction (one repeating digit). x = 0.${t}${t}${t}… Multiply by 10: 10x = ${t}.${t}${t}… Subtract: 9x = ${t}. So x = ${G(FS(t,9))}. For two repeating digits multiply by 100 and subtract to get 99x.`,[`x = 0.${t}${t}${t}…`,`10x − x = ${t}`,`x = ${FS(t,9)}`],`subtract to cancel the repeat`]];};
+LES('n-frac-dec','l-frd-full','fractions and decimals',fdGen,fdec);
+LES('n-dec-recurring','l-frd-full2','recurring decimals',fdGen,fdec);
+LES('n-dec-rec-frac','l-frd-full3','recurring decimals to fractions',fdGen,fdec);
+['n-frac-name','n-frac-equiv','n-frac-simplify','n-frac-order','n-frac-mixed','n-frac-add-same','n-frac-add-diff','n-frac-mixed-addsub','n-frac-mul','n-frac-div','n-frac-mixed-muldiv','n-frac-of','n-frac-express','n-frac-reverse','n-frac-problems','n-frac-dec','n-dec-recurring','n-dec-rec-frac'].forEach(pt=>{const k=(KPL[pt]||[]).filter(id=>id.includes('-full'));if(k.length)KPL[pt]=k;});
+})();
+
+/* ---------- full worked lessons: percentages family ---------- */
+(function(){
+const H=LH,G=LG,F=LF;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const m2=x=>{const r=Math.round(x*100)/100;return String(r);};
+const money=x=>'£'+(Math.round(x*100)/100).toFixed(Math.round(x*100)%100===0?0:2);
+
+/* ===== 1. percentages of amounts and conversions ===== */
+const pbGen=()=>{const N=pick([40,60,80,120,160,200,240,300,360,480]),p=pick([15,35,45,60,12,18,28,65,85]),a=R(2,9),b=R(10,20),sc=pick([25,30,40,50,60,80,120]),part=R(7,40);
+ return{N,p,sc,part:R(5,sc-3),k:pick([4,5,8,10,20,25]),j:R(1,4)};};
+const pbasic=({N,p,sc,part,k,j})=>{
+ const ten=N/10,fv=N/20;
+ const kk=Math.max(1,Math.min(j,k-1));
+ const pct=Math.round(part/sc*1000)/10;
+ return[
+ [`"Percent" means OUT OF 100. 37% = 37 out of every 100 = ${F(37,100)} = 0.37. A grid of 100 squares with 37 shaded shows 37%.`,[`37% = ${F(37,100)}`,`37% = 0.37`],`% = out of 100`],
+ [`Converting. Percentage → decimal: ÷ 100. Decimal → percentage: × 100. Fraction → percentage: write it out of 100, or divide the top by the bottom then × 100. ${F(kk,k)} = ${m2(kk/k)} = ${G(m2(kk/k*100)+'%')}.`,[`65% = 0.65`,`0.08 = 8%`,`${F(kk,k)} = ${m2(kk/k*100)}%`],`÷ 100 or × 100`],
+ [`Easy ones first. 10% = ÷ 10. 50% = ÷ 2. 25% = ÷ 4. 1% = ÷ 100. So 10% of ${N} = ${G(ten)}, 50% of ${N} = ${N/2}, 25% of ${N} = ${N/4}.`,[`10% of ${N} = ${ten}`,`50% of ${N} = ${N/2}`,`1% of ${N} = ${m2(N/100)}`],`10% → ÷ 10`],
+ [`Build up from 10%, 5% and 1%. ${p}% of ${N}: ${p>=10?`${Math.floor(p/10)*10}% = ${m2(ten*Math.floor(p/10))}`:''}${p%10>=5?`, 5% = ${m2(ten/2)}`:''}${p%5?`, ${p%5}% = ${m2(N/100*(p%5))}`:''}. Add them up: ${G(m2(N*p/100))}.`,[`${p}% of ${N}`,`= ${m2(N*p/100)}`],`split ${p}% into easy parts`],
+ [`Any percentage: ÷ 100 to find 1%, then × the percentage. ${p}% of ${N} = ${N} ÷ 100 × ${p} = ${m2(N/100)} × ${p} = ${G(m2(N*p/100))}. With a calculator: ${N} × 0.${String(p).padStart(2,'0')}.`,[`${N} ÷ 100 = ${m2(N/100)}`,`× ${p} = ${m2(N*p/100)}`],`÷ 100 × %`],
+ [`Express as a percentage: part ÷ whole × 100. A test: ${part} out of ${sc}. ${part} ÷ ${sc} = ${m2(part/sc)}, × 100 = ${G(pct+'%')}. Both numbers must be in the same units.`,[`${part} ÷ ${sc} × 100`,`= ${pct}%`],`part ÷ whole × 100`],
+ [`Parts of a total. A pie chart has 360° in a full circle, so ${p}% is ${p} ÷ 100 × 360 = ${G(m2(p*3.6))}°. The percentages in a whole always add to 100%.`,[`${p}% of 360° = ${m2(p*3.6)}°`,`all parts add to 100%`]]];};
+for(const[pt,id,nm]of[['n-pct-meaning','l-pcb-full','what percent means'],['n-pct-easy','l-pcb-full2','easy percentages'],['n-pct-any','l-pcb-full3','percentage of an amount'],['n-pct-convert','l-pcb-full4','fractions, decimals and percentages'],['n-pct-express','l-pcb-full5','one amount as a percentage']])LES(pt,id,nm,pbGen,pbasic);
+
+/* ===== 2. increase, decrease, change ===== */
+const pcGen=()=>{const N=pick([40,60,80,120,150,200,250,400,500]),p=pick([10,15,20,25,30,35,12.5,5,8]),c=R(20,90);return{N,p:Math.round(p),c,cost:pick([50,80,120,200,250]),sell:0,vat:pick([20,5]),dd:R(2,6)};};
+const pchange=({N,p,c,cost,vat,dd})=>{
+ const inc=1+p/100,dec=1-p/100,newv=N*inc,oldv=N,change=Math.round(Math.abs(N*dec-N)*100)/100;
+ const sell=cost+R(1,4)*cost/10*(Math.random()<.5?1:-1);const prof=Math.round((sell-cost)*100)/100,pr=Math.round(prof/cost*1000)/10;
+ const sale=N*dec;
+ return[
+ [`Increase by ${p}%: use the MULTIPLIER 1 + ${p/100} = ${m2(inc)}. New amount = ${N} × ${m2(inc)} = ${G(m2(N*inc))}. One step, no need to find the percentage separately.`,[`100% + ${p}% = ${100+p}%`,`multiplier ${m2(inc)}`,`${N} × ${m2(inc)} = ${m2(N*inc)}`],`increase: 1 + p/100`],
+ [`Decrease by ${p}%: multiplier 1 − ${p/100} = ${m2(dec)}. New amount = ${N} × ${m2(dec)} = ${G(m2(N*dec))}. In a sale, "${p}% off" ${money(N)} gives ${G(money(sale))}.`,[`100% − ${p}% = ${100-p}%`,`multiplier ${m2(dec)}`,`${N} × ${m2(dec)} = ${m2(sale)}`],`decrease: 1 − p/100`],
+ [`Percentage change = CHANGE ÷ ORIGINAL × 100. From ${N} to ${m2(N*inc)}: change = ${m2(N*inc-N)}. ${m2(N*inc-N)} ÷ ${N} × 100 = ${G(p+'%')} increase. Always divide by the ORIGINAL (the starting value).`,[`change = ${m2(N*inc-N)}`,`÷ ${N} × 100 = ${p}%`],`change ÷ original × 100`],
+ [`Profit and loss. Bought for ${money(cost)}, sold for ${money(sell)}. ${prof>=0?'Profit':'Loss'} = ${money(Math.abs(prof))}. Percentage ${prof>=0?'profit':'loss'} = ${money(Math.abs(prof))} ÷ ${money(cost)} × 100 = ${G(Math.abs(pr)+'%')}. The original is the COST price.`,[`${prof>=0?'profit':'loss'} = ${m2(Math.abs(prof))}`,`÷ ${cost} × 100 = ${Math.abs(pr)}%`]],
+ [`VAT, tax and tips are increases. A ${money(N)} item with ${vat}% VAT: multiplier ${m2(1+vat/100)}. ${money(N)} × ${m2(1+vat/100)} = ${G(money(N*(1+vat/100)))}. A tip or commission of ${vat}% is just ${vat}% OF the amount.`,[`× ${m2(1+vat/100)}`,`= ${m2(N*(1+vat/100))}`]],
+ [`Comparing offers: turn each offer into a NEW PRICE and compare. ${p}% off ${money(N)} = ${money(N*dec)}. Or a ${money(Math.round(N*p/200))} voucher: ${money(N-Math.round(N*p/200))}. Pick the lower price. Check by finding the same quantity for each.`,[`${p}% off → ${money(N*dec)}`,`voucher → ${money(N-Math.round(N*p/200))}`]],
+ [`Percentage POINTS are not percent. If a pass rate goes from ${50}% to ${50+dd}%, it rose by ${G(dd+' percentage points')}. The percentage INCREASE is ${dd} ÷ 50 × 100 = ${G(m2(dd*2)+'%')}.`,[`${50}% → ${50+dd}%`,`${dd} percentage points`,`${m2(dd*2)}% increase`]]];};
+for(const[pt,id,nm]of[['n-pct-incdec','l-pcc-full','increasing and decreasing by a percentage'],['n-pct-change','l-pcc-full2','percentage change'],['n-pct-multiplier','l-pcc-full3','percentage multipliers']])LES(pt,id,nm,pcGen,pchange);
+
+/* ===== 3. reverse percentages ===== */
+const rvGen=()=>{const W=pick([40,50,80,120,160,200,250,400]),p=pick([10,15,20,25,30,40]),x=R(2,9);return{W,p,x,mult:pick([1.2,1.15,0.8,0.85,1.1,0.75])};};
+const rever=({W,p,x,mult})=>{
+ const nw=W*(1-p/100),nwi=W*(1+p/100),V=W*mult;
+ return[
+ [`Reverse percentages: you are given the NEW amount and must find the ORIGINAL. The new amount is a percentage of the original, NOT of itself. So never take ${p}% off the new price.`,[`new = original × multiplier`,`original = new ÷ multiplier`],`original = new ÷ multiplier`],
+ [`Sale. A coat costs ${money(nw)} after a ${p}% discount. ${100-p}% of the original is ${money(nw)}. Multiplier ${m2(1-p/100)}. Original = ${money(nw)} ÷ ${m2(1-p/100)} = ${G(money(W))}. Check: ${money(W)} × ${m2(1-p/100)} = ${money(nw)} ✓.`,[`${100-p}% = ${m2(nw)}`,`÷ ${m2(1-p/100)}`,`original = ${m2(W)}`]],
+ [`Increase. After a ${p}% rise a price is ${money(nwi)}. ${100+p}% of the original = ${money(nwi)}. Original = ${money(nwi)} ÷ ${m2(1+p/100)} = ${G(money(W))}. For a rise you DIVIDE by more than 1.`,[`${100+p}% = ${m2(nwi)}`,`÷ ${m2(1+p/100)} = ${m2(W)}`]],
+ [`Find the whole from a part. ${p}% of a number is ${W*p/100}. 1% = ${m2(W*p/100)} ÷ ${p} = ${m2(W/100)}. 100% = ${m2(W/100)} × 100 = ${G(m2(W))}. Divide by the percentage, then multiply by 100.`,[`${p}% = ${m2(W*p/100)}`,`1% = ${m2(W/100)}`,`100% = ${m2(W)}`]],
+ [`With a multiplier. Value now ${m2(V)}, multiplier ${mult}. Original = ${m2(V)} ÷ ${mult} = ${G(m2(W))}. If the question says "increased by ${m2(Math.abs(mult-1)*100)}%" or "decreased by", build the multiplier first.`,[`${m2(V)} ÷ ${mult}`,`= ${m2(W)}`]]];};
+for(const[pt,id,nm]of[['n-pct-reverse','l-pcr-full','reverse percentages']])LES(pt,id,nm,rvGen,rever);
+
+/* ===== 4. interest, growth, decay ===== */
+const inGen=()=>{const P=pick([200,500,800,1000,1500,2000]),r=pick([2,3,4,5,6]),t=R(2,6);return{P,r,t,n:R(2,4),d1:pick([10,20,25]),d2:pick([10,15,20])};};
+const inter=({P,r,t,n,d1,d2})=>{
+ const si=P*r*t/100,cmp=P*Math.pow(1+r/100,n),succ=(1+d1/100)*(1-d2/100);
+ return[
+ [`Simple interest is the SAME amount every year: I = P × R × T ÷ 100. £${P} at ${r}% for ${t} years: ${P} × ${r} × ${t} ÷ 100 = ${G(money(si))}. Total = ${money(P+si)}. To find another unknown, rearrange: R = I × 100 ÷ (P × T).`,[`I = ${P} × ${r} × ${t} ÷ 100`,`I = ${m2(si)}`],`I = PRT ÷ 100`],
+ [`Compound interest is interest on interest. Each year multiply by ${m2(1+r/100)}. After ${n} years: £${P} × ${m2(1+r/100)}<sup>${n}</sup> = ${G(money(cmp))}. The index is the number of years.`,[`multiplier ${m2(1+r/100)}`,`${P} × ${m2(1+r/100)}<sup>${n}</sup>`,`= ${m2(cmp)}`],`× (1 + r/100)<sup>n</sup>`],
+ [`Successive changes: MULTIPLY the multipliers, do not add percentages. Up ${d1}% then down ${d2}%: ${m2(1+d1/100)} × ${m2(1-d2/100)} = ${m2(succ)}. That is ${succ>=1?'an increase':'a decrease'} of ${G(m2(Math.abs(succ-1)*100)+'%')} overall.`,[`${m2(1+d1/100)} × ${m2(1-d2/100)}`,`= ${m2(succ)}`],`multiply the multipliers`],
+ [`Growth and decay. Growth uses 1 + r (a car that gains ${r}% a year). Decay or depreciation uses 1 − r. A £${P} item losing ${r}% a year is worth ${P} × ${m2(1-r/100)}<sup>${n}</sup> = ${G(money(P*Math.pow(1-r/100,n)))} after ${n} years.`,[`growth: × ${m2(1+r/100)}`,`decay: × ${m2(1-r/100)}`,`${m2(P*Math.pow(1-r/100,n))} after ${n} years`]],
+ [`Simple vs compound: after ${t} years simple gives ${money(P+si)}, compound gives ${money(P*Math.pow(1+r/100,t))}. Compound is always higher after year 1 because the interest earns interest.`,[`simple ${m2(P+si)}`,`compound ${m2(P*Math.pow(1+r/100,t))}`]]];};
+for(const[pt,id,nm]of[['n-pct-simple-int','l-pci-full','simple interest'],['n-pct-compound','l-pci-full2','compound interest'],['n-pct-growth','l-pci-full3','growth and decay']])LES(pt,id,nm,inGen,inter);
+['n-pct-meaning','n-pct-easy','n-pct-any','n-pct-convert','n-pct-express','n-pct-incdec','n-pct-change','n-pct-multiplier','n-pct-reverse','n-pct-simple-int','n-pct-compound','n-pct-growth'].forEach(pt=>{const k=(KPL[pt]||[]).filter(id=>id.includes('-full'));if(k.length)KPL[pt]=k;});
+})();
+
 /* ---------- short "just the part you need" lessons: for each level type, pick the steps of a full lesson that it uses ----------
    KSL.<game> = [[regex on skill name, button label, [[lessonId,[step numbers]],...]], ...]   (first match wins) */
 (function(){
@@ -6812,6 +6978,65 @@ KSL.indices=[
  [/^(Review index equations|Mixed index equations)/,'solving an index equation',[[E,[0,2,4]]]],
  [/^Operate: same base/,'writing as the same base',[[E,[6]]]],
  [/^Operate: different bases/,'different bases, then the laws',[[E,[4,6]]]]
+];
+})();
+(function(){
+const B='l-frb-full',A='l-fras-full',M='l-frmd-full',Q='l-fram-full',D='l-frd-full',P1='l-pcb-full',P2='l-pcc-full',P3='l-pcr-full',P4='l-pci-full';
+KSL.fraction=[
+ [/^(Name the fraction|Unit fractions)/,'naming a fraction',[[B,[0]]]],
+ [/^Equivalent fractions/,'equivalent fractions',[[B,[1]]]],
+ [/^(Simplify|Simplify & HCF)/,'simplifying a fraction',[[B,[2]]]],
+ [/^Mixed → improper/,'mixed to improper',[[B,[3]]]],
+ [/^Mixed & improper/,'mixed and improper',[[B,[3,4]]]],
+ [/^Compare & order/,'comparing fractions',[[B,[1,5]]]],
+ [/^Add · same/,'adding with the same bottom',[[A,[0,2]]]],
+ [/^(Add|Subtract) · different/,'different bottoms',[[A,[1,2,3]]]],
+ [/^(Add mixed|Mixed numbers \+)/,'adding and subtracting mixed numbers',[[A,[4,5]]]],
+ [/^Multiply fractions/,'multiplying fractions',[[M,[0,1]]]],
+ [/^Reciprocals/,'reciprocals',[[M,[2]]]],
+ [/^Divide fractions/,'dividing fractions',[[M,[2,3,4]]]],
+ [/^Fractions of fractions/,'a fraction of a fraction',[[M,[5]]]],
+ [/^Fraction of an amount/,'a fraction of an amount',[[Q,[0]]]],
+ [/^Express as a fraction/,'one amount as a fraction',[[Q,[1]]]],
+ [/^(Reverse fractions|Reverse problems)/,'finding the whole',[[Q,[2]]]],
+ [/^(Word problems)/,'a fraction word problem',[[Q,[0,3]]]],
+ [/^Ratio & fractions/,'ratio and fractions',[[Q,[4]]]],
+ [/^Fractions & decimals/,'fraction to decimal',[[D,[0]]]],
+ [/^Fractions & percentages/,'fraction to percentage',[[D,[1]]]],
+ [/^Terminating (and recurring decimals|or recurring)/,'terminating or recurring',[[D,[2,3]]]],
+ [/^Recurring decimals/,'recurring decimal to fraction',[[D,[3,4]]]],
+ [/^(Brackets|Fractions in algebra)/,'fraction arithmetic',[[A,[1,2]],[M,[0]]]]
+];
+KSL.fracwork=[
+ [/^Comparing and ordering/,'comparing fractions',[[B,[1,5]]]],
+ [/^One quantity/,'one quantity as a fraction',[[Q,[1]]]],
+ [/^Worded fraction/,'a fraction word problem',[[Q,[0,2,3]]]],
+ [/^Adding and subtracting mixed/,'mixed numbers',[[A,[1,4,5]]]],
+ [/^Percentage multipliers/,'percentage multipliers',[[P2,[0,1]]]],
+ [/^Multiplying and dividing mixed/,'mixed numbers ×÷',[[M,[1,3,4]]]]
+];
+KSL.percent=[
+ [/^Percent of a grid/,'what percent means',[[P1,[0]]]],
+ [/^(10%|Mental)/,'easy percentages',[[P1,[2,3]]]],
+ [/^(Convert fractions|Awkward conversions)/,'converting to percentages',[[P1,[1]]]],
+ [/^(Any percentage|Sale prices)/,'a percentage of an amount',[[P1,[4]]]],
+ [/^(Test scores|Express as a percentage)/,'one amount as a percentage',[[P1,[5]]]],
+ [/^(Parts of a total|Pie charts)/,'parts of a total',[[P1,[6]]]],
+ [/^Increase \(/,'a percentage increase',[[P2,[0,4]]]],
+ [/^Increase with/,'increase with a multiplier',[[P2,[0]]]],
+ [/^Decrease with/,'decrease with a multiplier',[[P2,[1]]]],
+ [/^Multipliers/,'multipliers',[[P2,[0,1]]]],
+ [/^Percentage points/,'percentage points',[[P2,[6]]]],
+ [/^Percentage change/,'percentage change',[[P2,[2]]]],
+ [/^Profit & loss/,'profit and loss',[[P2,[3]]]],
+ [/^(Tax, tips|Comparing offers)/,'tax, tips and offers',[[P2,[4,5]]]],
+ [/^(Find the whole|Reverse percentages|Reverse with)/,'reverse percentages',[[P3,[0,2,3,4]]]],
+ [/^Reverse · sales/,'reverse sale',[[P3,[0,1]]]],
+ [/^Simple interest/,'simple interest',[[P4,[0]]]],
+ [/^Interest/,'interest',[[P4,[0,1]]]],
+ [/^Successive/,'successive changes',[[P4,[2]]]],
+ [/^(Compound growth|Depreciation)/,'growth and decay',[[P4,[1,3]]]],
+ [/^Ratio & percentage/,'ratio and percentage',[[P1,[5]],[Q,[4]]]]
 ];
 })();
 

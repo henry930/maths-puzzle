@@ -60,23 +60,23 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Fraction basics: naming, equivalent, simplifying, ordering
 
-- ✅ Name and write fractions from diagrams — naming fractions
+- ✅ Name and write fractions from diagrams — fraction basics
 - ✅ Equivalent fractions — equivalent fractions
 - ✅ Simplify fractions — simplifying fractions
-- ✅ Order and compare fractions — comparing fractions
-- ✅ Convert between mixed numbers and improper fractions — mixed numbers and improper fractions
+- ✅ Order and compare fractions — ordering fractions
+- ✅ Convert between mixed numbers and improper fractions — mixed numbers
 
 ### Adding and subtracting fractions
 
-- ✅ Add and subtract fractions with the same denominator — adding fractions with the same bottom
-- ✅ Add and subtract fractions with different denominators — adding fractions with different bottoms
-- ✅ Add and subtract mixed numbers — adding mixed numbers
+- ✅ Add and subtract fractions with the same denominator — adding fractions
+- ✅ Add and subtract fractions with different denominators — adding and subtracting fractions
+- ✅ Add and subtract mixed numbers — adding and subtracting mixed numbers
 
 ### Multiplying and dividing fractions
 
 - ✅ Multiply fractions — multiplying fractions
 - ✅ Divide fractions — dividing fractions
-- ✅ Multiply and divide mixed numbers — multiplying mixed numbers
+- ✅ Multiply and divide mixed numbers — multiplying and dividing mixed numbers
 
 ### Fractions of amounts and worded fraction problems
 
@@ -95,9 +95,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 - ✅ Percentages as parts of 100 (grids and diagrams) — what percent means
 - ✅ Find 10%, 25%, 50% and 1% of an amount — easy percentages
-- ✅ Find any percentage of an amount — any percentage of an amount
+- ✅ Find any percentage of an amount — percentage of an amount
 - ✅ Convert between percentages, fractions and decimals — fractions, decimals and percentages
-- ✅ Write one quantity as a percentage of another — one amount as a percentage of another
+- ✅ Write one quantity as a percentage of another — one amount as a percentage
 
 ### Percentage change and reverse percentages
 

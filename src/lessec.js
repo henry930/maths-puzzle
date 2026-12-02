@@ -43,3 +43,62 @@ KSL.indices=[
  [/^Operate: different bases/,'different bases, then the laws',[[E,[4,6]]]]
 ];
 })();
+(function(){
+const B='l-frb-full',A='l-fras-full',M='l-frmd-full',Q='l-fram-full',D='l-frd-full',P1='l-pcb-full',P2='l-pcc-full',P3='l-pcr-full',P4='l-pci-full';
+KSL.fraction=[
+ [/^(Name the fraction|Unit fractions)/,'naming a fraction',[[B,[0]]]],
+ [/^Equivalent fractions/,'equivalent fractions',[[B,[1]]]],
+ [/^(Simplify|Simplify & HCF)/,'simplifying a fraction',[[B,[2]]]],
+ [/^Mixed → improper/,'mixed to improper',[[B,[3]]]],
+ [/^Mixed & improper/,'mixed and improper',[[B,[3,4]]]],
+ [/^Compare & order/,'comparing fractions',[[B,[1,5]]]],
+ [/^Add · same/,'adding with the same bottom',[[A,[0,2]]]],
+ [/^(Add|Subtract) · different/,'different bottoms',[[A,[1,2,3]]]],
+ [/^(Add mixed|Mixed numbers \+)/,'adding and subtracting mixed numbers',[[A,[4,5]]]],
+ [/^Multiply fractions/,'multiplying fractions',[[M,[0,1]]]],
+ [/^Reciprocals/,'reciprocals',[[M,[2]]]],
+ [/^Divide fractions/,'dividing fractions',[[M,[2,3,4]]]],
+ [/^Fractions of fractions/,'a fraction of a fraction',[[M,[5]]]],
+ [/^Fraction of an amount/,'a fraction of an amount',[[Q,[0]]]],
+ [/^Express as a fraction/,'one amount as a fraction',[[Q,[1]]]],
+ [/^(Reverse fractions|Reverse problems)/,'finding the whole',[[Q,[2]]]],
+ [/^(Word problems)/,'a fraction word problem',[[Q,[0,3]]]],
+ [/^Ratio & fractions/,'ratio and fractions',[[Q,[4]]]],
+ [/^Fractions & decimals/,'fraction to decimal',[[D,[0]]]],
+ [/^Fractions & percentages/,'fraction to percentage',[[D,[1]]]],
+ [/^Terminating (and recurring decimals|or recurring)/,'terminating or recurring',[[D,[2,3]]]],
+ [/^Recurring decimals/,'recurring decimal to fraction',[[D,[3,4]]]],
+ [/^(Brackets|Fractions in algebra)/,'fraction arithmetic',[[A,[1,2]],[M,[0]]]]
+];
+KSL.fracwork=[
+ [/^Comparing and ordering/,'comparing fractions',[[B,[1,5]]]],
+ [/^One quantity/,'one quantity as a fraction',[[Q,[1]]]],
+ [/^Worded fraction/,'a fraction word problem',[[Q,[0,2,3]]]],
+ [/^Adding and subtracting mixed/,'mixed numbers',[[A,[1,4,5]]]],
+ [/^Percentage multipliers/,'percentage multipliers',[[P2,[0,1]]]],
+ [/^Multiplying and dividing mixed/,'mixed numbers ×÷',[[M,[1,3,4]]]]
+];
+KSL.percent=[
+ [/^Percent of a grid/,'what percent means',[[P1,[0]]]],
+ [/^(10%|Mental)/,'easy percentages',[[P1,[2,3]]]],
+ [/^(Convert fractions|Awkward conversions)/,'converting to percentages',[[P1,[1]]]],
+ [/^(Any percentage|Sale prices)/,'a percentage of an amount',[[P1,[4]]]],
+ [/^(Test scores|Express as a percentage)/,'one amount as a percentage',[[P1,[5]]]],
+ [/^(Parts of a total|Pie charts)/,'parts of a total',[[P1,[6]]]],
+ [/^Increase \(/,'a percentage increase',[[P2,[0,4]]]],
+ [/^Increase with/,'increase with a multiplier',[[P2,[0]]]],
+ [/^Decrease with/,'decrease with a multiplier',[[P2,[1]]]],
+ [/^Multipliers/,'multipliers',[[P2,[0,1]]]],
+ [/^Percentage points/,'percentage points',[[P2,[6]]]],
+ [/^Percentage change/,'percentage change',[[P2,[2]]]],
+ [/^Profit & loss/,'profit and loss',[[P2,[3]]]],
+ [/^(Tax, tips|Comparing offers)/,'tax, tips and offers',[[P2,[4,5]]]],
+ [/^(Find the whole|Reverse percentages|Reverse with)/,'reverse percentages',[[P3,[0,2,3,4]]]],
+ [/^Reverse · sales/,'reverse sale',[[P3,[0,1]]]],
+ [/^Simple interest/,'simple interest',[[P4,[0]]]],
+ [/^Interest/,'interest',[[P4,[0,1]]]],
+ [/^Successive/,'successive changes',[[P4,[2]]]],
+ [/^(Compound growth|Depreciation)/,'growth and decay',[[P4,[1,3]]]],
+ [/^Ratio & percentage/,'ratio and percentage',[[P1,[5]],[Q,[4]]]]
+];
+})();
