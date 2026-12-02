@@ -6075,16 +6075,22 @@ const KPL={
  'n-surd-simplify':['sd-simplify'],'n-surd-calc':['sd-addsub','sd-multiply','sd-expand'],'n-surd-rat':['sd-rationalise'],
  'n-frac-order':['fw-compare'],'n-frac-mixed-addsub':['fw-mixadd'],'n-frac-mixed-muldiv':['fw-mixmul'],'n-frac-express':['fw-express'],'n-frac-problems':['fw-word'],'n-pct-multiplier':['fw-mult']
 };
-const kpSet=(gid,sk)=>{try{const ps=kpPoints(gid,sk);const b=document.querySelector('.kpb');if(b&&ps.length)b.setAttribute('data-kp',ps.join(','));}catch(e){}};
+const kpSet=(gid,sk)=>{try{const ps=kpPoints(gid,sk);const b=document.querySelector('.kpb');if(b&&ps.length){b.setAttribute('data-kp',ps.join(','));const sid=kpSecId(gid,sk);if(sid)b.setAttribute('data-ks',sid);else b.removeAttribute('data-ks');}}catch(e){}};
 const kpMixRe=/boss|mix|everything|anything|challenge|review|final|mixed/i;
-const kpTags=(ctx,tags)=>{try{const g=REG.find(x=>x.id===ctx.id);if(!g||!kpMixRe.test(kpSkill(g,ctx.lv)))return;const T=TPM[ctx.id]||{},sc={};tags.forEach(t=>(T[t]||[]).forEach(([p,w])=>{sc[p]=(sc[p]||0)+w;}));const best=Math.max(0,...Object.values(sc));if(best<=0)return;const ps=Object.keys(sc).filter(p=>sc[p]>=best*.6).sort((a,b)=>sc[b]-sc[a]).slice(0,3);const b=document.querySelector('.kpb');if(b&&ps.length)b.setAttribute('data-kp',ps.join(','));}catch(e){}};
+const kpTags=(ctx,tags)=>{try{const g=REG.find(x=>x.id===ctx.id);if(!g||!kpMixRe.test(kpSkill(g,ctx.lv)))return;const T=TPM[ctx.id]||{},sc={};tags.forEach(t=>(T[t]||[]).forEach(([p,w])=>{sc[p]=(sc[p]||0)+w;}));const best=Math.max(0,...Object.values(sc));if(best<=0)return;const ps=Object.keys(sc).filter(p=>sc[p]>=best*.6).sort((a,b)=>sc[b]-sc[a]).slice(0,3);const b=document.querySelector('.kpb');if(b&&ps.length){b.setAttribute('data-kp',ps.join(','));b.removeAttribute('data-ks');}}catch(e){}};
+/* KSL: per game, rules [regex on skill name, label, [[lessonId,[step numbers]],...]] -> a short lesson made of just the steps that question type needs */
+const KSL={};
+const kpSecId=(gid,skill)=>{const r=(KSL[gid]||[]).find(x=>x[0].test(skill));if(!r)return null;const id='sec:'+gid+':'+r[1];
+  if(!TUTREG[id])TUTREG[id]={name:r[1],tags:[],gen:()=>({}),frames:()=>{const fr=[];r[2].forEach(([lid,idx])=>{const B=TUTREG[lid];if(!B)return;const f=B.frames(B.gen());idx.forEach(i=>{if(f.frames[i])fr.push(f.frames[i]);});});return{title:r[1],frames:fr};}};
+  return id;};
 const kpSkill=(g,lv)=>String(g.levels[lv-1]).replace(/ · (warm-up|easy|medium|hard|tough)$/,'');
 const kpPoints=(gid,skill)=>((KPM.map[gid]||{})[skill]||[]);
-const kpBtn=(g,lv)=>{const ps=kpPoints(g.id,kpSkill(g,lv));return ps.length?`<button class="tutb kpb" type="button" data-kp="${ps.join(',')}">🎓 Learn the maths ${ps.some(p=>KPL[p])?'':'(lessons coming)'}</button>`:'';};
+const kpBtn=(g,lv)=>{const sk=kpSkill(g,lv),ps=kpPoints(g.id,sk),sid=kpSecId(g.id,sk);return ps.length?`<button class="tutb kpb" type="button" data-kp="${ps.join(',')}"${sid?` data-ks="${sid}"`:''}>🎓 Learn the maths ${ps.some(p=>KPL[p])?'':'(lessons coming)'}</button>`:'';};
 if(typeof document!=='undefined')document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-kp]');if(!b)return;
   const ps=b.dataset.kp.split(',');document.querySelectorAll('.kppop').forEach(o=>o.remove());
   const o=document.createElement('div');o.className='overlay kppop';
-  o.innerHTML=`<div class="modal"><h2>🎓 Lessons for this question</h2>`+ps.map(p=>`<div class="kprow"><b>${KPM.points[p]||p}</b>`+((KPL[p]||[]).map(t=>TUTREG[t]?`<button class="tutb" type="button" data-tut="${t}">▶ ${TUTREG[t].name}</button>`:'').join('')||'<div class="kpsoon">Lesson coming soon</div>')+`</div>`).join('')+`<div class="row"><button class="btn alt" type="button" id="kpx">Close</button></div></div>`;
+  const ks=b.dataset.ks&&TUTREG[b.dataset.ks]?b.dataset.ks:null;const rows=ps.map(p=>`<div class="kprow"><b>${KPM.points[p]||p}</b>`+((KPL[p]||[]).map(t=>TUTREG[t]?`<button class="tutb" type="button" data-tut="${t}">▶ ${TUTREG[t].name}</button>`:'').join('')||'<div class="kpsoon">Lesson coming soon</div>')+`</div>`).join('');
+  o.innerHTML=`<div class="modal"><h2>🎓 Lessons for this question</h2>`+(ks?`<div class="kprow"><b>Just the part you need</b><button class="tutb" type="button" data-tut="${ks}">▶ ${TUTREG[ks].name}</button></div><details class="kpmore"><summary>The whole topic</summary>${rows}</details>`:rows)+`<div class="row"><button class="btn alt" type="button" id="kpx">Close</button></div></div>`;
   document.body.appendChild(o);o.querySelector('#kpx').onclick=()=>o.remove();});
 
 /* ---------- lesson factory: one animated lesson per knowledge point ----------
@@ -6761,6 +6767,52 @@ LES('n-index-eq','l-idx-eq','solving index equations',()=>({b:R(2,5),x:R(2,4),k:
  [`The method every time: (1) find a common base; (2) write both sides as one power of it; (3) put the indices equal; (4) solve the equation. Check by putting x back in.`,[`1 common base`,`2 one power each side`,`3 indices equal`,`4 solve for x`],`powers equal → indices equal`]];});
 
 /* tidy the old thin entries that would otherwise still be offered for the same levels */
+})();
+
+/* ---------- short "just the part you need" lessons: for each level type, pick the steps of a full lesson that it uses ----------
+   KSL.<game> = [[regex on skill name, button label, [[lessonId,[step numbers]],...]], ...]   (first match wins) */
+(function(){
+const P='l-pow-full',L='l-idx-laws-full',Z='l-idx-zeroneg-full',Fr='l-idx-frac-full',E='l-idx-eq';
+KSL.indices=[
+ [/^(Repeated multiplication|Build a power)/,'what a power means',[[P,[0,1]]]],
+ [/^(Evaluate powers|Squares and cubes)/,'working out a power',[[P,[0,1]]]],
+ [/^Powers in calculations/,'a power inside a calculation',[[P,[3]]]],
+ [/^Powers of 10$/,'powers of 10',[[P,[5]]]],
+ [/^Negative bases/,'powers of negative numbers',[[P,[2]]]],
+ [/^Find the missing base/,'finding the missing index',[[P,[6]]]],
+ [/^Compare powers/,'comparing powers',[[P,[4]]]],
+ [/^Prime factors as powers/,'prime factors as powers',[[P,[7]]]],
+ [/^(Index law: multiply|Build multiplying powers|Index laws with letters)/,'multiplying powers',[[L,[0,1]]]],
+ [/^(Index law: divide|Build dividing powers)/,'dividing powers',[[L,[2]]]],
+ [/^(Index law: power of a power|Build power of a power)/,'a power of a power',[[L,[3]]]],
+ [/^Index laws with negative indices/,'index laws with negative indices',[[L,[2]],[Z,[4]]]],
+ [/^(Index laws with a missing index|Three-term index laws|Operate: index laws, in a chain)/,'a chain of index laws',[[L,[4]]]],
+ [/^Operate: index laws, choose/,'which index law to use',[[L,[1,2,3]]]],
+ [/^Simplify: multiply terms/,'multiplying terms with numbers',[[L,[5]]]],
+ [/^Simplify: divide terms/,'dividing terms with numbers',[[L,[6]]]],
+ [/^Simplify: power of a product/,'a power of a product',[[L,[6]]]],
+ [/^(Review algebraic indices|Mixed algebraic indices)/,'algebraic index laws',[[L,[5,6]]]],
+ [/^Missing index in brackets/,'a missing index in brackets',[[L,[7]]]],
+ [/^Zero index in expressions/,'the zero index in a sum',[[Z,[1]]]],
+ [/^(Zero index|Build zero index)/,'the zero index',[[Z,[0,1]]]],
+ [/^Negative indices with letters/,'negative indices with letters',[[Z,[4]]]],
+ [/^Negative index of a fraction/,'a fraction to a negative index',[[Z,[3]]]],
+ [/^(Negative index|Build negative index|Build change the power)/,'negative indices',[[Z,[0,2]]]],
+ [/^Powers of ten as decimals/,'powers of ten as decimals',[[Z,[5]]]],
+ [/^Review zero and negative/,'zero, negative and fraction indices',[[Z,[1,2,3]]]],
+ [/^Roots written as indices/,'roots written as indices',[[Fr,[5]]]],
+ [/^Fractional index of a fraction/,'a fraction to a fractional index',[[Fr,[3]]]],
+ [/^(Fractional index and powers|Review fractional)/,'fractional indices with a numerator',[[Fr,[2,6]]]],
+ [/^(Fractional index|Build roots|Build fractional index|Operate: roots)/,'fractional indices are roots',[[Fr,[0,1]]]],
+ [/^Index equations: find x/,'same base, find x',[[E,[0,1]]]],
+ [/^Index equations: x \+ k/,'an equation with x + a number',[[E,[2]]]],
+ [/^Index equations: 2x and 3x/,'an equation with 3x − 2',[[E,[3]]]],
+ [/^Index equations: different bases/,'different bases',[[E,[4]]]],
+ [/^Index equations: negative answers/,'a negative answer',[[E,[5]]]],
+ [/^(Review index equations|Mixed index equations)/,'solving an index equation',[[E,[0,2,4]]]],
+ [/^Operate: same base/,'writing as the same base',[[E,[6]]]],
+ [/^Operate: different bases/,'different bases, then the laws',[[E,[4,6]]]]
+];
 })();
 
 (function(){
