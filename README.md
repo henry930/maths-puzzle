@@ -180,3 +180,7 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Show-me-how lessons: Function Factory and Fraction Fusion
 `src/tutfunc.js` (function values, composite functions, inverse functions; `TM_FN` maps groups FV, CP, IN) and `src/tutaf.js` (simplifying, adding, multiplying algebraic fractions and solving equations with fractions; `TM_AF` maps SM, AS, MD, EQ). `funcs.js` and `algfrac.js` append the button through `att()`.
+
+
+### Lessons: src/lesy.js
+Second batch of figure lessons (box plots, 3D shapes, vector geometry, choosing the angle rule, tangents). They replace the older text-only lessons for those points in KPL.
