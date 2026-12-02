@@ -295,11 +295,11 @@ g-congruent-proof ~ Prove triangles are congruent ~ H ~ shapes:^Congruence;gloss
 g-similar ~ Similar shapes and similar triangles ~ F ~ shapes:^Similar shapes;glossary:^Congruence\ and\ similarity words
 g-similar-ratio ~ Area and volume of similar shapes ~ H ~ shapes:^Similar shapes;glossary:^Congruence\ and\ similarity words
 # G-constr ~ Constructions and loci
-g-constr-tri ~ Construct triangles with ruler and compasses ~ F ~ reasons:^Constructing triangles;glossary:^Constructions\ and\ loci words
-g-constr-bisect ~ Bisect an angle or a line ~ F ~ reasons:^Bisectors;glossary:^Constructions\ and\ loci words
-g-constr-perp ~ Construct perpendiculars ~ F ~ reasons:^Perpendiculars;glossary:^Constructions\ and\ loci words
-g-loci ~ Loci ~ F ~ shapes:^Loci;reasons:^Loci;glossary:^Constructions\ and\ loci words
-g-scale-draw ~ Scale drawings ~ F ~ shapes:^Scale drawings;glossary:^Constructions\ and\ loci words
+g-constr-tri ~ Construct triangles with ruler and compasses ~ F ~ reasons:^Constructing triangles;loci:^(Construction\ facts|Circles\ and\ arcs);glossary:^Constructions\ and\ loci words
+g-constr-bisect ~ Bisect an angle or a line ~ F ~ reasons:^Bisectors;loci:^(Perpendicular\ bisectors|Angle\ bisectors|Construction\ facts);glossary:^Constructions\ and\ loci words
+g-constr-perp ~ Construct perpendiculars ~ F ~ reasons:^Perpendiculars;loci:^(Perpendicular\ bisectors);glossary:^Constructions\ and\ loci words
+g-loci ~ Loci ~ F ~ shapes:^Loci;reasons:^Loci;loci:^(Loci|Areas\ of\ loci|Loci\ on\ a\ grid|Equidistant\ from\ lines|Mixed\ loci\ practice);glossary:^Constructions\ and\ loci words
+g-scale-draw ~ Scale drawings ~ F ~ shapes:^Scale drawings;loci:^(Scale\ drawings);glossary:^Constructions\ and\ loci words
 # G-area ~ Perimeter and area of 2D shapes
 g-perimeter ~ Perimeter of 2D shapes ~ F ~ measure:^Perimeter;glossary:^Perimeter\ and\ area\ of\ 2D\ shapes words
 g-area-basic ~ Area of rectangles, triangles, parallelograms and trapeziums ~ F ~ measure:^Area of a (rectangle|triangle|parallelogram|trapezium);glossary:^Perimeter\ and\ area\ of\ 2D\ shapes words
