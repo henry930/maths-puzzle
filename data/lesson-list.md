@@ -148,32 +148,32 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Algebraic notation and substitution
 
-- ✅ Algebraic notation (3x, x², a/b, ab) — algebra notation
-- ✅ Substitute numbers into expressions — substituting numbers
+- ✅ Algebraic notation (3x, x², a/b, ab) — working with algebra
+- ✅ Substitute numbers into expressions — working with algebra
 
 ### Simplifying expressions
 
-- ✅ Collect like terms — collecting like terms
+- ✅ Collect like terms — working with algebra
 - ✅ Simplify using the laws of indices — simplifying with indices
 
 ### Expanding brackets
 
-- ✅ Expand a single bracket — expanding a single bracket
-- ✅ Expand brackets with a negative outside — expanding with a negative
-- ✅ Expand brackets with letters outside and inside — expanding with letters outside
+- ✅ Expand a single bracket — expanding a bracket
+- ✅ Expand brackets with a negative outside — expanding a bracket
+- ✅ Expand brackets with letters outside and inside — expanding a bracket
 - ✅ Expand and simplify two brackets — expanding double brackets
 - ✅ Expand three brackets — expanding three brackets; expanding three brackets
 
 ### Factorising: common factors
 
-- ✅ Factorise by taking out a common factor — factorising: common factor
-- ✅ Factorise by grouping four terms — factorising by grouping
+- ✅ Factorise by taking out a common factor — factorising
+- ✅ Factorise by grouping four terms — factorising
 
 ### Factorising quadratics
 
 - ✅ Factorise x² + bx + c — factorising a quadratic
-- ✅ Factorise a difference of two squares — difference of two squares
-- ✅ Factorise ax² + bx + c — factorising ax² + bx + c
+- ✅ Factorise a difference of two squares — factorising a quadratic
+- ✅ Factorise ax² + bx + c — factorising a quadratic
 
 ### Algebraic fractions
 
@@ -183,27 +183,27 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Formulae, changing the subject, identities and proof
 
-- ✅ Substitute into formulae — substituting into formulae
-- ✅ Write a formula from a situation — writing a formula
-- ✅ Rearrange a formula (subject appears once) — changing the subject
-- ✅ Rearrange a formula (subject appears twice or in a power) — subject appearing twice
-- ✅ Show two expressions are identical — showing two expressions are identical
-- ✅ Algebraic proof (odd, even, consecutive numbers) — algebraic proof
+- ✅ Substitute into formulae — working with algebra
+- ✅ Write a formula from a situation — working with algebra
+- ✅ Rearrange a formula (subject appears once) — working with algebra
+- ✅ Rearrange a formula (subject appears twice or in a power) — working with algebra
+- ✅ Show two expressions are identical — working with algebra
+- ✅ Algebraic proof (odd, even, consecutive numbers) — working with algebra
 
 ### Solving linear equations
 
-- ✅ Solve one-step equations — one-step equations
-- ✅ Solve two-step equations — two-step equations
-- ✅ Solve equations with negative numbers and negative answers — equations with negatives
-- ✅ Solve equations with the unknown on both sides — unknown on both sides
-- ✅ Solve equations with brackets — equations with brackets
-- ✅ Solve equations with fractions — equations with fractions
-- ✅ Solve equations with the unknown on the right — unknown on the right
+- ✅ Solve one-step equations — solving a linear equation
+- ✅ Solve two-step equations — solving a linear equation
+- ✅ Solve equations with negative numbers and negative answers — solving a linear equation
+- ✅ Solve equations with the unknown on both sides — solving a linear equation
+- ✅ Solve equations with brackets — working with algebra
+- ✅ Solve equations with fractions — solving a linear equation
+- ✅ Solve equations with the unknown on the right — solving a linear equation
 - ✅ Solve equations with algebraic fractions — solving an equation with a fraction
 
 ### Forming equations, trial and improvement, iteration
 
-- ✅ Form and solve equations from a situation — forming equations
+- ✅ Form and solve equations from a situation — working with algebra
 - ✅ Solve equations by trial and improvement — trial and improvement; trial and improvement
 - ✅ Iteration to find approximate solutions — iteration; iteration step by step
 
@@ -215,7 +215,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Solving quadratic equations
 
-- ✅ Solve quadratic equations by factorising — solving a quadratic by factorising
+- ✅ Solve quadratic equations by factorising — factorising a quadratic
 - ✅ Solve quadratic equations by completing the square — completing the square
 - ✅ Solve quadratic equations using the formula — the quadratic formula
 - ✅ Solve quadratic equations from a graph — solving quadratics from a graph
@@ -223,9 +223,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Inequalities
 
-- ✅ Inequality notation and number lines — inequality notation
-- ✅ Solve linear inequalities — solving inequalities
-- ✅ List the integers that satisfy an inequality — listing integers
+- ✅ Inequality notation and number lines — working with algebra
+- ✅ Solve linear inequalities — working with algebra
+- ✅ List the integers that satisfy an inequality — working with algebra
 - ✅ Solve quadratic inequalities — quadratic inequalities
 - ✅ Show inequalities as regions on a graph — inequalities as regions; inequality regions on a graph
 

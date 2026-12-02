@@ -102,3 +102,69 @@ KSL.percent=[
  [/^Ratio & percentage/,'ratio and percentage',[[P1,[5]],[Q,[4]]]]
 ];
 })();
+(function(){
+const E='l-eqn-full',X='l-exp-full',C='l-fac-full',Q='l-qf-full',A='l-alg-full';
+KSL.balance=[
+ [/^(Boss|Fraction answers: ax \+ b)/,'solving any equation',[[E,[0,3,6,9]]]],
+ [/^Fraction answers/,'an answer that is a fraction',[[E,[9]]]],
+ [/^Fractions: \(p\/q\)x|^Flipped: \(p\/q\)x/,'an equation with a fraction of x',[[E,[7]]]],
+ [/^(x\/a \+ b|x\/a − b|Fractions on both)/,'dividing then adding',[[E,[2,3,7]]]],
+ [/^(x\/a|Flipped: x\/a)/,'x divided by a number',[[E,[2]]]],
+ [/^(Flipped: x on both|x on both|Flipped: .*x on both)/,'x on both sides',[[E,[6]]]],
+ [/^Negative answers/,'a negative answer',[[E,[5]]]],
+ [/^Flipped/,'an equation written backwards',[[E,[8]]]],
+ [/^Negatives/,'a minus sign in the equation',[[E,[4]]]],
+ [/^(Two-step)/,'a two-step equation',[[E,[3]]]],
+ [/^(x \+ a|Multiples)/,'a one-step equation',[[E,[1]]]],
+ [/./,'solving the equation',[[E,[0,1,3]]]]
+];
+KSL.expand=[
+ [/^(Boss|Mega)/,'expanding a bracket',[[X,[0,1,3,4,6,7]]]],
+ [/^[^(]*\(−|^−a\(−|negative outside|Negative|^−/,'a negative outside',[[X,[3]]]],
+ [/xyz|Three letters/,'three letters',[[X,[6]]]],
+ [/y/,'two letters',[[X,[6,7]]]],
+ [/x[²³⁴]|Cubes|powers|Five terms|Four terms: x\(x|Four terms: ax/,'powers of x',[[X,[4,5,7]]]],
+ [/^(Four terms|Three terms)/,'a longer bracket',[[X,[5]]]],
+ [/^(x\(|ax\(|Variable outside|Letter outside)/,'a letter outside',[[X,[4]]]],
+ [/./,'a simple bracket',[[X,[0,1,2]]]]
+];
+KSL.factorise=[
+ [/^(Boss|Challenge: three letters with|Squares and products)/,'any factorising',[[C,[1,3,4,5,6]]]],
+ [/Four terms|Five terms|grouping/,'grouping',[[C,[6]]]],
+ [/Three letters|three letters/,'three letters',[[C,[5]]]],
+ [/two letters|Two letters|Two-letter|Take out xy|Either letter/,'two letters',[[C,[5]]]],
+ [/Number AND letter|Number and letter|Cubes|Squared/,'number and letter',[[C,[3]]]],
+ [/Take out the letter|A squared letter|letter factor/,'a common letter',[[C,[2]]]],
+ [/Three terms|Mostly minus/,'three terms',[[C,[1,4]]]],
+ [/./,'a common number factor',[[C,[1]]]]
+];
+KSL.quad=[
+ [/^Boss/,'factorising and solving',[[Q,[0,1,2,3,5]]]],
+ [/^Solve/,'solving a quadratic',[[Q,[8]],[Q,[1]]]],
+ [/Take out a factor first|Common factor/,'a common factor first',[[Q,[6]]]],
+ [/Perfect squares/,'a perfect square',[[Q,[7]]]],
+ [/Number in front|4x² − 9/,'a number in front of x²',[[Q,[5]]]],
+ [/Difference of two squares/,'difference of two squares',[[Q,[4]]]],
+ [/Minus in the middle/,'minus in the middle',[[Q,[2]]]],
+ [/Minus at the end/,'minus at the end',[[Q,[3]]]],
+ [/Mixed|Larger/,'finding the two numbers',[[Q,[0,2,3]]]],
+ [/./,'two positive numbers',[[Q,[0,1]]]]
+];
+KSL.algebra=[
+ [/boss mix/,'algebra skills',[[A,[1,4,7,13]]]],
+ [/^Substituting negative/,'negative numbers',[[A,[2]]]],
+ [/^(Substituting two|Mixed substitution)/,'two letters',[[A,[3]]]],
+ [/^Substituting/,'substituting',[[A,[1,2]]]],
+ [/^Collecting/,'like terms',[[A,[4]]]],
+ [/^Using formulae/,'a formula',[[A,[5]]]],
+ [/^Writing formulae/,'writing a formula',[[A,[6]]]],
+ [/^Rearranging formulae: simple/,'changing the subject',[[A,[7]]]],
+ [/^Rearranging formulae: harder/,'subject appearing twice',[[A,[7,8]]]],
+ [/^Equations with brackets/,'brackets in an equation',[[A,[13]]]],
+ [/^Unknown on both sides/,'x on both sides',[['l-eqn-full',[6]]]],
+ [/^Forming equations/,'forming an equation',[[A,[14]]]],
+ [/^Algebraic proof/,'algebraic proof',[[A,[10]]]],
+ [/^Identities/,'identities',[[A,[9]]]],
+ [/^Inequalit|^Solving inequalities/,'inequalities',[[A,[11,12]]]]
+];
+})();
