@@ -70,7 +70,7 @@ const E3=[];
 });
 defV('TI',TI);defV('IT',IT);defV('CS',CS);defV('E3',E3);
 const MIXES={B1:['TI','IT'],B2:['CS','E3'],B3:['TI','IT','CS','E3']};
-Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
+Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;r.sk=(SK.find(s=>s[1]===g)||[])[0];return r;};});
 const SK=[['Trial and improvement','TI',DS.TI],['Iteration','IT',DS.IT],['Calculator skills','CS',DS.CS],['Expand three brackets','E3',DS.E3],
  ['Trial and iteration boss mix','B1',null,6],['Calculator and brackets boss mix','B2',null,6],['All iteration boss mix','B3',null,7]];
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';

@@ -35,10 +35,11 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 - ✅ Square numbers and square roots — squares and square roots
 - ✅ Cube numbers and cube roots — cubes and cube roots
-- ✅ Powers and index notation — powers and index notation
-- ✅ Laws of indices (multiply, divide, power of a power) — the laws of indices
+- ✅ Powers and index notation — powers: how to work them out
+- ✅ Laws of indices (multiply, divide, power of a power) — index laws: worked examples
 - ✅ Zero and negative indices — zero and negative indices
-- ✅ Fractional indices (roots and p/q) — fractional indices
+- ✅ Fractional indices (roots and p/q) — fractional indices: worked examples
+- ✅ Solve index equations (same base, rewrite as a power) — solving index equations
 - ✅ Reciprocals — reciprocals
 
 ### Factors, multiples and primes
@@ -119,9 +120,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Indices
 
-- ✅ Laws of indices for numbers — laws of indices with numbers
-- ✅ Negative indices — negative indices
-- ✅ Fractional indices — fractional indices with a numerator
+- ✅ Laws of indices for numbers — index laws with numbers
+- ✅ Negative indices — negative indices: worked examples
+- ✅ Fractional indices — fractional indices: p over q
 
 ### Surds and exact values
 
@@ -570,4 +571,4 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Quartiles and the interquartile range — quartiles and the IQR
 - ✅ Box plots — reading and drawing a box plot; box plots
 
-341 lessons linked to 310 points.
+342 lessons linked to 311 points.

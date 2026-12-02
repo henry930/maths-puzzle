@@ -1,6 +1,6 @@
 # GCSE Maths map — topics, knowledge points and game coverage
 
-310 knowledge points in 82 topics. **310 covered** by a game, **0 gaps**.
+311 knowledge points in 82 topics. **311 covered** by a game, **0 gaps**.
 
 Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Source of truth: `tools/gcse-map-src.txt` → `data/gcse-spec.json`.
 
@@ -20,7 +20,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Maths Word Bank, Times Table Tricks, Quick Sums |
 | ✅ | Negative numbers | 3/3 | Number Ninja, Size It Up, Maths Word Bank |
 | ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer, Iteration Station |
-| ✅ | Powers and roots | 7/7 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
+| ✅ | Powers and roots | 8/8 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Ball Factory |
 | ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer, Set Sorter |
 | ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Maths Word Bank, Gap Closer, Fraction Workout |
@@ -140,7 +140,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Transform Quest: 46/75 skills mapped to a knowledge point
 - Times Table Tricks: 9/9 skills mapped to a knowledge point
 - Number Match: 12/12 skills mapped to a knowledge point
-- Power Balance: 45/63 skills mapped to a knowledge point
+- Power Balance: 52/63 skills mapped to a knowledge point
 - Log Lab: 103/109 skills mapped to a knowledge point
 - Quick Sums: 85/105 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
@@ -201,7 +201,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Use a calculator efficiently (brackets, memory, fraction keys) — Gap Closer, Iteration Station, Maths Word Bank
 - ✅ Use inverse operations to check an answer — Number Ninja, Maths Word Bank
 
-### Powers and roots (7/7 covered)
+### Powers and roots (8/8 covered)
 
 - ✅ Square numbers and square roots — Power Balance, Size It Up, Maths Word Bank
 - ✅ Cube numbers and cube roots — Power Balance, Size It Up, Maths Word Bank
@@ -209,6 +209,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Laws of indices (multiply, divide, power of a power) — Power Balance, Maths Word Bank
 - ✅ Zero and negative indices (H) — Power Balance, Maths Word Bank
 - ✅ Fractional indices (roots and p/q) (H) — Power Balance, Maths Word Bank
+- ✅ Solve index equations (same base, rewrite as a power) (H) — Power Balance
 - ✅ Reciprocals — Number Ninja, Maths Word Bank
 
 ### Factors, multiples and primes (5/5 covered)
@@ -857,14 +858,7 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Transform Quest: Rotations about any point · undo it
 - Transform Quest: Negative and fractional enlargements · undo it
 - Transform Quest: Combining transformations · undo it
-- Power Balance: Index equations: find x
-- Power Balance: Index equations: x + k
-- Power Balance: Index equations: 2x and 3x
-- Power Balance: Index equations: different bases
-- Power Balance: Index equations: negative answers
-- Power Balance: Review index equations
 - Power Balance: Mixed indices
-- Power Balance: Mixed index equations
 - Power Balance: Challenge: indices
 - Power Balance: Operate: same base, spot it
 - Power Balance: Operate: same base, rewrite a power

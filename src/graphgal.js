@@ -148,7 +148,7 @@ defV('TG',[
 ]);
 /* tidy: tolerate any generator that returns null by retrying (int does this), so nothing else is needed here */
 const MIXES={B1:['CU','RE','EX'],B2:['QD','IN','QG','TG'],B3:['CU','RE','EX','QD','IN','QG','TG']};
-Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
+Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;r.sk=(SK.find(s=>s[1]===g)||[])[0];return r;};});
 const SK=[['Cubic graphs','CU',DS.CU],['Reciprocal graphs','RE',DS.RE],['Exponential graphs','EX',DS.EX],['Coordinates in four quadrants','QD',DS.QD],['Inequality regions','IN',DS.IN],['Quadratics from a graph','QG',DS.QG],['Tangent to a circle','TG',DS.TG],
  ['Curve shapes boss mix','B1',null,5],['Coordinates and regions boss mix','B2',null,6],['All graphs boss mix','B3',null,7]];
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';

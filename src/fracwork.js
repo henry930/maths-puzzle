@@ -142,7 +142,7 @@ defV('PM',[
  [4,()=>{const m=pick([1.2,1.5,1.25,1.1]),P=rp(2,9)*20;return O(ex(`× ${m}`),`Multiply <b>${P}</b> by the multiplier <b>${m}</b>.`,dpr(P*m,2),[`${P} × ${m}`],`${dpr(P*m,2)}`,['fw-mult'],2);}]
 ]);
 const MIXES={B1:['CO','MA','QF'],B2:['MM','WP','PM'],B3:['CO','MA','MM','QF','WP','PM']};
-Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
+Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;r.sk=(SK.find(s=>s[1]===g)||[])[0];return r;};});
 const SK=[['Comparing and ordering fractions','CO',DS.CO],['Adding and subtracting mixed numbers','MA',DS.MA],['Multiplying and dividing mixed numbers','MM',DS.MM],['One quantity as a fraction of another','QF',DS.QF],['Worded fraction problems','WP',DS.WP],['Percentage multipliers','PM',DS.PM],
  ['Comparing and mixed numbers boss mix','B1',null,3],['Amounts and multipliers boss mix','B2',null,5],['All fractions boss mix','B3',null,7]];
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';

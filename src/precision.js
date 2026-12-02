@@ -88,7 +88,7 @@ PIV.push([4,()=>{const r=R(4,9),s=R(1,r-2);const g=FG.plane({x0:-r-1,x1:r+1,y0:-
 [0,1,2].forEach(i=>PIV.push([3+i,()=>{const r=2*R(1,6);return O(sector(r,90,'r'),`A quarter circle has radius ${r}. Work out its <b>area</b>. ${ask}`,r*r/4,[`¼ × π × ${r}²`],`${r*r/4}π`,T3);}]));
 defV('PR',PR);defV('CT',CTV);defV('PI',PIV);
 const MIXES={B1:['PR','CT'],B2:['CT','PI'],B3:['PR','CT','PI']};
-Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
+Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;r.sk=(SK.find(s=>s[1]===g)||[])[0];return r;};});
 const SK=[['Using a protractor','PR',DS.PR],['Combining transformations','CT',DS.CT],['Answers in terms of π','PI',DS.PI],
  ['Angles and moves boss mix','B1',null,6],['Moves and π boss mix','B2',null,6],['All precision boss mix','B3',null,7]];
 const stage=d=>d<=3?'easy':d<=6?'medium':'hard';

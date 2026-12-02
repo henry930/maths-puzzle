@@ -184,3 +184,11 @@ After every cleared question the game picks the next one from the player's recor
 
 ### Lessons: src/lesy.js
 Second batch of figure lessons (box plots, 3D shapes, vector geometry, choosing the angle rule, tangents). They replace the older text-only lessons for those points in KPL.
+
+
+### Per-question lessons
+The 🎓 Learn the maths button follows the current question in boss/mix levels. Games built on the defV scaffold stamp each boss question with its source skill (`r.sk`, see `kpSet` in `src/kp.js`). Other tagged games use `data/tag-points.json` (made by `python3 tools/build-tag-points.py`), which votes question tags to knowledge points (`kpTags`). Ordinary levels keep their level-to-point link from `data/skill-points.json` and `tools/skill-overrides.json`.
+
+
+### Just-the-part-you-need lessons (`src/lessec.js`)
+`KSL.<game>` holds rules `[regex on skill name, label, [[lessonId,[step numbers]],...]]`. The 🎓 button for a level opens only those steps of the full lesson (`kpSecId` in `src/kp.js` builds a lesson `sec:<game>:<label>`), with the whole topic's lessons under a "The whole topic" fold. Currently written for `indices`; add rules for other games once their lessons are the full worked-example kind.
