@@ -675,3 +675,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .ch-svg.fg.wide{max-width:320px}
 
 .cvx{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;margin:0 3px;padding:0 7px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:7px;line-height:1.15;font-weight:800}.cvx i{font-style:normal}
+
+.kprow{margin:10px 0;padding:8px;border:1px solid #dee2e6;border-radius:10px;text-align:left}.kprow .tutb{display:block;margin:6px 0}.kpsoon{color:#868e96;font-size:13px}.kpb{margin-top:4px}

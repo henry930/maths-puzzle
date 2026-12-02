@@ -50,6 +50,9 @@ const out={version:1,generated:new Date().toISOString().slice(0,10),
   areas};
 fs.writeFileSync(path.join(root,'data','gcse-spec.json'),JSON.stringify(out,null,1)+'\n');
 
+/* skill -> knowledge points, used by the in-game “Need help?” lesson list */
+{const m={},pts={};areas.forEach(a=>a.topics.forEach(t=>t.points.forEach(p=>{pts[p.id]=p.name;p.games.forEach(g=>g.skills.forEach(sk=>{(m[g.game]=m[g.game]||{});(m[g.game][sk]=m[g.game][sk]||[]).push(p.id);}));})));
+ fs.writeFileSync(path.join(root,'data','skill-points.json'),JSON.stringify({points:pts,map:m}));}
 /* ---- 4. readable report ---- */
 const all=areas.flatMap(a=>a.topics.flatMap(t=>t.points.map(p=>({...p,area:a.name,topic:t.name}))));
 const cov=all.filter(p=>p.games.length),gap=all.filter(p=>!p.games.length);
