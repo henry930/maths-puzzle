@@ -28,7 +28,7 @@ const pr=(f,n)=>Array.from({length:n},(_,i)=>f(i+1));
 
 
 
-const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
+const QT={},VN={};const att=(r,id,i)=>{const k=typeof TM_SI!=='undefined'&&typeof tutBtn!=='undefined'&&TM_SI[id+'~'+i];if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return att(r,id,i);};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return att(r,id,i);};});};
 const mk=arr=>arr.map(g=>()=>int(g));
 const FGc=FG.C;const {lns,para}=FG;
 const nz=(lo,hi)=>{let v=0;while(v===0)v=R(lo,hi);return v;};
