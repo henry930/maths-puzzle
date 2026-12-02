@@ -264,7 +264,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Roots, intercepts and turning points of quadratics — solving and sketching quadratics
 - ✅ Recognise and sketch cubic and reciprocal graphs — cubic and reciprocal graphs; the shape of a cubic; reciprocal graphs and asymptotes
 - ✅ Exponential graphs — exponential graphs; exponential graphs
-- ✅ Sine, cosine and tangent graphs — sine and cosine graphs
+- ✅ Sine, cosine and tangent graphs — sine and cosine graphs; trig graphs and equations
 
 ### Transforming graphs and circle equations
 
@@ -296,279 +296,279 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Simplifying and comparing ratios
 
-- ✅ Simplify a ratio — simplifying a ratio
-- ✅ Write a ratio in the form 1 : n — ratio in the form 1 : n
-- ✅ Compare ratios — comparing ratios
+- ✅ Simplify a ratio — working with ratios
+- ✅ Write a ratio in the form 1 : n — working with ratios
+- ✅ Compare ratios — working with ratios
 
 ### Sharing in a ratio and ratio problems
 
-- ✅ Share an amount in a given ratio — sharing in a ratio
-- ✅ Find an amount from a ratio when one part is known — finding an amount when one part is known
-- ✅ Ratio problems using a difference — ratio problems with a difference
-- ✅ Link ratios and fractions — ratios and fractions
-- ✅ Ratios with three parts — ratios with three parts
+- ✅ Share an amount in a given ratio — working with ratios
+- ✅ Find an amount from a ratio when one part is known — working with ratios
+- ✅ Ratio problems using a difference — working with ratios
+- ✅ Link ratios and fractions — working with ratios
+- ✅ Ratios with three parts — working with ratios
 
 ### Direct proportion, recipes and best buys
 
-- ✅ Direct proportion problems — direct proportion
-- ✅ Scale recipes and quantities — scaling a recipe
-- ✅ Best buys and unit prices — best buys
+- ✅ Direct proportion problems — proportion
+- ✅ Scale recipes and quantities — proportion
+- ✅ Best buys and unit prices — proportion
 
 ### Inverse proportion and proportion equations
 
-- ✅ Inverse proportion problems — inverse proportion
-- ✅ Direct proportion equations (y = kx, y = kx²) — direct proportion equations
-- ✅ Inverse proportion equations (y = k/x) — inverse proportion equations
-- ✅ Recognise proportion graphs — proportion graphs
+- ✅ Inverse proportion problems — proportion
+- ✅ Direct proportion equations (y = kx, y = kx²) — proportion
+- ✅ Inverse proportion equations (y = k/x) — proportion
+- ✅ Recognise proportion graphs — proportion
 
 ### Converting units, time, money and map scales
 
-- ✅ Convert metric units of length, mass and capacity — converting metric units
-- ✅ Time: 12 and 24 hour clock, durations, timetables — time
-- ✅ Money and currency conversion — currency conversion
-- ✅ Convert units of area and volume — converting units of area and volume
-- ✅ Convert compound units — converting compound units
-- ✅ Scale on maps and plans — map scales
+- ✅ Convert metric units of length, mass and capacity — units, rates and scale
+- ✅ Time: 12 and 24 hour clock, durations, timetables — units, rates and scale
+- ✅ Money and currency conversion — units, rates and scale
+- ✅ Convert units of area and volume — units, rates and scale; volume and surface area
+- ✅ Convert compound units — units, rates and scale
+- ✅ Scale on maps and plans — units, rates and scale
 
 ### Speed, density and pressure
 
-- ✅ Speed, distance and time — speed, distance and time
-- ✅ Density, mass and volume — density, mass and volume
-- ✅ Pressure, force and area — pressure, force and area
+- ✅ Speed, distance and time — units, rates and scale
+- ✅ Density, mass and volume — units, rates and scale
+- ✅ Pressure, force and area — units, rates and scale
 
 ### Scale factors and similar shapes
 
-- ✅ Scale factors for similar shapes — scale factors
-- ✅ Scale factors for area and volume — scale factors for area and volume
+- ✅ Scale factors for similar shapes — units, rates and scale
+- ✅ Scale factors for area and volume — units, rates and scale
 
 ## Geometry and measures
 
 ### Geometry vocabulary, measuring angles, turns and bearings
 
-- ✅ Vocabulary of points, lines, angles and shapes — geometry words
+- ✅ Vocabulary of points, lines, angles and shapes — geometry words; shapes, symmetry and 3D solids
 - ✅ Measure and draw angles with a protractor — measuring angles with a protractor; using a protractor
 - ✅ Estimate the size of an angle — estimating angles
-- ✅ Types of angle (acute, obtuse, reflex) — types of angle
-- ✅ Turns, clock angles and compass points — turns, clocks and compass points
-- ✅ Bearings — bearings
+- ✅ Types of angle (acute, obtuse, reflex) — types of angle; angle rules and reasons
+- ✅ Turns, clock angles and compass points — turns, clocks and compass points; angle rules and reasons
+- ✅ Bearings — bearings; angle rules and reasons; trig graphs and equations
 
 ### Basic angle facts
 
-- ✅ Angles on a straight line — angles on a straight line
-- ✅ Angles around a point and vertically opposite angles — angles around a point
-- ✅ Angles in a triangle — angles in a triangle
-- ✅ Isosceles and equilateral triangles — isosceles and equilateral triangles
-- ✅ Angles in quadrilaterals — angles in quadrilaterals
+- ✅ Angles on a straight line — angles on a straight line; angle rules and reasons
+- ✅ Angles around a point and vertically opposite angles — angles around a point; angle rules and reasons
+- ✅ Angles in a triangle — angles in a triangle; angle rules and reasons
+- ✅ Isosceles and equilateral triangles — isosceles and equilateral triangles; angle rules and reasons
+- ✅ Angles in quadrilaterals — angles in quadrilaterals; angle rules and reasons
 
 ### Parallel lines and polygon angles
 
-- ✅ Angles in parallel lines — angles in parallel lines
-- ✅ Interior and exterior angles of polygons — polygon angles
+- ✅ Angles in parallel lines — angles in parallel lines; angle rules and reasons
+- ✅ Interior and exterior angles of polygons — polygon angles; angle rules and reasons
 
 ### Angle problems: algebra, ratios and reasoning
 
-- ✅ Angle problems using algebra — angles with algebra
-- ✅ Angles in a ratio — angles in a ratio
-- ✅ Give reasons for angle calculations — giving reasons
-- ✅ Choose the right angle rule in mixed problems — choosing the right angle rule
+- ✅ Angle problems using algebra — angles with algebra; angle rules and reasons
+- ✅ Angles in a ratio — angles in a ratio; angle rules and reasons
+- ✅ Give reasons for angle calculations — giving reasons; angle rules and reasons
+- ✅ Choose the right angle rule in mixed problems — choosing the right angle rule; angle rules and reasons
 
 ### Properties of 2D shapes and symmetry
 
-- ✅ Name and describe polygons — naming polygons
-- ✅ Properties of triangles — types of triangle
-- ✅ Properties of quadrilaterals — types of quadrilateral
-- ✅ Line and rotational symmetry — symmetry
+- ✅ Name and describe polygons — naming polygons; shapes, symmetry and 3D solids
+- ✅ Properties of triangles — types of triangle; shapes, symmetry and 3D solids
+- ✅ Properties of quadrilaterals — types of quadrilateral; shapes, symmetry and 3D solids
+- ✅ Line and rotational symmetry — symmetry; shapes, symmetry and 3D solids
 
 ### 3D shapes, plans and nets
 
-- ✅ Names and properties of 3D shapes — faces, edges and vertices of 3D shapes
-- ✅ Plans and elevations — plans and elevations
-- ✅ Nets of 3D shapes — nets
+- ✅ Names and properties of 3D shapes — faces, edges and vertices of 3D shapes; shapes, symmetry and 3D solids
+- ✅ Plans and elevations — plans and elevations; shapes, symmetry and 3D solids
+- ✅ Nets of 3D shapes — nets; shapes, symmetry and 3D solids
 
 ### Congruence and similarity
 
-- ✅ Congruent shapes and congruent triangles — congruent shapes
-- ✅ Prove triangles are congruent — proving triangles congruent
-- ✅ Similar shapes and similar triangles — similar shapes
-- ✅ Area and volume of similar shapes — area and volume of similar shapes
+- ✅ Congruent shapes and congruent triangles — congruent shapes; congruence and similarity
+- ✅ Prove triangles are congruent — proving triangles congruent; congruence and similarity
+- ✅ Similar shapes and similar triangles — similar shapes; congruence and similarity
+- ✅ Area and volume of similar shapes — area and volume of similar shapes; congruence and similarity
 
 ### Constructions and loci
 
-- ✅ Construct triangles with ruler and compasses — constructing a triangle
-- ✅ Bisect an angle or a line — bisecting
-- ✅ Construct perpendiculars — constructing a perpendicular
-- ✅ Loci — loci
-- ✅ Scale drawings — scale drawings
+- ✅ Construct triangles with ruler and compasses — constructing a triangle; constructions and loci
+- ✅ Bisect an angle or a line — bisecting; constructions and loci
+- ✅ Construct perpendiculars — constructing a perpendicular; constructions and loci
+- ✅ Loci — loci; constructions and loci
+- ✅ Scale drawings — scale drawings; constructions and loci
 
 ### Perimeter and area of 2D shapes
 
-- ✅ Perimeter of 2D shapes — perimeter
-- ✅ Area of rectangles, triangles, parallelograms and trapeziums — area of basic shapes
-- ✅ Area of compound shapes — compound shapes
+- ✅ Perimeter of 2D shapes — perimeter; perimeter, area and circles
+- ✅ Area of rectangles, triangles, parallelograms and trapeziums — area of basic shapes; perimeter, area and circles
+- ✅ Area of compound shapes — compound shapes; perimeter, area and circles
 
 ### Circles: circumference, area, arcs and sectors
 
-- ✅ Parts of a circle — parts of a circle
-- ✅ Circumference of a circle — circumference
-- ✅ Area of a circle — area of a circle
-- ✅ Arc length — arc length
-- ✅ Area of a sector — area of a sector
+- ✅ Parts of a circle — parts of a circle; perimeter, area and circles
+- ✅ Circumference of a circle — circumference; perimeter, area and circles
+- ✅ Area of a circle — area of a circle; perimeter, area and circles
+- ✅ Arc length — arc length; perimeter, area and circles
+- ✅ Area of a sector — area of a sector; perimeter, area and circles
 
 ### Volume and surface area of prisms and cylinders
 
-- ✅ Volume of prisms and cuboids — volume of a prism
-- ✅ Volume of a cylinder — volume of a cylinder
-- ✅ Surface area of prisms — surface area of a prism
-- ✅ Surface area of a cylinder — surface area of a cylinder
+- ✅ Volume of prisms and cuboids — volume of a prism; volume and surface area
+- ✅ Volume of a cylinder — volume of a cylinder; volume and surface area
+- ✅ Surface area of prisms — surface area of a prism; volume and surface area
+- ✅ Surface area of a cylinder — surface area of a cylinder; volume and surface area
 
 ### Pyramids, cones, spheres and composite solids
 
-- ✅ Volume and surface area of pyramids, cones and spheres — pyramids, cones and spheres
-- ✅ Frustums and composite solids — frustums and composite solids
+- ✅ Volume and surface area of pyramids, cones and spheres — pyramids, cones and spheres; volume and surface area
+- ✅ Frustums and composite solids — frustums and composite solids; volume and surface area
 
 ### Translations and reflections
 
-- ✅ Translate a shape by a vector — translating a shape
-- ✅ Reflect a shape in a line — reflecting a shape
+- ✅ Translate a shape by a vector — translating a shape; transformations
+- ✅ Reflect a shape in a line — reflecting a shape; transformations
 
 ### Rotations and enlargements
 
-- ✅ Rotate a shape about a point — rotating a shape
-- ✅ Enlarge a shape by a positive whole-number scale factor — enlargement
-- ✅ Enlarge by a fractional or negative scale factor — fractional and negative scale factors
+- ✅ Rotate a shape about a point — rotating a shape; transformations
+- ✅ Enlarge a shape by a positive whole-number scale factor — enlargement; transformations
+- ✅ Enlarge by a fractional or negative scale factor — fractional and negative scale factors; transformations
 
 ### Describing and combining transformations
 
-- ✅ Describe a single transformation fully — describing a transformation
-- ✅ Combine transformations — combining transformations; combining two transformations
+- ✅ Describe a single transformation fully — describing a transformation; transformations
+- ✅ Combine transformations — combining transformations; combining two transformations; transformations
 
 ### Vectors
 
-- ✅ Column vectors — column vectors
-- ✅ Add, subtract and multiply vectors by a number — vector arithmetic
-- ✅ Vector geometry and proofs — vector geometry
+- ✅ Column vectors — column vectors; vectors
+- ✅ Add, subtract and multiply vectors by a number — vector arithmetic; vectors
+- ✅ Vector geometry and proofs — vector geometry; vectors
 
 ### Pythagoras' theorem
 
-- ✅ Pythagoras: find the hypotenuse — Pythagoras: the hypotenuse
-- ✅ Pythagoras: find a shorter side — Pythagoras: a shorter side
-- ✅ Pythagoras in context and on coordinates — Pythagoras in context
+- ✅ Pythagoras: find the hypotenuse — Pythagoras: the hypotenuse; Pythagoras
+- ✅ Pythagoras: find a shorter side — Pythagoras: a shorter side; Pythagoras
+- ✅ Pythagoras in context and on coordinates — Pythagoras in context; Pythagoras
 
 ### Right-angled trigonometry
 
-- ✅ Trigonometric ratios (SOH CAH TOA): find a side — trigonometry: finding a side
-- ✅ Trigonometric ratios: find an angle — trigonometry: finding an angle
-- ✅ Exact trigonometric values — exact trig values
-- ✅ Angles of elevation and depression — angles of elevation and depression
+- ✅ Trigonometric ratios (SOH CAH TOA): find a side — trigonometry: finding a side; trigonometry
+- ✅ Trigonometric ratios: find an angle — trigonometry: finding an angle; trigonometry
+- ✅ Exact trigonometric values — exact trig values; trigonometry
+- ✅ Angles of elevation and depression — angles of elevation and depression; trigonometry
 
 ### Sine rule, cosine rule and 3D trigonometry
 
-- ✅ The sine rule — the sine rule
-- ✅ The cosine rule — the cosine rule
-- ✅ Area of a triangle using ½ab sin C — area using ½ab sin C
-- ✅ Pythagoras and trigonometry in 3D — 3D Pythagoras and trigonometry
+- ✅ The sine rule — the sine rule; trigonometry
+- ✅ The cosine rule — the cosine rule; trigonometry
+- ✅ Area of a triangle using ½ab sin C — area using ½ab sin C; trigonometry
+- ✅ Pythagoras and trigonometry in 3D — 3D Pythagoras and trigonometry; trigonometry
 
 ### Circle theorems
 
-- ✅ Angle at the centre is twice the angle at the circumference — angle at the centre
-- ✅ Angle in a semicircle — angle in a semicircle
-- ✅ Angles in the same segment — angles in the same segment
-- ✅ Opposite angles of a cyclic quadrilateral — cyclic quadrilateral
-- ✅ Tangents and radii — tangents and radii
-- ✅ Alternate segment theorem — alternate segment theorem
-- ✅ Chords and perpendicular bisectors — chords
-- ✅ Prove circle theorems — proving a circle theorem
+- ✅ Angle at the centre is twice the angle at the circumference — angle at the centre; circle theorems
+- ✅ Angle in a semicircle — angle in a semicircle; circle theorems
+- ✅ Angles in the same segment — angles in the same segment; circle theorems
+- ✅ Opposite angles of a cyclic quadrilateral — cyclic quadrilateral; circle theorems
+- ✅ Tangents and radii — tangents and radii; circle theorems
+- ✅ Alternate segment theorem — alternate segment theorem; circle theorems
+- ✅ Chords and perpendicular bisectors — chords; circle theorems
+- ✅ Prove circle theorems — proving a circle theorem; circle theorems
 
 ## Probability
 
 ### Probability basics
 
-- ✅ The probability scale: impossible, certain, likely, unlikely — the probability scale
-- ✅ Probability of a single event — probability of one event
-- ✅ Probability that an event does not happen — the probability something does NOT happen
-- ✅ Probabilities of all outcomes add up to 1 — probabilities add up to 1
-- ✅ Write probabilities as fractions, decimals and percentages — writing probabilities
+- ✅ The probability scale: impossible, certain, likely, unlikely — probability basics; the probability scale
+- ✅ Probability of a single event — probability basics; probability of one event
+- ✅ Probability that an event does not happen — probability basics; the probability something does NOT happen
+- ✅ Probabilities of all outcomes add up to 1 — probability basics; probabilities add up to 1
+- ✅ Write probabilities as fractions, decimals and percentages — probability basics; writing probabilities
 
 ### Relative frequency and expected outcomes
 
-- ✅ Relative frequency — relative frequency
-- ✅ Expected number of outcomes — expected outcomes
-- ✅ Fair and biased: compare experimental and theoretical probability — fair or biased?; fair or biased?
+- ✅ Relative frequency — probability basics; relative frequency
+- ✅ Expected number of outcomes — probability basics; expected outcomes
+- ✅ Fair and biased: compare experimental and theoretical probability — fair or biased?; probability basics; fair or biased?
 
 ### Listing outcomes, sample spaces and counting
 
-- ✅ List outcomes systematically — listing outcomes
-- ✅ Sample space diagrams — sample space diagrams
-- ✅ The product rule for counting — the product rule for counting
-- ✅ Arrangements and permutations — arrangements
+- ✅ List outcomes systematically — counting and combined events; listing outcomes
+- ✅ Sample space diagrams — counting and combined events; sample space diagrams
+- ✅ The product rule for counting — counting and combined events; the product rule for counting
+- ✅ Arrangements and permutations — counting and combined events; arrangements
 
 ### Two-way tables, Venn diagrams and frequency trees
 
-- ✅ Two-way tables — two-way tables
-- ✅ Venn diagrams — Venn diagrams
-- ✅ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) — set notation
-- ✅ Frequency trees — frequency trees
+- ✅ Two-way tables — counting and combined events; two-way tables
+- ✅ Venn diagrams — counting and combined events; Venn diagrams
+- ✅ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) — counting and combined events; set notation
+- ✅ Frequency trees — counting and combined events; frequency trees
 
 ### Combined events: and, or, at least one
 
-- ✅ Mutually exclusive events: the “or” rule — the OR rule
-- ✅ Independent events: the “and” rule — the AND rule
-- ✅ “At least one” probabilities — at least one
+- ✅ Mutually exclusive events: the “or” rule — probability basics; the OR rule
+- ✅ Independent events: the “and” rule — counting and combined events; the AND rule
+- ✅ “At least one” probabilities — counting and combined events; at least one
 
 ### Tree diagrams and conditional probability
 
-- ✅ Tree diagrams with independent events — tree diagrams
-- ✅ Tree diagrams with dependent events (without replacement) — dependent events
-- ✅ Conditional probability — conditional probability from a table; conditional probability
+- ✅ Tree diagrams with independent events — counting and combined events; tree diagrams
+- ✅ Tree diagrams with dependent events (without replacement) — counting and combined events; dependent events
+- ✅ Conditional probability — conditional probability from a table; counting and combined events; conditional probability
 
 ## Statistics
 
 ### Types of data and collecting it
 
-- ✅ Types of data (qualitative, quantitative, discrete, continuous) — types of data; types of data
-- ✅ Data collection methods and questionnaires — collecting data
-- ✅ Tally charts and frequency tables — tally charts and frequency tables
+- ✅ Types of data (qualitative, quantitative, discrete, continuous) — types of data; statistics; types of data
+- ✅ Data collection methods and questionnaires — statistics; collecting data
+- ✅ Tally charts and frequency tables — statistics; tally charts and frequency tables
 
 ### Sampling
 
-- ✅ Sampling methods and bias — sampling
-- ✅ Stratified sampling — stratified sampling
-- ✅ Capture–recapture estimates — capture–recapture
+- ✅ Sampling methods and bias — statistics; sampling
+- ✅ Stratified sampling — statistics; stratified sampling
+- ✅ Capture–recapture estimates — statistics; capture–recapture
 
 ### Pictograms, bar charts, pie charts and misleading graphs
 
-- ✅ Pictograms — pictograms
-- ✅ Bar charts, dual and composite bar charts — bar charts
-- ✅ Pie charts — pie charts
-- ✅ Spot misleading graphs and statistics — misleading graphs; misleading graphs
+- ✅ Pictograms — statistics; pictograms
+- ✅ Bar charts, dual and composite bar charts — statistics; bar charts
+- ✅ Pie charts — statistics; pie charts
+- ✅ Spot misleading graphs and statistics — misleading graphs; statistics; misleading graphs
 
 ### Line graphs, time series and stem-and-leaf diagrams
 
-- ✅ Line graphs and time series — line graphs and time series
-- ✅ Stem-and-leaf diagrams — stem-and-leaf diagrams
+- ✅ Line graphs and time series — statistics; line graphs and time series
+- ✅ Stem-and-leaf diagrams — statistics; stem-and-leaf diagrams
 
 ### Scatter graphs and lines of best fit
 
-- ✅ Scatter graphs and correlation — scatter graphs
-- ✅ Lines of best fit — lines of best fit
+- ✅ Scatter graphs and correlation — statistics; scatter graphs
+- ✅ Lines of best fit — statistics; lines of best fit
 
 ### Averages and spread
 
-- ✅ Mean, median, mode and range of a list — mean, median, mode and range
-- ✅ Averages from a frequency table — averages from a frequency table
-- ✅ Estimate the mean from a grouped frequency table — estimating the mean from grouped data
-- ✅ Compare two distributions using averages and spread — comparing distributions
+- ✅ Mean, median, mode and range of a list — statistics; mean, median, mode and range
+- ✅ Averages from a frequency table — statistics; averages from a frequency table
+- ✅ Estimate the mean from a grouped frequency table — statistics; estimating the mean from grouped data
+- ✅ Compare two distributions using averages and spread — statistics; comparing distributions
 
 ### Frequency polygons and histograms
 
-- ✅ Frequency polygons — frequency polygons
-- ✅ Histograms with equal class widths — histograms with equal widths
-- ✅ Histograms with unequal class widths — histograms with unequal widths
+- ✅ Frequency polygons — statistics; frequency polygons
+- ✅ Histograms with equal class widths — statistics; histograms with equal widths
+- ✅ Histograms with unequal class widths — statistics; histograms with unequal widths
 
 ### Cumulative frequency, quartiles and box plots
 
-- ✅ Cumulative frequency graphs — cumulative frequency
-- ✅ Quartiles and the interquartile range — quartiles and the IQR
-- ✅ Box plots — reading and drawing a box plot; box plots
+- ✅ Cumulative frequency graphs — statistics; cumulative frequency
+- ✅ Quartiles and the interquartile range — statistics; quartiles and the IQR
+- ✅ Box plots — reading and drawing a box plot; statistics; box plots
 
-328 lessons linked to 311 points.
+451 lessons linked to 311 points.
