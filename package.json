@@ -1,0 +1,16 @@
+{
+  "name": "maths-puzzle-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Native iOS/Android wrapper (Capacitor) for the Maths Puzzle Arcade website.",
+  "scripts": {
+    "www": "python3 build.py && python3 tools/make-www.py",
+    "sync": "npm run www && cap sync",
+    "ios": "npm run sync && cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/ios": "^7.0.0"
+  }
+}

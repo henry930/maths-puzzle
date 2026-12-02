@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6741d9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#6741d9"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Maths Arcade"><meta name="apple-mobile-web-app-status-bar-style" content="default"><link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="icons/icon-192.png">
 <title>Maths Puzzle Arcade</title><style>:root{--bg:#f4f2ff;--ink:#1f1a3d;--mut:#6b6690;--gc:#7c5cff}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}html,body{margin:0}
 body{font-family:system-ui,-apple-system,"Segoe UI","PingFang TC","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
@@ -12975,4 +12975,5 @@ REG.forEach(g=>{if(D[g.id]){g.demo={seed:D[g.id].seed,lv:D[g.id].lv||1};g.anim=m
 })();
 
 
-renderMenu();bootAccount();if(window.__GAME_PAGE)routeNow();</script></body></html>
+renderMenu();bootAccount();if(window.__GAME_PAGE)routeNow();
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)&&!window.__NOSW)navigator.serviceWorker.register((window.__GAME_PAGE?'../':'')+'sw.js').catch(()=>0);</script></body></html>
