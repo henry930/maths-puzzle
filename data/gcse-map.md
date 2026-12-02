@@ -86,7 +86,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Properties of 2D shapes and symmetry | 4/4 | Shape Sleuth, Maths Word Bank |
 | ✅ | 3D shapes, plans and nets | 3/3 | Shape Sleuth, Maths Word Bank |
 | ✅ | Congruence and similarity | 4/4 | Shape Sleuth, Maths Word Bank |
-| ✅ | Constructions and loci | 5/5 | Why Wizard, Maths Word Bank, Shape Sleuth |
+| ✅ | Constructions and loci | 5/5 | Why Wizard, Locus Lab, Maths Word Bank, Shape Sleuth |
 | ✅ | Perimeter and area of 2D shapes | 3/3 | Measure Master, Maths Word Bank |
 | ✅ | Circles: circumference, area, arcs and sectors | 5/5 | Measure Master, Maths Word Bank |
 | ✅ | Volume and surface area of prisms and cylinders | 4/4 | Measure Master, Maths Word Bank |
@@ -163,6 +163,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Size It Up: 24/45 skills mapped to a knowledge point
 - Maths Word Bank: 64/89 skills mapped to a knowledge point
 - Surd Squad: 8/15 skills mapped to a knowledge point
+- Locus Lab: 10/13 skills mapped to a knowledge point
 
 ## Number
 
@@ -555,11 +556,11 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Constructions and loci (5/5 covered)
 
-- ✅ Construct triangles with ruler and compasses — Why Wizard, Maths Word Bank
-- ✅ Bisect an angle or a line — Why Wizard, Maths Word Bank
-- ✅ Construct perpendiculars — Why Wizard, Maths Word Bank
-- ✅ Loci — Shape Sleuth, Why Wizard, Maths Word Bank
-- ✅ Scale drawings — Shape Sleuth, Maths Word Bank
+- ✅ Construct triangles with ruler and compasses — Why Wizard, Locus Lab, Maths Word Bank
+- ✅ Bisect an angle or a line — Why Wizard, Locus Lab, Maths Word Bank
+- ✅ Construct perpendiculars — Why Wizard, Locus Lab, Maths Word Bank
+- ✅ Loci — Shape Sleuth, Why Wizard, Locus Lab, Maths Word Bank
+- ✅ Scale drawings — Shape Sleuth, Locus Lab, Maths Word Bank
 
 ### Perimeter and area of 2D shapes (3/3 covered)
 
@@ -1014,3 +1015,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Surd Squad: Perimeter and area with surds
 - Surd Squad: Surd skills boss mix
 - Surd Squad: All surds boss mix
+- Locus Lab: Constructions boss mix
+- Locus Lab: Circles and areas boss mix
+- Locus Lab: All loci boss mix

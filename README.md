@@ -135,3 +135,6 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Surd Squad (surds)
 `src/surds.js`, id `surds`, 102 questions: square roots, simplifying, adding, multiplying, dividing, expanding brackets, rationalising, exact lengths and areas, solving, and rational versus irrational. Test with `node tools/test-surds.js`.
+
+## Locus Lab (loci)
+`src/loci.js`, id `loci`, 102 questions: construction facts, perpendicular and angle bisectors, circles and arcs, loci, goat-on-a-rope areas, scale drawings, points equidistant from lines, and loci on a coordinate grid. Many questions show a diagram. Test: `node tools/test-loci.js`.
