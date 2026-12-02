@@ -50,9 +50,18 @@ const out={version:1,generated:new Date().toISOString().slice(0,10),
   areas};
 fs.writeFileSync(path.join(root,'data','gcse-spec.json'),JSON.stringify(out,null,1)+'\n');
 
-/* skill -> knowledge points, used by the in-game “Need help?” lesson list */
+/* skill -> knowledge points, used by the in-game “Learn the maths” lesson list.
+   Mapped skills use the map. Unmapped skills (boss mixes and odd variants) borrow from the most similar mapped skill in the same
+   game, and mixes/bosses get the most common points of their game. */
 {const m={},pts={};areas.forEach(a=>a.topics.forEach(t=>t.points.forEach(p=>{pts[p.id]=p.name;p.games.forEach(g=>g.skills.forEach(sk=>{(m[g.game]=m[g.game]||{});(m[g.game][sk]=m[g.game][sk]||[]).push(p.id);}));})));
- fs.writeFileSync(path.join(root,'data','skill-points.json'),JSON.stringify({points:pts,map:m}));}
+ const tok=x=>new Set(String(x).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['the','and','boss','mix','mixed','with','one','all'].includes(w)));
+ let filled=0;
+ Object.keys(skills).forEach(g=>{const mg=m[g]||(m[g]={});const mapped=Object.keys(mg);const freq={};mapped.forEach(k=>mg[k].forEach(p=>freq[p]=(freq[p]||0)+1));
+  const top=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,6);
+  skills[g].forEach(sk=>{if(mg[sk])return;const boss=/boss|mix|everything|anything|challenge|review|final/i.test(sk);const a=tok(sk);let best=null,bs=0;
+   if(!boss)mapped.forEach(k=>{const b=tok(k);let n=0;a.forEach(w=>{if(b.has(w))n++;});const sc=n/Math.max(1,Math.min(a.size,b.size));if(n>0&&sc>bs){bs=sc;best=k;}});
+   if(best)mg[sk]=mg[best].slice();else if(top.length)mg[sk]=top.slice();if(mg[sk])filled++;});});
+ fs.writeFileSync(path.join(root,'data','skill-points.json'),JSON.stringify({points:pts,map:m}));console.log('skills given points by similarity or game default:',filled);}
 /* ---- 4. readable report ---- */
 const all=areas.flatMap(a=>a.topics.flatMap(t=>t.points.map(p=>({...p,area:a.name,topic:t.name}))));
 const cov=all.filter(p=>p.games.length),gap=all.filter(p=>!p.games.length);
