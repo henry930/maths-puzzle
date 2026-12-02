@@ -55,12 +55,12 @@ fs.writeFileSync(path.join(root,'data','gcse-spec.json'),JSON.stringify(out,null
    game, and mixes/bosses get the most common points of their game. */
 {const m={},pts={};areas.forEach(a=>a.topics.forEach(t=>t.points.forEach(p=>{pts[p.id]=p.name;p.games.forEach(g=>g.skills.forEach(sk=>{(m[g.game]=m[g.game]||{});(m[g.game][sk]=m[g.game][sk]||[]).push(p.id);}));})));
  const tok=x=>new Set(String(x).toLowerCase().replace(/[^a-z0-9 ]/g,' ').split(/\s+/).filter(w=>w.length>2&&!['the','and','boss','mix','mixed','with','one','all'].includes(w)));
- let filled=0;
+ let filled=0;const OV=JSON.parse(fs.readFileSync(path.join(__dirname,'skill-overrides.json'),'utf8'));
  Object.keys(skills).forEach(g=>{const mg=m[g]||(m[g]={});const mapped=Object.keys(mg);const freq={};mapped.forEach(k=>mg[k].forEach(p=>freq[p]=(freq[p]||0)+1));
   const top=Object.keys(freq).sort((a,b)=>freq[b]-freq[a]).slice(0,6);
   skills[g].forEach(sk=>{if(mg[sk])return;const boss=/boss|mix|everything|anything|challenge|review|final/i.test(sk);const a=tok(sk);let best=null,bs=0;
    if(!boss)mapped.forEach(k=>{const b=tok(k);let n=0;a.forEach(w=>{if(b.has(w))n++;});const sc=n/Math.max(1,Math.min(a.size,b.size));if(n>0&&sc>bs){bs=sc;best=k;}});
-   if(best)mg[sk]=mg[best].slice();else if(top.length)mg[sk]=top.slice();if(mg[sk])filled++;});});
+   if(best)mg[sk]=mg[best].slice();else if(top.length)mg[sk]=top.slice();if(mg[sk]){filled++;(OV.filter(o=>o[0]===g&&new RegExp(o[1]).test(sk)).slice(-1)).forEach(o=>{const ok=o[2].filter(x=>pts[x]);if(ok.length===o[2].length)mg[sk]=ok;else console.log('override bad id',g,sk,o[2].filter(x=>!pts[x]));});}});});
  fs.writeFileSync(path.join(root,'data','skill-points.json'),JSON.stringify({points:pts,map:m}));console.log('skills given points by similarity or game default:',filled);}
 /* ---- 4. readable report ---- */
 const all=areas.flatMap(a=>a.topics.flatMap(t=>t.points.map(p=>({...p,area:a.name,topic:t.name}))));
