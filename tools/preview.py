@@ -43,9 +43,6 @@ try:
             open(os.path.join(dst,g,'index.html'),'w').write(conv(open(os.path.join(g,'index.html')).read()))
         open(os.path.join(dst,'404.html'),'w').write(conv(open('404.html').read()))
         if changed_audio:shutil.copytree('audio',os.path.join(dst,'audio'))
-        for f in ('manifest.webmanifest','sw.js'):
-            if os.path.isfile(f):shutil.copy(f,dst)          # so the preview can be installed on a phone as an app too
-        if os.path.isdir('icons'):shutil.copytree('icons',os.path.join(dst,'icons'))
         msg='Preview '+name+' ('+sh('git','rev-parse','--short','HEAD')+')'
     # index of all previews
     pv=os.path.join(wt,'preview');names=sorted(d for d in os.listdir(pv) if os.path.isdir(os.path.join(pv,d))) if os.path.isdir(pv) else []
