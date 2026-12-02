@@ -544,3 +544,33 @@ KSL.gaps=(typeof KSL.gaps!=='undefined'?KSL.gaps:[]).concat([
  [/^Conditional probability/,'conditional probability',[[PC,[8]]]]
 ]);
 })();
+(function(){
+const L='l-lg-full',I='l-it-full',E3='l-expand-three';
+KSL.logs=[
+ [/^Operate: log/,'index form and log form',[[L,[1]]]],
+ [/^Index form/,'log form',[[L,[0,1]]]],
+ [/^Special/,'special logs',[[L,[3]]]],
+ [/^Negative and fractional|^Fractional log/,'negative and fractional logs',[[L,[4]]]],
+ [/^Find the base/,'finding the base',[[L,[5]]]],
+ [/^Solve index equations/,'index equations with logs',[[L,[12]]]],
+ [/^Change of base/,'change of base',[[L,[13]]]],
+ [/^Log laws? ?:? ?(add)/,'the add law',[[L,[7]]]],
+ [/^Log laws? ?:? ?subtract/,'the subtract law',[[L,[8]]]],
+ [/^Log laws? ?:? ?(powers|with a coeff)/,'the power law',[[L,[9]]]],
+ [/^Log laws combined|^Log laws with numbers/,'combining log laws',[[L,[7,8,9,10]]]],
+ [/^(Log equations with laws|Hard log)/,'log equations with laws',[[L,[10,11]]]],
+ [/^(Solve log equations|Log equations)/,'a log equation',[[L,[6]]]],
+ [/^Log values/,'log values',[[L,[0,2]]]],
+ [/^(Review|Mixed|Final)/,'logs',[[L,[2,6,7,8,9]]]],
+ [/./,'logarithms',[[L,[0,2]]]]
+];
+KSL.iterate=[
+ [/^Trial and improvement/,'trial and improvement',[[I,[1,2]]]],
+ [/^Calculator skills/,'calculator brackets and powers',[[I,[0]]]],
+ [/^Expand three/,'three brackets',[[E3,[0]]]],
+ [/^Iteration/,'iteration',[[I,[3,4,5]]]],
+ [/^Trial and iteration boss/,'trial and iteration',[[I,[1,2,3,4,6]]]],
+ [/^Calculator and brackets boss/,'calculator and brackets',[[I,[0]],[E3,[0]]]],
+ [/./,'iteration',[[I,[0,1,3,5]]]]
+];
+})();
