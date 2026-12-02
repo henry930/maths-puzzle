@@ -259,3 +259,60 @@ KSL.solving=[
  [/^Transforming/,'transforming graphs',[[Q,[8]]]]
 ];
 })();
+(function(){
+const D='l-nd-full',N='l-nn-full',FC='l-nf-full',RD='l-nr-full',S='l-ns-full',SU='l-nsu-full';
+KSL.numbers=[
+ [/Number basics boss/,'number skills',[[D,[2,3]],[N,[1,3]],[FC,[2,5,6]]]],
+ [/Rounding, factors and primes boss/,'rounding and factors',[[RD,[0,1]],[FC,[3,4,5,6]]]],
+ [/Higher number boss/,'higher number',[[SU,[1,3,4]],[RD,[4,5,6]]]],
+ [/^Place value/,'place value',[[D,[0,1]]]],
+ [/^Adding and subtracting decimals/,'adding decimals',[[D,[2]]]],
+ [/^Ordering negative/,'ordering negatives',[[N,[0]]]],
+ [/^Order of operations/,'BIDMAS',[[N,[3]]]],
+ [/^Rounding/,'rounding',[[RD,[0,1]]]],
+ [/^Multiples/,'multiples',[[FC,[0]]]],
+ [/^Multiplying decimals/,'multiplying decimals',[[D,[3]]]],
+ [/^Adding and subtracting negatives/,'adding negatives',[[N,[1]]]],
+ [/^Inverse/,'inverse operations',[[N,[4]]]],
+ [/^Reciprocals/,'reciprocals',[[N,[5]]]],
+ [/^Dividing by decimals/,'dividing by a decimal',[[D,[4]]]],
+ [/^Multiplying and dividing negatives/,'× ÷ negatives',[[N,[2]]]],
+ [/^Significant/,'significant figures',[[RD,[1]]]],
+ [/^Estimating/,'estimating',[[RD,[2]]]],
+ [/^Truncation/,'truncation',[[RD,[3]]]],
+ [/^Tests of/,'divisibility tests',[[FC,[1]]]],
+ [/^Prime factors/,'prime factors',[[FC,[4]]]],
+ [/^Highest common/,'highest common factor',[[FC,[5]]]],
+ [/^Lowest common/,'lowest common multiple',[[FC,[6]]]],
+ [/^HCF and LCM/,'HCF and LCM problems',[[FC,[5,6,8]]]],
+ [/^Error intervals/,'error intervals',[[RD,[4]]]],
+ [/^Upper and lower/,'bounds',[[RD,[5]]]],
+ [/^Calculating with bounds/,'calculating with bounds',[[RD,[5,6]]]],
+ [/^Simplifying surds/,'simplifying a surd',[[SU,[1]]]],
+ [/^Multiplying surds/,'multiplying surds',[[SU,[3]]]],
+ [/^Adding and subtracting surds/,'adding surds',[[SU,[2]]]],
+ [/^Rationalising/,'rationalising',[[SU,[4]]]]
+];
+KSL.standform=[
+ [/boss mix/,'standard form',[[S,[0,1,2,4,5]]]],
+ [/^Standard form to/,'standard form to ordinary',[[S,[3]]]],
+ [/^Is it/,'is it standard form?',[[S,[0]]]],
+ [/^Into standard/,'into standard form',[[S,[1,2]]]],
+ [/^Comparing/,'comparing',[[S,[7]]]],
+ [/^Multiplying/,'multiplying',[[S,[4]]]],
+ [/^Dividing/,'dividing',[[S,[5]]]],
+ [/^Adding/,'adding and subtracting',[[S,[6]]]],
+ [/^Significant/,'significant figures',[[RD,[1]]]],
+ [/^(Powers|Missing|Calculator|In real)/,'calculating in standard form',[[S,[4,5]]]]
+];
+KSL.surds=[
+ [/boss mix/,'surds',[[SU,[1,2,3,4]]]],
+ [/^Square roots/,'square roots',[[N,[6]]]],
+ [/^Simplifying/,'simplifying',[[SU,[1]]]],
+ [/^Adding/,'adding and subtracting',[[SU,[2]]]],
+ [/^(Multiplying|Writing as|Expanding|Solving)/,'multiplying surds',[[SU,[3]]]],
+ [/^Rational/,'rational or irrational?',[[SU,[0]]]],
+ [/^(Dividing|Rationalising)/,'dividing and rationalising',[[SU,[4]]]],
+ [/^(Exact|Perimeter)/,'exact lengths and areas',[[SU,[2,3,5]]]]
+];
+})();

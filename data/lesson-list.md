@@ -6,11 +6,11 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Place value and decimals
 
-- ✅ Place value and ordering of integers — ordering whole numbers
-- ✅ Place value and ordering of decimals — ordering decimals
-- ✅ Add and subtract decimals — adding and subtracting decimals
-- ✅ Multiply decimals — multiplying decimals
-- ✅ Divide by decimals — dividing by a decimal
+- ✅ Place value and ordering of integers — decimals and place value
+- ✅ Place value and ordering of decimals — decimals and place value
+- ✅ Add and subtract decimals — decimals and place value
+- ✅ Multiply decimals — decimals and place value
+- ✅ Divide by decimals — decimals and place value
 
 ### Mental arithmetic and times tables
 
@@ -21,42 +21,42 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Negative numbers
 
-- ✅ Order and compare negative numbers — ordering negative numbers
-- ✅ Add and subtract negative numbers — adding and subtracting negatives
-- ✅ Multiply and divide negative numbers — multiplying and dividing negatives
+- ✅ Order and compare negative numbers — negatives, BIDMAS and roots
+- ✅ Add and subtract negative numbers — negatives, BIDMAS and roots
+- ✅ Multiply and divide negative numbers — negatives, BIDMAS and roots
 
 ### Order of operations and calculator skills
 
-- ✅ Order of operations (BIDMAS) — order of operations
+- ✅ Order of operations (BIDMAS) — negatives, BIDMAS and roots
 - ✅ Use a calculator efficiently (brackets, memory, fraction keys) — using a calculator; calculator brackets, powers and roots
-- ✅ Use inverse operations to check an answer — inverse operations
+- ✅ Use inverse operations to check an answer — negatives, BIDMAS and roots
 
 ### Powers and roots
 
-- ✅ Square numbers and square roots — squares and square roots
-- ✅ Cube numbers and cube roots — cubes and cube roots
+- ✅ Square numbers and square roots — negatives, BIDMAS and roots
+- ✅ Cube numbers and cube roots — negatives, BIDMAS and roots
 - ✅ Powers and index notation — powers: how to work them out
 - ✅ Laws of indices (multiply, divide, power of a power) — index laws: worked examples
 - ✅ Zero and negative indices — zero and negative indices
 - ✅ Fractional indices (roots and p/q) — fractional indices: worked examples
 - ✅ Solve index equations (same base, rewrite as a power) — solving index equations
-- ✅ Reciprocals — reciprocals
+- ✅ Reciprocals — negatives, BIDMAS and roots
 
 ### Factors, multiples and primes
 
-- ✅ Multiples of a number — multiples
-- ✅ Tests of divisibility — divisibility tests
-- ✅ List all factors of a number — listing factors
-- ✅ Recognise prime numbers — prime numbers
-- ✅ Factor pairs and composite numbers — factor pairs
+- ✅ Multiples of a number — factors, multiples and primes
+- ✅ Tests of divisibility — factors, multiples and primes
+- ✅ List all factors of a number — factors, multiples and primes
+- ✅ Recognise prime numbers — factors, multiples and primes
+- ✅ Factor pairs and composite numbers — factors, multiples and primes
 
 ### Prime factors, HCF and LCM
 
-- ✅ Write a number as a product of prime factors — prime factors
-- ✅ Highest common factor (HCF) — highest common factor
-- ✅ Lowest common multiple (LCM) — lowest common multiple
-- ✅ HCF and LCM using prime factors and Venn diagrams — HCF and LCM with prime factors
-- ✅ Solve problems using HCF and LCM — HCF and LCM problems
+- ✅ Write a number as a product of prime factors — factors, multiples and primes
+- ✅ Highest common factor (HCF) — factors, multiples and primes
+- ✅ Lowest common multiple (LCM) — factors, multiples and primes
+- ✅ HCF and LCM using prime factors and Venn diagrams — factors, multiples and primes
+- ✅ Solve problems using HCF and LCM — factors, multiples and primes
 
 ### Fraction basics: naming, equivalent, simplifying, ordering
 
@@ -114,9 +114,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Standard form
 
-- ✅ Write large numbers in standard form — what standard form means; big number to standard form; standard form to a big number
-- ✅ Write small numbers in standard form — small number to standard form; standard form to a tiny number
-- ✅ Calculate with numbers in standard form — comparing standard form numbers; multiplying in standard form; dividing in standard form; adding in standard form; powers in standard form
+- ✅ Write large numbers in standard form — standard form
+- ✅ Write small numbers in standard form — standard form
+- ✅ Calculate with numbers in standard form — standard form
 
 ### Indices
 
@@ -126,23 +126,23 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Surds and exact values
 
-- ✅ Simplify surds — simplifying a surd
-- ✅ Add, subtract and multiply surds — adding surds; multiplying surds; expanding brackets with surds
-- ✅ Rationalise a denominator — rationalising the denominator
-- ✅ Leave answers exactly in terms of π — answers in terms of π; exact answers in terms of π
+- ✅ Simplify surds — surds and exact answers
+- ✅ Add, subtract and multiply surds — surds and exact answers
+- ✅ Rationalise a denominator — surds and exact answers
+- ✅ Leave answers exactly in terms of π — surds and exact answers
 
 ### Rounding and estimating
 
-- ✅ Round to decimal places — rounding to decimal places
-- ✅ Round to significant figures — rounding to significant figures
-- ✅ Estimate answers by rounding to 1 significant figure — estimating
-- ✅ Truncation — truncation
+- ✅ Round to decimal places — rounding, estimating and bounds
+- ✅ Round to significant figures — rounding, estimating and bounds
+- ✅ Estimate answers by rounding to 1 significant figure — rounding, estimating and bounds
+- ✅ Truncation — rounding, estimating and bounds
 
 ### Error intervals and bounds
 
-- ✅ Error intervals — error intervals
-- ✅ Upper and lower bounds — upper and lower bounds
-- ✅ Calculate with bounds — calculating with bounds
+- ✅ Error intervals — rounding, estimating and bounds
+- ✅ Upper and lower bounds — rounding, estimating and bounds
+- ✅ Calculate with bounds — rounding, estimating and bounds
 
 ## Algebra
 
@@ -571,4 +571,4 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Quartiles and the interquartile range — quartiles and the IQR
 - ✅ Box plots — reading and drawing a box plot; box plots
 
-338 lessons linked to 311 points.
+328 lessons linked to 311 points.
