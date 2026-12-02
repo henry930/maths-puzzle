@@ -43,6 +43,12 @@ Every generated question can carry tags, so later we can match questions to what
 - Balance Scale is tagged in detail: operations needed (`op-add/sub/mul/div`, `only-*`), length (`steps-1/2/3`), `x-one-side` / `x-both-sides`, `neg-const`, `neg-answer`, `fractions` (+ `frac-unit`, `frac-nonunit`, `frac-both`), `big-numbers`; difficulty 1–10 (`score` = same on a finer scale).
 - `node tools/export-tags.js` first checks that the "shortest solution" of thousands of generated questions really solves them, then writes `data/question-tags.json` and `data/question-tags-<game>.csv` (one row per question). Add a game id to `games` in that script once it has `qmeta`.
 
+## My level (profile setting)
+- In the profile (👤 button, on every page) a student picks **Auto / Easy / Medium / Hard**. Auto = no limit (the old behaviour). With a level chosen, every suggested question (after a question, and the question a game card opens) is of that level only; the level pills still let a student open any question by hand.
+- When every question of the level in a game is cleared, that game moves the student up to the next level that has questions (a level a game has no questions in is skipped), shows "🎉 Level up", and remembers it. The upgrade is per game; the profile setting is the starting level for every game.
+- Data: `u.pl = {b, t}` (profile choice, b = 0/1/2 or null) and `u.st[game].up = {b, t}` (automatic upgrade). The newest of the two wins, so choosing a level again in the profile overrides an earlier upgrade. Both sync with the rest of the progress (`mergeData`, newest wins).
+- Logic: `nqEffBand` / `nqPick` in `src/nextq.js` (pure, tested by `node tools/test-nextq.js`), `levelOf` / `setMyLevel` / `startLv` in `src/core.js`. Games without level tags (no `qmeta`) are unchanged.
+
 ## Trig Trail (GCSE trigonometry)
 - Question bank: `data/trig-questions.json` (174 questions, 9 knowledge points). Build with `node tools/build-trig-bank.js`, check every answer independently with `python3 -I tools/verify_trig_bank.py data/trig-questions.json`.
 - Only knowledge points listed in `RELEASED` in `tools/make-trig-src.js` are in the game; run `node tools/make-trig-src.js` to regenerate `src/trigdata.js` (do not edit by hand). All 9 knowledge points are released (174 questions); 65 numeric questions also give fresh numbers on "Try another" (solvers in `src/trig.js`, checked by a coordinate-based second method in `tools/test-trig.js`).

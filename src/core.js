@@ -67,7 +67,27 @@ function pickNext(id,lv,again,first){
     if(again)return{again:true,label:'Next puzzle ▶'};
     return lv<N?{lv:lv+1,label:'Next: '+unitOf(G).toLowerCase()+' '+(lv+1)+' ▶'}:{none:true,label:'All done! Tap to close'};
   }
-  return nqPick(G,{lv,again,d,S:stOf(id)});                                 /* adaptive rule: see src/nextq.js */
+  const r=nqPick(G,{lv,again,d,S:stOf(id),band:levelOf(id)});                /* adaptive rule: see src/nextq.js */
+  if(r.levelUp!=null){const S=stOf(id);if(S){S.up={b:r.levelUp,t:Date.now()};persist();}toast('🎉 Level up! You are now on '+BAND_NAME[r.levelUp]+' in '+G.name);}   /* the whole level is cleared: remember the new level for this game */
+  return r;
+}
+/* ---------- my level (profile setting) ----------
+   u.pl = {b:0|1|2|null, t}  the level the student chose in their profile (Easy / Medium / Hard; null = Auto: no limit).
+   u.st[game].up = {b, t}    set by the game when every question of the level is cleared (moves the student up in that game only).
+   The newest of the two wins, so choosing a level again in the profile overrides an earlier automatic upgrade. */
+function levelOf(id){
+  const u=me();if(!u)return null;
+  const p=u.pl,S=u.st&&u.st[id],g=S&&S.up,best=g&&(!p||g.t>p.t)?g:p;
+  return best&&best.b!=null?best.b:null;
+}
+function setMyLevel(b){const u=me();if(!u)return;u.pl={b:b==null?null:b,t:Date.now()};persist();}
+/* which question a game card should open: with a level chosen, the first question of that level not cleared yet */
+function startLv(G){
+  const N=G.levels.length,d=done[G.id]||{},def=Math.min(N,doneCount(G.id)+1);
+  if(!G.qmeta)return def;
+  const e=nqEffBand(G,d,levelOf(G.id));if(e.b==null)return def;
+  for(let l=1;l<=N;l++){const m=levelMeta(G,l);if((m?BAND(m.diff):1)===e.b&&!d[l])return l;}
+  return def;
 }
 const goNext=(id,nx,again)=>{if(nx.again&&again)again();else if(nx.lv)openGame(id,nx.lv);};
 const REG=[];
@@ -220,7 +240,7 @@ function renderMenu(){
     if(A){c.classList.add('pic');c.style.setProperty('--bg',A.bg);c.style.setProperty('--ink',A.ink);
       c.innerHTML=`<div class="gc"><h3>${G.name.replace(/\s*[（(].*$/,"")}<i></i></h3><div class="gpic">${A.svg}</div>${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':NEW_GAMES.includes(G.id)?'<span class="tag new">🆕 New</span>':''}</div>`;}
     else c.innerHTML=`<div class="art">${G.art}${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div><h3>${G.name}</h3>`;
-    c.onclick=()=>openGame(G.id,Math.min(G.levels.length,d+1));return c;};
+    c.onclick=()=>openGame(G.id,startLv(G));return c;};
   if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}
   const BATCH=6;let shown=0;const sent=el('div','sentinel');g.appendChild(sent);
   const more=()=>{list.slice(shown,shown+BATCH).forEach(G=>g.insertBefore(mkCard(G),sent));shown=Math.min(list.length,shown+BATCH);
