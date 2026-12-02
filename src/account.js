@@ -207,7 +207,7 @@ function showClass(){
   const key=LS.get('pz-tkey','');
   const o=ov(`<h2>🏫 Teacher board</h2><p class="small">Enter the teacher key to see every player.</p>
    <input id="tk" class="tin" type="password" placeholder="Teacher key" value="${esc(key)}"><div class="msg" id="tmsg">&nbsp;</div>
-   <div class="row"><button class="btn" id="tgo">Show players</button><button class="btn alt" id="tx">Close</button></div><div id="tout"></div>`,'big');
+   <div class="row"><button class="btn" id="tgo">Show players</button><a class="btn alt" href="${window.__GAME_PAGE?'../':''}dashboard/" style="text-decoration:none">Full dashboard</a><button class="btn alt" id="tx">Close</button></div><div id="tout"></div>`,'big');
   $('#tx',o).onclick=()=>o.remove();
   $('#tgo',o).onclick=async()=>{
     const k=$('#tk',o).value;$('#tmsg',o).textContent='Loading…';

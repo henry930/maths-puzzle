@@ -192,3 +192,9 @@ The 🎓 Learn the maths button follows the current question in boss/mix levels.
 
 ### Just-the-part-you-need lessons (`src/lessec.js`)
 `KSL.<game>` holds rules `[regex on skill name, label, [[lessonId,[step numbers]],...]]`. The 🎓 button for a level opens only those steps of the full lesson (`kpSecId` in `src/kp.js` builds a lesson `sec:<game>:<label>`), with the whole topic's lessons under a "The whole topic" fold. Currently written for `indices`; add rules for other games once their lessons are the full worked-example kind.
+
+## Teacher dashboard
+
+`dashboard/index.html` shows playing time, questions, points, levels and recent activity for every player (class overview, then a page per student). It reads the same Supabase data as the Teacher board and asks for the same teacher key. Open it at `/dashboard/` or from **Teacher board → Full dashboard**.
+
+It is generated, not hand-edited: edit `tools/dashboard-template.html`, then run `python3 build.py && python3 tools/build-dashboard.py` (the second step stamps in the Supabase details from `src/config.js` and the current game names).
