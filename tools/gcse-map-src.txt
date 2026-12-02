@@ -412,10 +412,10 @@ s-freq-table ~ Averages from a frequency table ~ F ~ stats:^Frequency tables;glo
 s-grouped ~ Estimate the mean from a grouped frequency table ~ F ~ stats:^Grouped frequency;glossary:^Averages\ and\ spread words
 s-compare ~ Compare two distributions using averages and spread ~ F ~ stats:^Comparing distributions;glossary:^Averages\ and\ spread words
 # S-hist ~ Frequency polygons and histograms
-s-freq-poly ~ Frequency polygons ~ F ~ stats:^Frequency polygons;glossary:^Frequency\ polygons\ and\ histograms words
-s-hist-equal ~ Histograms with equal class widths ~ F ~ stats:^Histograms;glossary:^Frequency\ polygons\ and\ histograms words
-s-hist-unequal ~ Histograms with unequal class widths ~ H ~ stats:^Histograms;glossary:^Frequency\ polygons\ and\ histograms words
+s-freq-poly ~ Frequency polygons ~ F ~ stats:^Frequency polygons;hist:^(Frequency\ polygons|Plotting\ frequency\ polygons);glossary:^Frequency\ polygons\ and\ histograms words
+s-hist-equal ~ Histograms with equal class widths ~ F ~ stats:^Histograms;hist:^(Reading\ histograms|More\ histogram\ reading|Plotting\ frequency\ polygons);glossary:^Frequency\ polygons\ and\ histograms words
+s-hist-unequal ~ Histograms with unequal class widths ~ H ~ stats:^Histograms;hist:^(Frequency\ density|Unequal\ class\ widths|Worded\ histogram\ problems|Frequency\ density\ from\ tables|Estimates\ from\ grouped\ data);glossary:^Frequency\ polygons\ and\ histograms words
 # S-cf ~ Cumulative frequency, quartiles and box plots
-s-cf ~ Cumulative frequency graphs ~ H ~ stats:^Cumulative frequency;glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words
-s-quartiles ~ Quartiles and the interquartile range ~ H ~ stats:^Quartiles and IQR;glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words
+s-cf ~ Cumulative frequency graphs ~ H ~ stats:^Cumulative frequency;hist:^(Cumulative\ frequency);glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words
+s-quartiles ~ Quartiles and the interquartile range ~ H ~ stats:^Quartiles and IQR;hist:^(Cumulative\ frequency);glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words
 s-box ~ Box plots ~ H ~ stats:^Box plots;glossary:^Cumulative\ frequency,\ quartiles\ and\ box\ plots words

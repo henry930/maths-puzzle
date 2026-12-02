@@ -121,8 +121,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Line graphs, time series and stem-and-leaf diagrams | 2/2 | Data Detective, Maths Word Bank |
 | ✅ | Scatter graphs and lines of best fit | 2/2 | Data Detective, Maths Word Bank |
 | ✅ | Averages and spread | 4/4 | Data Detective, Maths Word Bank |
-| ✅ | Frequency polygons and histograms | 3/3 | Data Detective, Maths Word Bank |
-| ✅ | Cumulative frequency, quartiles and box plots | 3/3 | Data Detective, Maths Word Bank |
+| ✅ | Frequency polygons and histograms | 3/3 | Data Detective, Histogram Hunt, Maths Word Bank |
+| ✅ | Cumulative frequency, quartiles and box plots | 3/3 | Data Detective, Histogram Hunt, Maths Word Bank |
 
 
 ## Games
@@ -165,6 +165,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Surd Squad: 8/15 skills mapped to a knowledge point
 - Locus Lab: 10/13 skills mapped to a knowledge point
 - Set Sorter: 8/11 skills mapped to a knowledge point
+- Histogram Hunt: 11/13 skills mapped to a knowledge point
 
 ## Number
 
@@ -724,14 +725,14 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Frequency polygons and histograms (3/3 covered)
 
-- ✅ Frequency polygons — Data Detective, Maths Word Bank
-- ✅ Histograms with equal class widths — Data Detective, Maths Word Bank
-- ✅ Histograms with unequal class widths (H) — Data Detective, Maths Word Bank
+- ✅ Frequency polygons — Data Detective, Histogram Hunt, Maths Word Bank
+- ✅ Histograms with equal class widths — Data Detective, Histogram Hunt, Maths Word Bank
+- ✅ Histograms with unequal class widths (H) — Data Detective, Histogram Hunt, Maths Word Bank
 
 ### Cumulative frequency, quartiles and box plots (3/3 covered)
 
-- ✅ Cumulative frequency graphs (H) — Data Detective, Maths Word Bank
-- ✅ Quartiles and the interquartile range (H) — Data Detective, Maths Word Bank
+- ✅ Cumulative frequency graphs (H) — Data Detective, Histogram Hunt, Maths Word Bank
+- ✅ Quartiles and the interquartile range (H) — Data Detective, Histogram Hunt, Maths Word Bank
 - ✅ Box plots (H) — Data Detective, Maths Word Bank
 
 ## Game skills not linked to any knowledge point
@@ -1022,3 +1023,5 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Set Sorter: Notation boss mix
 - Set Sorter: Sets boss mix
 - Set Sorter: All sets boss mix
+- Histogram Hunt: Polygons and histograms boss mix
+- Histogram Hunt: All histograms boss mix

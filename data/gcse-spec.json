@@ -7825,6 +7825,13 @@
          ]
         },
         {
+         "game": "hist",
+         "skills": [
+          "Frequency polygons",
+          "Plotting frequency polygons"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Frequency polygons and histograms words"
@@ -7841,6 +7848,14 @@
          "game": "stats",
          "skills": [
           "Histograms"
+         ]
+        },
+        {
+         "game": "hist",
+         "skills": [
+          "Reading histograms",
+          "Plotting frequency polygons",
+          "More histogram reading"
          ]
         },
         {
@@ -7863,6 +7878,17 @@
          ]
         },
         {
+         "game": "hist",
+         "skills": [
+          "Frequency density from tables",
+          "Frequency density",
+          "Unequal class widths",
+          "Worded histogram problems",
+          "Estimates from grouped data",
+          "Frequency density boss mix"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Frequency polygons and histograms words"
@@ -7875,6 +7901,7 @@
      "total": 3,
      "games": [
       "stats",
+      "hist",
       "glossary"
      ],
      "status": "full"
@@ -7890,6 +7917,12 @@
        "games": [
         {
          "game": "stats",
+         "skills": [
+          "Cumulative frequency"
+         ]
+        },
+        {
+         "game": "hist",
          "skills": [
           "Cumulative frequency"
          ]
@@ -7911,6 +7944,12 @@
          "game": "stats",
          "skills": [
           "Quartiles and IQR"
+         ]
+        },
+        {
+         "game": "hist",
+         "skills": [
+          "Cumulative frequency"
          ]
         },
         {
@@ -7945,6 +7984,7 @@
      "total": 3,
      "games": [
       "stats",
+      "hist",
       "glossary"
      ],
      "status": "full"

@@ -147,3 +147,6 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Set Sorter (sets)
 `src/sets.js`, id `sets`, 102 questions: set notation on two- and three-set Venn diagrams, union and intersection counting, listing sets, subsets and set-builder, membership, worded and algebra problems, probability from a Venn diagram. Test: `node tools/test-sets.js`.
+
+## Histogram Hunt (hist)
+`src/hist.js`, id `hist`, 103 questions: frequency polygons, reading histograms, frequency density, unequal class widths, cumulative frequency graphs, estimates from grouped data. Almost every question shows a graph. Test: `node tools/test-hist.js`.
