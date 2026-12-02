@@ -150,3 +150,6 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Histogram Hunt (hist)
 `src/hist.js`, id `hist`, 103 questions: frequency polygons, reading histograms, frequency density, unequal class widths, cumulative frequency graphs, estimates from grouped data. Almost every question shows a graph. Test: `node tools/test-hist.js`.
+
+## Show-me-how lessons: Simultaneous Showdown
+`src/tutsim.js` holds four animated lessons (add, subtract, match a letter first, substitution). `TM_SI` maps question variants to them; `simult.js` appends the button through `att()`. Same pattern as `src/standform.js`.
