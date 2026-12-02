@@ -1,0 +1,14 @@
+(function(){
+const H=LH,G=LG,F=LF;
+const idxLaw=(pt,id,nm)=>LES(pt,id,nm,()=>({b:R(2,5),m:R(2,6),n:R(2,5),k:R(0,2)}),({b,m,n,k})=>{
+ if(k===0)return[[`Simplify ${b}<sup>${m}</sup> × ${b}<sup>${n}</sup>. Same base, so use the multiplying law.`,[`${b}<sup>${m}</sup> × ${b}<sup>${n}</sup>`]],[`When you multiply, ADD the indices: ${m} + ${n} = ${m+n}.`,[`${b}<sup>${H(m+'+'+n)}</sup>`]],[`${b}<sup>${m}</sup> × ${b}<sup>${n}</sup> = ${b}<sup>${m+n}</sup>`,[G(`${b}<sup>${m+n}</sup>`)]]];
+ if(k===1)return[[`Simplify ${b}<sup>${m+n}</sup> ÷ ${b}<sup>${n}</sup>. Same base, dividing.`,[`${b}<sup>${m+n}</sup> ÷ ${b}<sup>${n}</sup>`]],[`When you divide, SUBTRACT the indices: ${m+n} − ${n} = ${m}.`,[`${b}<sup>${H((m+n)+'−'+n)}</sup>`]],[`The answer is ${b}<sup>${m}</sup>.`,[G(`${b}<sup>${m}</sup>`)]]];
+ return[[`Simplify (${b}<sup>${m}</sup>)<sup>${n}</sup>. A power of a power.`,[`(${b}<sup>${m}</sup>)<sup>${n}</sup>`]],[`MULTIPLY the indices: ${m} × ${n} = ${m*n}.`,[`${b}<sup>${H(m+'×'+n)}</sup>`]],[`The answer is ${b}<sup>${m*n}</sup>.`,[G(`${b}<sup>${m*n}</sup>`)]]];});
+idxLaw('n-index-laws','l-idx-laws','the laws of indices');
+idxLaw('n-idx-laws','l-idx-laws2','laws of indices with numbers');
+idxLaw('a-idx-laws','l-idx-laws3','simplifying with indices');
+LES('n-index-zeroneg','l-idx-zero','zero and negative indices',()=>({b:R(2,5),n:R(1,3)}),({b,n})=>[[`What are ${b}<sup>0</sup> and ${b}<sup>−${n}</sup>?`,[`${b}<sup>0</sup>  and  ${b}<sup>−${n}</sup>`]],[`Anything to the power 0 is 1. A negative power means 1 over the positive power.`,[`${b}<sup>0</sup> = ${H(1)}`,`${b}<sup>−${n}</sup> = ${H(F(1,b+'<sup>'+n+'</sup>'))}`]],[`${b}<sup>−${n}</sup> = ${F(1,Math.pow(b,n))}. A negative index does not make the answer negative.`,[G(F(1,Math.pow(b,n)))]]]);
+LES('n-idx-neg','l-idx-neg','negative indices',()=>({b:R(2,6),n:R(1,3)}),({b,n})=>[[`Work out ${b}<sup>−${n}</sup>.`,[`${b}<sup>−${n}</sup>`]],[`Flip it to a fraction: 1 over ${b}<sup>${n}</sup>.`,[F(1,b+'<sup>'+n+'</sup>')]],[`${b}<sup>${n}</sup> = ${Math.pow(b,n)}, so the answer is 1 over ${Math.pow(b,n)}.`,[G(F(1,Math.pow(b,n)))]]]);
+LES('n-index-frac','l-idx-frac','fractional indices',()=>({r:R(2,5),n:pick([2,3])}),({r,n})=>{const x=Math.pow(r,n);return[[`Work out ${x}<sup>1/${n}</sup>.`,[`${x}<sup>1/${n}</sup>`]],[`A power of 1 over ${n} means the ${n===2?'square':'cube'} root.`,[`${x}<sup>1/${n}</sup> = ${H((n===2?'√':'∛')+x)}`]],[`${n===2?'√':'∛'}${x} = ${r}. For p over q: take the q-th root, then the power p.`,[G(r)]]];});
+LES('n-idx-frac','l-idx-frac2','fractional indices with a numerator',()=>({r:R(2,4)}),({r})=>{const x=Math.pow(r,3);return[[`Work out ${x}<sup>2/3</sup>.`,[`${x}<sup>2/3</sup>`]],[`The bottom of the fraction is the root: cube root first. ∛${x} = ${r}.`,[`∛${x} = ${H(r)}`]],[`The top is the power: ${r}² = ${r*r}.`,[G(r*r)]]];});
+})();
