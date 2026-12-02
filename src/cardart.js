@@ -101,6 +101,8 @@ A.loci={bg:'linear-gradient(160deg,#c5f6fa,#0b7285)',ink:'#053b46',svg:S(
  T(100,70,'⊙',54,'#fff')+T(100,128,'locus',26,'#053b46'))};
 A.sets={bg:'linear-gradient(160deg,#f3d9fa,#862e9c)',ink:'#3b0d4a',svg:S(
  T(100,70,'A ∩ B',34,'#fff')+T(100,125,'A′',32,'#3b0d4a'))};
+A.precision={bg:'linear-gradient(160deg,#e5dbff,#7048e8)',ink:'#2b0f6b',svg:S('<path d="M40 140A65 65 0 0 1 170 140Z" fill="#fff" stroke="#2b0f6b" stroke-width="5"/><path d="M105 140L150 90" stroke="#e03131" stroke-width="7" stroke-linecap="round"/>')};
+A.datadoubts={bg:'linear-gradient(160deg,#c3fae8,#0ca678)',ink:'#05402e',svg:S('<rect x="45" y="95" width="24" height="40" fill="#05402e"/><rect x="80" y="70" width="24" height="65" fill="#05402e"/><circle cx="140" cy="70" r="20" stroke="#05402e" stroke-width="7" fill="none"/><path d="M154 85l16 16" stroke="#05402e" stroke-width="7" stroke-linecap="round"/>')};
 A.iterate={bg:'linear-gradient(160deg,#fff3bf,#f08c00)',ink:'#5c3a00',svg:S('<path d="M50 120Q50 50 100 50T150 85" stroke="#5c3a00" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M138 68l14 18-22 6" stroke="#5c3a00" stroke-width="7" fill="none" stroke-linecap="round"/>')};
 A.graphgal={bg:'linear-gradient(160deg,#d0ebff,#1c7ed6)',ink:'#0b3d6b',svg:S('<path d="M30 160h140M100 30v140" stroke="#0b3d6b" stroke-width="3"/><path d="M40 150C70 150 80 50 165 45" stroke="#fff" stroke-width="6" fill="none"/>')};
 A.fracwork={bg:'linear-gradient(160deg,#ffe8cc,#e8590c)',ink:'#6b2a02',svg:S('<circle cx="100" cy="90" r="42" fill="#fff"/><path d="M100 48v84M58 90h84" stroke="#6b2a02" stroke-width="4"/><path d="M100 90V48a42 42 0 0 1 42 42z" fill="#6b2a02"/>')};

@@ -33,7 +33,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop, Maths Word Bank |
 | ✅ | Standard form | 3/3 | Standard Form Sprint |
 | ✅ | Indices | 3/3 | Power Balance, Maths Word Bank |
-| ✅ | Surds and exact values | 4/4 | Number Ninja, Maths Word Bank, Surd Squad, Gap Closer |
+| ✅ | Surds and exact values | 4/4 | Number Ninja, Maths Word Bank, Surd Squad, Gap Closer, Precision Workshop |
 | ✅ | Rounding and estimating | 4/4 | Number Ninja, Maths Word Bank |
 | ✅ | Error intervals and bounds | 3/3 | Number Ninja, Maths Word Bank |
 
@@ -79,7 +79,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ✅ | Geometry vocabulary, measuring angles, turns and bearings | 6/6 | Shape Sleuth, Maths Word Bank, Gap Closer, Angle Hunter |
+| ✅ | Geometry vocabulary, measuring angles, turns and bearings | 6/6 | Shape Sleuth, Maths Word Bank, Gap Closer, Precision Workshop, Angle Hunter |
 | ✅ | Basic angle facts | 5/5 | Angle Hunter, Maths Word Bank |
 | ✅ | Parallel lines and polygon angles | 2/2 | Angle Hunter, Maths Word Bank |
 | ✅ | Angle problems: algebra, ratios and reasoning | 4/4 | Angle Hunter, Why Wizard |
@@ -93,7 +93,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Pyramids, cones, spheres and composite solids | 2/2 | Measure Master, Maths Word Bank |
 | ✅ | Translations and reflections | 2/2 | Transform Quest, Maths Word Bank |
 | ✅ | Rotations and enlargements | 3/3 | Transform Quest, Maths Word Bank, Shape Sleuth |
-| ✅ | Describing and combining transformations | 2/2 | Transform Quest, Gap Closer |
+| ✅ | Describing and combining transformations | 2/2 | Transform Quest, Gap Closer, Precision Workshop |
 | ✅ | Vectors | 3/3 | Shape Sleuth, Vector Voyage, Maths Word Bank |
 | ✅ | Pythagoras' theorem | 3/3 | Shape Sleuth, Maths Word Bank |
 | ✅ | Right-angled trigonometry | 4/4 | Trig Trail, Maths Word Bank |
@@ -105,19 +105,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
 | ✅ | Probability basics | 5/5 | Chance Lab, Maths Word Bank |
-| ✅ | Relative frequency and expected outcomes | 3/3 | Chance Lab, Maths Word Bank, Gap Closer |
+| ✅ | Relative frequency and expected outcomes | 3/3 | Chance Lab, Maths Word Bank, Gap Closer, Data Doubts |
 | ✅ | Listing outcomes, sample spaces and counting | 4/4 | Chance Lab, Maths Word Bank |
 | ✅ | Two-way tables, Venn diagrams and frequency trees | 4/4 | Chance Lab, Maths Word Bank, Set Sorter, Gap Closer |
 | ✅ | Combined events: and, or, at least one | 3/3 | Chance Lab |
-| ✅ | Tree diagrams and conditional probability | 3/3 | Chance Lab, Maths Word Bank, Gap Closer |
+| ✅ | Tree diagrams and conditional probability | 3/3 | Chance Lab, Maths Word Bank, Gap Closer, Data Doubts |
 
 ### Statistics
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ✅ | Types of data and collecting it | 3/3 | Gap Closer, Maths Word Bank, Why Wizard, Data Detective |
+| ✅ | Types of data and collecting it | 3/3 | Gap Closer, Data Doubts, Maths Word Bank, Why Wizard, Data Detective |
 | ✅ | Sampling | 3/3 | Data Detective, Maths Word Bank |
-| ✅ | Pictograms, bar charts, pie charts and misleading graphs | 4/4 | Data Detective, Maths Word Bank, Gap Closer |
+| ✅ | Pictograms, bar charts, pie charts and misleading graphs | 4/4 | Data Detective, Maths Word Bank, Gap Closer, Data Doubts |
 | ✅ | Line graphs, time series and stem-and-leaf diagrams | 2/2 | Data Detective, Maths Word Bank |
 | ✅ | Scatter graphs and lines of best fit | 2/2 | Data Detective, Maths Word Bank |
 | ✅ | Averages and spread | 4/4 | Data Detective, Maths Word Bank |
@@ -169,6 +169,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Fraction Workout: 7/9 skills mapped to a knowledge point
 - Graph Gallery: 7/10 skills mapped to a knowledge point
 - Iteration Station: 6/7 skills mapped to a knowledge point
+- Data Doubts: 4/7 skills mapped to a knowledge point
+- Precision Workshop: 3/6 skills mapped to a knowledge point
 
 ## Number
 
@@ -296,7 +298,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Simplify surds (H) — Number Ninja, Maths Word Bank, Surd Squad
 - ✅ Add, subtract and multiply surds (H) — Number Ninja, Maths Word Bank, Surd Squad
 - ✅ Rationalise a denominator (H) — Number Ninja, Maths Word Bank, Surd Squad
-- ✅ Leave answers exactly in terms of π — Gap Closer, Maths Word Bank
+- ✅ Leave answers exactly in terms of π — Gap Closer, Precision Workshop, Maths Word Bank
 
 ### Rounding and estimating (4/4 covered)
 
@@ -513,7 +515,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Geometry vocabulary, measuring angles, turns and bearings (6/6 covered)
 
 - ✅ Vocabulary of points, lines, angles and shapes — Shape Sleuth, Maths Word Bank
-- ✅ Measure and draw angles with a protractor — Gap Closer, Maths Word Bank
+- ✅ Measure and draw angles with a protractor — Gap Closer, Precision Workshop, Maths Word Bank
 - ✅ Estimate the size of an angle — Angle Hunter, Maths Word Bank
 - ✅ Types of angle (acute, obtuse, reflex) — Angle Hunter, Maths Word Bank
 - ✅ Turns, clock angles and compass points — Angle Hunter, Maths Word Bank
@@ -607,7 +609,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Describing and combining transformations (2/2 covered)
 
 - ✅ Describe a single transformation fully — Transform Quest
-- ✅ Combine transformations (H) — Gap Closer
+- ✅ Combine transformations (H) — Gap Closer, Precision Workshop
 
 ### Vectors (3/3 covered)
 
@@ -660,7 +662,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 - ✅ Relative frequency — Chance Lab, Maths Word Bank
 - ✅ Expected number of outcomes — Chance Lab, Maths Word Bank
-- ✅ Fair and biased: compare experimental and theoretical probability — Gap Closer, Maths Word Bank
+- ✅ Fair and biased: compare experimental and theoretical probability — Gap Closer, Data Doubts, Maths Word Bank
 
 ### Listing outcomes, sample spaces and counting (4/4 covered)
 
@@ -686,15 +688,15 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 - ✅ Tree diagrams with independent events — Chance Lab, Maths Word Bank
 - ✅ Tree diagrams with dependent events (without replacement) (H) — Chance Lab, Maths Word Bank
-- ✅ Conditional probability (H) — Gap Closer, Maths Word Bank
+- ✅ Conditional probability (H) — Gap Closer, Data Doubts, Maths Word Bank
 
 ## Statistics
 
 ### Types of data and collecting it (3/3 covered)
 
-- ✅ Types of data (qualitative, quantitative, discrete, continuous) — Gap Closer, Maths Word Bank
+- ✅ Types of data (qualitative, quantitative, discrete, continuous) — Gap Closer, Data Doubts, Maths Word Bank
 - ✅ Data collection methods and questionnaires — Why Wizard, Maths Word Bank
-- ✅ Tally charts and frequency tables — Data Detective, Maths Word Bank
+- ✅ Tally charts and frequency tables — Data Detective, Data Doubts, Maths Word Bank
 
 ### Sampling (3/3 covered)
 
@@ -707,7 +709,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Pictograms — Data Detective, Maths Word Bank
 - ✅ Bar charts, dual and composite bar charts — Data Detective, Maths Word Bank
 - ✅ Pie charts — Data Detective, Maths Word Bank
-- ✅ Spot misleading graphs and statistics — Gap Closer, Maths Word Bank
+- ✅ Spot misleading graphs and statistics — Gap Closer, Data Doubts, Maths Word Bank
 
 ### Line graphs, time series and stem-and-leaf diagrams (2/2 covered)
 
@@ -1034,3 +1036,9 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Graph Gallery: Coordinates and regions boss mix
 - Graph Gallery: All graphs boss mix
 - Iteration Station: All iteration boss mix
+- Data Doubts: Data and graphs boss mix
+- Data Doubts: Probability boss mix
+- Data Doubts: All data doubts boss mix
+- Precision Workshop: Angles and moves boss mix
+- Precision Workshop: Moves and π boss mix
+- Precision Workshop: All precision boss mix
