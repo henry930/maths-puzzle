@@ -349,3 +349,123 @@ KSL.ratio=[
  [/^Pressure/,'pressure',[[U,[8]]]]
 ];
 })();
+(function(){
+const M='l-gm-full',V='l-g3-full',P='l-gp-full',T='l-gt-full',TF='l-gtf-full',VC='l-gv-full',A='l-ga-full',C='l-gc-full',S='l-gs-full';
+KSL.measure=[
+ [/^Area boss/,'area',[[M,[1,2,3,7]]]],
+ [/^Volume boss/,'volume',[[V,[0,1,4,5,6]]]],
+ [/^Surface area and circles boss/,'surface area and circles',[[V,[2,3]],[M,[6,7]]]],
+ [/^Perimeter with algebra|^Perimeter/,'perimeter',[[M,[0]]]],
+ [/^Area of a (rectangle|triangle|parallelogram)/,'area',[[M,[1]]]],
+ [/^Area of a trapezium/,'a trapezium',[[M,[2]]]],
+ [/^(Area of L|Area of compound|Shaded)/,'compound shapes',[[M,[3]]]],
+ [/^Area units/,'area units',[[M,[4]]]],
+ [/^Parts of a circle/,'parts of a circle',[[M,[5]]]],
+ [/^Circumference/,'circumference',[[M,[6]]]],
+ [/^Area of a circle/,'area of a circle',[[M,[7]]]],
+ [/^Arc/,'arc length',[[M,[8]]]],
+ [/^Area of a sector/,'a sector',[[M,[9]]]],
+ [/^Volume of a (cuboid|prism)/,'volume of a prism',[[V,[0]]]],
+ [/^Volume and capacity/,'volume units',[[V,[8]]]],
+ [/^Volume of a cylinder/,'volume of a cylinder',[[V,[1]]]],
+ [/^Surface area of a cuboid/,'surface area',[[V,[2]]]],
+ [/^Surface area of a (prism|cylinder)/,'surface area',[[V,[3]]]],
+ [/^Volume of a pyramid/,'a pyramid',[[V,[4]]]],
+ [/^Cones/,'a cone',[[V,[5]]]],
+ [/^Spheres/,'a sphere',[[V,[6]]]],
+ [/^(Composite|Frustums)/,'composite solids and frustums',[[V,[7]]]]
+];
+KSL.shapes=[
+ [/^Pythagoras boss/,'Pythagoras',[[P,[1,2,4,5]]]],
+ [/^Pythagoras: the hypotenuse/,'the hypotenuse',[[P,[0,1]]]],
+ [/^Pythagoras: a shorter/,'a shorter side',[[P,[2]]]],
+ [/^Pythagorean triples/,'Pythagorean triples',[[P,[3]]]],
+ [/^(Pythagoras: problems|Pythagoras and area|Rhombus)/,'Pythagoras in a problem',[[P,[4,5]]]],
+ [/^Congruence/,'congruence',[[S,[0,1]]]],
+ [/^Similar shapes/,'similar shapes',[[S,[2,3,4]]]],
+ [/^Fractional and negative/,'fractional and negative enlargements',[[TF,[6,7]]]],
+ [/^Vectors/,'vectors',[[VC,[0,2,3]]]],
+ [/^Circle theorems/,'circle theorems',[[C,[0,1,2,3,4]]]],
+ [/^Shapes and similarity boss/,'shapes and similarity',[[S,[2,3,4]],[P,[1,2]]]],
+ [/^Higher geometry boss/,'higher geometry',[[C,[0,3]],[P,[3]],[T,[9]]]]
+];
+KSL.angles=[
+ [/^Boss/,'angles',[[A,[0,1,3,4]]]],
+ [/^(Straight line|Complementary|Turns|Angle facts|Lines, points)/,'angles on a line and around a point',[[A,[0]]]],
+ [/^(Triangles II|Isosceles|Angles in a triangle)/,'triangles',[[A,[1]]]],
+ [/^Triangles with algebra/,'triangles with algebra',[[A,[1,5]]]],
+ [/^Quadrilaterals/,'quadrilaterals',[[A,[2]]]],
+ [/^Crossing/,'crossing lines and exterior angles',[[A,[0,4]]]],
+ [/^Parallel lines with algebra/,'parallel lines with algebra',[[A,[3,5]]]],
+ [/^Parallel lines &/,'parallel lines and triangles',[[A,[1,3]]]],
+ [/^Parallel/,'parallel lines',[[A,[3]]]],
+ [/^(Polygons|How many)/,'polygons',[[A,[4]]]],
+ [/^Mixed angle/,'choosing the angle rule',[[A,[0,1,2,3,4]]]],
+ [/^Angles with algebra/,'angles with algebra',[[A,[5]]]],
+ [/^Angles in ratios/,'angles in a ratio',[[A,[6]]]],
+ [/^Circle theorems 1/,'circle theorems',[[C,[0,1,2]]]],
+ [/^(Circle theorems 2|Cyclic)/,'cyclic quadrilaterals and tangents',[[C,[3,4,5]]]],
+ [/^Bearings/,'bearings',[[A,[7]]]]
+];
+KSL.reasons=[
+ [/boss mix/,'reasons',[[A,[0,1,3,8]]]],
+ [/^(Angle facts|Name the angle|True or false)/,'giving reasons',[[A,[0,8]]]],
+ [/^Parallel lines with reasons/,'reasons for parallel lines',[[A,[3,8]]]],
+ [/^Angles and algebra/,'angles and algebra',[[A,[5]]]],
+ [/^Polygons and angles/,'polygons',[[A,[4]]]],
+ [/^Circle theorem reasons/,'circle theorem reasons',[[C,[0,1,2,3,4,5]]]],
+ [/^Circle proofs/,'proving a circle theorem',[[C,[7]]]]
+];
+KSL.transform=[
+ [/^Boss/,'transformations',[[TF,[8,9]]]],
+ [/^Translations/,'translations',[[TF,[0]]]],
+ [/^Reflect in (the x|the y|either)/,'reflecting in an axis',[[TF,[1]]]],
+ [/^(Reflect in x = k|Reflect in y = k|Reflect in any|Reflect ·|Reflect$|Reflections in x|Reflections in y = k)/,'reflecting in x = k or y = k',[[TF,[2]]]],
+ [/^(Reflect in y = x|Reflections in y = ±x)/,'reflecting in y = x',[[TF,[3]]]],
+ [/^Rotate 90° about the origin|^Rotate 90° or 180°|^Rotate 270° about the origin|^Rotations about the origin/,'rotating about the origin',[[TF,[4]]]],
+ [/^(Rotate|Rotations)/,'rotating about any point',[[TF,[4,5]]]],
+ [/^(Enlargements|Enlarge) ?·? ?(negative|fractional|Negative)|^Negative and fractional/,'negative and fractional enlargement',[[TF,[7]]]],
+ [/^Enlarg/,'enlargement',[[TF,[6]]]],
+ [/^Describe/,'describing a transformation',[[TF,[8]]]],
+ [/^(Two steps|Undo|Combining)/,'combining transformations',[[TF,[9]]]]
+];
+KSL.vectors=[
+ [/boss mix/,'vectors',[[VC,[1,2,6]]]],
+ [/^(Reading|Translations)/,'column vectors',[[VC,[0]]]],
+ [/^Vectors from coordinates/,'vectors from coordinates',[[VC,[1]]]],
+ [/^Adding/,'adding and subtracting vectors',[[VC,[2]]]],
+ [/^Multiplying/,'multiplying a vector',[[VC,[3]]]],
+ [/^Magnitude/,'magnitude',[[VC,[4]]]],
+ [/^Parallel/,'parallel vectors',[[VC,[5]]]],
+ [/^Midpoints/,'midpoints and ratios',[[VC,[7]]]],
+ [/^Collinear/,'collinear points',[[VC,[8]]]],
+ [/^(Vectors in|Vector )/,'vector geometry',[[VC,[6]]]]
+];
+KSL.trig=[
+ [/^Label the sides/,'labelling the sides',[[T,[0]]]],
+ [/^(Choose the ratio|SOH CAH TOA|Write (sin|cos|tan))/,'choosing the ratio',[[T,[1,2]]]],
+ [/^(sin⁻¹|cos⁻¹|tan⁻¹|Use the inverse|Angle (in|between|of a))/,'finding an angle',[[T,[5]]]],
+ [/^(sin|cos|tan)($| )/,'finding a side',[[T,[2,3,4]]]],
+ [/^(Exact)/,'exact values',[[T,[6]]]],
+ [/^(Angle of|Elevation and|Ladder|sin in context)/,'elevation and depression',[[T,[7]]]],
+ [/^Sine rule/,'the sine rule',[[T,[8]]]],
+ [/^Cosine rule/,'the cosine rule',[[T,[9]]]],
+ [/^Area/,'area with sin C',[[T,[10]]]],
+ [/^3D/,'3D Pythagoras and trig',[[P,[6]],[T,[2,3]]]]
+];
+})();
+(function(){
+const A='l-ga-full',SH='l-gsh-full',K='l-gk-full',TG='l-gtg-full',T='l-gt-full';
+KSL.angles.unshift([/^Angles on a straight|^Estimate/,'angles on a line',[[A,[0]]]]);
+KSL.shapes.push([/^(Shapes, symmetry|Geometry words|3D shapes)/,'shapes and solids',[[SH,[0,2,3,4,5]]]],[/^(Loci|Scale drawings)/,'loci and scale drawings',[[K,[4,5]]]]);
+KSL.reasons.push([/^(Perpendiculars|Bisectors|Constructing|Mixed constructions|Loci)/,'constructions',[[K,[0,1,2,3]]]]);
+KSL.trig.push([/^Bearings/,'bearings with trigonometry',[[TG,[4]]]],[/^(Values from the graph|Graph features)/,'reading a trig graph',[[TG,[0,1]]]],[/^Solve (sin|cos|tan)/,'solving a trig equation',[[TG,[2,3]]]],[/^Identity/,'trig identities',[[TG,[5]]]]);
+KSL.loci=[
+ [/boss mix/,'loci and constructions',[[K,[0,1,2,4]]]],
+ [/^(Construction facts|Mixed loci)/,'constructions',[[K,[0,1,2,3]]]],
+ [/^(Perpendicular bisectors)/,'a perpendicular bisector',[[K,[1]]]],
+ [/^Angle bisectors/,'an angle bisector',[[K,[2]]]],
+ [/^Scale drawings/,'scale drawings',[[K,[5]]]],
+ [/./,'loci',[[K,[4]]]]
+];
+})();
