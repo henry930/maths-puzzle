@@ -1063,6 +1063,12 @@
          ]
         },
         {
+         "game": "sets",
+         "skills": [
+          "Listing sets"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Prime factors, HCF and LCM words"
@@ -1095,7 +1101,8 @@
      "games": [
       "numbers",
       "glossary",
-      "gaps"
+      "gaps",
+      "sets"
      ],
      "status": "full"
     },
@@ -7168,6 +7175,17 @@
          ]
         },
         {
+         "game": "sets",
+         "skills": [
+          "Set notation on a Venn diagram",
+          "Listing sets",
+          "Union and intersection counting",
+          "Three-set Venn diagrams",
+          "Worded and algebra problems",
+          "Probability from Venn diagrams"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Two-way tables, Venn diagrams and frequency trees words"
@@ -7184,6 +7202,15 @@
          "game": "gaps",
          "skills": [
           "Set notation"
+         ]
+        },
+        {
+         "game": "sets",
+         "skills": [
+          "Set notation on a Venn diagram",
+          "Membership",
+          "Subsets and set-builder",
+          "Three-set Venn diagrams"
          ]
         },
         {
@@ -7220,6 +7247,7 @@
      "games": [
       "chance",
       "glossary",
+      "sets",
       "gaps"
      ],
      "status": "full"

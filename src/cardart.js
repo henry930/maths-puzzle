@@ -99,6 +99,8 @@ A.surds={bg:'linear-gradient(160deg,#dbe4ff,#364fc7)',ink:'#1b2a6b',svg:S(
  T(100,70,'3√2',34,'#fff')+T(100,125,'√18',28,'#1b2a6b'))};
 A.loci={bg:'linear-gradient(160deg,#c5f6fa,#0b7285)',ink:'#053b46',svg:S(
  T(100,70,'⊙',54,'#fff')+T(100,128,'locus',26,'#053b46'))};
+A.sets={bg:'linear-gradient(160deg,#f3d9fa,#862e9c)',ink:'#3b0d4a',svg:S(
+ T(100,70,'A ∩ B',34,'#fff')+T(100,125,'A′',32,'#3b0d4a'))};
 A.funcs={bg:'linear-gradient(160deg,#ffe8cc,#e8590c)',ink:'#6b2a02',svg:S(
  T(100,70,'f(x)',34,'#fff')+T(100,125,'f⁻¹ · fg',26,'#6b2a02'))};
 A.algfrac={bg:'linear-gradient(160deg,#f3d9fa,#9c36b5)',ink:'#4a1560',svg:S(

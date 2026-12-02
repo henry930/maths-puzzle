@@ -22,7 +22,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer |
 | ✅ | Powers and roots | 7/7 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Ball Factory |
-| ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer |
+| ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer, Set Sorter |
 | ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Maths Word Bank, Gap Closer |
 | ✅ | Adding and subtracting fractions | 3/3 | Fraction Factory, Gap Closer |
 | ✅ | Multiplying and dividing fractions | 3/3 | Fraction Factory, Gap Closer |
@@ -107,7 +107,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Probability basics | 5/5 | Chance Lab, Maths Word Bank |
 | ✅ | Relative frequency and expected outcomes | 3/3 | Chance Lab, Maths Word Bank, Gap Closer |
 | ✅ | Listing outcomes, sample spaces and counting | 4/4 | Chance Lab, Maths Word Bank |
-| ✅ | Two-way tables, Venn diagrams and frequency trees | 4/4 | Chance Lab, Maths Word Bank, Gap Closer |
+| ✅ | Two-way tables, Venn diagrams and frequency trees | 4/4 | Chance Lab, Maths Word Bank, Set Sorter, Gap Closer |
 | ✅ | Combined events: and, or, at least one | 3/3 | Chance Lab |
 | ✅ | Tree diagrams and conditional probability | 3/3 | Chance Lab, Maths Word Bank, Gap Closer |
 
@@ -164,6 +164,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Maths Word Bank: 64/89 skills mapped to a knowledge point
 - Surd Squad: 8/15 skills mapped to a knowledge point
 - Locus Lab: 10/13 skills mapped to a knowledge point
+- Set Sorter: 8/11 skills mapped to a knowledge point
 
 ## Number
 
@@ -217,7 +218,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Write a number as a product of prime factors — Number Ninja, Maths Word Bank
 - ✅ Highest common factor (HCF) — Number Ninja, Maths Word Bank
 - ✅ Lowest common multiple (LCM) — Number Ninja, Maths Word Bank
-- ✅ HCF and LCM using prime factors and Venn diagrams — Gap Closer, Maths Word Bank
+- ✅ HCF and LCM using prime factors and Venn diagrams — Gap Closer, Set Sorter, Maths Word Bank
 - ✅ Solve problems using HCF and LCM — Number Ninja, Maths Word Bank
 
 ### Fraction basics: naming, equivalent, simplifying, ordering (5/5 covered)
@@ -667,8 +668,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Two-way tables, Venn diagrams and frequency trees (4/4 covered)
 
 - ✅ Two-way tables — Chance Lab, Maths Word Bank
-- ✅ Venn diagrams — Chance Lab, Maths Word Bank
-- ✅ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) (H) — Gap Closer, Maths Word Bank
+- ✅ Venn diagrams — Chance Lab, Set Sorter, Maths Word Bank
+- ✅ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) (H) — Gap Closer, Set Sorter, Maths Word Bank
 - ✅ Frequency trees — Chance Lab, Maths Word Bank
 
 ### Combined events: and, or, at least one (3/3 covered)
@@ -1018,3 +1019,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Locus Lab: Constructions boss mix
 - Locus Lab: Circles and areas boss mix
 - Locus Lab: All loci boss mix
+- Set Sorter: Notation boss mix
+- Set Sorter: Sets boss mix
+- Set Sorter: All sets boss mix
