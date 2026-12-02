@@ -9,19 +9,19 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 8,"Rotate 90° about the origin",5,5,,,tf-rot-90 tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise
 9,"Rotate 90° or 180°",5,5.1,,,tf-rotation tf-shape-4,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
 10,"Enlarge · scale factor 2",4,4,,,tf-enlargement tf-sf-2 tf-shape-3,
-11,"Enlarge · scale factor 2 or 3",5,4.9,,,tf-enlargement tf-shape-4,tf-sf-2 tf-sf-3
-12,"Boss: any transformation",5,4.7,,,tf-shape-4,tf-clockwise tf-reflect-diagonal tf-reflection tf-rot-90 tf-rotation
-13,"Translations · bigger vectors",3,2.8,,,tf-shape-4 tf-translation,tf-neg-vector
+11,"Enlarge · scale factor 2 or 3",5,5,,,tf-enlargement tf-shape-4,tf-sf-2 tf-sf-3
+12,"Boss: any transformation",5,4.6,,,tf-shape-4,tf-reflect-axis tf-reflection tf-rot-90 tf-rotation
+13,"Translations · bigger vectors",3,2.7,,,tf-shape-4 tf-translation,tf-neg-vector
 14,"Reflect in x = k",5,4.5,,,tf-reflect-line tf-reflection tf-shape-3,
 15,"Reflect in y = k",5,4.5,,,tf-reflect-line tf-reflection tf-shape-3,
 16,"Reflect in any horizontal or vertical line",4,4.2,,,tf-reflection tf-shape-4,tf-reflect-axis tf-reflect-line
-17,"Reflect · all mirror lines",5,4.9,,,tf-reflection tf-shape-4,tf-reflect-axis tf-reflect-diagonal tf-reflect-line
+17,"Reflect · all mirror lines",5,4.8,,,tf-reflection tf-shape-4,tf-reflect-axis tf-reflect-diagonal tf-reflect-line
 18,"Rotate 90° clockwise about a point",7,6.5,,,tf-clockwise tf-rot-90 tf-rot-centre tf-rotation tf-shape-3,
 19,"Rotate 90° anticlockwise about a point",7,6.5,,,tf-anticlockwise tf-rot-90 tf-rot-centre tf-rotation tf-shape-3,
 20,"Rotate 180° about a point",6,5.5,,,tf-clockwise tf-rot-180 tf-rot-centre tf-rotation tf-shape-3,
-21,"Rotate about any point",7,6.6,,,tf-rot-centre tf-rotation tf-shape-4,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
+21,"Rotate about any point",6,6.5,,,tf-rot-centre tf-rotation tf-shape-4,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
 22,"Rotate 270° about the origin",6,5.5,,,tf-rot-270 tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise
-23,"Rotate 90°, 180° or 270° about any point",6,6,,,tf-rotation tf-shape-4,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-270 tf-rot-90 tf-rot-centre
+23,"Rotate 90°, 180° or 270° about any point",6,6.2,,,tf-rotation tf-shape-4,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-270 tf-rot-90 tf-rot-centre
 24,"Enlarge · scale factor 2, any centre",6,5.5,,,tf-enl-centre tf-enlargement tf-sf-2 tf-shape-3,
 25,"Enlarge · scale factor 3, any centre",7,6.5,,,tf-enl-centre tf-enlargement tf-sf-3 tf-shape-3,
 26,"Enlarge · scale factor ½ (origin)",5,5,,,tf-enlargement tf-sf-half tf-shape-3,
@@ -29,27 +29,27 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 28,"Enlarge · scale factor −1",6,5.5,,,tf-enlargement tf-sf-1 tf-sf-neg tf-shape-3,
 29,"Enlarge · scale factor −2",6,5.5,,,tf-enlargement tf-sf-2 tf-sf-neg tf-shape-3,
 30,"Enlarge · negative scale factor, any centre",7,7,,,tf-enl-centre tf-enlargement tf-sf-neg tf-shape-3,tf-sf-1 tf-sf-2
-31,"Enlarge · any scale factor, any centre",6,5.6,,,tf-enlargement tf-shape-3,tf-enl-centre tf-sf-1 tf-sf-2 tf-sf-3 tf-sf-half tf-sf-neg
-32,"Two steps: reflect then translate",6,6,,,tf-combined tf-reflection tf-shape-3 tf-translation,tf-neg-vector tf-reflect-axis tf-reflect-diagonal
+31,"Enlarge · any scale factor, any centre",6,5.8,,,tf-enlargement tf-shape-3,tf-enl-centre tf-sf-1 tf-sf-2 tf-sf-half tf-sf-neg
+32,"Two steps: reflect then translate",6,5.9,,,tf-combined tf-reflection tf-shape-3 tf-translation,tf-neg-vector tf-reflect-axis tf-reflect-diagonal
 33,"Two steps: rotate then translate",7,6.5,,,tf-combined tf-rotation tf-shape-3 tf-translation,tf-anticlockwise tf-clockwise tf-neg-vector tf-rot-180 tf-rot-90
 34,"Two steps: reflect in both axes",5,5,,,tf-combined tf-reflect-axis tf-reflection tf-shape-3,
-35,"Two steps: translate then enlarge",7,6.8,,,tf-combined tf-enlargement tf-shape-3 tf-translation,tf-neg-vector tf-sf-1 tf-sf-2 tf-sf-half tf-sf-neg
-36,"Boss: two-step transformations",6,6.1,,,tf-combined tf-shape-3,tf-clockwise tf-neg-vector tf-reflect-axis tf-reflection tf-rot-180 tf-rot-90 tf-rotation tf-translation
+35,"Two steps: translate then enlarge",7,6.9,,,tf-combined tf-enlargement tf-shape-3 tf-translation,tf-neg-vector tf-sf-1 tf-sf-2 tf-sf-half tf-sf-neg
+36,"Boss: two-step transformations",6,6.3,,,tf-combined tf-shape-3,tf-clockwise tf-reflect-axis tf-reflection tf-rot-180 tf-rot-90 tf-rotation
 37,"Describe it · translations",3,3.2,,,tf-describe tf-shape-3 tf-translation,tf-neg-vector
 38,"Describe it · reflections in the axes",4,4,,,tf-describe tf-reflect-axis tf-reflection tf-shape-3,
-39,"Describe it · reflections in any line",5,5.2,,,tf-describe tf-reflection tf-shape-3,tf-reflect-axis tf-reflect-diagonal tf-reflect-line
+39,"Describe it · reflections in any line",5,5.5,,,tf-describe tf-reflection tf-shape-3,tf-reflect-axis tf-reflect-diagonal tf-reflect-line
 40,"Describe it · rotations about the origin",6,5.9,,,tf-describe tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-270 tf-rot-90
-41,"Describe it · rotations about any point",7,6.9,,,tf-describe tf-rot-centre tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
-42,"Describe it · enlargements",6,5.5,,,tf-describe tf-enlargement tf-shape-3,tf-sf-2 tf-sf-3
+41,"Describe it · rotations about any point",7,7,,,tf-describe tf-rot-centre tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
+42,"Describe it · enlargements",5,5.4,,,tf-describe tf-enlargement tf-shape-3,tf-sf-2 tf-sf-3
 43,"Describe it · enlargements, any centre or ½",6,6.3,,,tf-describe tf-enlargement tf-shape-3,tf-enl-centre tf-sf-2 tf-sf-half
-44,"Describe it · negative scale factors",7,7.2,,,tf-describe tf-enlargement tf-sf-neg tf-shape-3,tf-enl-centre tf-sf-1 tf-sf-2
-45,"Describe it · any single transformation",6,6,,,tf-describe tf-shape-3,tf-enlargement tf-reflection tf-rotation
-46,"Boss: describe it · two steps",7,6.7,,,tf-combined tf-describe tf-shape-3 tf-translation,tf-clockwise tf-neg-vector tf-reflect-axis tf-reflection tf-rot-180 tf-rot-90 tf-rotation
+44,"Describe it · negative scale factors",7,7.3,,,tf-describe tf-enlargement tf-sf-neg tf-shape-3,tf-enl-centre tf-sf-1 tf-sf-2
+45,"Describe it · any single transformation",6,5.8,,,tf-describe tf-shape-3,tf-enlargement tf-reflection tf-rotation
+46,"Boss: describe it · two steps",7,6.8,,,tf-combined tf-describe tf-shape-3 tf-translation,tf-clockwise tf-neg-vector tf-reflect-axis tf-reflection tf-rot-180 tf-rot-90 tf-rotation
 47,"Undo it · translations",4,3.7,,,tf-inverse tf-shape-3 tf-translation,tf-neg-vector
-48,"Undo it · reflections",6,5.8,,,tf-inverse tf-reflection tf-shape-3,tf-reflect-axis tf-reflect-diagonal tf-reflect-line
+48,"Undo it · reflections",6,5.7,,,tf-inverse tf-reflection tf-shape-3,tf-reflect-axis tf-reflect-diagonal tf-reflect-line
 49,"Undo it · rotations",7,6.8,,,tf-inverse tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90 tf-rot-centre
-50,"Undo it · enlargements",7,6.9,,,tf-enlargement tf-inverse tf-shape-3,tf-enl-centre tf-sf-1 tf-sf-2 tf-sf-half tf-sf-neg
-51,"Translations · easy",2,2.1,,,tf-shape-3 tf-translation,tf-neg-vector
+50,"Undo it · enlargements",7,7.1,,,tf-enlargement tf-inverse tf-shape-3,tf-enl-centre tf-sf-1 tf-sf-2 tf-sf-half tf-sf-neg
+51,"Translations · easy",2,1.9,,,tf-shape-3 tf-translation,tf-neg-vector
 52,"Translations · easy",2,2,,,tf-shape-3 tf-translation,tf-neg-vector
 53,"Translations · easy",2,2,,,tf-shape-3 tf-translation,tf-neg-vector
 54,"Translations · easy",3,2.5,,,tf-neg-vector tf-shape-3 tf-translation,
@@ -76,12 +76,12 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 75,"Combining transformations · hard",7,6.5,,,tf-combined tf-reflect-line tf-reflection tf-shape-3,
 76,"Combining transformations · hard",7,6.5,,,tf-combined tf-reflect-line tf-reflection tf-shape-3,
 77,"Combining transformations · hard",7,7,,,tf-clockwise tf-combined tf-rot-90 tf-rotation tf-shape-3,
-78,"Combining transformations · medium",7,6.6,,,tf-combined tf-reflect-axis tf-reflection tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
+78,"Combining transformations · hard",7,6.6,,,tf-combined tf-reflect-axis tf-reflection tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-180 tf-rot-90
 79,"Combining transformations · medium",5,5,,,tf-combined tf-reflect-axis tf-reflection tf-shape-3 tf-translation,tf-neg-vector
-80,"Combining transformations · medium",6,6.5,,,tf-combined tf-enlargement tf-shape-3 tf-translation,tf-neg-vector tf-sf-2 tf-sf-3
+80,"Combining transformations · medium",7,6.6,,,tf-combined tf-enlargement tf-shape-3 tf-translation,tf-neg-vector tf-sf-2 tf-sf-3
 81,"Combining transformations · hard",7,7,,,tf-combined tf-enlargement tf-rot-90 tf-rotation tf-sf-2 tf-shape-3,tf-anticlockwise tf-clockwise
 82,"Combining transformations · hard",7,6.5,,,tf-combined tf-reflect-line tf-reflection tf-shape-3,
-83,"Translations · describe it · easy",3,3.2,,,tf-describe tf-shape-3 tf-translation,tf-neg-vector
+83,"Translations · describe it · easy",3,3.3,,,tf-describe tf-shape-3 tf-translation,tf-neg-vector
 84,"Translations · describe it · easy",3,3.3,,,tf-describe tf-shape-3 tf-translation,tf-neg-vector
 85,"Reflections in x = k · describe it · medium",6,5.5,,,tf-describe tf-reflect-line tf-reflection tf-shape-3,
 86,"Reflections in x = k · describe it · medium",6,5.5,,,tf-describe tf-reflect-line tf-reflection tf-shape-3,
@@ -91,22 +91,22 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 90,"Rotations about the origin · describe it · hard",7,6.5,,,tf-describe tf-rot-270 tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise
 91,"Rotations about any point · describe it · hard",8,7.5,,,tf-describe tf-rot-90 tf-rot-centre tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise
 92,"Rotations about any point · describe it · hard",7,6.5,,,tf-clockwise tf-describe tf-rot-180 tf-rot-centre tf-rotation tf-shape-3,
-93,"Enlargements · describe it · hard",7,6.6,,,tf-describe tf-enlargement tf-sf-3 tf-shape-3,tf-enl-centre
+93,"Enlargements · describe it · hard",7,6.8,,,tf-describe tf-enlargement tf-sf-3 tf-shape-3,tf-enl-centre
 94,"Enlargements · describe it · hard",7,7,,,tf-describe tf-enl-centre tf-enlargement tf-sf-2 tf-shape-4,
-95,"Negative and fractional enlargements · describe it · hard",8,8.1,,,tf-describe tf-enlargement tf-sf-half tf-sf-neg tf-shape-3,tf-enl-centre
+95,"Negative and fractional enlargements · describe it · hard",8,8.2,,,tf-describe tf-enlargement tf-sf-half tf-sf-neg tf-shape-3,tf-enl-centre
 96,"Negative and fractional enlargements · describe it · hard",7,6.5,,,tf-describe tf-enlargement tf-sf-2 tf-sf-neg tf-shape-3,
 97,"Combining transformations · describe it · hard",8,7.5,,,tf-combined tf-describe tf-reflect-line tf-reflection tf-shape-3,
 98,"Combining transformations · describe it · hard",8,8,,,tf-clockwise tf-combined tf-describe tf-rot-90 tf-rotation tf-shape-3,
-99,"Translations · undo it · medium",4,3.8,,,tf-inverse tf-shape-3 tf-translation,tf-neg-vector
+99,"Translations · undo it · medium",4,3.7,,,tf-inverse tf-shape-3 tf-translation,tf-neg-vector
 100,"Reflections in x = k · undo it · medium",6,6,,,tf-inverse tf-reflect-line tf-reflection tf-shape-3,
 101,"Reflections in x = k · undo it · medium",6,6,,,tf-inverse tf-reflect-line tf-reflection tf-shape-3,
 102,"Reflections in y = ±x · undo it · hard",7,7,,,tf-inverse tf-reflect-diagonal tf-reflection tf-shape-3,
-103,"Rotations about the origin · undo it · hard",7,6.8,,,tf-inverse tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-270 tf-rot-90
+103,"Rotations about the origin · undo it · hard",7,6.7,,,tf-inverse tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise tf-rot-270 tf-rot-90
 104,"Rotations about any point · undo it · hard",8,8,,,tf-inverse tf-rot-90 tf-rot-centre tf-rotation tf-shape-3,tf-anticlockwise tf-clockwise
 105,"Rotations about any point · undo it · hard",7,7,,,tf-clockwise tf-inverse tf-rot-180 tf-rot-centre tf-rotation tf-shape-3,
-106,"Enlargements · undo it · hard",7,7.3,,,tf-enlargement tf-inverse tf-sf-3 tf-shape-3,tf-enl-centre
+106,"Enlargements · undo it · hard",7,7.4,,,tf-enlargement tf-inverse tf-sf-3 tf-shape-3,tf-enl-centre
 107,"Enlargements · undo it · hard",8,8,,,tf-enl-centre tf-enlargement tf-inverse tf-sf-half tf-shape-3,
-108,"Negative and fractional enlargements · undo it · hard",8,7.9,,,tf-enlargement tf-inverse tf-sf-1 tf-sf-neg tf-shape-3,tf-enl-centre
+108,"Negative and fractional enlargements · undo it · hard",8,7.8,,,tf-enlargement tf-inverse tf-sf-1 tf-sf-neg tf-shape-3,tf-enl-centre
 109,"Negative and fractional enlargements · undo it · hard",7,7,,,tf-enlargement tf-inverse tf-sf-2 tf-sf-neg tf-shape-3,
 110,"Combining transformations · undo it · hard",7,6.5,,,tf-combined tf-inverse tf-reflect-axis tf-reflection tf-shape-3 tf-translation,tf-neg-vector
 111,"Combining transformations · undo it · hard",8,8,,,tf-combined tf-inverse tf-rotation tf-shape-3 tf-translation,tf-anticlockwise tf-clockwise tf-neg-vector tf-rot-180 tf-rot-90

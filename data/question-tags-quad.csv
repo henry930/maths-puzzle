@@ -1,54 +1,54 @@
 question,name,difficulty,score,steps,ops,tags,sometimes
-1,"x² + 5x + 6 · all positive",2,1.9,,,qd-monic,qd-all-positive qd-perfect-square
+1,"x² + 5x + 6 · all positive",2,2,,,qd-monic,qd-all-positive
 2,"All positive · up to 6",2,2,,,qd-monic,qd-all-positive
-3,"All positive · up to 9",2,2,,,qd-monic,qd-all-positive
-4,"All positive · up to 12",2,2.5,,,qd-monic,big-numbers qd-all-positive
-5,"Minus in the middle: x² − 5x + 6",3,2.9,,,qd-monic,qd-neg-middle
+3,"All positive · up to 9",2,2.1,,,qd-monic,qd-all-positive
+4,"All positive · up to 12",3,2.5,,,qd-monic,big-numbers qd-all-positive
+5,"Minus in the middle: x² − 5x + 6",3,3,,,qd-monic,qd-neg-middle
 6,"Minus in the middle · up to 8",3,3,,,qd-monic,qd-neg-middle
-7,"Minus in the middle · up to 10",3,3.4,,,qd-monic,big-numbers qd-neg-middle
+7,"Minus in the middle · up to 10",3,3.3,,,qd-monic,big-numbers qd-neg-middle
 8,"Minus in the middle · up to 12",4,3.5,,,qd-monic,big-numbers qd-neg-middle
 9,"Minus at the end: x² + x − 6",4,3.5,,,qd-monic qd-neg-last,
-10,"Minus at the end · up to 8",4,3.6,,,qd-monic qd-neg-last,
-11,"Minus at the end · up to 10",4,4,,,qd-monic qd-neg-last,big-numbers
-12,"Minus at the end · up to 12",4,4.1,,,qd-monic qd-neg-last,big-numbers
-13,"Difference of two squares: x² − 9",3,2.7,,,qd-dos qd-monic,big-numbers
+10,"Minus at the end · up to 8",4,3.5,,,qd-monic qd-neg-last,
+11,"Minus at the end · up to 10",4,3.8,,,qd-monic qd-neg-last,big-numbers
+12,"Minus at the end · up to 12",4,3.9,,,qd-monic qd-neg-last,big-numbers
+13,"Difference of two squares: x² − 9",3,2.9,,,qd-dos qd-monic,big-numbers
 14,"Difference of two squares · up to 12",3,3,,,qd-dos qd-monic,big-numbers
-15,"Mixed signs · all kinds",3,3.5,,,qd-monic,big-numbers qd-all-positive qd-neg-last qd-neg-middle
-16,"Mixed · harder numbers",4,3.6,,,qd-monic,big-numbers qd-all-positive qd-neg-last
-17,"Number in front: 2x² + 7x + 6",5,4.5,,,qd-all-positive qd-lead-coef,
-18,"Number in front · up to 3x²",5,5.2,,,qd-all-positive qd-lead-coef,
+15,"Mixed signs · all kinds",3,3.4,,,qd-monic,big-numbers qd-all-positive qd-neg-last
+16,"Mixed · harder numbers",4,3.8,,,qd-monic,big-numbers qd-neg-last qd-neg-middle
+17,"Number in front: 2x² + 7x + 6",4,4.5,,,qd-lead-coef,qd-all-positive
+18,"Number in front · up to 3x²",5,5.3,,,qd-lead-coef,qd-all-positive
 19,"Number in front · minus in the middle",6,6.2,,,qd-lead-coef,qd-neg-middle
-20,"Number in front · mixed signs",7,6.8,,,qd-lead-coef qd-neg-last,
-21,"Up to 4x² · any signs",6,6.5,,,qd-lead-coef,qd-all-positive qd-neg-last qd-neg-middle
-22,"Number in front: 4x² − 9",6,5.8,,,qd-dos qd-lead-coef,
-23,"Boss: anything goes!",6,6.5,,,qd-lead-coef,qd-all-positive qd-neg-last qd-neg-middle
-24,"Boss 2: the hardest",7,6.8,,,qd-lead-coef,big-numbers qd-all-positive qd-neg-last qd-neg-middle
+20,"Number in front · mixed signs",7,6.7,,,qd-lead-coef qd-neg-last,
+21,"Up to 4x² · any signs",6,6.5,,,qd-lead-coef,qd-neg-last qd-neg-middle
+22,"Number in front: 4x² − 9",6,5.7,,,qd-dos qd-lead-coef,
+23,"Boss: anything goes!",6,6.4,,,qd-lead-coef,qd-all-positive qd-neg-last qd-neg-middle
+24,"Boss 2: the hardest",7,6.9,,,qd-lead-coef,big-numbers qd-all-positive qd-neg-last qd-neg-middle
 25,"Common factor · x² + 5x",2,2,,,qd-common-factor,
 26,"Common factor · x² − 7x",3,2.5,,,qd-common-factor,
 27,"Common factor · 3x² + 6x",3,3,,,qd-common-factor,
-28,"Common factor · 6x² − 9x",4,4.3,,,qd-common-factor,
-29,"Common factor · any signs and sizes",4,3.7,,,qd-common-factor,
-30,"Perfect squares · (x + p)²",2,1.9,,,qd-monic qd-perfect-square,big-numbers
+28,"Common factor · 6x² − 9x",4,4.2,,,qd-common-factor,
+29,"Common factor · any signs and sizes",4,3.8,,,qd-common-factor,
+30,"Perfect squares · (x + p)²",2,1.9,,,qd-monic qd-perfect-square,
 31,"Perfect squares · (x − p)²",3,3,,,qd-monic qd-perfect-square,big-numbers
-32,"Perfect squares · (mx ± p)²",5,5.2,,,qd-lead-coef qd-perfect-square,
+32,"Perfect squares · (mx ± p)²",5,5.4,,,qd-lead-coef qd-perfect-square,
 33,"Difference of two squares · 9x² − 16",6,5.8,,,qd-dos qd-lead-coef,
 34,"Difference of two squares · bigger numbers",6,6,,,qd-dos qd-lead-coef,
-35,"Difference of two squares · all kinds",4,4.3,,,qd-dos,big-numbers qd-lead-coef qd-monic
-36,"Take out a factor first · 2x² + 10x + 12",3,3.5,,,qd-factor-first qd-monic,qd-all-positive
-37,"Take out a factor first · minus in the middle",4,4.4,,,qd-factor-first qd-monic,qd-neg-middle
+35,"Difference of two squares · all kinds",5,4.6,,,qd-dos,qd-lead-coef qd-monic
+36,"Take out a factor first · 2x² + 10x + 12",3,3.4,,,qd-factor-first qd-monic,qd-all-positive qd-perfect-square
+37,"Take out a factor first · minus in the middle",4,4.5,,,qd-factor-first qd-monic,qd-neg-middle
 38,"Take out a factor first · minus at the end",5,5,,,qd-factor-first qd-monic qd-neg-last,
-39,"Take out a factor first · any signs",5,4.6,,,qd-factor-first qd-monic,qd-neg-last qd-neg-middle
+39,"Take out a factor first · any signs",4,4.5,,,qd-factor-first qd-monic,qd-all-positive qd-neg-last qd-neg-middle
 40,"Take out a factor first · difference of two squares",4,4,,,qd-dos qd-factor-first qd-monic,
-41,"Take out a factor first · number in front",8,7.5,,,qd-factor-first qd-lead-coef,qd-all-positive qd-neg-last
-42,"Solve · x² + 5x + 6 = 0",3,3.1,,,qd-monic qd-solve,qd-all-positive
+41,"Take out a factor first · number in front",8,7.7,,,qd-factor-first qd-lead-coef,qd-all-positive qd-neg-last qd-neg-middle
+42,"Solve · x² + 5x + 6 = 0",3,3.2,,,qd-monic qd-solve,qd-all-positive
 43,"Solve · minus in the middle",4,4.2,,,qd-monic qd-solve,qd-neg-middle
 44,"Solve · minus at the end",5,4.8,,,qd-monic qd-neg-last qd-solve,
-45,"Solve · difference of two squares",4,4.1,,,qd-dos qd-monic qd-solve,big-numbers
-46,"Solve · common factor x² + 5x = 0",4,4.2,,,qd-common-factor qd-solve,
-47,"Solve · perfect squares",4,3.6,,,qd-monic qd-perfect-square qd-solve,big-numbers
+45,"Solve · difference of two squares",4,4,,,qd-dos qd-monic qd-solve,big-numbers
+46,"Solve · common factor x² + 5x = 0",4,4,,,qd-common-factor qd-solve,
+47,"Solve · perfect squares",4,3.7,,,qd-monic qd-perfect-square qd-solve,
 48,"Solve · any monic quadratic",5,4.7,,,qd-monic qd-solve,big-numbers qd-all-positive qd-neg-last qd-neg-middle
-49,"Solve · take out a factor first",6,5.7,,,qd-factor-first qd-monic qd-solve,qd-all-positive qd-neg-last qd-neg-middle
-50,"Larger numbers · up to 20",4,3.8,,,qd-monic,big-numbers qd-all-positive qd-neg-last
-51,"Number in front · larger numbers",7,6.8,,,qd-lead-coef,big-numbers qd-all-positive qd-neg-last qd-neg-middle
-52,"Boss: factorise anything",4,4.1,,,,qd-all-positive qd-lead-coef qd-monic qd-neg-last
-53,"Boss: solve anything",4,4.3,,,qd-solve,qd-common-factor qd-monic qd-neg-last qd-neg-middle
+49,"Solve · take out a factor first",6,5.6,,,qd-factor-first qd-monic qd-solve,qd-all-positive qd-neg-last qd-neg-middle
+50,"Larger numbers · up to 20",4,4,,,qd-monic,big-numbers qd-neg-last qd-neg-middle
+51,"Number in front · larger numbers",7,6.9,,,qd-lead-coef,big-numbers qd-all-positive qd-neg-last qd-neg-middle
+52,"Boss: factorise anything",4,4.5,,,,big-numbers qd-all-positive qd-lead-coef qd-monic qd-neg-last
+53,"Boss: solve anything",4,4.1,,,qd-solve,qd-monic qd-neg-last qd-perfect-square

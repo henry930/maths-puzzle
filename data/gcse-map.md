@@ -19,7 +19,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Place value and decimals | 5/5 | Number Ninja, Size It Up, Maths Word Bank |
 | ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Maths Word Bank, Times Table Tricks, Quick Sums |
 | ✅ | Negative numbers | 3/3 | Number Ninja, Size It Up, Maths Word Bank |
-| ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer |
+| ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer, Iteration Station |
 | ✅ | Powers and roots | 7/7 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Ball Factory |
 | ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer, Set Sorter |
@@ -43,22 +43,22 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 |---|---|---|---|
 | ✅ | Algebraic notation and substitution | 2/2 | Algebra Arena, Maths Word Bank |
 | ✅ | Simplifying expressions | 2/2 | Algebra Arena, Power Balance |
-| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer, Quadratic Quest |
+| ✅ | Expanding brackets | 5/5 | Break Bracket, Gap Closer, Quadratic Quest, Iteration Station |
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser, Quadratic Quest, Maths Word Bank |
 | ✅ | Algebraic fractions | 3/3 | Gap Closer, Fraction Fusion |
 | ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena, Maths Word Bank |
 | ✅ | Solving linear equations | 8/8 | Balance Scale, Maths Word Bank, Algebra Arena, Equation Engine, Fraction Fusion |
-| ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer |
+| ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer, Iteration Station |
 | ✅ | Simultaneous equations | 3/3 | Gap Closer, Simultaneous Showdown, Maths Word Bank, Equation Engine |
 | ✅ | Solving quadratic equations | 5/5 | Equation Engine, Quadratic Quest, Maths Word Bank, Gap Closer |
-| ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Quadratic Quest, Gap Closer |
+| ✅ | Inequalities | 5/5 | Algebra Arena, Equation Engine, Quadratic Quest, Gap Closer, Graph Gallery |
 | ✅ | Sequences: patterns and rules | 4/4 | Sequence Sprint, Maths Word Bank |
 | ✅ | nth term of a sequence | 3/3 | Sequence Sprint, Maths Word Bank |
-| ✅ | Coordinates and straight-line graphs | 5/5 | Gap Closer, Maths Word Bank, Equation Engine, Line Hunter |
+| ✅ | Coordinates and straight-line graphs | 5/5 | Gap Closer, Graph Gallery, Maths Word Bank, Equation Engine, Line Hunter |
 | ✅ | Equations of lines, midpoints and lengths | 5/5 | Equation Engine, Maths Word Bank |
-| ✅ | Quadratic, cubic, reciprocal and other graphs | 5/5 | Equation Engine, Quadratic Quest, Maths Word Bank, Gap Closer, Trig Trail |
-| ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Quadratic Quest, Gap Closer |
+| ✅ | Quadratic, cubic, reciprocal and other graphs | 5/5 | Equation Engine, Quadratic Quest, Maths Word Bank, Graph Gallery, Gap Closer, Trig Trail |
+| ✅ | Transforming graphs and circle equations | 3/3 | Equation Engine, Quadratic Quest, Gap Closer, Graph Gallery |
 | ✅ | Real-life graphs and rates of change | 5/5 | Equation Engine, Maths Word Bank |
 | ✅ | Functions | 3/3 | Equation Engine, Function Factory, Maths Word Bank |
 | ✅ | Logarithms (extension beyond GCSE) | 3/3 | Log Lab |
@@ -167,6 +167,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Set Sorter: 8/11 skills mapped to a knowledge point
 - Histogram Hunt: 11/13 skills mapped to a knowledge point
 - Fraction Workout: 7/9 skills mapped to a knowledge point
+- Graph Gallery: 7/10 skills mapped to a knowledge point
+- Iteration Station: 6/7 skills mapped to a knowledge point
 
 ## Number
 
@@ -194,7 +196,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Order of operations and calculator skills (3/3 covered)
 
 - ✅ Order of operations (BIDMAS) — Number Ninja, Maths Word Bank
-- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — Gap Closer, Maths Word Bank
+- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — Gap Closer, Iteration Station, Maths Word Bank
 - ✅ Use inverse operations to check an answer — Number Ninja, Maths Word Bank
 
 ### Powers and roots (7/7 covered)
@@ -327,7 +329,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Expand brackets with a negative outside — Break Bracket
 - ✅ Expand brackets with letters outside and inside — Break Bracket
 - ✅ Expand and simplify two brackets — Gap Closer, Quadratic Quest
-- ✅ Expand three brackets (H) — Gap Closer
+- ✅ Expand three brackets (H) — Gap Closer, Iteration Station
 
 ### Factorising: common factors (2/2 covered)
 
@@ -369,8 +371,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Forming equations, trial and improvement, iteration (3/3 covered)
 
 - ✅ Form and solve equations from a situation — Algebra Arena
-- ✅ Solve equations by trial and improvement — Gap Closer
-- ✅ Iteration to find approximate solutions (H) — Gap Closer
+- ✅ Solve equations by trial and improvement — Gap Closer, Iteration Station
+- ✅ Iteration to find approximate solutions (H) — Gap Closer, Iteration Station
 
 ### Simultaneous equations (3/3 covered)
 
@@ -392,7 +394,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Solve linear inequalities — Algebra Arena
 - ✅ List the integers that satisfy an inequality — Algebra Arena
 - ✅ Solve quadratic inequalities (H) — Equation Engine, Quadratic Quest
-- ✅ Show inequalities as regions on a graph (H) — Gap Closer
+- ✅ Show inequalities as regions on a graph (H) — Gap Closer, Graph Gallery
 
 ### Sequences: patterns and rules (4/4 covered)
 
@@ -409,7 +411,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Coordinates and straight-line graphs (5/5 covered)
 
-- ✅ Coordinates in all four quadrants — Gap Closer, Maths Word Bank
+- ✅ Coordinates in all four quadrants — Gap Closer, Graph Gallery, Maths Word Bank
 - ✅ Plot straight-line graphs from a table of values — Equation Engine, Maths Word Bank
 - ✅ Find and use the gradient of a line — Line Hunter, Maths Word Bank
 - ✅ Find and use the y-intercept — Line Hunter, Maths Word Bank
@@ -426,16 +428,16 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Quadratic, cubic, reciprocal and other graphs (5/5 covered)
 
 - ✅ Plot and read quadratic graphs — Equation Engine, Quadratic Quest, Maths Word Bank
-- ✅ Roots, intercepts and turning points of quadratics — Equation Engine, Quadratic Quest, Maths Word Bank
-- ✅ Recognise and sketch cubic and reciprocal graphs — Gap Closer, Maths Word Bank
-- ✅ Exponential graphs (H) — Gap Closer, Maths Word Bank
+- ✅ Roots, intercepts and turning points of quadratics — Equation Engine, Graph Gallery, Quadratic Quest, Maths Word Bank
+- ✅ Recognise and sketch cubic and reciprocal graphs — Gap Closer, Graph Gallery, Maths Word Bank
+- ✅ Exponential graphs (H) — Gap Closer, Graph Gallery, Maths Word Bank
 - ✅ Sine, cosine and tangent graphs (H) — Trig Trail, Maths Word Bank
 
 ### Transforming graphs and circle equations (3/3 covered)
 
 - ✅ Transformations of graphs (H) — Equation Engine, Quadratic Quest
 - ✅ Equation of a circle (H) — Equation Engine
-- ✅ Equation of a tangent to a circle (H) — Gap Closer
+- ✅ Equation of a tangent to a circle (H) — Gap Closer, Graph Gallery
 
 ### Real-life graphs and rates of change (5/5 covered)
 
@@ -1028,3 +1030,7 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Histogram Hunt: All histograms boss mix
 - Fraction Workout: Amounts and multipliers boss mix
 - Fraction Workout: All fractions boss mix
+- Graph Gallery: Curve shapes boss mix
+- Graph Gallery: Coordinates and regions boss mix
+- Graph Gallery: All graphs boss mix
+- Iteration Station: All iteration boss mix

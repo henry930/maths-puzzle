@@ -1,32 +1,32 @@
 question,name,difficulty,score,steps,ops,tags,sometimes
 1,"Numbers only: 6x + 9",1,1,,,fc-number-only fc-terms-2,
 2,"Numbers only · with minus",1,1.3,,,fc-number-only fc-terms-2,fc-neg-terms
-3,"Numbers only · bigger numbers",2,1.7,,,fc-number-only fc-terms-2,big-numbers fc-neg-terms
-4,"Numbers only · two letters",3,2.8,,,fc-number-only fc-terms-2 fc-two-letters,big-numbers fc-neg-terms
+3,"Numbers only · bigger numbers",2,1.8,,,fc-number-only fc-terms-2,big-numbers fc-neg-terms
+4,"Numbers only · two letters",3,2.6,,,fc-number-only fc-terms-2 fc-two-letters,big-numbers fc-neg-terms
 5,"Take out the letter: x² + 3x",2,2,,,fc-letter-only fc-terms-2,
 6,"Number AND letter: 4x² + 6x",3,3.3,,,fc-number-and-letter fc-terms-2,fc-neg-terms
 7,"Two letters: 6xy + 9x",5,4.5,,,fc-number-and-letter fc-terms-2 fc-two-letters,fc-neg-terms
 8,"Three terms · numbers only",3,2.7,,,fc-number-only fc-terms-3,fc-neg-terms
 9,"Three terms · with a letter",5,4.7,,,fc-cubed fc-number-and-letter fc-terms-3,fc-neg-terms
-10,"A squared letter: x²",5,5,,,fc-squared-letter fc-terms-2,fc-cubed fc-neg-terms fc-number-and-letter fc-two-letters
-11,"Either letter can be taken out",4,4.5,,,fc-number-and-letter fc-terms-2,big-numbers fc-neg-terms fc-two-letters
+10,"A squared letter: x²",5,4.9,,,fc-squared-letter fc-terms-2,fc-cubed fc-letter-only fc-neg-terms fc-number-and-letter fc-two-letters
+11,"Either letter can be taken out",4,4.4,,,fc-number-and-letter fc-terms-2,big-numbers fc-neg-terms fc-two-letters
 12,"Take out xy",4,4.5,,,fc-terms-2 fc-two-letters,big-numbers fc-neg-terms fc-number-and-letter
 13,"Three terms · two letters",6,5.9,,,fc-number-and-letter fc-terms-3 fc-two-letters,fc-neg-terms
-14,"Bigger numbers · up to 12",6,6.3,,,fc-number-and-letter fc-terms-3,big-numbers fc-cubed fc-neg-terms fc-two-letters
+14,"Bigger numbers · up to 12",6,6.3,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-cubed fc-neg-terms
 15,"Four terms",7,7.2,,,fc-cubed fc-number-and-letter fc-terms-4 fc-two-letters,fc-neg-terms
 16,"Four terms · two letters",7,7.3,,,fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-cubed fc-neg-terms
-17,"Squares and products",7,6.8,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-cubed fc-neg-terms fc-squared-letter
+17,"Squares and products",7,6.5,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-cubed fc-neg-terms fc-squared-letter
 18,"Boss: anything goes!",8,7.5,,,fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-cubed fc-neg-terms
-19,"Bigger numbers · up to 20",4,4.1,,,big-numbers fc-terms-2,fc-neg-terms fc-number-and-letter fc-number-only fc-two-letters
-20,"Bigger numbers · three terms",7,6.6,,,big-numbers fc-number-and-letter fc-terms-3 fc-two-letters,fc-cubed fc-neg-terms fc-squared-letter
-21,"Mostly minus signs · three terms",6,5.7,,,fc-neg-terms fc-terms-3,big-numbers fc-cubed fc-number-and-letter fc-number-only fc-two-letters
-22,"Mostly minus signs · four terms",8,7.5,,,fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-cubed
+19,"Bigger numbers · up to 20",4,4.4,,,big-numbers fc-terms-2,fc-neg-terms fc-number-and-letter fc-two-letters
+20,"Bigger numbers · three terms",6,6.5,,,big-numbers fc-number-and-letter fc-terms-3,fc-cubed fc-neg-terms fc-two-letters
+21,"Mostly minus signs · three terms",6,5.5,,,fc-terms-3,big-numbers fc-cubed fc-neg-terms fc-number-and-letter fc-number-only fc-two-letters
+22,"Mostly minus signs · four terms",8,7.6,,,fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-cubed
 23,"Five terms",8,8.4,,,fc-number-and-letter fc-terms-5 fc-two-letters,fc-cubed fc-neg-terms
-24,"Cubes and squares",4,4.2,,,fc-cubed fc-number-only fc-terms-4,big-numbers fc-neg-terms
-25,"Challenge: three letters · 2 terms",5,5.1,,,fc-number-and-letter fc-terms-2,fc-neg-terms fc-three-letters fc-two-letters
-26,"Challenge: three letters · 3 terms",7,6.9,,,fc-number-and-letter fc-terms-3 fc-two-letters,fc-neg-terms fc-three-letters
-27,"Challenge: three letters with squares",7,6.8,,,fc-number-and-letter fc-terms-3,fc-cubed fc-neg-terms fc-three-letters fc-two-letters
-28,"Boss 2: anything goes!",7,7.2,,,fc-two-letters,big-numbers fc-cubed fc-neg-terms fc-number-and-letter fc-number-only fc-terms-3 fc-terms-4 fc-terms-5
+24,"Cubes and squares",4,4.1,,,fc-cubed fc-number-only fc-terms-4,big-numbers fc-neg-terms
+25,"Challenge: three letters · 2 terms",5,5.3,,,fc-number-and-letter fc-terms-2 fc-two-letters,fc-neg-terms fc-three-letters
+26,"Challenge: three letters · 3 terms",7,7,,,fc-number-and-letter fc-terms-3 fc-two-letters,fc-neg-terms fc-three-letters
+27,"Challenge: three letters with squares",7,6.7,,,fc-number-and-letter fc-terms-3 fc-two-letters,fc-cubed fc-neg-terms fc-three-letters
+28,"Boss 2: anything goes!",7,7.4,,,fc-two-letters,big-numbers fc-cubed fc-neg-terms fc-number-and-letter fc-number-only fc-terms-3 fc-terms-4 fc-terms-5
 29,"Common number factor · easy",1,1,,,fc-number-only fc-terms-2,
 30,"Common number factor · easy",1,1.5,,,fc-number-only fc-terms-2,big-numbers
 31,"Common number factor · easy",2,1.5,,,big-numbers fc-number-only fc-terms-2,
@@ -35,29 +35,29 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 34,"Common number factor · easy",2,2.2,,,fc-number-only fc-terms-3,
 35,"Common number factor · easy",3,2.7,,,fc-number-only fc-terms-3,big-numbers
 36,"Common number factor · easy",3,2.8,,,fc-number-only fc-terms-3,fc-neg-terms
-37,"Common number factor · easy",3,3.2,,,fc-number-only fc-terms-3,big-numbers fc-neg-terms
+37,"Common number factor · easy",3,3.3,,,fc-neg-terms fc-number-only fc-terms-3,big-numbers
 38,"Two-letter factor · easy",3,3.2,,,fc-letter-only fc-terms-2 fc-two-letters,
 39,"Common number factor · easy",3,3.3,,,big-numbers fc-number-only fc-terms-3,fc-neg-terms
 40,"Two-letter factor · medium",4,3.7,,,fc-letter-only fc-terms-2 fc-two-letters,fc-neg-terms
-41,"Common number factor · medium",4,3.9,,,fc-cubed fc-number-only fc-terms-4,big-numbers
-42,"Squared letter factor · medium",4,3.9,,,fc-letter-only fc-squared-letter fc-terms-2,fc-cubed fc-two-letters
+41,"Common number factor · medium",4,3.8,,,fc-cubed fc-number-only fc-terms-4,big-numbers
+42,"Squared letter factor · medium",4,3.7,,,fc-letter-only fc-squared-letter fc-terms-2,fc-cubed fc-two-letters
 43,"Common number factor · medium",4,3.9,,,big-numbers fc-cubed fc-number-only fc-terms-4,
 44,"Common number factor · medium",4,4,,,fc-cubed fc-neg-terms fc-number-only fc-terms-4,
 45,"Two-letter factor · medium",4,4.2,,,fc-number-and-letter fc-terms-2 fc-two-letters,
-46,"Either letter factor · medium",4,4.4,,,fc-number-and-letter fc-terms-2,fc-neg-terms fc-two-letters
-47,"Common number factor · medium",4,4.5,,,fc-cubed fc-neg-terms fc-number-only fc-terms-4,big-numbers
+46,"Either letter factor · medium",4,4.3,,,fc-number-and-letter fc-terms-2,fc-neg-terms fc-two-letters
+47,"Common number factor · medium",4,4.4,,,fc-cubed fc-neg-terms fc-number-only fc-terms-4,big-numbers
 48,"Two-letter factor · medium",4,4.4,,,fc-letter-only fc-terms-3 fc-two-letters,
-49,"Squared letter factor · medium",4,4.3,,,fc-letter-only fc-squared-letter fc-terms-2,fc-cubed fc-neg-terms fc-two-letters
+49,"Squared letter factor · medium",4,4.2,,,fc-letter-only fc-squared-letter fc-terms-2,fc-cubed fc-neg-terms fc-two-letters
 50,"Cubes · medium",4,4.5,,,fc-cubed fc-letter-only fc-squared-letter fc-terms-2 fc-two-letters,fc-neg-terms
 51,"Either letter factor · medium",4,4.4,,,fc-number-and-letter fc-terms-2,fc-neg-terms fc-two-letters
-52,"Either letter factor · medium",5,4.7,,,big-numbers fc-number-and-letter fc-terms-2,fc-neg-terms fc-two-letters
-53,"Number and letter factor · medium",5,4.9,,,fc-number-and-letter fc-terms-2,big-numbers fc-neg-terms fc-two-letters
-54,"Squared letter factor · medium",5,4.7,,,fc-number-and-letter fc-squared-letter fc-terms-2,fc-cubed fc-two-letters
+52,"Either letter factor · medium",5,4.6,,,big-numbers fc-number-and-letter fc-terms-2,fc-neg-terms fc-two-letters
+53,"Number and letter factor · medium",5,4.8,,,fc-number-and-letter fc-terms-2,big-numbers fc-neg-terms fc-two-letters
+54,"Squared letter factor · medium",5,4.8,,,fc-number-and-letter fc-squared-letter fc-terms-2,fc-cubed fc-two-letters
 55,"Two-letter factor · medium",5,5,,,fc-letter-only fc-neg-terms fc-terms-3 fc-two-letters,
-56,"Three letters · medium",5,4.8,,,fc-number-and-letter fc-terms-2,fc-three-letters fc-two-letters
+56,"Three letters · medium",5,4.9,,,fc-number-and-letter fc-terms-2,fc-three-letters fc-two-letters
 57,"Two-letter factor · medium",5,5.2,,,fc-number-and-letter fc-terms-2 fc-two-letters,big-numbers fc-neg-terms
 58,"Cubes · medium",5,5.2,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-2 fc-two-letters,
-59,"Squared letter factor · medium",5,5.3,,,fc-number-and-letter fc-squared-letter fc-terms-2,big-numbers fc-cubed fc-two-letters
+59,"Squared letter factor · medium",5,5.2,,,fc-number-and-letter fc-squared-letter fc-terms-2,big-numbers fc-cubed fc-two-letters
 60,"Squared letter factor · medium",5,5.3,,,fc-number-and-letter fc-squared-letter fc-terms-2,fc-cubed fc-neg-terms fc-two-letters
 61,"Squared letter factor · medium",5,5.4,,,fc-cubed fc-letter-only fc-squared-letter fc-terms-3 fc-two-letters,
 62,"Cubes · medium",5,5.4,,,fc-cubed fc-letter-only fc-squared-letter fc-terms-3 fc-two-letters,
@@ -65,39 +65,39 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 64,"Cubes · medium",5,5.5,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-2 fc-two-letters,fc-neg-terms
 65,"Two-letter factor · medium",6,5.6,,,fc-letter-only fc-terms-4 fc-two-letters,
 66,"Squared letter factor · medium",6,5.8,,,fc-number-and-letter fc-squared-letter fc-terms-2,big-numbers fc-cubed fc-neg-terms fc-two-letters
-67,"Cubes · medium",6,5.8,,,fc-cubed fc-letter-only fc-squared-letter fc-terms-3 fc-two-letters,fc-neg-terms
+67,"Cubes · medium",6,5.9,,,fc-cubed fc-letter-only fc-squared-letter fc-terms-3 fc-two-letters,fc-neg-terms
 68,"Either letter factor · medium",6,5.8,,,fc-number-and-letter fc-terms-3,fc-cubed fc-neg-terms fc-two-letters
-69,"Two-letter factor · medium",6,5.8,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers
-70,"Either letter factor · medium",6,6,,,fc-neg-terms fc-number-and-letter fc-terms-3,fc-cubed fc-two-letters
-71,"Number and letter factor · medium",6,6,,,fc-number-and-letter fc-terms-3,big-numbers fc-cubed fc-neg-terms fc-two-letters
-72,"Common letter factor · medium",6,6.2,,,fc-cubed fc-letter-only fc-neg-terms fc-terms-4 fc-two-letters,
+69,"Two-letter factor · medium",6,5.9,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers
+70,"Either letter factor · medium",6,5.9,,,fc-neg-terms fc-number-and-letter fc-terms-3,fc-cubed fc-two-letters
+71,"Number and letter factor · medium",6,6.2,,,fc-neg-terms fc-number-and-letter fc-terms-3,big-numbers fc-cubed fc-two-letters
+72,"Common letter factor · medium",6,6.2,,,fc-cubed fc-letter-only fc-terms-4 fc-two-letters,fc-neg-terms
 73,"Common number factor · medium",6,6.3,,,fc-cubed fc-number-only fc-terms-5 fc-two-letters,big-numbers
 74,"Either letter factor · medium",6,6.3,,,big-numbers fc-number-and-letter fc-terms-3,fc-cubed fc-neg-terms fc-two-letters
 75,"Common number factor · medium",6,6.3,,,big-numbers fc-cubed fc-number-only fc-terms-5 fc-two-letters,
 76,"Common number factor · medium",6,6.4,,,fc-cubed fc-neg-terms fc-number-only fc-terms-5 fc-two-letters,
 77,"Squared letter factor · medium",6,6.4,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-3 fc-two-letters,
-78,"Three letters · medium",6,6.4,,,fc-number-and-letter fc-terms-3 fc-two-letters,fc-three-letters
-79,"Either letter factor · medium",6,6.4,,,big-numbers fc-number-and-letter fc-terms-3,fc-neg-terms fc-two-letters
+78,"Three letters · medium",6,6.5,,,fc-number-and-letter fc-terms-3 fc-two-letters,fc-three-letters
+79,"Either letter factor · medium",6,6.5,,,big-numbers fc-number-and-letter fc-terms-3 fc-two-letters,fc-cubed fc-neg-terms
 80,"Squared letter factor · hard",7,6.6,,,fc-cubed fc-letter-only fc-squared-letter fc-terms-4 fc-two-letters,
-81,"Three letters · hard",7,6.6,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-three-letters
+81,"Three letters · hard",7,6.8,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-three-letters
 82,"Common letter factor · hard",7,6.8,,,fc-cubed fc-letter-only fc-terms-5 fc-two-letters,
-83,"Cubes · hard",7,6.9,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-3 fc-two-letters,fc-neg-terms
+83,"Cubes · hard",7,6.8,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-3 fc-two-letters,fc-neg-terms
 84,"Squared letter factor · hard",7,6.8,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-3 fc-two-letters,big-numbers
 85,"Common number factor · hard",7,6.9,,,big-numbers fc-cubed fc-neg-terms fc-number-only fc-terms-5 fc-two-letters,
-86,"Squared letter factor · hard",7,7,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-3 fc-two-letters,fc-neg-terms
+86,"Squared letter factor · hard",7,7,,,fc-cubed fc-neg-terms fc-number-and-letter fc-squared-letter fc-terms-3 fc-two-letters,
 87,"Two-letter factor · hard",7,7.1,,,fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers
 88,"Either letter factor · hard",7,7.1,,,fc-number-and-letter fc-terms-4 fc-two-letters,fc-cubed fc-neg-terms
-89,"Three letters · hard",7,7.3,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-neg-terms fc-three-letters
-90,"Number and letter factor · hard",7,7.2,,,fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,fc-cubed
-91,"Number and letter factor · hard",7,7.4,,,fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-cubed fc-neg-terms
+89,"Three letters · hard",7,7.2,,,fc-number-and-letter fc-terms-3 fc-two-letters,big-numbers fc-neg-terms fc-three-letters
+90,"Number and letter factor · hard",7,7.2,,,fc-number-and-letter fc-terms-4 fc-two-letters,fc-cubed fc-neg-terms
+91,"Number and letter factor · hard",7,7.4,,,fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-cubed
 92,"Common letter factor · hard",7,7.4,,,fc-cubed fc-letter-only fc-neg-terms fc-terms-5 fc-two-letters,
 93,"Two-letter factor · hard",8,7.7,,,fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers
 94,"Either letter factor · hard",8,7.6,,,big-numbers fc-number-and-letter fc-terms-4 fc-two-letters,fc-cubed fc-neg-terms
 95,"Either letter factor · hard",8,7.7,,,big-numbers fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,fc-cubed
-96,"Three letters · hard",8,7.8,,,fc-number-and-letter fc-terms-4 fc-two-letters,fc-three-letters
+96,"Three letters · hard",8,7.7,,,fc-number-and-letter fc-terms-4 fc-two-letters,fc-three-letters
 97,"Squared letter factor · hard",8,8.1,,,fc-cubed fc-number-and-letter fc-squared-letter fc-terms-4 fc-two-letters,big-numbers
 98,"Squared letter factor · hard",8,8.2,,,fc-cubed fc-neg-terms fc-number-and-letter fc-squared-letter fc-terms-4 fc-two-letters,
-99,"Three letters · hard",9,8.5,,,fc-neg-terms fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-three-letters
+99,"Three letters · hard",9,8.6,,,fc-number-and-letter fc-terms-4 fc-two-letters,big-numbers fc-neg-terms fc-three-letters
 100,"Factorising by grouping · medium",6,6,,,fc-grouping,
 101,"Factorising by grouping · hard",7,7,,,fc-grouping fc-neg-terms,
 102,"Factorising by grouping · hard",7,7,,,fc-grouping fc-neg-terms,
