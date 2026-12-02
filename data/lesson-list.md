@@ -28,7 +28,7 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 ### Order of operations and calculator skills
 
 - ✅ Order of operations (BIDMAS) — negatives, BIDMAS and roots
-- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — using a calculator; calculator brackets, powers and roots
+- ✅ Use a calculator efficiently (brackets, memory, fraction keys) — using a calculator; calculator brackets, powers and roots; trial and iteration
 - ✅ Use inverse operations to check an answer — negatives, BIDMAS and roots
 
 ### Powers and roots
@@ -204,8 +204,8 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 ### Forming equations, trial and improvement, iteration
 
 - ✅ Form and solve equations from a situation — working with algebra
-- ✅ Solve equations by trial and improvement — trial and improvement; trial and improvement
-- ✅ Iteration to find approximate solutions — iteration; iteration step by step
+- ✅ Solve equations by trial and improvement — trial and iteration
+- ✅ Iteration to find approximate solutions — trial and iteration
 
 ### Simultaneous equations
 
@@ -288,9 +288,9 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Logarithms (extension beyond GCSE)
 
-- ✅ Index form and log form, log values — what a logarithm is
-- ✅ Laws of logarithms — laws of logarithms
-- ✅ Solve index equations using logs — solving index equations with logs
+- ✅ Index form and log form, log values — logarithms
+- ✅ Laws of logarithms — logarithms
+- ✅ Solve index equations using logs — logarithms
 
 ## Ratio, proportion and rates of change
 
@@ -571,4 +571,4 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 - ✅ Quartiles and the interquartile range — statistics; quartiles and the IQR
 - ✅ Box plots — reading and drawing a box plot; statistics; box plots
 
-451 lessons linked to 311 points.
+450 lessons linked to 311 points.
