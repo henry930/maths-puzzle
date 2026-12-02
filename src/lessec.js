@@ -574,3 +574,129 @@ KSL.iterate=[
  [/./,'iteration',[[I,[0,1,3,5]]]]
 ];
 })();
+(function(){
+const CU='l-cubic-shape',RE='l-recip-shape',EX='l-exp-shape',FQ='l-four-quad',RG='l-region',TG='l-tangent-eq',QE='l-qe-full';
+KSL.graphgal=[
+ [/^Cubic/,'cubic graphs',[[CU,[0,1,2,3]]]],
+ [/^Reciprocal/,'reciprocal graphs',[[RE,[0,1,2,3]]]],
+ [/^Exponential/,'exponential graphs',[[EX,[0,1,2,3]]]],
+ [/^Coordinates in four/,'coordinates in four quadrants',[[FQ,[0,1,2,3]]]],
+ [/^Inequality regions/,'inequality regions',[[RG,[0,1,2,3]]]],
+ [/^Quadratics from/,'quadratics from a graph',[[QE,[1,7]]]],
+ [/^Tangent/,'a tangent to a circle',[[TG,[0,1,2,3]]]],
+ [/^Curve shapes/,'curve shapes',[[CU,[0,1]],[RE,[0,1]],[EX,[0,1]]]],
+ [/^Coordinates and regions/,'coordinates and regions',[[FQ,[0,1]],[RG,[0,1,2]]]],
+ [/./,'graphs',[[CU,[0,1]],[RE,[0,1]],[EX,[0,1]],[RG,[0,1]]]]
+];
+})();
+(function(){
+const NF='l-nf-full',ND='l-nd-full',NN='l-nn-full',NSU='l-nsu-full',RU='l-ru-full',SQ='l-sq-full',FRB='l-frb-full',PCB='l-pcb-full',PCC='l-pcc-full';
+const QS='l-qs-full',TT='l-tt-full',NB='l-nb-full',GL='l-gl-full',IT='l-it-full',ST='l-st-full',GM='l-gm-full',GTF='l-gtf-full';
+const FQ='l-four-quad',RG='l-region',TG='l-tangent-eq',CU='l-cubic-shape',RE='l-recip-shape',EX='l-exp-shape',QE='l-qe-full',SIM='l-sim-full',AF='l-af-full',X='l-exp-full',FRAM='l-fram-full2',FRAMW='l-fram-full4',PRO='l-protractor-use';
+KSL.solving=(KSL.solving||[]).concat([
+ [/^Real-life graphs/,'real-life graphs',[['l-real-graphs',[0,1,2]]]],
+ [/^Circle equations/,'the equation of a circle',[['l-circle-eq',[0,1,2]]]]
+]);
+KSL.reasons=(KSL.reasons||[]).concat([[/^Questionnaires/,'questionnaires and bias',[[ST,[2]]]]]);
+KSL.precision=[
+ [/^Using a protractor/,'using a protractor',[[PRO,[0,1,2,3]]]],
+ [/^Answers in terms of/,'answers in terms of π',[[GM,[10]]]],
+ [/^Combining transformations/,'combining transformations',[[GTF,[9]]]],
+ [/^Angles and moves/,'angles and moves',[[PRO,[0,1,2]],[GTF,[9]]]],
+ [/^Moves and/,'moves and π',[[GTF,[9]],[GM,[10]]]],
+ [/./,'precision',[[PRO,[0,1,2]],[GTF,[9]],[GM,[10]]]]
+];
+KSL.gaps=(KSL.gaps||[]).concat([
+ [/^Calculator skills/,'calculator brackets and powers',[[IT,[0]]]],
+ [/^Comparing fractions/,'comparing fractions',[[FRB,[5]]]],
+ [/^Percentage multipliers/,'percentage multipliers',[[PCC,[0,1]]]],
+ [/^Coordinates in four/,'coordinates in four quadrants',[[FQ,[0,1,2,3]]]],
+ [/^Using a protractor/,'using a protractor',[[PRO,[0,1,2,3]]]],
+ [/^Mixed numbers/,'mixed numbers',[[FRB,[3,4]]]],
+ [/^One quantity as a fraction/,'one quantity as a fraction',[[FRAM,[1]]]],
+ [/^Answers in terms of/,'answers in terms of π',[[GM,[10]]]],
+ [/^Trial and improvement/,'trial and improvement',[[IT,[1,2]]]],
+ [/^Simultaneous equations from graphs/,'simultaneous equations from graphs',[[SIM,[8]]]],
+ [/^Solving quadratics from graphs/,'quadratics from a graph',[[QE,[1,7]]]],
+ [/^Inequality regions/,'inequality regions',[[RG,[0,1,2,3]]]],
+ [/^Cubic, reciprocal/,'cubic, reciprocal and exponential graphs',[[CU,[0,1]],[RE,[0,1]],[EX,[0,1]]]],
+ [/^Fraction problems/,'fraction problems',[[FRAMW,[3]]]],
+ [/^Expanding brackets/,'expanding brackets',[[X,[0,1]]]],
+ [/^HCF and LCM/,'HCF and LCM from prime factors',[[NF,[4,5,6,7]]]],
+ [/^Algebraic fractions/,'algebraic fractions',[[AF,[1,2,3]]]],
+ [/^Combining transformations/,'combining transformations',[[GTF,[9]]]],
+ [/^Iteration/,'iteration',[[IT,[3,4,5]]]],
+ [/^Tangents to a circle/,'tangents to a circle',[[TG,[0,1,2,3]]]],
+ [/^Linear and quadratic simultaneous/,'linear and quadratic simultaneous equations',[[SIM,[9]]]],
+ [/^Number gaps/,'number gaps',[[FRB,[5]],[PCC,[0,1]],[NF,[4,5,6]]]],
+ [/^Algebra gaps/,'algebra gaps',[[X,[0,1]],[AF,[1,2,3]],[IT,[1,3]]]],
+ [/^Geometry and data/,'geometry and data gaps',[[PRO,[0,1]],[GTF,[9]],[ST,[0,6]]]]
+]);
+KSL.sizeup=[
+ [/^Units boss/,'units',[[RU,[0,3,5]]]],
+ [/^Compare and name boss/,'comparing and naming numbers',[[ND,[1]],[NN,[0]],[NSU,[0]]]],
+ [/^Size It Up boss/,'size and units',[[ND,[1]],[NN,[0]],[RU,[0]]]],
+ [/^Cubic centimetres/,'cubic centimetres and litres',[[RU,[0,3]]]],
+ [/^(Litres to|Kilograms to|Metres and|Centimetres and|Millilitres to|Grams to|Kilometres and|Tonnes and|Choosing the best unit|Units in real|Mixed units)/,'converting units',[[RU,[0]]]],
+ [/^(Plans and|Map|What does 1|Real distance|Scale models|Finding the map)/,'map scales',[[RU,[5]]]],
+ [/^(Positive and negative|Comparing negative)/,'negative numbers',[[NN,[0]]]],
+ [/^Comparing fractions/,'comparing fractions',[[FRB,[5]]]],
+ [/^Fraction, decimal/,'fractions, decimals and percentages',[[PCB,[1]]]],
+ [/^Prime numbers/,'prime numbers',[[NF,[3]]]],
+ [/^Square and cube/,'square and cube numbers',[[NN,[6]]]],
+ [/^Factors and multiples/,'factors and multiples',[[NF,[0,2]]]],
+ [/^Even and odd/,'even and odd numbers',[[NF,[1]]]],
+ [/^(Name the type|Which word|Rational and irrational)/,'types of number',[[NSU,[0]]]],
+ [/^Triangular/,'triangular numbers',[[SQ,[2]]]],
+ [/./,'comparing and ordering numbers',[[ND,[0,1]]]]
+];
+KSL.quicksums=[
+ [/^Add: .*no carry/,'adding without a carry',[[QS,[0]]]],
+ [/^Add/,'adding with a carry',[[QS,[1]]]],
+ [/^Subtract: .*no borrow/,'subtracting without a borrow',[[QS,[2]]]],
+ [/^Subtract/,'subtracting with a borrow',[[QS,[3]]]],
+ [/^Multiply: .*1-digit/,'multiplying by one digit',[[QS,[4]]]],
+ [/^Multiply/,'multiplying by two digits',[[QS,[4,5]]]],
+ [/^Divide/,'dividing',[[QS,[6,7]]]],
+ [/^Missing digits/,'missing digits',[[QS,[8]]]],
+ [/^Fill the gaps · Add/,'filling the gaps in an addition',[[QS,[0,1,8]]]],
+ [/^Fill the gaps · Subtract/,'filling the gaps in a subtraction',[[QS,[2,3,8]]]],
+ [/^Fill the gaps · Multiply/,'filling the gaps in a multiplication',[[QS,[4,5,8]]]],
+ [/^Fill the gaps · Divide/,'filling the gaps in a division',[[QS,[6,7,8]]]],
+ [/./,'written arithmetic',[[QS,[8,9]]]]
+];
+KSL.times=[
+ [/^1×/,'the 1× table',[[TT,[0]]]],[/^2×/,'the 2× table',[[TT,[1]]]],[/^4×/,'the 4× table',[[TT,[2]]]],
+ [/^6×/,'the 6× table',[[TT,[3]]]],[/^8×/,'the 8× table',[[TT,[4]]]],[/^5×/,'the 5× table',[[TT,[5]]]],
+ [/^3×/,'the 3× table',[[TT,[6]]]],[/^9×/,'the 9× table',[[TT,[7]]]],[/^7×/,'the 7× table',[[TT,[8]]]],
+ [/./,'times tables',[[TT,[1,5,7]]]]
+];
+KSL.match=[
+ [/^Pairs of 10|^Sums only . target 10/,'pairs of 10',[[NB,[0,3]]]],
+ [/^Target 20/,'targets of 20',[[NB,[1,3]]]],
+ [/^Boss/,'pairs of 100',[[NB,[2,3,4]]]],
+ [/./,'making a target',[[NB,[3,4]]]]
+];
+KSL.factors=[[/./,'factors and primes',[[NF,[2,3]]]]];
+KSL.glossary=[
+ [/^Every GCSE/,'every strand of maths words',[[GL,[0,1,2,3,4,5]]]],
+ [/^(Number words|Place value|Mental arithmetic|Order of operations|Factors, multiples|Fraction basics|Percentages of|Powers and roots|Prime factors|Fractions, decimals|Percentage change|Rounding|Negative numbers|Interest|Indices|Surds|Error intervals)/,'number words',[[GL,[0]]]],
+ [/^(Algebra words|Solving linear|Coordinates and straight|Algebraic notation|Real-life graphs|Factorising|Formulae|Simultaneous|Solving quadratic|Sequences|nth term|Equations of lines|Quadratic, cubic|Functions)/,'algebra words',[[GL,[1]]]],
+ [/^(Ratio words|Simplifying and comparing ratios|Direct proportion|Converting units|Speed)/,'ratio words',[[GL,[2]]]],
+ [/^(Geometry words|Geometry vocabulary|Basic angle|Parallel lines|Properties of 2D|3D shapes|Congruence|Constructions|Perimeter|Circles|Volume|Translations|Rotations|Right-angled|Pyramids|Vectors|Pythagoras|Sine rule|Circle theorems)/,'geometry words',[[GL,[3]]]],
+ [/^(Probability|Relative frequency|Listing outcomes|Two-way|Tree diagrams)/,'probability words',[[GL,[4]]]],
+ [/./,'statistics words',[[GL,[5]]]]
+];
+})();
+(function(){
+KSL.indices.push(
+ [/^Square and cube roots/,'square and cube roots',[['l-nn-full',[6]]]],
+ [/^(Review powers|Mixed indices|Challenge: indices)/,'indices',[['l-pow-full',[0,3]],['l-idx-laws-full',[0,1,2,3]]]],
+ [/^(Operate: . . . . on both|Operate: two-step|Solve with operations)/,'solving index equations',[['l-idx-eq',[0,1]]]]
+);
+KSL.fracwork.push(
+ [/^Comparing and mixed numbers boss/,'comparing and mixed numbers',[['l-frb-full',[3,4,5]]]],
+ [/^Amounts and multipliers boss/,'amounts and multipliers',[['l-fram-full',[0]],['l-pcc-full',[0,1]]]],
+ [/^All fractions boss/,'fractions',[['l-frb-full',[5]],['l-fram-full',[0]],['l-fras-full',[0,1]]]]
+);
+})();

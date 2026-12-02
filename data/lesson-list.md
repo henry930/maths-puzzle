@@ -14,10 +14,10 @@ Each knowledge point has one or more animated, narrated lessons (random numbers 
 
 ### Mental arithmetic and times tables
 
-- ✅ Number bonds and pairs to 10, 20, 100 — number bonds
-- ✅ Times tables up to 12 × 12 — times tables
-- ✅ Add and subtract integers (mental and written) — adding and subtracting whole numbers
-- ✅ Multiply and divide integers (written methods) — written multiplication
+- ✅ Number bonds and pairs to 10, 20, 100 — number bonds and targets
+- ✅ Times tables up to 12 × 12 — times table tricks
+- ✅ Add and subtract integers (mental and written) — written arithmetic
+- ✅ Multiply and divide integers (written methods) — written arithmetic
 
 ### Negative numbers
 
