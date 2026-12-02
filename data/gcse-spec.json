@@ -7140,6 +7140,12 @@
          ]
         },
         {
+         "game": "datadoubts",
+         "skills": [
+          "Fair or biased"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Relative frequency and expected outcomes words"
@@ -7153,7 +7159,8 @@
      "games": [
       "chance",
       "glossary",
-      "gaps"
+      "gaps",
+      "datadoubts"
      ],
      "status": "full"
     },
@@ -7475,6 +7482,12 @@
          ]
         },
         {
+         "game": "datadoubts",
+         "skills": [
+          "Conditional probability"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Tree diagrams and conditional probability words"
@@ -7488,7 +7501,8 @@
      "games": [
       "chance",
       "glossary",
-      "gaps"
+      "gaps",
+      "datadoubts"
      ],
      "status": "full"
     }
@@ -7509,6 +7523,12 @@
        "games": [
         {
          "game": "gaps",
+         "skills": [
+          "Types of data"
+         ]
+        },
+        {
+         "game": "datadoubts",
          "skills": [
           "Types of data"
          ]
@@ -7552,6 +7572,12 @@
          ]
         },
         {
+         "game": "datadoubts",
+         "skills": [
+          "Types of data"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Types of data and collecting it words"
@@ -7564,6 +7590,7 @@
      "total": 3,
      "games": [
       "gaps",
+      "datadoubts",
       "glossary",
       "reasons",
       "stats"
@@ -7713,6 +7740,12 @@
          ]
         },
         {
+         "game": "datadoubts",
+         "skills": [
+          "Misleading graphs"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Pictograms, bar charts, pie charts and misleading graphs words"
@@ -7726,7 +7759,8 @@
      "games": [
       "stats",
       "glossary",
-      "gaps"
+      "gaps",
+      "datadoubts"
      ],
      "status": "full"
     },

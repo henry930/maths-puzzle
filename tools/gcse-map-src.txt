@@ -366,7 +366,7 @@ p-fmt ~ Write probabilities as fractions, decimals and percentages ~ F ~ chance:
 # P-exp ~ Relative frequency and expected outcomes
 p-rel-freq ~ Relative frequency ~ F ~ chance:^Relative frequency;chance:^Frequency tables;chance:^Estimates;glossary:^Relative\ frequency\ and\ expected\ outcomes words
 p-expected ~ Expected number of outcomes ~ F ~ chance:^Expected number;chance:^Estimates;glossary:^Relative\ frequency\ and\ expected\ outcomes words
-p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F ~ gaps:^Relative frequency;glossary:^Relative\ frequency\ and\ expected\ outcomes words
+p-fairness ~ Fair and biased: compare experimental and theoretical probability ~ F ~ gaps:^Relative frequency;datadoubts:^Fair;glossary:^Relative\ frequency\ and\ expected\ outcomes words
 # P-list ~ Listing outcomes, sample spaces and counting
 p-list ~ List outcomes systematically ~ F ~ chance:^Listing outcomes;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
 p-sample ~ Sample space diagrams ~ F ~ chance:^Two dice;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
@@ -384,13 +384,13 @@ p-at-least ~ “At least one” probabilities ~ H ~ chance:^Two dice · at least
 # P-tree ~ Tree diagrams and conditional probability
 p-tree-with ~ Tree diagrams with independent events ~ F ~ chance:^Tree diagrams · with;chance:^Two picks · with replacement;glossary:^Tree\ diagrams\ and\ conditional\ probability words
 p-tree-without ~ Tree diagrams with dependent events (without replacement) ~ H ~ chance:^Tree diagrams · without;chance:^Two picks · without;chance:^Dependent trees;glossary:^Tree\ diagrams\ and\ conditional\ probability words
-p-conditional ~ Conditional probability ~ H ~ gaps:^Conditional probability;glossary:^Tree\ diagrams\ and\ conditional\ probability words
+p-conditional ~ Conditional probability ~ H ~ gaps:^Conditional probability;datadoubts:^Conditional;glossary:^Tree\ diagrams\ and\ conditional\ probability words
 
 @ S ~ Statistics
 # S-data ~ Types of data and collecting it
-s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F ~ gaps:^Types of data;glossary:^Types\ of\ data\ and\ collecting\ it words
+s-types ~ Types of data (qualitative, quantitative, discrete, continuous) ~ F ~ gaps:^Types of data;datadoubts:^Types;glossary:^Types\ of\ data\ and\ collecting\ it words
 s-collect ~ Data collection methods and questionnaires ~ F ~ reasons:^Questionnaires;glossary:^Types\ of\ data\ and\ collecting\ it words
-s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts;glossary:^Types\ of\ data\ and\ collecting\ it words
+s-tally ~ Tally charts and frequency tables ~ F ~ stats:^Tally charts;datadoubts:^Types\ of\ data;glossary:^Types\ of\ data\ and\ collecting\ it words
 # S-sample ~ Sampling
 s-sampling ~ Sampling methods and bias ~ F ~ stats:^Sampling;glossary:^Sampling words
 s-stratified ~ Stratified sampling ~ H ~ stats:^Sampling;glossary:^Sampling words
@@ -399,7 +399,7 @@ s-capture ~ Capture–recapture estimates ~ H ~ stats:^Sampling;glossary:^Sampli
 s-pictogram ~ Pictograms ~ F ~ stats:^Pictograms;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
 s-bar ~ Bar charts, dual and composite bar charts ~ F ~ stats:^Bar charts;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
 s-pie ~ Pie charts ~ F ~ stats:^Pie charts;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
-s-misleading ~ Spot misleading graphs and statistics ~ F ~ gaps:^Misleading graphs;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
+s-misleading ~ Spot misleading graphs and statistics ~ F ~ gaps:^Misleading graphs;datadoubts:^Misleading;glossary:^Pictograms,\ bar\ charts,\ pie\ charts\ and\ misleading\ graphs words
 # S-line ~ Line graphs, time series and stem-and-leaf diagrams
 s-line ~ Line graphs and time series ~ F ~ stats:^Line graphs;glossary:^Line\ graphs,\ time\ series\ and\ stem\-and\-leaf\ diagrams words
 s-stem ~ Stem-and-leaf diagrams ~ F ~ stats:^Stem-and-leaf;glossary:^Line\ graphs,\ time\ series\ and\ stem\-and\-leaf\ diagrams words

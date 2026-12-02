@@ -105,19 +105,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
 | ✅ | Probability basics | 5/5 | Chance Lab, Maths Word Bank |
-| ✅ | Relative frequency and expected outcomes | 3/3 | Chance Lab, Maths Word Bank, Gap Closer |
+| ✅ | Relative frequency and expected outcomes | 3/3 | Chance Lab, Maths Word Bank, Gap Closer, Data Doubts |
 | ✅ | Listing outcomes, sample spaces and counting | 4/4 | Chance Lab, Maths Word Bank |
 | ✅ | Two-way tables, Venn diagrams and frequency trees | 4/4 | Chance Lab, Maths Word Bank, Set Sorter, Gap Closer |
 | ✅ | Combined events: and, or, at least one | 3/3 | Chance Lab |
-| ✅ | Tree diagrams and conditional probability | 3/3 | Chance Lab, Maths Word Bank, Gap Closer |
+| ✅ | Tree diagrams and conditional probability | 3/3 | Chance Lab, Maths Word Bank, Gap Closer, Data Doubts |
 
 ### Statistics
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ✅ | Types of data and collecting it | 3/3 | Gap Closer, Maths Word Bank, Why Wizard, Data Detective |
+| ✅ | Types of data and collecting it | 3/3 | Gap Closer, Data Doubts, Maths Word Bank, Why Wizard, Data Detective |
 | ✅ | Sampling | 3/3 | Data Detective, Maths Word Bank |
-| ✅ | Pictograms, bar charts, pie charts and misleading graphs | 4/4 | Data Detective, Maths Word Bank, Gap Closer |
+| ✅ | Pictograms, bar charts, pie charts and misleading graphs | 4/4 | Data Detective, Maths Word Bank, Gap Closer, Data Doubts |
 | ✅ | Line graphs, time series and stem-and-leaf diagrams | 2/2 | Data Detective, Maths Word Bank |
 | ✅ | Scatter graphs and lines of best fit | 2/2 | Data Detective, Maths Word Bank |
 | ✅ | Averages and spread | 4/4 | Data Detective, Maths Word Bank |
@@ -169,6 +169,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Fraction Workout: 7/9 skills mapped to a knowledge point
 - Graph Gallery: 7/10 skills mapped to a knowledge point
 - Iteration Station: 6/7 skills mapped to a knowledge point
+- Data Doubts: 4/7 skills mapped to a knowledge point
 
 ## Number
 
@@ -660,7 +661,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 - ✅ Relative frequency — Chance Lab, Maths Word Bank
 - ✅ Expected number of outcomes — Chance Lab, Maths Word Bank
-- ✅ Fair and biased: compare experimental and theoretical probability — Gap Closer, Maths Word Bank
+- ✅ Fair and biased: compare experimental and theoretical probability — Gap Closer, Data Doubts, Maths Word Bank
 
 ### Listing outcomes, sample spaces and counting (4/4 covered)
 
@@ -686,15 +687,15 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 - ✅ Tree diagrams with independent events — Chance Lab, Maths Word Bank
 - ✅ Tree diagrams with dependent events (without replacement) (H) — Chance Lab, Maths Word Bank
-- ✅ Conditional probability (H) — Gap Closer, Maths Word Bank
+- ✅ Conditional probability (H) — Gap Closer, Data Doubts, Maths Word Bank
 
 ## Statistics
 
 ### Types of data and collecting it (3/3 covered)
 
-- ✅ Types of data (qualitative, quantitative, discrete, continuous) — Gap Closer, Maths Word Bank
+- ✅ Types of data (qualitative, quantitative, discrete, continuous) — Gap Closer, Data Doubts, Maths Word Bank
 - ✅ Data collection methods and questionnaires — Why Wizard, Maths Word Bank
-- ✅ Tally charts and frequency tables — Data Detective, Maths Word Bank
+- ✅ Tally charts and frequency tables — Data Detective, Data Doubts, Maths Word Bank
 
 ### Sampling (3/3 covered)
 
@@ -707,7 +708,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Pictograms — Data Detective, Maths Word Bank
 - ✅ Bar charts, dual and composite bar charts — Data Detective, Maths Word Bank
 - ✅ Pie charts — Data Detective, Maths Word Bank
-- ✅ Spot misleading graphs and statistics — Gap Closer, Maths Word Bank
+- ✅ Spot misleading graphs and statistics — Gap Closer, Data Doubts, Maths Word Bank
 
 ### Line graphs, time series and stem-and-leaf diagrams (2/2 covered)
 
@@ -1034,3 +1035,6 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Graph Gallery: Coordinates and regions boss mix
 - Graph Gallery: All graphs boss mix
 - Iteration Station: All iteration boss mix
+- Data Doubts: Data and graphs boss mix
+- Data Doubts: Probability boss mix
+- Data Doubts: All data doubts boss mix

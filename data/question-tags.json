@@ -2035,7 +2035,7 @@
      ],
      "steps": 1,
      "diff": 1,
-     "score": 1.4
+     "score": 1.5
     },
     {
      "question": 2,
@@ -2069,7 +2069,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.7
     },
     {
      "question": 4,
@@ -2088,7 +2088,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.9
     },
     {
      "question": 5,
@@ -2164,7 +2164,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 2.3
+     "score": 2.4
     },
     {
      "question": 9,
@@ -2183,7 +2183,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.5
+     "score": 2.7
     },
     {
      "question": 10,
@@ -2220,7 +2220,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 2.8
+     "score": 2.7
     },
     {
      "question": 12,
@@ -2280,7 +2280,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "question": 15,
@@ -2299,7 +2299,7 @@
       "sub"
      ],
      "steps": 2,
-     "diff": 3,
+     "diff": 4,
      "score": 3.5
     },
     {
@@ -2339,7 +2339,7 @@
       "sub"
      ],
      "steps": 2,
-     "diff": 4,
+     "diff": 3,
      "score": 3.5
     },
     {
@@ -2490,7 +2490,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.6
+     "score": 2.5
     },
     {
      "question": 26,
@@ -2551,7 +2551,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 29,
@@ -2572,7 +2572,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "question": 30,
@@ -2612,7 +2612,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.6
+     "score": 4.8
     },
     {
      "question": 32,
@@ -2670,7 +2670,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 35,
@@ -2689,7 +2689,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 6
     },
     {
      "question": 36,
@@ -2708,7 +2708,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "question": 37,
@@ -2727,7 +2727,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.4
+     "score": 5.3
     },
     {
      "question": 38,
@@ -2745,8 +2745,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.4
     },
     {
      "question": 39,
@@ -2765,7 +2765,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 40,
@@ -2784,7 +2784,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.9
+     "score": 6
     },
     {
      "question": 41,
@@ -2820,7 +2820,6 @@
      "sometimes": [
       "big-numbers",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2829,7 +2828,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.7
+     "score": 5.9
     },
     {
      "question": 43,
@@ -2843,7 +2842,6 @@
      "sometimes": [
       "big-numbers",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2852,7 +2850,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 44,
@@ -2873,8 +2871,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.6
     },
     {
      "question": 45,
@@ -2946,7 +2944,6 @@
      "sometimes": [
       "big-numbers",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -2973,7 +2970,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 50,
@@ -2992,7 +2989,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.1
+     "score": 6
     },
     {
      "question": 51,
@@ -3014,7 +3011,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 4.8
     },
     {
      "question": 52,
@@ -3024,6 +3021,7 @@
       "op-sub"
      ],
      "sometimes": [
+      "big-numbers",
       "neg-const",
       "op-div",
       "steps-2",
@@ -3034,9 +3032,9 @@
      "ops": [
       "sub"
      ],
-     "steps": 3,
+     "steps": 2,
      "diff": 6,
-     "score": 5.6
+     "score": 5.5
     },
     {
      "question": 53,
@@ -3127,7 +3125,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5
+     "score": 5.2
     },
     {
      "question": 57,
@@ -3138,10 +3136,10 @@
       "x-on-right"
      ],
      "sometimes": [
-      "big-numbers",
       "neg-const",
       "op-add",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -3149,7 +3147,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6
+     "score": 5.7
     },
     {
      "question": 58,
@@ -3171,7 +3169,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.4
+     "score": 6.3
     },
     {
      "question": 59,
@@ -3186,7 +3184,6 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -3194,7 +3191,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.3
+     "score": 6.5
     },
     {
      "question": 60,
@@ -3209,15 +3206,14 @@
       "neg-const",
       "op-add",
       "op-div",
-      "steps-2",
       "steps-3"
      ],
      "ops": [
       "sub"
      ],
      "steps": 3,
-     "diff": 6,
-     "score": 6.5
+     "diff": 7,
+     "score": 6.8
     },
     {
      "question": 61,
@@ -3230,7 +3226,9 @@
       "steps-1",
       "x-one-side"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [
       "mul"
      ],
@@ -3278,7 +3276,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "question": 64,
@@ -3362,7 +3360,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.1
+     "score": 4
     },
     {
      "question": 68,
@@ -3425,7 +3423,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 4.3
+     "score": 4.2
     },
     {
      "question": 71,
@@ -3445,7 +3443,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "question": 72,
@@ -3489,7 +3487,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "question": 74,
@@ -3511,7 +3509,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.3
+     "score": 5.1
     },
     {
      "question": 75,
@@ -3625,7 +3623,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "question": 80,
@@ -3734,7 +3732,7 @@
      ],
      "steps": 2,
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 85,
@@ -3777,8 +3775,8 @@
       "sub"
      ],
      "steps": 3,
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.5
     },
     {
      "question": 87,
@@ -3874,7 +3872,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.3
+     "score": 7.2
     },
     {
      "question": 91,
@@ -3899,7 +3897,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.2
+     "score": 7.9
     },
     {
      "question": 92,
@@ -3924,7 +3922,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.2
+     "score": 8.1
     },
     {
      "question": 93,
@@ -3934,14 +3932,14 @@
       "fractions",
       "op-mul",
       "op-sub",
+      "steps-3",
       "x-both-sides",
       "x-on-right"
      ],
      "sometimes": [
       "neg-const",
       "op-add",
-      "op-div",
-      "steps-3"
+      "op-div"
      ],
      "ops": [
       "mul",
@@ -3949,7 +3947,7 @@
      ],
      "steps": 4,
      "diff": 8,
-     "score": 8.2
+     "score": 8.4
     },
     {
      "question": 94,
@@ -3974,8 +3972,8 @@
       "sub"
      ],
      "steps": 4,
-     "diff": 8,
-     "score": 8.5
+     "diff": 9,
+     "score": 8.8
     },
     {
      "question": 95,
@@ -4000,8 +3998,8 @@
       "sub"
      ],
      "steps": 4,
-     "diff": 8,
-     "score": 8.4
+     "diff": 9,
+     "score": 8.6
     },
     {
      "question": 96,
@@ -4024,7 +4022,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 7.7
+     "score": 7.6
     },
     {
      "question": 97,
@@ -4092,7 +4090,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.4
+     "score": 8.3
     },
     {
      "question": 100,
@@ -4115,7 +4113,7 @@
      ],
      "steps": 3,
      "diff": 8,
-     "score": 8.3
+     "score": 8.4
     },
     {
      "question": 101,
@@ -4133,7 +4131,7 @@
      ],
      "steps": 1,
      "diff": 2,
-     "score": 1.8
+     "score": 1.7
     },
     {
      "question": 102,
@@ -4269,7 +4267,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 2.7
+     "score": 2.6
     },
     {
      "question": 109,
@@ -4328,7 +4326,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.1
+     "score": 3
     },
     {
      "question": 112,
@@ -4370,7 +4368,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "question": 114,
@@ -4412,7 +4410,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 3.9
+     "score": 3.8
     },
     {
      "question": 116,
@@ -4475,7 +4473,7 @@
      ],
      "steps": 2,
      "diff": 4,
-     "score": 4
+     "score": 3.9
     },
     {
      "question": 119,
@@ -4537,9 +4535,9 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
+     "steps": 1,
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "question": 122,
@@ -4551,7 +4549,6 @@
       "x-one-side"
      ],
      "sometimes": [
-      "big-numbers",
       "only-add",
       "op-div",
       "steps-1",
@@ -4562,7 +4559,7 @@
      ],
      "steps": 2,
      "diff": 3,
-     "score": 3.5
+     "score": 3.3
     },
     {
      "question": 123,
@@ -4583,9 +4580,9 @@
      "ops": [
       "add"
      ],
-     "steps": 2,
-     "diff": 4,
-     "score": 3.8
+     "steps": 1,
+     "diff": 3,
+     "score": 3.5
     },
     {
      "question": 124,
@@ -4629,9 +4626,9 @@
      "ops": [
       "add"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 4,
-     "score": 3.8
+     "score": 4
     },
     {
      "question": 126,
@@ -4642,8 +4639,6 @@
       "x-on-right"
      ],
      "sometimes": [
-      "neg-const",
-      "op-add",
       "op-div",
       "steps-2",
       "steps-3"
@@ -4653,7 +4648,7 @@
      ],
      "steps": 3,
      "diff": 5,
-     "score": 5.3
+     "score": 5.1
     },
     {
      "question": 127,
@@ -4668,6 +4663,7 @@
       "neg-const",
       "op-add",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -4690,6 +4686,7 @@
       "neg-const",
       "op-add",
       "op-div",
+      "steps-2",
       "steps-3"
      ],
      "ops": [
@@ -4697,7 +4694,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.2
+     "score": 6
     },
     {
      "question": 129,
@@ -4741,7 +4738,7 @@
      ],
      "steps": 3,
      "diff": 6,
-     "score": 6.4
+     "score": 6.5
     },
     {
      "question": 131,
@@ -4781,7 +4778,9 @@
      ],
      "sometimes": [
       "big-numbers",
+      "neg-const",
       "only-mul",
+      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -4789,9 +4788,9 @@
      "ops": [
       "mul"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 5.1
     },
     {
      "question": 133,
@@ -4817,7 +4816,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 134,
@@ -4841,9 +4840,9 @@
      "ops": [
       "mul"
      ],
-     "steps": 1,
+     "steps": 2,
      "diff": 5,
-     "score": 5.1
+     "score": 5.4
     },
     {
      "question": 135,
@@ -4857,9 +4856,7 @@
      ],
      "sometimes": [
       "big-numbers",
-      "neg-const",
       "only-mul",
-      "op-add",
       "op-sub",
       "steps-1",
       "steps-2"
@@ -4869,7 +4866,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 136,
@@ -4894,7 +4891,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.8
+     "score": 7
     },
     {
      "question": 137,
@@ -4904,7 +4901,6 @@
       "op-mul"
      ],
      "sometimes": [
-      "big-numbers",
       "frac-nonunit",
       "frac-unit",
       "op-div",
@@ -4920,7 +4916,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.3
+     "score": 7.1
     },
     {
      "question": 138,
@@ -4946,7 +4942,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7.4
     },
     {
      "question": 139,
@@ -5028,7 +5024,9 @@
       "steps-1",
       "x-one-side"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [
       "div"
      ],
@@ -5054,7 +5052,7 @@
      ],
      "steps": 1,
      "diff": 3,
-     "score": 3.4
+     "score": 3.3
     },
     {
      "question": 144,
@@ -5074,7 +5072,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "question": 145,
@@ -5094,7 +5092,7 @@
      ],
      "steps": 1,
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "question": 146,
@@ -5174,7 +5172,7 @@
      ],
      "steps": 2,
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 150,
@@ -5233,7 +5231,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 6.6
+     "score": 6.5
     },
     {
      "question": 153,
@@ -5275,7 +5273,7 @@
      ],
      "steps": 3,
      "diff": 7,
-     "score": 7.2
+     "score": 7.1
     },
     {
      "question": 155,
@@ -5320,7 +5318,7 @@
      "ops": [],
      "steps": 2,
      "diff": 4,
-     "score": 4.4
+     "score": 4.3
     },
     {
      "question": 157,
@@ -5328,6 +5326,7 @@
      "tags": [],
      "sometimes": [
       "big-numbers",
+      "frac-nonunit",
       "fractions",
       "neg-const",
       "op-add",
@@ -5338,13 +5337,12 @@
       "steps-2",
       "steps-3",
       "x-both-sides",
-      "x-on-right",
       "x-one-side"
      ],
      "ops": [],
      "steps": 2,
-     "diff": 4,
-     "score": 4.4
+     "diff": 5,
+     "score": 5
     },
     {
      "question": 158,
@@ -5368,7 +5366,7 @@
      "ops": [],
      "steps": 2,
      "diff": 5,
-     "score": 5
+     "score": 4.6
     },
     {
      "question": 159,
@@ -5377,7 +5375,30 @@
      "sometimes": [
       "big-numbers",
       "fractions",
+      "op-div",
+      "op-mul",
+      "op-sub",
+      "steps-1",
+      "steps-2",
+      "steps-3",
+      "x-both-sides",
+      "x-on-right",
+      "x-one-side"
+     ],
+     "ops": [],
+     "steps": 2,
+     "diff": 5,
+     "score": 5.2
+    },
+    {
+     "question": 160,
+     "name": "Boss 2: all equation types · tough",
+     "tags": [],
+     "sometimes": [
+      "big-numbers",
+      "fractions",
       "neg-const",
+      "op-add",
       "op-div",
       "op-mul",
       "op-sub",
@@ -5392,29 +5413,6 @@
      "steps": 2,
      "diff": 5,
      "score": 5.1
-    },
-    {
-     "question": 160,
-     "name": "Boss 2: all equation types · tough",
-     "tags": [],
-     "sometimes": [
-      "big-numbers",
-      "fractions",
-      "neg-const",
-      "op-div",
-      "op-mul",
-      "op-sub",
-      "steps-1",
-      "steps-2",
-      "steps-3",
-      "x-both-sides",
-      "x-on-right",
-      "x-one-side"
-     ],
-     "ops": [],
-     "steps": 2,
-     "diff": 5,
-     "score": 5.5
     }
    ]
   },
@@ -7946,7 +7944,7 @@
       "bk-coef-inside"
      ],
      "ops": [],
-     "diff": 3,
+     "diff": 2,
      "score": 2.5
     },
     {
@@ -8031,7 +8029,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.5
+     "score": 3.6
     },
     {
      "question": 7,
@@ -8068,8 +8066,8 @@
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.6
+     "diff": 4,
+     "score": 4.4
     },
     {
      "question": 9,
@@ -8085,7 +8083,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "question": 10,
@@ -8102,7 +8100,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 11,
@@ -8120,7 +8118,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.2
     },
     {
      "question": 12,
@@ -8139,7 +8137,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.4
+     "score": 5.5
     },
     {
      "question": 13,
@@ -8176,13 +8174,12 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "question": 15,
      "name": "Three terms · negative outside",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-neg-outside",
@@ -8192,6 +8189,7 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
@@ -8216,7 +8214,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 17,
@@ -8237,7 +8235,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.2
     },
     {
      "question": 18,
@@ -8269,13 +8267,12 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.5
     },
     {
      "question": 20,
@@ -8390,7 +8387,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 27,
@@ -8442,7 +8439,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "question": 30,
@@ -8492,13 +8489,12 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.8
     },
     {
      "question": 33,
      "name": "Two letters · three terms · negative outside",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-2",
       "bk-neg-outside",
       "bk-num-outside",
@@ -8506,12 +8502,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.5
+     "diff": 6,
+     "score": 6.3
     },
     {
      "question": 34,
@@ -8534,20 +8531,20 @@
      "question": 35,
      "name": "y(bx + cy + d)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-terms-3",
       "bk-var-outside"
      ],
      "sometimes": [
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.7
     },
     {
      "question": 36,
@@ -8565,8 +8562,8 @@
       "bk-neg-times-neg"
      ],
      "ops": [],
-     "diff": 8,
-     "score": 7.6
+     "diff": 7,
+     "score": 7.4
     },
     {
      "question": 37,
@@ -8584,7 +8581,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 6.1
     },
     {
      "question": 38,
@@ -8627,6 +8624,7 @@
       "bk-terms-4"
      ],
      "sometimes": [
+      "big-numbers",
       "bk-gives-square",
       "bk-multi-outside",
       "bk-neg-inside",
@@ -8672,7 +8670,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "question": 43,
@@ -8708,7 +8706,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 5
     },
     {
      "question": 45,
@@ -8786,7 +8784,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 49,
@@ -8804,8 +8802,8 @@
       "big-numbers"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.6
+     "diff": 5,
+     "score": 5.5
     },
     {
      "question": 50,
@@ -8823,7 +8821,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 51,
@@ -8921,23 +8919,22 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.7
     },
     {
      "question": 56,
      "name": "x(x² + bx + c)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-sq-inside",
       "bk-terms-3",
       "bk-var-outside"
      ],
-     "sometimes": [
-      "bk-coef-inside"
-     ],
+     "sometimes": [],
      "ops": [],
-     "diff": 5,
+     "diff": 6,
      "score": 5.5
     },
     {
@@ -9018,7 +9015,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.9
     },
     {
      "question": 61,
@@ -9041,6 +9038,7 @@
      "question": 62,
      "name": "Four terms: x(x³ + bx² + cx + d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-high-power",
       "bk-letters-1",
@@ -9049,7 +9047,6 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -9118,7 +9115,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.7
+     "score": 9
     },
     {
      "question": 66,
@@ -9137,7 +9134,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.8
     },
     {
      "question": 67,
@@ -9157,7 +9154,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.7
     },
     {
      "question": 68,
@@ -9179,7 +9176,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.9
+     "score": 8.1
     },
     {
      "question": 69,
@@ -9199,7 +9196,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.5
+     "score": 6.6
     },
     {
      "question": 70,
@@ -9275,7 +9272,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 6
     },
     {
      "question": 74,
@@ -9294,7 +9291,8 @@
       "bk-neg-times-neg",
       "bk-sq-inside",
       "bk-terms-2",
-      "bk-terms-3"
+      "bk-terms-3",
+      "bk-terms-4"
      ],
      "ops": [],
      "diff": 8,
@@ -9365,7 +9363,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "question": 79,
@@ -9402,7 +9400,6 @@
      "question": 81,
      "name": "x²y(ax + by + c)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-multi-outside",
@@ -9410,6 +9407,7 @@
       "bk-var-outside"
      ],
      "sometimes": [
+      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
@@ -9466,7 +9464,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.8
+     "score": 8.9
     },
     {
      "question": 85,
@@ -9506,6 +9504,7 @@
      "question": 87,
      "name": "ax²(by ± cx ± d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-multi-outside",
@@ -9514,14 +9513,13 @@
      ],
      "sometimes": [
       "big-numbers",
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.8
+     "score": 7.9
     },
     {
      "question": 88,
@@ -9545,7 +9543,6 @@
      "question": 89,
      "name": "−ax²y(bx ± cy ± d)",
      "tags": [
-      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-2",
       "bk-multi-outside",
@@ -9555,12 +9552,13 @@
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.7
+     "score": 8.6
     },
     {
      "question": 90,
@@ -9599,7 +9597,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.9
+     "score": 8.2
     },
     {
      "question": 92,
@@ -9650,18 +9648,18 @@
      "question": 95,
      "name": "ax(by ± cz ± d)",
      "tags": [
-      "bk-coef-inside",
       "bk-letters-3",
       "bk-terms-3",
       "bk-var-outside"
      ],
      "sometimes": [
       "big-numbers",
+      "bk-coef-inside",
       "bk-neg-inside"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "question": 96,
@@ -9703,6 +9701,7 @@
      "question": 98,
      "name": "Four terms with powers",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-3",
       "bk-multi-outside",
@@ -9711,14 +9710,13 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "bk-coef-inside",
       "bk-neg-inside",
       "bk-neg-outside",
       "bk-neg-times-neg"
      ],
      "ops": [],
      "diff": 10,
-     "score": 9.7
+     "score": 9.8
     },
     {
      "question": 99,
@@ -9740,7 +9738,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.9
+     "score": 8.8
     },
     {
      "question": 100,
@@ -9793,7 +9791,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 4.9
     },
     {
      "question": 103,
@@ -9813,12 +9811,13 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 7.1
     },
     {
      "question": 104,
      "name": "−ax(−bx² − cx − d)",
      "tags": [
+      "bk-coef-inside",
       "bk-gives-square",
       "bk-letters-1",
       "bk-neg-inside",
@@ -9829,12 +9828,11 @@
       "bk-var-outside"
      ],
      "sometimes": [
-      "big-numbers",
-      "bk-coef-inside"
+      "big-numbers"
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 7.9
     },
     {
      "question": 105,
@@ -9860,21 +9858,18 @@
       "big-numbers",
       "bk-coef-inside",
       "bk-gives-square",
-      "bk-high-power",
       "bk-letters-1",
       "bk-letters-2",
       "bk-multi-outside",
       "bk-neg-inside",
       "bk-neg-outside",
-      "bk-num-outside",
       "bk-sq-inside",
       "bk-terms-2",
-      "bk-terms-3",
       "bk-var-outside"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 5.6
     }
    ]
   },
@@ -9936,7 +9931,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.6
+     "score": 2.8
     },
     {
      "question": 5,
@@ -9962,7 +9957,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.4
     },
     {
      "question": 7,
@@ -9976,8 +9971,8 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.5
+     "diff": 4,
+     "score": 4.4
     },
     {
      "question": 8,
@@ -10006,7 +10001,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.6
     },
     {
      "question": 10,
@@ -10017,14 +10012,13 @@
      ],
      "sometimes": [
       "fc-cubed",
-      "fc-letter-only",
       "fc-neg-terms",
       "fc-number-and-letter",
       "fc-two-letters"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 5.1
     },
     {
      "question": 11,
@@ -10040,7 +10034,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.2
     },
     {
      "question": 12,
@@ -10055,8 +10049,8 @@
       "fc-number-and-letter"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "question": 13,
@@ -10078,17 +10072,17 @@
      "name": "Bigger numbers · up to 12",
      "tags": [
       "fc-number-and-letter",
-      "fc-terms-3",
-      "fc-two-letters"
+      "fc-terms-3"
      ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
-      "fc-neg-terms"
+      "fc-neg-terms",
+      "fc-two-letters"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.2
     },
     {
      "question": 15,
@@ -10139,7 +10133,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.5
+     "score": 6.6
     },
     {
      "question": 18,
@@ -10189,7 +10183,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.3
     },
     {
      "question": 21,
@@ -10206,8 +10200,8 @@
       "fc-two-letters"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 5.5
+     "diff": 5,
+     "score": 5.4
     },
     {
      "question": 22,
@@ -10224,7 +10218,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.6
+     "score": 7.5
     },
     {
      "question": 23,
@@ -10263,16 +10257,16 @@
      "name": "Challenge: three letters · 2 terms",
      "tags": [
       "fc-number-and-letter",
-      "fc-terms-2",
-      "fc-two-letters"
+      "fc-terms-2"
      ],
      "sometimes": [
       "fc-neg-terms",
-      "fc-three-letters"
+      "fc-three-letters",
+      "fc-two-letters"
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.4
     },
     {
      "question": 26,
@@ -10288,24 +10282,24 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 6.8
     },
     {
      "question": 27,
      "name": "Challenge: three letters with squares",
      "tags": [
       "fc-number-and-letter",
-      "fc-terms-3",
-      "fc-two-letters"
+      "fc-terms-3"
      ],
      "sometimes": [
       "fc-cubed",
       "fc-neg-terms",
-      "fc-three-letters"
+      "fc-three-letters",
+      "fc-two-letters"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "question": 28,
@@ -10318,7 +10312,6 @@
       "fc-cubed",
       "fc-neg-terms",
       "fc-number-and-letter",
-      "fc-number-only",
       "fc-terms-3",
       "fc-terms-4",
       "fc-terms-5"
@@ -10417,7 +10410,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.7
+     "score": 2.6
     },
     {
      "question": 36,
@@ -10437,12 +10430,12 @@
      "question": 37,
      "name": "Common number factor · easy",
      "tags": [
-      "fc-neg-terms",
       "fc-number-only",
       "fc-terms-3"
      ],
      "sometimes": [
-      "big-numbers"
+      "big-numbers",
+      "fc-neg-terms"
      ],
      "ops": [],
      "diff": 3,
@@ -10504,7 +10497,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "question": 42,
@@ -10520,7 +10513,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "question": 43,
@@ -10592,7 +10585,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.4
+     "score": 4.5
     },
     {
      "question": 48,
@@ -10622,7 +10615,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.4
     },
     {
      "question": 50,
@@ -10638,7 +10631,7 @@
       "fc-neg-terms"
      ],
      "ops": [],
-     "diff": 4,
+     "diff": 5,
      "score": 4.5
     },
     {
@@ -10670,7 +10663,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.8
     },
     {
      "question": 53,
@@ -10686,7 +10679,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 54,
@@ -10702,18 +10695,19 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 55,
      "name": "Two-letter factor · medium",
      "tags": [
       "fc-letter-only",
-      "fc-neg-terms",
       "fc-terms-3",
       "fc-two-letters"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
      "ops": [],
      "diff": 5,
      "score": 5
@@ -10731,7 +10725,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.9
+     "score": 4.8
     },
     {
      "question": 57,
@@ -10779,7 +10773,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.3
     },
     {
      "question": 60,
@@ -10890,7 +10884,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 67,
@@ -10923,7 +10917,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 69,
@@ -10938,7 +10932,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "question": 70,
@@ -10960,18 +10954,18 @@
      "question": 71,
      "name": "Number and letter factor · medium",
      "tags": [
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-3"
      ],
      "sometimes": [
       "big-numbers",
       "fc-cubed",
+      "fc-neg-terms",
       "fc-two-letters"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.1
     },
     {
      "question": 72,
@@ -10979,12 +10973,11 @@
      "tags": [
       "fc-cubed",
       "fc-letter-only",
+      "fc-neg-terms",
       "fc-terms-4",
       "fc-two-letters"
      ],
-     "sometimes": [
-      "fc-neg-terms"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 6,
      "score": 6.2
@@ -11080,7 +11073,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 79,
@@ -11088,16 +11081,16 @@
      "tags": [
       "big-numbers",
       "fc-number-and-letter",
-      "fc-terms-3",
-      "fc-two-letters"
+      "fc-terms-3"
      ],
      "sometimes": [
       "fc-cubed",
-      "fc-neg-terms"
+      "fc-neg-terms",
+      "fc-two-letters"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 80,
@@ -11128,7 +11121,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.6
     },
     {
      "question": 82,
@@ -11176,7 +11169,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "question": 85,
@@ -11199,13 +11192,14 @@
      "name": "Squared letter factor · hard",
      "tags": [
       "fc-cubed",
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-squared-letter",
       "fc-terms-3",
       "fc-two-letters"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "fc-neg-terms"
+     ],
      "ops": [],
      "diff": 7,
      "score": 7
@@ -11223,7 +11217,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.1
+     "score": 7
     },
     {
      "question": 88,
@@ -11245,13 +11239,13 @@
      "question": 89,
      "name": "Three letters · hard",
      "tags": [
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-3",
       "fc-two-letters"
      ],
      "sometimes": [
       "big-numbers",
-      "fc-neg-terms",
       "fc-three-letters"
      ],
      "ops": [],
@@ -11262,13 +11256,13 @@
      "question": 90,
      "name": "Number and letter factor · hard",
      "tags": [
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-4",
       "fc-two-letters"
      ],
      "sometimes": [
-      "fc-cubed",
-      "fc-neg-terms"
+      "fc-cubed"
      ],
      "ops": [],
      "diff": 7,
@@ -11344,13 +11338,13 @@
      "name": "Either letter factor · hard",
      "tags": [
       "big-numbers",
-      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-4",
       "fc-two-letters"
      ],
      "sometimes": [
-      "fc-cubed"
+      "fc-cubed",
+      "fc-neg-terms"
      ],
      "ops": [],
      "diff": 8,
@@ -11369,7 +11363,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.7
+     "score": 7.8
     },
     {
      "question": 97,
@@ -11408,18 +11402,18 @@
      "question": 99,
      "name": "Three letters · hard",
      "tags": [
+      "fc-neg-terms",
       "fc-number-and-letter",
       "fc-terms-4",
       "fc-two-letters"
      ],
      "sometimes": [
       "big-numbers",
-      "fc-neg-terms",
       "fc-three-letters"
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.6
+     "score": 8.5
     },
     {
      "question": 100,
@@ -11502,11 +11496,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive"
+      "qd-all-positive",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 1.9
     },
     {
      "question": 2,
@@ -11555,11 +11550,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-neg-middle"
+      "qd-neg-middle",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "question": 6,
@@ -11599,7 +11595,7 @@
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 4,
+     "diff": 3,
      "score": 3.5
     },
     {
@@ -11624,7 +11620,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 3.5
+     "score": 3.6
     },
     {
      "question": 11,
@@ -11638,7 +11634,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "question": 12,
@@ -11652,7 +11648,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.9
+     "score": 4.1
     },
     {
      "question": 13,
@@ -11661,12 +11657,10 @@
       "qd-dos",
       "qd-monic"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 3,
-     "score": 2.9
+     "score": 2.7
     },
     {
      "question": 14,
@@ -11680,7 +11674,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 3.1
     },
     {
      "question": 15,
@@ -11691,11 +11685,12 @@
      "sometimes": [
       "big-numbers",
       "qd-all-positive",
-      "qd-neg-last"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 3,
-     "score": 3.4
+     "diff": 4,
+     "score": 3.5
     },
     {
      "question": 16,
@@ -11710,7 +11705,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.7
     },
     {
      "question": 17,
@@ -11736,7 +11731,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.2
     },
     {
      "question": 19,
@@ -11749,7 +11744,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.2
+     "score": 6.3
     },
     {
      "question": 20,
@@ -11770,12 +11765,12 @@
       "qd-lead-coef"
      ],
      "sometimes": [
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-all-positive",
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 22,
@@ -11796,13 +11791,12 @@
       "qd-lead-coef"
      ],
      "sometimes": [
-      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 6,
-     "score": 6.4
+     "diff": 7,
+     "score": 6.6
     },
     {
      "question": 24,
@@ -11862,7 +11856,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.3
     },
     {
      "question": 29,
@@ -11873,7 +11867,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 3.8
+     "score": 3.9
     },
     {
      "question": 30,
@@ -11882,7 +11876,9 @@
       "qd-monic",
       "qd-perfect-square"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [],
      "diff": 2,
      "score": 1.9
@@ -11894,12 +11890,10 @@
       "qd-monic",
       "qd-perfect-square"
      ],
-     "sometimes": [
-      "big-numbers"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "question": 32,
@@ -11923,7 +11917,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.7
     },
     {
      "question": 34,
@@ -11935,7 +11929,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 6,
-     "score": 6
+     "score": 6.1
     },
     {
      "question": 35,
@@ -11944,12 +11938,13 @@
       "qd-dos"
      ],
      "sometimes": [
+      "big-numbers",
       "qd-lead-coef",
       "qd-monic"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 4.6
+     "diff": 4,
+     "score": 4.2
     },
     {
      "question": 36,
@@ -11959,12 +11954,11 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
-      "qd-perfect-square"
+      "qd-all-positive"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.4
+     "score": 3.5
     },
     {
      "question": 37,
@@ -11974,11 +11968,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-neg-middle"
+      "qd-neg-middle",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "question": 38,
@@ -12001,13 +11996,12 @@
       "qd-monic"
      ],
      "sometimes": [
-      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
      "ops": [],
-     "diff": 4,
-     "score": 4.5
+     "diff": 5,
+     "score": 4.6
     },
     {
      "question": 40,
@@ -12046,11 +12040,12 @@
       "qd-solve"
      ],
      "sometimes": [
-      "qd-all-positive"
+      "qd-all-positive",
+      "qd-perfect-square"
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.2
+     "score": 3.1
     },
     {
      "question": 43,
@@ -12077,7 +12072,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.7
     },
     {
      "question": 45,
@@ -12092,7 +12087,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 4.3
     },
     {
      "question": 46,
@@ -12104,7 +12099,7 @@
      "sometimes": [],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 4.2
     },
     {
      "question": 47,
@@ -12114,10 +12109,12 @@
       "qd-perfect-square",
       "qd-solve"
      ],
-     "sometimes": [],
+     "sometimes": [
+      "big-numbers"
+     ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "question": 48,
@@ -12128,7 +12125,6 @@
      ],
      "sometimes": [
       "big-numbers",
-      "qd-all-positive",
       "qd-neg-last",
       "qd-neg-middle"
      ],
@@ -12151,7 +12147,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.6
+     "score": 5.7
     },
     {
      "question": 50,
@@ -12161,12 +12157,12 @@
      ],
      "sometimes": [
       "big-numbers",
-      "qd-neg-last",
-      "qd-neg-middle"
+      "qd-all-positive",
+      "qd-neg-last"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 3.8
     },
     {
      "question": 51,
@@ -12182,22 +12178,21 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.7
     },
     {
      "question": 52,
      "name": "Boss: factorise anything",
      "tags": [],
      "sometimes": [
-      "big-numbers",
-      "qd-all-positive",
       "qd-lead-coef",
       "qd-monic",
-      "qd-neg-last"
+      "qd-neg-last",
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 3.9
     },
     {
      "question": 53,
@@ -12206,13 +12201,15 @@
       "qd-solve"
      ],
      "sometimes": [
+      "big-numbers",
+      "qd-all-positive",
       "qd-monic",
       "qd-neg-last",
-      "qd-perfect-square"
+      "qd-neg-middle"
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.1
+     "score": 4.4
     }
    ]
   },
@@ -12270,8 +12267,8 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 2,
-     "score": 2.4
+     "diff": 3,
+     "score": 2.5
     },
     {
      "question": 5,
@@ -12286,7 +12283,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.8
     },
     {
      "question": 6,
@@ -12300,7 +12297,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4
+     "score": 4.1
     },
     {
      "question": 7,
@@ -12315,7 +12312,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.5
+     "score": 4.4
     },
     {
      "question": 8,
@@ -12329,8 +12326,8 @@
       "ln-neg-intercept"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 5.5
+     "diff": 6,
+     "score": 5.6
     },
     {
      "question": 9,
@@ -12345,7 +12342,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 5
     },
     {
      "question": 10,
@@ -12403,7 +12400,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.3
+     "score": 5.4
     },
     {
      "question": 14,
@@ -12418,7 +12415,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.9
     },
     {
      "question": 15,
@@ -12462,7 +12459,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.5
+     "score": 5.6
     },
     {
      "question": 18,
@@ -12558,7 +12555,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.6
     },
     {
      "question": 24,
@@ -12573,7 +12570,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.6
+     "score": 3.7
     },
     {
      "question": 25,
@@ -12589,7 +12586,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.2
+     "score": 5.1
     },
     {
      "question": 26,
@@ -12617,11 +12614,12 @@
      "sometimes": [
       "ln-frac-gradient",
       "ln-neg-gradient",
-      "ln-neg-intercept"
+      "ln-neg-intercept",
+      "ln-steep"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.5
+     "score": 6.4
     },
     {
      "question": 28,
@@ -12668,7 +12666,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 7.5
+     "score": 7.7
     },
     {
      "question": 31,
@@ -12684,7 +12682,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.5
+     "score": 9.4
     },
     {
      "question": 32,
@@ -12700,7 +12698,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7
+     "score": 6.8
     },
     {
      "question": 33,
@@ -12716,7 +12714,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.9
     },
     {
      "question": 34,
@@ -12778,7 +12776,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.1
+     "score": 7
     },
     {
      "question": 38,
@@ -12795,7 +12793,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 8.8
+     "score": 8.6
     },
     {
      "question": 39,
@@ -12830,7 +12828,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.1
+     "score": 9.2
     },
     {
      "question": 41,
@@ -12847,7 +12845,7 @@
      ],
      "ops": [],
      "diff": 9,
-     "score": 9.4
+     "score": 9.3
     },
     {
      "question": 42,
@@ -12861,12 +12859,11 @@
       "ln-fraction-rearrange",
       "ln-neg-gradient",
       "ln-neg-intercept",
-      "ln-standard-form",
       "ln-steep"
      ],
      "ops": [],
-     "diff": 10,
-     "score": 9.7
+     "diff": 9,
+     "score": 9.5
     },
     {
      "question": 43,
@@ -12881,7 +12878,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.7
+     "score": 4.9
     },
     {
      "question": 44,
@@ -12910,7 +12907,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3
+     "score": 2.9
     },
     {
      "question": 46,
@@ -12925,7 +12922,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5
+     "score": 4.8
     },
     {
      "question": 47,
@@ -12934,15 +12931,16 @@
      "sometimes": [
       "ln-both",
       "ln-frac-gradient",
+      "ln-intercept-only",
       "ln-neg-gradient",
       "ln-neg-intercept",
+      "ln-parallel",
       "ln-read-graph",
-      "ln-rearrange",
       "ln-steep"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.5
+     "diff": 6,
+     "score": 6.2
     }
    ]
   },
@@ -14361,9 +14359,7 @@
      "tags": [
       "fr-equivalent"
      ],
-     "sometimes": [
-      "fr-algebra"
-     ],
+     "sometimes": [],
      "ops": [],
      "diff": 3,
      "score": 3
@@ -19434,7 +19430,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2.2
+     "score": 2.3
     },
     {
      "question": 3,
@@ -19532,7 +19528,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.1
+     "score": 5.2
     },
     {
      "question": 10,
@@ -19569,14 +19565,14 @@
       "tf-shape-4"
      ],
      "sometimes": [
-      "tf-reflect-axis",
+      "tf-reflect-diagonal",
       "tf-reflection",
       "tf-rot-90",
       "tf-rotation"
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.6
+     "score": 4.9
     },
     {
      "question": 13,
@@ -19590,7 +19586,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 2.7
+     "score": 2.8
     },
     {
      "question": 14,
@@ -19631,7 +19627,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 4.2
+     "score": 4.4
     },
     {
      "question": 17,
@@ -19647,7 +19643,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 4.8
+     "score": 4.9
     },
     {
      "question": 18,
@@ -19856,14 +19852,13 @@
      ],
      "sometimes": [
       "tf-enl-centre",
-      "tf-sf-1",
       "tf-sf-2",
       "tf-sf-half",
       "tf-sf-neg"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.5
     },
     {
      "question": 32,
@@ -19900,8 +19895,8 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.5
+     "diff": 6,
+     "score": 6.4
     },
     {
      "question": 34,
@@ -19935,7 +19930,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.9
+     "score": 6.8
     },
     {
      "question": 36,
@@ -19945,16 +19940,19 @@
       "tf-shape-3"
      ],
      "sometimes": [
+      "tf-anticlockwise",
       "tf-clockwise",
+      "tf-neg-vector",
       "tf-reflect-axis",
       "tf-reflection",
       "tf-rot-180",
       "tf-rot-90",
-      "tf-rotation"
+      "tf-rotation",
+      "tf-translation"
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.4
     },
     {
      "question": 37,
@@ -20000,7 +19998,7 @@
      ],
      "ops": [],
      "diff": 5,
-     "score": 5.5
+     "score": 5.3
     },
     {
      "question": 40,
@@ -20019,7 +20017,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.9
+     "score": 5.8
     },
     {
      "question": 41,
@@ -20053,8 +20051,8 @@
       "tf-sf-3"
      ],
      "ops": [],
-     "diff": 5,
-     "score": 5.4
+     "diff": 6,
+     "score": 5.5
     },
     {
      "question": 43,
@@ -20071,7 +20069,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 6.3
+     "score": 6.1
     },
     {
      "question": 44,
@@ -20100,12 +20098,13 @@
      ],
      "sometimes": [
       "tf-enlargement",
+      "tf-reflect-axis",
       "tf-reflection",
       "tf-rotation"
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.8
+     "score": 5.6
     },
     {
      "question": 46,
@@ -20121,13 +20120,12 @@
       "tf-neg-vector",
       "tf-reflect-axis",
       "tf-reflection",
-      "tf-rot-180",
       "tf-rot-90",
       "tf-rotation"
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 47,
@@ -20142,7 +20140,7 @@
      ],
      "ops": [],
      "diff": 4,
-     "score": 3.7
+     "score": 3.8
     },
     {
      "question": 48,
@@ -20159,7 +20157,7 @@
      ],
      "ops": [],
      "diff": 6,
-     "score": 5.7
+     "score": 5.9
     },
     {
      "question": 49,
@@ -20178,7 +20176,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.6
     },
     {
      "question": 50,
@@ -20211,7 +20209,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 1.9
+     "score": 2
     },
     {
      "question": 52,
@@ -20239,7 +20237,7 @@
      ],
      "ops": [],
      "diff": 2,
-     "score": 2
+     "score": 2.1
     },
     {
      "question": 54,
@@ -20591,8 +20589,8 @@
       "tf-rot-90"
      ],
      "ops": [],
-     "diff": 7,
-     "score": 6.6
+     "diff": 6,
+     "score": 6.5
     },
     {
      "question": 79,
@@ -20613,7 +20611,7 @@
     },
     {
      "question": 80,
-     "name": "Combining transformations · medium",
+     "name": "Combining transformations · hard",
      "tags": [
       "tf-combined",
       "tf-enlargement",
@@ -20627,7 +20625,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.6
+     "score": 6.5
     },
     {
      "question": 81,
@@ -20675,7 +20673,7 @@
      ],
      "ops": [],
      "diff": 3,
-     "score": 3.3
+     "score": 3.2
     },
     {
      "question": 84,
@@ -20831,7 +20829,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.8
+     "score": 6.7
     },
     {
      "question": 94,
@@ -20984,7 +20982,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 6.7
+     "score": 6.8
     },
     {
      "question": 104,
@@ -21034,7 +21032,7 @@
      ],
      "ops": [],
      "diff": 7,
-     "score": 7.4
+     "score": 7.3
     },
     {
      "question": 107,
@@ -21120,7 +21118,7 @@
      ],
      "ops": [],
      "diff": 8,
-     "score": 8
+     "score": 7.9
     }
    ]
   },

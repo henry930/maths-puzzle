@@ -151,6 +151,9 @@ After every cleared question the game picks the next one from the player's recor
 ## Histogram Hunt (hist)
 `src/hist.js`, id `hist`, 103 questions: frequency polygons, reading histograms, frequency density, unequal class widths, cumulative frequency graphs, estimates from grouped data. Almost every question shows a graph. Test: `node tools/test-hist.js`.
 
+## Data Doubts (datadoubts)
+`src/datadoubts.js`, id `datadoubts`, 129 questions: types of data and frequency tables, misleading graphs and averages (bar charts with cut axes), conditional probability from two-way tables, bags and Venn tables, fair or biased dice, spinners and coins (with dice-roll bar charts). Test: `node tools/test-datadoubts.js 300`.
+
 ## Iteration Station (iterate)
 `src/iterate.js`, id `iterate`, 105 questions: trial and improvement (1 and 2 d.p.), iteration formulas, calculator skills (brackets, powers, roots, fractions, compound interest), expanding three brackets. Test: `node tools/test-iterate.js 300`.
 
