@@ -16,7 +16,8 @@ const FREE=[2,3,5,6,7,10,11];            /* square-free parts */
 const fb=()=>FREE[R(0,FREE.length-1)];
 const rp=R;
 const QT={},VN={},DS={};
-const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return r;};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
+const att=(r,id,i)=>{const k=typeof TM_SD!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_SD[id+'~'+i]||TM_SD[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};
+const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return att(r,id,i);};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return att(r,id,i);};});};
 const isSq=n=>Number.isInteger(Math.sqrt(n));
 
 defV('SQ',[

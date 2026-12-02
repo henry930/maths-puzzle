@@ -156,3 +156,6 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Show-me-how lessons: Quadratic Quest
 `src/tutquad.js` holds five animated lessons (expanding double brackets, factorising, solving by factorising, completing the square, the quadratic formula). `TM_QQ` maps the question groups EX, FC, SV, CS and QF onto them; `quadratics.js` appends the button through `att()`.
+
+## Show-me-how lessons: Surd Squad
+`src/tutsurd.js` holds five animated lessons (simplifying, adding, multiplying, rationalising, expanding with surds). `TM_SD` maps groups SM, AD, MU, RT and EB onto them; `surds.js` appends the button through `att()`.
