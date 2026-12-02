@@ -1180,6 +1180,13 @@
          ]
         },
         {
+         "game": "fracwork",
+         "skills": [
+          "Comparing and ordering fractions",
+          "Comparing and mixed numbers boss mix"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Fraction basics: naming, equivalent, simplifying, ordering words"
@@ -1214,7 +1221,8 @@
      "games": [
       "fraction",
       "glossary",
-      "gaps"
+      "gaps",
+      "fracwork"
      ],
      "status": "full"
     },
@@ -1259,6 +1267,12 @@
          "skills": [
           "Mixed numbers"
          ]
+        },
+        {
+         "game": "fracwork",
+         "skills": [
+          "Adding and subtracting mixed numbers"
+         ]
         }
        ]
       }
@@ -1267,7 +1281,8 @@
      "total": 3,
      "games": [
       "fraction",
-      "gaps"
+      "gaps",
+      "fracwork"
      ],
      "status": "full"
     },
@@ -1311,6 +1326,12 @@
          "skills": [
           "Mixed numbers"
          ]
+        },
+        {
+         "game": "fracwork",
+         "skills": [
+          "Multiplying and dividing mixed numbers"
+         ]
         }
        ]
       }
@@ -1319,7 +1340,8 @@
      "total": 3,
      "games": [
       "fraction",
-      "gaps"
+      "gaps",
+      "fracwork"
      ],
      "status": "full"
     },
@@ -1350,6 +1372,12 @@
          "skills": [
           "One quantity as a fraction"
          ]
+        },
+        {
+         "game": "fracwork",
+         "skills": [
+          "One quantity as a fraction of another"
+         ]
         }
        ]
       },
@@ -1377,6 +1405,12 @@
          "skills": [
           "Fraction problems"
          ]
+        },
+        {
+         "game": "fracwork",
+         "skills": [
+          "Worded fraction problems"
+         ]
         }
        ]
       }
@@ -1385,7 +1419,8 @@
      "total": 4,
      "games": [
       "fraction",
-      "gaps"
+      "gaps",
+      "fracwork"
      ],
      "status": "full"
     },
@@ -1606,6 +1641,12 @@
          ]
         },
         {
+         "game": "fracwork",
+         "skills": [
+          "Percentage multipliers"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Percentage change and reverse percentages words"
@@ -1659,7 +1700,8 @@
      "games": [
       "percent",
       "glossary",
-      "gaps"
+      "gaps",
+      "fracwork"
      ],
      "status": "full"
     },

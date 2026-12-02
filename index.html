@@ -789,6 +789,7 @@ A.loci={bg:'linear-gradient(160deg,#c5f6fa,#0b7285)',ink:'#053b46',svg:S(
  T(100,70,'⊙',54,'#fff')+T(100,128,'locus',26,'#053b46'))};
 A.sets={bg:'linear-gradient(160deg,#f3d9fa,#862e9c)',ink:'#3b0d4a',svg:S(
  T(100,70,'A ∩ B',34,'#fff')+T(100,125,'A′',32,'#3b0d4a'))};
+A.fracwork={bg:'linear-gradient(160deg,#ffe8cc,#e8590c)',ink:'#6b2a02',svg:S('<circle cx="100" cy="90" r="42" fill="#fff"/><path d="M100 48v84M58 90h84" stroke="#6b2a02" stroke-width="4"/><path d="M100 90V48a42 42 0 0 1 42 42z" fill="#6b2a02"/>')};
 A.hist={bg:'linear-gradient(160deg,#ffdeeb,#c2255c)',ink:'#5c0a28',svg:S(
  '<rect x="45" y="85" width="28" height="50" fill="#fff"/><rect x="75" y="55" width="28" height="80" fill="#fff"/><rect x="105" y="75" width="50" height="60" fill="#5c0a28"/>')};
 A.funcs={bg:'linear-gradient(160deg,#ffe8cc,#e8590c)',ink:'#6b2a02',svg:S(
@@ -908,7 +909,7 @@ const REG=[];
 const STUDENT_HIDDEN=['angles','lines','fraction','quad'];
 const SHOW_ALL=/[?&]preview=all\b/.test(location.search);
 /* games added recently: shown first in their list with a NEW badge (remove an id once it is no longer new) */
-const NEW_GAMES=['hist','sets','loci','surds','glossary','sizeup','funcs','algfrac','vectors','standform','logs','simult','quadratics','reasons','gaps','shapes','solving','algebra','sequences','numbers','ratio','stats','measure','trig'];
+const NEW_GAMES=['fracwork','hist','sets','loci','surds','glossary','sizeup','funcs','algfrac','vectors','standform','logs','simult','quadratics','reasons','gaps','shapes','solving','algebra','sequences','numbers','ratio','stats','measure','trig'];
 const visibleGame=G=>SHOW_ALL||!STUDENT_HIDDEN.includes(G.id);
 let ctx=null;
 const CATS=['All','GCSE Maths','General Puzzles','Basic Skills Practice','News and Video'];let curCat='GCSE Maths',curTag='All';
@@ -917,7 +918,7 @@ const CAT_EMO={'GCSE Maths':'🎓','General Puzzles':'🧩','Basic Skills Practi
 /* every game belongs to ONE category and can carry several tags */
 const CATALOG={
  balance:['GCSE Maths',['Algebra']],indices:['GCSE Maths',['Algebra','Number and Arithmetic']],expand:['GCSE Maths',['Algebra']],lines:['GCSE Maths',['Algebra','Geometry']],
- angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],vectors:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],sequences:['GCSE Maths',['Algebra']],algebra:['GCSE Maths',['Algebra']],solving:['GCSE Maths',['Algebra']],shapes:['GCSE Maths',['Geometry']],gaps:['GCSE Maths',['Number and Arithmetic']],reasons:['GCSE Maths',['Geometry']],quadratics:['GCSE Maths',['Algebra']],simult:['GCSE Maths',['Algebra']],logs:['GCSE Maths',['Algebra']],standform:['GCSE Maths',['Number and Arithmetic']],algfrac:['GCSE Maths',['Algebra']],funcs:['GCSE Maths',['Algebra']],surds:['GCSE Maths',['Number and Arithmetic']],loci:['GCSE Maths',['Geometry']],sets:['GCSE Maths',['Probability']],hist:['GCSE Maths',['Statistics']],
+ angles:['GCSE Maths',['Geometry']],transform:['GCSE Maths',['Geometry']],trig:['GCSE Maths',['Geometry']],vectors:['GCSE Maths',['Geometry']],measure:['GCSE Maths',['Geometry']],stats:['GCSE Maths',['Probability / Statistics']],ratio:['GCSE Maths',['Number and Arithmetic']],numbers:['GCSE Maths',['Number and Arithmetic']],sequences:['GCSE Maths',['Algebra']],algebra:['GCSE Maths',['Algebra']],solving:['GCSE Maths',['Algebra']],shapes:['GCSE Maths',['Geometry']],gaps:['GCSE Maths',['Number and Arithmetic']],reasons:['GCSE Maths',['Geometry']],quadratics:['GCSE Maths',['Algebra']],simult:['GCSE Maths',['Algebra']],logs:['GCSE Maths',['Algebra']],standform:['GCSE Maths',['Number and Arithmetic']],algfrac:['GCSE Maths',['Algebra']],funcs:['GCSE Maths',['Algebra']],surds:['GCSE Maths',['Number and Arithmetic']],loci:['GCSE Maths',['Geometry']],sets:['GCSE Maths',['Probability']],hist:['GCSE Maths',['Statistics']],fracwork:['GCSE Maths',['Number and Arithmetic']],
  fraction:['GCSE Maths',['Number and Arithmetic']],percent:['GCSE Maths',['Number and Arithmetic']],factors:['GCSE Maths',['Number and Arithmetic']],
  chance:['GCSE Maths',['Probability / Statistics']],
  factorise:['GCSE Maths',['Algebra','Number and Arithmetic']],quad:['GCSE Maths',['Algebra']],times:['Basic Skills Practice',['Number and Arithmetic']],sizeup:['Basic Skills Practice',['Number and Arithmetic']],glossary:['GCSE Maths',['Number and Arithmetic','Algebra','Geometry','Probability / Statistics']],quicksums:['Basic Skills Practice',['Number and Arithmetic']],digits:['Basic Skills Practice',['Number and Arithmetic']],grid:['Basic Skills Practice',['Number and Arithmetic']],
@@ -12034,6 +12035,232 @@ REG.push({id:'hist',name:'Histogram Hunt',emoji:'📊',color:'#c2255c',cat:'Stat
  how:'',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="#fff" stroke="none"><rect x="20" y="40" width="16" height="30"/><rect x="38" y="20" width="16" height="50"/><rect x="56" y="30" width="30" height="40"/><rect x="88" y="52" width="12" height="18"/></svg>',
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,retry:true,winTitle:'Plotted!'});}});
+})();
+
+/* ---------- animated lessons for Fraction Workout (“🎓 Show me how”) ----------
+   fw-compare, fw-mixadd, fw-mixmul, fw-express, fw-word, fw-mult.  TM_FW maps question groups onto them. */
+const TM_FW={};
+(function(){
+const hl=(s,col)=>`<span style="color:${col||'#e03131'};font-weight:900">${s}</span>`;
+const LN=(rows,sp)=>rows.map((r,i)=>ctr(tt('l'+i,r,0,2+i*(sp||50),{sz:21})));
+const FR=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const gc=(a,b)=>b?gc(b,a%b):a;const lc=(a,b)=>a/gc(a,b)*b;
+const MN=(w,n,d)=>`${w} ${FR(n,d)}`;
+TUTREG['fw-compare']={name:'comparing fractions',tags:['fw-cmp'],gen:()=>{let a,b,c,d;do{b=R(3,8);d=R(3,8);a=R(1,b-1);c=R(1,d-1);}while(b===d||a*d===b*c);return{a,b,c,d};},frames:({a,b,c,d})=>{
+  const L=lc(b,d),x=a*L/b,y=c*L/d,e=`${FR(a,b)} or ${FR(c,d)} ?`,F=[];
+  F.push(TF(`Which fraction is bigger? The bottoms are different, so we cannot compare the tops yet.`,`which is bigger?`,LN([e])));
+  F.push(TF(`Find a common denominator: the lowest common multiple of ${b} and ${d} is ${L}.`,`common denominator ${L}`,LN([e,hl('LCM of '+b+' and '+d+' = '+L)])));
+  F.push(TF(`Change each fraction so it has ${L} on the bottom. Multiply top and bottom by the same number.`,`× ${L/b} and × ${L/d}`,LN([`${FR(a,b)} = ${FR(x,L)}`,`${FR(c,d)} = ${FR(y,L)}`])));
+  F.push(TF(`Now the bottoms match, so compare the tops: ${x} and ${y}.`,`${x} and ${y}`,LN([`${FR(x,L)}  and  ${FR(y,L)}`,hl(x+' vs '+y)])));
+  const big=x>y?FR(a,b):FR(c,d);
+  F.push(TF(`${Math.max(x,y)} is bigger than ${Math.min(x,y)}, so the bigger fraction is ${x>y?a+' over '+b:c+' over '+d}.`,`bigger: ${x>y?a+'/'+b:c+'/'+d}`,LN([`${FR(x,L)} ${x>y?'>':'<'} ${FR(y,L)}`,hl('bigger: ','#2f9e44')+big])));
+  return{title:'Comparing fractions',frames:F};}};
+TUTREG['fw-mixadd']={name:'adding mixed numbers',tags:['fw-mixadd'],gen:()=>{const d=R(4,9);let n1,n2;do{n1=R(Math.ceil(d/2)+1,d-1);n2=R(Math.ceil(d/2)+1,d-1);}while(n1+n2<=d);return{d,n1,n2,w1:R(1,5),w2:R(1,5)};},frames:({d,n1,n2,w1,w2})=>{
+  const e=`${MN(w1,n1,d)} + ${MN(w2,n2,d)}`,F=[],s=n1+n2;
+  F.push(TF(`Add these mixed numbers. Do the whole numbers and the fractions separately.`,`add mixed numbers`,LN([e])));
+  F.push(TF(`Whole numbers first: ${w1} + ${w2} = ${w1+w2}.`,`${w1} + ${w2} = ${w1+w2}`,LN([e,hl(w1+' + '+w2+' = '+(w1+w2))])));
+  F.push(TF(`Now the fractions. The bottoms match, so add the tops: ${n1} + ${n2} = ${s}.`,`${n1} + ${n2} = ${s}`,LN([e,`${FR(n1,d)} + ${FR(n2,d)} = ${hl(FR(s,d))}`])));
+  F.push(TF(`${s} over ${d} is more than one whole. It is 1 and ${s-d} over ${d}. Carry the 1 to the whole numbers.`,`carry the 1`,LN([`${FR(s,d)} = ${hl(MN(1,s-d,d))}`,`${w1+w2} + 1 = ${w1+w2+1}`])));
+  F.push(TF(`The answer is ${w1+w2+1} and ${s-d} over ${d}.`,`${w1+w2+1} and ${s-d}/${d}`,LN([`${e} =`,hl(MN(w1+w2+1,s-d,d),'#2f9e44')])));
+  return{title:'Adding mixed numbers',frames:F};}};
+TUTREG['fw-mixmul']={name:'multiplying mixed numbers',tags:['fw-mixmul'],gen:()=>({w1:R(1,3),n1:1,d1:R(2,4),w2:R(1,3),n2:1,d2:R(2,4)}),frames:({w1,n1,d1,w2,n2,d2})=>{
+  const t1=w1*d1+n1,t2=w2*d2+n2,e=`${MN(w1,n1,d1)} × ${MN(w2,n2,d2)}`,F=[];
+  F.push(TF(`Multiply these mixed numbers. Never multiply mixed numbers as they are. First turn them into improper fractions.`,`mixed → improper`,LN([e])));
+  F.push(TF(`${w1} and ${n1} over ${d1}: whole number times the bottom, plus the top. ${w1} × ${d1} + ${n1} = ${t1}.`,`${MN(w1,n1,d1)} = ${t1}/${d1}`,LN([`${MN(w1,n1,d1)} = ${hl(FR(t1,d1))}`])));
+  F.push(TF(`Same for the second: ${w2} × ${d2} + ${n2} = ${t2}.`,`${MN(w2,n2,d2)} = ${t2}/${d2}`,LN([`${MN(w1,n1,d1)} = ${FR(t1,d1)}`,`${MN(w2,n2,d2)} = ${hl(FR(t2,d2))}`])));
+  F.push(TF(`Multiply the tops and multiply the bottoms: ${t1} × ${t2} = ${t1*t2} and ${d1} × ${d2} = ${d1*d2}.`,`${t1*t2} over ${d1*d2}`,LN([`${FR(t1,d1)} × ${FR(t2,d2)} = ${hl(FR(t1*t2,d1*d2))}`])));
+  const g=gc(t1*t2,d1*d2),T=t1*t2/g,D=d1*d2/g;
+  F.push(TF(`Simplify by dividing top and bottom by ${g}, then write it as a mixed number.`,`${T}/${D} = ${Math.floor(T/D)} and ${T%D}/${D}`,LN([`${FR(t1*t2,d1*d2)} = ${FR(T,D)}`,T%D===0?hl(T/D,'#2f9e44'):hl(MN(Math.floor(T/D),T%D,D),'#2f9e44')])));
+  return{title:'Multiplying mixed numbers',frames:F};}};
+TUTREG['fw-express']={name:'one quantity as a fraction of another',tags:['fw-express'],gen:()=>{const g=R(2,5);return{g,a:g*R(1,3),b:g*R(4,7)};},frames:({g,a,b})=>{
+  const F=[],G=gc(a,b);
+  F.push(TF(`Write ${a} out of ${b} as a fraction. The part goes on top and the whole goes on the bottom.`,`part over whole`,LN([`${a} out of ${b}`])));
+  F.push(TF(`The part is ${a}, the whole is ${b}. So the fraction is ${a} over ${b}.`,`${a}/${b}`,LN([`${a} out of ${b} = ${hl(FR(a,b))}`])));
+  F.push(TF(`Simplify. The biggest number that goes into both ${a} and ${b} is ${G}.`,`÷ ${G}`,LN([FR(a,b),hl('÷ '+G+' top and bottom')])));
+  F.push(TF(`${a} ÷ ${G} = ${a/G} and ${b} ÷ ${G} = ${b/G}. The answer is ${a/G} over ${b/G}.`,`${a/G}/${b/G}`,LN([`${FR(a,b)} = ${hl(FR(a/G,b/G),'#2f9e44')}`])));
+  return{title:'One quantity as a fraction of another',frames:F};}};
+TUTREG['fw-word']={name:'worded fraction problems',tags:['fw-word'],gen:()=>{const d1=R(2,4),d2=R(2,4);return{d1,d2,T:d1*d2*R(2,5)};},frames:({d1,d2,T})=>{
+  const s1=T/d1,r1=T-s1,s2=r1/d2,left=r1-s2,F=[];
+  F.push(TF(`£${T}. Spend ${d1===2?'a half':'one '+['','','','third','quarter'][d1]} of it, then one ${['','','half','third','quarter'][d2]} of what is left. How much remains?`,`work in stages`,LN([`£${T}`,hl('first spend '+FR(1,d1)+', then '+FR(1,d2)+' of the rest')])));
+  F.push(TF(`Stage 1: find 1 over ${d1} of ${T}. Divide ${T} by ${d1} to get ${s1}.`,`${T} ÷ ${d1} = ${s1}`,LN([`${FR(1,d1)} of ${T} = ${hl(s1)}`])));
+  F.push(TF(`Take that away: ${T} − ${s1} = ${r1}. This is what is left, and the next fraction is of this amount, not of ${T}.`,`left: ${r1}`,LN([`${T} − ${s1} = ${hl(r1)}`])));
+  F.push(TF(`Stage 2: divide ${r1} by ${d2} to get ${s2}. Take it away: ${r1} − ${s2} = ${left}.`,`${r1} − ${s2} = ${left}`,LN([`${FR(1,d2)} of ${r1} = ${s2}`,`${r1} − ${s2} = ${hl(left,'#2f9e44')}`])));
+  F.push(TF(`£${left} remains.`,`£${left}`,LN([hl('£'+left,'#2f9e44'),'check: stage 1, then stage 2'])));
+  return{title:'Worded fraction problems',frames:F};}};
+TUTREG['fw-mult']={name:'percentage multipliers',tags:['fw-mult'],gen:()=>({r:pick([10,15,20,25,30,40]),P:R(2,9)*20,up:R(0,1)}),frames:({r,P,up})=>{
+  const m=up?1+r/100:1-r/100,F=[],pc=up?100+r:100-r;
+  F.push(TF(`${up?'Increase':'Decrease'} £${P} by ${r}% using a multiplier. A multiplier lets us do it in one step.`,`multiplier`,LN([`£${P} ${up?'+':'−'} ${r}%`])));
+  F.push(TF(`Start with 100% — that is the whole price. ${up?'Add':'Take away'} ${r}%: 100% ${up?'+':'−'} ${r}% = ${pc}%.`,`100% ${up?'+':'−'} ${r}% = ${pc}%`,LN([`100% ${up?'+':'−'} ${r}% = ${hl(pc+'%')}`])));
+  F.push(TF(`Turn the percentage into a decimal by dividing by 100: ${pc}% = ${m}. That is the multiplier.`,`multiplier = ${m}`,LN([`${pc}% = ${pc} ÷ 100 = ${hl(m)}`])));
+  F.push(TF(`Multiply the price by the multiplier: ${P} × ${m} = ${(P*m).toFixed(2)}.`,`${P} × ${m} = ${(P*m).toFixed(2)}`,LN([`${P} × ${m} = ${hl((P*m).toFixed(2),'#2f9e44')}`])));
+  F.push(TF(`The new price is £${(P*m).toFixed(2)}. A multiplier above 1 makes it bigger; below 1 makes it smaller.`,`£${(P*m).toFixed(2)}`,LN([hl('£'+(P*m).toFixed(2),'#2f9e44'),'multiplier '+m+(up?' > 1: increase':' < 1: decrease')])));
+  return{title:'Percentage multipliers',frames:F};}};
+Object.assign(TM_FW,{CO:'fw-compare',MA:'fw-mixadd',MM:'fw-mixmul',QF:'fw-express',WP:'fw-word',PM:'fw-mult'});
+})();
+
+/* ---------- Fraction Workout: comparing fractions, mixed numbers, fractions of amounts, worded problems and percentage multipliers ----------
+   Perpendicular and angle bisectors, compass arcs, loci (circles, lines, regions), garden and range areas, scale drawings,
+   equidistant points on coordinate grids. Answers are numbers typed on the calculator pad. Game id: fracwork. */
+(function(){
+const TAG={'fw-cmp':['comparing and ordering fractions','比較分數'],'fw-mixadd':['adding and subtracting mixed numbers','帶分數加減'],'fw-mixmul':['multiplying and dividing mixed numbers','帶分數乘除'],'fw-express':['one quantity as a fraction of another','分數表示'],'fw-word':['worded fraction problems','分數應用題'],'fw-mult':['percentage multipliers','百分比乘數'],'fw-amt':['fractions of amounts','求分數']};
+Object.keys(TAG).forEach(k=>{TAXO[k]={g:'number',en:TAG[k][0],zh:TAG[k][1]};});
+const r6=x=>Math.round(x*1e6)/1e6;
+const int=g=>{let r;for(let i=0;i<400;i++){r=g();if(r)return r;}return g()||{};};
+const X=(steps,res)=>steps.join('<br>')+'<br><b>Answer: '+res+'</b>';
+const O=(vis,q,ans,steps,res,t,dp)=>{const r={vis,q,ans:r6(ans),ex:X(steps,res),t};if(dp!=null){r.dp=dp;r.ans=+(+ans).toFixed(dp);}return r;};
+const sg=n=>n<0?'−'+(-n):String(n);
+const SIGN='<br><small>(it may be negative: use the − key)</small>';
+const ex=s=>`<div class="ch-big nn-ex">${s}</div>`;
+const C=FG.C;
+const TRI=[[3,4,5],[5,12,13],[6,8,10],[8,15,17],[9,12,15],[4,3,5],[12,5,13],[7,24,25]];
+const trip=()=>TRI[R(0,TRI.length-1)];
+const rp=R;
+const QT={},VN={},DS={};
+const att=(r,id,i)=>{const k=typeof TM_FW!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_FW[id+'~'+i]||TM_FW[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};
+const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return att(r,id,i);};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return att(r,id,i);};});};
+const pl=(x0,x1,y0,y1)=>FG.plane({x0,x1,y0,y1});
+const pt=(x,y)=>`(${sg(x)}, ${sg(y)})`;
+
+
+
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const lcm=(a,b)=>a/gcd(a,b)*b;
+const fr=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const mn=(w,n,d)=>`<span style="display:inline-flex;align-items:center;gap:4px">${w}${fr(n,d)}</span>`;
+const bars=(a,b)=>{const f=FG.free(300,120);const draw=(y,n,d,col,lab)=>{const w=240/d;for(let i=0;i<d;i++)f.poly([[30+i*w,y],[30+(i+1)*w,y],[30+(i+1)*w,y+26],[30+i*w,y+26]],i<n?col:'#fff',C.k);f.text(8,y+8,lab,C.k,'start',12);};
+ draw(70,a[0],a[1],'#a5d8ff','1st');draw(20,b[0],b[1],'#ffc9c9','2nd');return f.svg();};
+const model=(parts,shaded,lab)=>{const f=FG.free(300,90);const w=250/parts;for(let i=0;i<parts;i++)f.poly([[25+i*w,30],[25+(i+1)*w,30],[25+(i+1)*w,62],[25+i*w,62]],i<shaded?'#a5d8ff':'#fff',C.k);f.text(150,12,lab||'',C.k,'middle',12);return f.svg();};
+const mix=(w,n,d)=>w*d+n;
+const dpr=(x,k)=>Math.round(x*Math.pow(10,k))/Math.pow(10,k);
+const PAIRS=[[2,3],[3,4],[2,5],[3,5],[4,5],[3,7],[2,7],[5,6],[4,7],[3,8]];
+defV('CO',[
+ [1,()=>{const d=rp(5,12),a=rp(1,d-2),b=rp(a+1,d-1);const sw=R(0,1);const p=sw?[b,a]:[a,b];return O(bars([p[0],d],[p[1],d]),`Which fraction is larger: <b>${fr(p[0],d)}</b> or <b>${fr(p[1],d)}</b>? Type 1 for the first, 2 for the second.`,p[0]>p[1]?1:2,[`Same denominator: compare the tops`],`${p[0]>p[1]?1:2}`,['fw-cmp']);}],
+ [1,()=>{const a=rp(2,5),b=a+rp(1,4);const sw=R(0,1);const p=sw?[b,a]:[a,b];return O(bars([1,p[0]],[1,p[1]]),`Which is larger: <b>${fr(1,p[0])}</b> or <b>${fr(1,p[1])}</b>? Type 1 for the first, 2 for the second.`,p[0]<p[1]?1:2,[`The bigger the bottom number, the smaller each piece`],`${p[0]<p[1]?1:2}`,['fw-cmp']);}],
+ [2,()=>{const n=rp(1,5),a=rp(n+2,9),b=a+rp(1,3);const sw=R(0,1);const p=sw?[b,a]:[a,b];return O(ex(`${fr(n,p[0])}  and  ${fr(n,p[1])}`),`Which is larger: <b>${fr(n,p[0])}</b> or <b>${fr(n,p[1])}</b>? Type 1 for the first, 2 for the second.`,p[0]<p[1]?1:2,[`Same top: the smaller bottom is the larger fraction`],`${p[0]<p[1]?1:2}`,['fw-cmp']);}],
+ [2,()=>{const p=pick(PAIRS);const a=p[0],b=p[1];return O(ex(`${fr(1,a)}  and  ${fr(1,b)}`),`What is the <b>lowest common denominator</b> of <b>${fr(1,a)}</b> and <b>${fr(1,b)}</b>?`,lcm(a,b),[`LCM of ${a} and ${b}`],`${lcm(a,b)}`,['fw-cmp']);}],
+ [2,()=>{const a=rp(2,5),k=rp(2,4),n=rp(1,a-1);return O(ex(`${fr(n,a)} = ${fr('?',a*k)}`),`Fill in the missing top: <b>${fr(n,a)} = ${fr('?',a*k)}</b>.`,n*k,[`Multiply top and bottom by ${k}`],`${n*k}`,['fw-cmp']);}],
+ [3,()=>{const p=pick(PAIRS),L=lcm(p[0],p[1]),n1=rp(1,p[0]-1),n2=rp(1,p[1]-1);return O(ex(`${fr(n1,p[0])}  and  ${fr(n2,p[1])}`),`Write <b>${fr(n1,p[0])}</b> with the lowest common denominator of ${p[0]} and ${p[1]}. What is the <b>new top</b>?`,n1*L/p[0],[`LCD = ${L}`,`${n1} × ${L/p[0]}`],`${n1*L/p[0]}`,['fw-cmp']);}],
+ [3,()=>{let a,b,c,d;do{a=rp(1,5);b=rp(a+1,8);c=rp(1,7);d=rp(c+1,9);}while(a*d===b*c);const v1=a/b,v2=c/d;return O(bars([a,b],[c,d]),`Which is larger: <b>${fr(a,b)}</b> or <b>${fr(c,d)}</b>? Type 1 for the first, 2 for the second.`,v1>v2?1:2,[`Cross-multiply: ${a}×${d} = ${a*d} and ${c}×${b} = ${c*b}`],`${v1>v2?1:2}`,['fw-cmp']);}],
+ [3,()=>{const b=rp(3,9),a=rp(1,b-1);const x=a/b;return O(ex(`${fr(a,b)}`),`Write <b>${fr(a,b)}</b> as a decimal, to <b>2 decimal places</b>.`,dpr(x,2),[`${a} ÷ ${b}`],`${dpr(x,2).toFixed(2)}`,['fw-cmp'],2);}],
+ [3,()=>{const v=[[1,2],[1,3],[3,4],[2,5],[5,8],[3,5]];const f=pick(v);const k=rp(2,4);return O(ex(`${fr(f[0],f[1])}`),`How many of these are <b>greater than ${fr(1,2)}</b>: ${fr(2,5)}, ${fr(3,4)}, ${fr(5,8)}, ${fr(1,3)}, ${fr(4,7)}, ${fr(3,10)}?`,3,[`${fr(3,4)}, ${fr(5,8)} and ${fr(4,7)} are more than half`],`3`,['fw-cmp']);}],
+ [4,()=>{const a=pick([[1,2],[2,3],[3,4]]),b=pick([[3,5],[4,5],[5,6]]);const L=lcm(a[1],b[1]);return O(ex(`${fr(a[0],a[1])}  ${fr(b[0],b[1])}`),`Write <b>${fr(a[0],a[1])}</b> and <b>${fr(b[0],b[1])}</b> over the lowest common denominator. Which is bigger? Type 1 for the first, 2 for the second.`,a[0]/a[1]>b[0]/b[1]?1:2,[`LCD = ${L}`,`${a[0]*L/a[1]} and ${b[0]*L/b[1]}`],`${a[0]/a[1]>b[0]/b[1]?1:2}`,['fw-cmp']);}],
+ [4,()=>{let f=[];while(new Set(f.map(x=>x[0]/x[1])).size<3){f=[];for(let i=0;i<3;i++){const d=rp(3,9);f.push([rp(1,d-1),d]);}}const vals=f.map(x=>x[0]/x[1]);const m=vals.indexOf(Math.min(...vals));return O(ex(f.map(x=>fr(x[0],x[1])).join('  ,  ')),`Here are three fractions: <b>${f.map(x=>fr(x[0],x[1])).join(', ')}</b>. Which position (1, 2 or 3) holds the <b>smallest</b>?`,m+1,[`Compare as decimals: ${vals.map(v=>dpr(v,2)).join(', ')}`],`${m+1}`,['fw-cmp']);}],
+ [4,()=>{let f=[];while(new Set(f.map(x=>x[0]/x[1])).size<3){f=[];for(let i=0;i<3;i++){const d=rp(3,9);f.push([rp(1,d-1),d]);}}const vals=f.map(x=>x[0]/x[1]);const m=vals.indexOf(Math.max(...vals));return O(ex(f.map(x=>fr(x[0],x[1])).join('  ,  ')),`Here are three fractions: <b>${f.map(x=>fr(x[0],x[1])).join(', ')}</b>. Which position (1, 2 or 3) holds the <b>largest</b>?`,m+1,[`Compare as decimals: ${vals.map(v=>dpr(v,2)).join(', ')}`],`${m+1}`,['fw-cmp']);}],
+ [5,()=>{const d=pick([3,4,5,6,8]),n=rp(1,d-1),pc=rp(1,99);if(Math.abs(n/d-pc/100)<0.02)return null;return O(ex(`${fr(n,d)}  or  ${pc}%`),`Which is larger: <b>${fr(n,d)}</b> or <b>${pc}%</b>? Type 1 for the fraction, 2 for the percentage.`,n/d>pc/100?1:2,[`${fr(n,d)} = ${dpr(n*100/d,1)}%`],`${n/d>pc/100?1:2}`,['fw-cmp']);}],
+ [5,()=>{const p=pick([[2,3,3,4],[3,5,2,3],[3,4,4,5],[1,2,3,5]]);const L=lcm(p[1],p[3]);const diff=Math.abs(p[0]*L/p[1]-p[2]*L/p[3]);return O(ex(`${fr(p[0],p[1])}  and  ${fr(p[2],p[3])}`),`How much bigger is the larger fraction than the smaller? Give your answer as a fraction over <b>${L}</b>. What is the <b>top</b>?`,diff,[`Over ${L}: ${p[0]*L/p[1]} and ${p[2]*L/p[3]}`,`Difference ${diff}`],`${diff}`,['fw-cmp']);}],
+ [5,()=>{const a=rp(1,3),b=a+rp(1,3);return O(ex(`${fr(a,4)}  <  ?  <  ${fr(b,4)}`),`A fraction with denominator <b>8</b> lies between <b>${fr(a,4)}</b> and <b>${fr(b,4)}</b>. Give the <b>numerator</b> of one that works, if the two are ${fr(a*2,8)} and ${fr(b*2,8)}: type the numerator just above ${fr(a*2,8)}.`,a*2+1,[`${fr(a,4)} = ${fr(a*2,8)}`,`${fr(a*2+1,8)} is the next one up`],`${a*2+1}`,['fw-cmp']);}],
+ [6,()=>{const a=rp(2,5),b=rp(a+2,12);if(gcd(a,b)>1)return null;const c=rp(1,9),d=rp(2,11);if(c>=d||c/d===a/b)return null;const lo=a/b,x=c/d;return O(ex(`${fr(a,b)}  ${fr(c,d)}`),`Which is larger: <b>${fr(a,b)}</b> or <b>${fr(c,d)}</b>? Type 1 for the first, 2 for the second.`,lo>x?1:2,[`Decimals: ${dpr(lo,3)} and ${dpr(x,3)}`],`${lo>x?1:2}`,['fw-cmp']);}]
+]);
+defV('MA',[
+ [2,()=>{const d=rp(3,9),w=rp(1,5),n=rp(1,d-1);return O(ex(mn(w,n,d)),`Write <b>${mn(w,n,d)}</b> as an improper fraction. What is the <b>top</b>?`,mix(w,n,d),[`${w} × ${d} + ${n}`],`${mix(w,n,d)}`,['fw-mixadd']);}],
+ [2,()=>{const d=rp(3,9),T=rp(d+1,5*d);if(T%d===0)return null;return O(ex(fr(T,d)),`Write <b>${fr(T,d)}</b> as a mixed number. What is the <b>whole number</b> part?`,Math.floor(T/d),[`${T} ÷ ${d}`],`${Math.floor(T/d)}`,['fw-mixadd']);}],
+ [3,()=>{const d=rp(5,9),n1=rp(1,3),n2=rp(1,d-n1-1);if(n2<1)return null;const w1=rp(1,5),w2=rp(1,5);return O(ex(`${mn(w1,n1,d)} + ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} + ${mn(w2,n2,d)}</b>. What is the <b>whole number</b> part of the answer?`,w1+w2,[`Whole numbers: ${w1} + ${w2}`,`Fractions: ${n1} + ${n2} = ${n1+n2} over ${d}`],`${w1+w2}`,['fw-mixadd']);}],
+ [3,()=>{const d=rp(5,9),n1=rp(1,3),n2=rp(1,d-n1-1);if(n2<1)return null;const w1=rp(1,5),w2=rp(1,5);return O(ex(`${mn(w1,n1,d)} + ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} + ${mn(w2,n2,d)}</b>. What is the <b>top of the fraction</b> in the answer?`,n1+n2,[`${n1} + ${n2}`],`${n1+n2}`,['fw-mixadd']);}],
+ [4,()=>{const d=rp(4,9),n1=rp(Math.ceil(d/2)+1,d-1),n2=rp(Math.ceil(d/2)+1,d-1);if(n1+n2<=d)return null;const w1=rp(1,5),w2=rp(1,5);return O(ex(`${mn(w1,n1,d)} + ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} + ${mn(w2,n2,d)}</b>. What is the <b>whole number</b> part of the answer?`,w1+w2+1,[`Fractions: ${n1} + ${n2} = ${n1+n2} over ${d} = 1 and ${n1+n2-d} over ${d}`,`Whole: ${w1} + ${w2} + 1`],`${w1+w2+1}`,['fw-mixadd']);}],
+ [4,()=>{const d=rp(4,9),n1=rp(Math.ceil(d/2)+1,d-1),n2=rp(Math.ceil(d/2)+1,d-1);if(n1+n2<=d)return null;const w1=rp(1,5),w2=rp(1,5);return O(ex(`${mn(w1,n1,d)} + ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} + ${mn(w2,n2,d)}</b>. What is the <b>top of the fraction</b> in the answer (after carrying)?`,n1+n2-d,[`${n1} + ${n2} − ${d}`],`${n1+n2-d}`,['fw-mixadd']);}],
+ [3,()=>{const d=rp(5,9),n1=rp(3,d-1),n2=rp(1,n1-1);const w1=rp(3,8),w2=rp(1,w1-1);return O(ex(`${mn(w1,n1,d)} − ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} − ${mn(w2,n2,d)}</b>. What is the <b>whole number</b> part?`,w1-w2,[`${w1} − ${w2}`],`${w1-w2}`,['fw-mixadd']);}],
+ [5,()=>{const d=rp(5,9),n1=rp(1,3),n2=rp(n1+1,d-1);const w1=rp(4,8),w2=rp(1,w1-2);return O(ex(`${mn(w1,n1,d)} − ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} − ${mn(w2,n2,d)}</b>. What is the <b>whole number</b> part? (You need to borrow 1.)`,w1-w2-1,[`${n1} is smaller than ${n2}, so borrow`,`${w1-1} and ${n1+d} over ${d}`],`${w1-w2-1}`,['fw-mixadd']);}],
+ [5,()=>{const d=rp(5,9),n1=rp(1,3),n2=rp(n1+1,d-1);const w1=rp(4,8),w2=rp(1,w1-2);return O(ex(`${mn(w1,n1,d)} − ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} − ${mn(w2,n2,d)}</b>. What is the <b>top of the fraction</b> in the answer?`,n1+d-n2,[`${n1} + ${d} − ${n2}`],`${n1+d-n2}`,['fw-mixadd']);}],
+ [4,()=>{const d=rp(3,8),n=rp(1,d-1),w=rp(1,5),W=w+rp(2,5);return O(ex(`${W} − ${mn(w,n,d)}`),`Work out <b>${W} − ${mn(w,n,d)}</b>. What is the <b>whole number</b> part of the answer?`,W-w-1,[`${W} = ${W-1} and ${d} over ${d}`],`${W-w-1}`,['fw-mixadd']);}],
+ [4,()=>{const d=rp(3,8),n=rp(1,d-1),w=rp(1,5),W=w+rp(2,5);return O(ex(`${W} − ${mn(w,n,d)}`),`Work out <b>${W} − ${mn(w,n,d)}</b>. What is the <b>top of the fraction</b> in the answer?`,d-n,[`${d} − ${n}`],`${d-n}`,['fw-mixadd']);}],
+ [6,()=>{const p=pick(PAIRS),w1=rp(1,4),w2=rp(1,4),n1=rp(1,p[0]-1),n2=rp(1,p[1]-1);const L=lcm(p[0],p[1]);const N=w1*L+n1*L/p[0]+w2*L+n2*L/p[1];if(N%L===0)return null;return O(ex(`${mn(w1,n1,p[0])} + ${mn(w2,n2,p[1])}`),`Work out <b>${mn(w1,n1,p[0])} + ${mn(w2,n2,p[1])}</b>. What is the <b>whole number</b> part of the answer?`,Math.floor(N/L),[`Common denominator ${L}`,`Total = ${N} over ${L}`],`${Math.floor(N/L)}`,['fw-mixadd']);}],
+ [6,()=>{const p=pick(PAIRS),w1=rp(1,4),w2=rp(1,4),n1=rp(1,p[0]-1),n2=rp(1,p[1]-1);const L=lcm(p[0],p[1]);const N=w1*L+n1*L/p[0]+w2*L+n2*L/p[1];if(N%L===0)return null;return O(ex(`${mn(w1,n1,p[0])} + ${mn(w2,n2,p[1])}`),`Work out <b>${mn(w1,n1,p[0])} + ${mn(w2,n2,p[1])}</b>. The answer is <b>${Math.floor(N/L)}</b> and a fraction over <b>${L}</b>. What is the <b>top</b> of that fraction?`,N%L,[`Total ${N} over ${L}`,`${N} − ${Math.floor(N/L)} × ${L}`],`${N%L}`,['fw-mixadd']);}],
+ [7,()=>{const p=pick(PAIRS),w1=rp(3,6),w2=rp(1,2),n1=rp(1,p[0]-1),n2=rp(1,p[1]-1);const L=lcm(p[0],p[1]);const N=w1*L+n1*L/p[0]-w2*L-n2*L/p[1];if(N<=0||N%L===0)return null;return O(ex(`${mn(w1,n1,p[0])} − ${mn(w2,n2,p[1])}`),`Work out <b>${mn(w1,n1,p[0])} − ${mn(w2,n2,p[1])}</b>. The answer is <b>${Math.floor(N/L)}</b> and a fraction over <b>${L}</b>. What is the <b>top</b>?`,N%L,[`Common denominator ${L}`,`Total = ${N} over ${L}`],`${N%L}`,['fw-mixadd']);}],
+ [6,()=>{const d=rp(3,8),w1=rp(1,4),w2=rp(1,4),n1=rp(1,d-1),n2=rp(1,d-1);const N=w1*d+n1+w2*d+n2;return O(ex(`${mn(w1,n1,d)} + ${mn(w2,n2,d)}`),`Work out <b>${mn(w1,n1,d)} + ${mn(w2,n2,d)}</b> as one <b>improper fraction</b> over ${d}. What is the <b>top</b>?`,N,[`${mix(w1,n1,d)} + ${mix(w2,n2,d)}`],`${N}`,['fw-mixadd']);}]
+]);
+defV('MM',[
+ [3,()=>{const d=rp(2,5),w=rp(1,4),n=rp(1,d-1),k=d*rp(1,4);return O(ex(`${k} × ${mn(w,n,d)}`),`Work out <b>${k} × ${mn(w,n,d)}</b>.`,k*(w*d+n)/d,[`${mn(w,n,d)} = ${fr(mix(w,n,d),d)}`,`${k} ÷ ${d} × ${mix(w,n,d)}`],`${k*(w*d+n)/d}`,['fw-mixmul']);}],
+ [3,()=>{const d=rp(2,4),w=rp(2,5),n=rp(1,d-1);return O(ex(mn(w,n,d)),`Write <b>${mn(w,n,d)}</b> as an improper fraction and multiply the <b>top by 2</b>. What do you get?`,2*mix(w,n,d),[`${w} × ${d} + ${n} = ${mix(w,n,d)}`,`× 2`],`${2*mix(w,n,d)}`,['fw-mixmul']);}],
+ [4,()=>{const d=rp(2,5),w=rp(1,4),n=rp(1,d-1),a=rp(2,5),b=rp(2,5);return O(ex(`${fr(a,b)} × ${mn(w,n,d)}`),`Write <b>${mn(w,n,d)}</b> as an improper fraction, then multiply by <b>${fr(a,b)}</b> (do not simplify). What is the <b>top</b> of the answer?`,a*mix(w,n,d),[`${mn(w,n,d)} = ${fr(mix(w,n,d),d)}`,`${a} × ${mix(w,n,d)}`],`${a*mix(w,n,d)}`,['fw-mixmul']);}],
+ [4,()=>{const d=rp(2,5),w=rp(1,4),n=rp(1,d-1),a=rp(2,5),b=rp(2,5);return O(ex(`${fr(a,b)} × ${mn(w,n,d)}`),`Write <b>${mn(w,n,d)}</b> as an improper fraction, then multiply by <b>${fr(a,b)}</b> (do not simplify). What is the <b>bottom</b> of the answer?`,b*d,[`${b} × ${d}`],`${b*d}`,['fw-mixmul']);}],
+ [5,()=>{const a=rp(2,5),b=a+rp(1,3),q=rp(2,9);if(gcd(a,b)>1||(q*a)%b===0)return null;const T=q*a;return O(ex(`${mn(Math.floor(T/b),T%b,b)} ÷ ${fr(a,b)}`),`How many glasses of <b>${fr(a,b)} litre</b> can be filled from <b>${mn(Math.floor(T/b),T%b,b)} litres</b>?`,q,[`${mn(Math.floor(T/b),T%b,b)} = ${fr(T,b)}`,`${fr(T,b)} ÷ ${fr(a,b)} = ${q}`],`${q}`,['fw-mixmul']);}],
+ [5,()=>{const d=rp(2,5),w=rp(1,4),n=rp(1,d-1),k=rp(2,6);return O(ex(`${mn(w,n,d)} ÷ ${k}`),`Work out <b>${mn(w,n,d)} ÷ ${k}</b> as an improper fraction over ${d*k}. What is the <b>top</b>? (Do not simplify.)`,mix(w,n,d),[`${mn(w,n,d)} = ${fr(mix(w,n,d),d)}`,`÷ ${k} means the bottom becomes ${d*k}`],`${mix(w,n,d)}`,['fw-mixmul']);}],
+ [5,()=>{const d1=rp(2,4),w1=rp(1,3),n1=rp(1,d1-1),d2=rp(2,4),w2=rp(1,3),n2=rp(1,d2-1);return O(ex(`${mn(w1,n1,d1)} × ${mn(w2,n2,d2)}`),`Work out <b>${mn(w1,n1,d1)} × ${mn(w2,n2,d2)}</b> by writing both as improper fractions. What is the <b>top</b> of the product (do not simplify)?`,mix(w1,n1,d1)*mix(w2,n2,d2),[`${fr(mix(w1,n1,d1),d1)} × ${fr(mix(w2,n2,d2),d2)}`,`${mix(w1,n1,d1)} × ${mix(w2,n2,d2)}`],`${mix(w1,n1,d1)*mix(w2,n2,d2)}`,['fw-mixmul']);}],
+ [6,()=>{const d1=rp(2,4),w1=rp(1,3),n1=rp(1,d1-1),d2=rp(2,4),w2=rp(1,3),n2=rp(1,d2-1);const v=(w1+n1/d1)*(w2+n2/d2);return O(ex(`${mn(w1,n1,d1)} × ${mn(w2,n2,d2)}`),`Work out <b>${mn(w1,n1,d1)} × ${mn(w2,n2,d2)}</b> as a decimal, to <b>2 decimal places</b>.`,dpr(v,2),[`${mix(w1,n1,d1)}/${d1} × ${mix(w2,n2,d2)}/${d2}`],`${dpr(v,2).toFixed(2)}`,['fw-mixmul'],2);}],
+ [6,()=>{const d1=rp(2,4),w1=rp(1,3),n1=rp(1,d1-1),d2=rp(2,4),w2=rp(1,3),n2=rp(1,d2-1);const v=(w1+n1/d1)/(w2+n2/d2);return O(ex(`${mn(w1,n1,d1)} ÷ ${mn(w2,n2,d2)}`),`Work out <b>${mn(w1,n1,d1)} ÷ ${mn(w2,n2,d2)}</b> as a decimal, to <b>2 decimal places</b>.`,dpr(v,2),[`Improper fractions, flip the second and multiply`],`${dpr(v,2).toFixed(2)}`,['fw-mixmul'],2);}],
+ [6,()=>{const w=rp(2,6),n=1,d=2,h=rp(2,5);const f=FG.free(300,140);f.poly([[40,30],[240,30],[240,110],[40,110]],'#e7f5ff',C.a);f.text(140,12,`${w}½ m`,C.k,'middle',14);f.text(258,70,`${h} m`,C.k,'start',14);return O(f.svg(),`A rectangle is <b>${w}½ m</b> long and <b>${h} m</b> wide. What is its <b>area</b> in m²?`,(w+0.5)*h,[`${w}½ × ${h}`,`${w} × ${h} + ½ × ${h}`],`${(w+0.5)*h}`,['fw-mixmul']);}],
+ [7,()=>{const w=rp(2,5),d=2,h=rp(1,4),n=1;const f=FG.free(300,140);f.poly([[40,30],[240,30],[240,110],[40,110]],'#e7f5ff',C.a);f.text(140,12,`${w}¼ m`,C.k,'middle',14);f.text(258,70,`${h}½ m`,C.k,'start',14);return O(f.svg(),`A rectangle is <b>${w}¼ m</b> long and <b>${h}½ m</b> wide. What is its <b>area</b> in m²? Give your answer to 3 decimal places.`,(w+0.25)*(h+0.5),[`${mix(w,1,4)}/4 × ${mix(h,1,2)}/2`],`${((w+0.25)*(h+0.5)).toFixed(3)}`,['fw-mixmul'],3);}],
+ [4,()=>{const d=rp(2,5),w=rp(2,4),n=rp(1,d-1),k=d*rp(1,3);return O(ex(`${k} × ${mn(w,n,d)}`),`A recipe uses <b>${mn(w,n,d)} cups</b> of flour. How many cups for <b>${k} batches</b>?`,k*(w*d+n)/d,[`${k} × ${mn(w,n,d)}`],`${k*(w*d+n)/d}`,['fw-mixmul']);}],
+ [5,()=>{const d=rp(2,4),w=rp(2,5),n=rp(1,d-1),k=rp(2,4);return O(ex(`${mn(w,n,d)} ÷ ${k}`),`<b>${mn(w,n,d)} kg</b> of sand is shared equally into <b>${k}</b> bags. How many <b>grams</b> in each bag? (1 kg = 1000 g.)`,(w+n/d)*1000/k,[`${w+n/d} kg ÷ ${k} = ${dpr((w+n/d)/k,3)} kg`],`${dpr((w+n/d)*1000/k,2)}`,['fw-mixmul'],2);}]
+]);
+defV('QF',[
+ [1,()=>{const g=rp(2,4),a=g*rp(1,3),b=g*rp(4,6);return O(ex(`${a} out of ${b}`),`Write <b>${a} out of ${b}</b> as a fraction in simplest form. What is the <b>bottom</b>?`,b/gcd(a,b),[`Divide by ${gcd(a,b)}`],`${b/gcd(a,b)}`,['fw-express']);}],
+ [2,()=>{const g=rp(2,6),a=g*rp(1,3),b=g*rp(4,8);return O(ex(`${a} out of ${b}`),`Write <b>${a} out of ${b}</b> as a fraction in simplest form. What is the <b>top</b>?`,a/gcd(a,b),[`Divide by ${gcd(a,b)}`],`${a/gcd(a,b)}`,['fw-express']);}],
+ [2,()=>{const m=rp(1,4)*5+5;return O(ex(`${m} minutes of 60`),`What fraction of an hour is <b>${m} minutes</b>? Give the <b>bottom</b> of the fraction in simplest form.`,60/gcd(m,60),[`${m}/60 simplified`],`${60/gcd(m,60)}`,['fw-express']);}],
+ [3,()=>{const c=rp(2,9)*5;return O(ex(`${c} cm of 1 m`),`What fraction of a metre is <b>${c} cm</b>? Give the <b>bottom</b> of the fraction in simplest form.`,100/gcd(c,100),[`${c}/100`],`${100/gcd(c,100)}`,['fw-express']);}],
+ [3,()=>{const a=rp(10,45),b=rp(a+5,60);return O(ex(`£${a} of £${b}`),`Write <b>£${a} out of £${b}</b> as a percentage, to 1 decimal place.`,dpr(a*100/b,1),[`${a} ÷ ${b} × 100`],`${dpr(a*100/b,1)}`,['fw-express'],1);}],
+ [3,()=>{const d=rp(4,9),n=rp(1,d-1),T=d*rp(2,6);return O(ex(`${T} sweets, ${n}/${d} eaten`),`Tom had <b>${T}</b> sweets and ate <b>${n*T/d}</b> of them. What fraction did he eat? Give the <b>bottom</b> in simplest form.`,d/gcd(n,d),[`${n*T/d}/${T}`],`${d/gcd(n,d)}`,['fw-express']);}],
+ [4,()=>{const g=rp(2,5),a=g*rp(1,3),b=g*rp(3,6);const rest=b-a;return O(ex(`${a} of ${b} done`),`<b>${a}</b> of the <b>${b}</b> pupils are girls. What fraction are <b>boys</b>? Give the <b>top</b> in simplest form.`,rest/gcd(rest,b),[`${rest} out of ${b}`],`${rest/gcd(rest,b)}`,['fw-express']);}],
+ [4,()=>{const m=rp(2,9)*5;return O(ex(`${m} g of 1 kg`),`What fraction of a kilogram is <b>${m*10} g</b>? Give the <b>bottom</b> in simplest form.`,1000/gcd(m*10,1000),[`${m*10}/1000`],`${1000/gcd(m*10,1000)}`,['fw-express']);}],
+ [4,()=>{const h=rp(1,3),m=rp(1,5)*10;const tot=h*60+m;return O(ex(`${h} h ${m} min of 1 day`),`What fraction of a <b>day</b> is <b>${h} hour${h>1?'s':''} ${m} minutes</b>? Give the <b>bottom</b> in simplest form (1 day = 1440 minutes).`,1440/gcd(tot,1440),[`${tot}/1440`],`${1440/gcd(tot,1440)}`,['fw-express']);}],
+ [5,()=>{const a=rp(2,6)*10,inc=rp(1,4)*5;return O(ex(`${a} up to ${a+inc}`),`A price rises from <b>£${a}</b> to <b>£${a+inc}</b>. The rise is what fraction of the original price? Give the <b>bottom</b> in simplest form.`,a/gcd(a,inc),[`Rise = ${inc}`,`${inc}/${a}`],`${a/gcd(a,inc)}`,['fw-express']);}],
+ [5,()=>{const a=rp(3,8)*10,dec=rp(1,3)*5;return O(ex(`${a} down to ${a-dec}`),`A price falls from <b>£${a}</b> to <b>£${a-dec}</b>. The fall is what fraction of the original price? Give the <b>top</b> in simplest form.`,dec/gcd(a,dec),[`Fall = ${dec}`,`${dec}/${a}`],`${dec/gcd(a,dec)}`,['fw-express']);}],
+ [5,()=>{const a=rp(2,5),b=rp(a+1,8);const A=a*6,B=b*6;return O(ex(`${A} cm : ${B} cm`),`A ribbon is <b>${A} cm</b> and another is <b>${B} cm</b>. What fraction of the longer is the shorter? Give the <b>top</b> in simplest form.`,A/gcd(A,B),[`${A}/${B}`],`${A/gcd(A,B)}`,['fw-express']);}],
+ [6,()=>{const a=rp(2,7),b=rp(a+1,9);if(gcd(a,b)>1)return null;const k=rp(2,5);return O(model(b,a,`${fr(a,b)} are girls`),`${fr(a,b)} of a class are girls and the class has ${b*k} pupils. How many girls?`,a*k,[`${b*k} ÷ ${b} × ${a}`],`${a*k}`,['fw-express']);}],
+ [7,()=>{const a=rp(2,5),b=a+rp(2,4);if(gcd(a,b)>1)return null;const k=rp(2,6);return O(ex(`${a*k} cm out of ${b*k} cm`),`A ribbon of ${b*k} cm has ${a*k} cm cut off. What <b>percentage</b> is left, to the nearest whole number?`,dpr((b-a)*100/b,0),[`Left = ${(b-a)*k}`,`${(b-a)*k} ÷ ${b*k} × 100`],`${dpr((b-a)*100/b,0)}`,['fw-express'],0);}]
+]);
+defV('WP',[
+ [1,()=>{const d=rp(2,6),n=rp(1,d-1),k=rp(2,9);return O(model(d,n,`${fr(n,d)} shaded`),`Find <b>${fr(n,d)}</b> of <b>${d*k}</b>.`,n*k,[`${d*k} ÷ ${d} = ${k}`,`${k} × ${n}`],`${n*k}`,['fw-amt']);}],
+ [2,()=>{const d=rp(3,8),n=rp(1,d-1),k=rp(3,12);return O(ex(`${fr(n,d)} of £${d*k}`),`Find <b>${fr(n,d)}</b> of <b>£${d*k}</b>.`,n*k,[`÷ ${d} then × ${n}`],`${n*k}`,['fw-amt']);}],
+ [2,()=>{const d=rp(3,8),n=rp(1,d-1),k=rp(3,12);return O(model(d,d-n,`${fr(n,d)} spent`),`Anna has <b>£${d*k}</b> and spends <b>${fr(n,d)}</b> of it. How much does she have <b>left</b>?`,(d-n)*k,[`Left = ${fr(d-n,d)}`,`${d*k} ÷ ${d} × ${d-n}`],`${(d-n)*k}`,['fw-word']);}],
+ [3,()=>{const k=rp(2,9),d=rp(3,6),n=rp(1,d-1);return O(model(d,n,`${n} parts = ${n*k}`),`<b>${fr(n,d)}</b> of a number is <b>${n*k}</b>. What is the whole number?`,d*k,[`${n} parts = ${n*k}`,`1 part = ${k}`,`${d} parts = ${d*k}`],`${d*k}`,['fw-word']);}],
+ [3,()=>{const T=rp(2,8)*12;return O(ex(`${T} pupils`),`In a class of <b>${T}</b>, <b>${fr(1,3)}</b> walk and <b>${fr(1,4)}</b> cycle. How many pupils <b>walk or cycle</b>?`,T/3+T/4,[`${T/3} walk`,`${T/4} cycle`],`${T/3+T/4}`,['fw-word']);}],
+ [3,()=>{const T=rp(2,8)*12;return O(ex(`${T} pupils`),`In a class of <b>${T}</b>, <b>${fr(1,3)}</b> walk and <b>${fr(1,4)}</b> cycle. The rest come by bus. How many come by <b>bus</b>?`,T-T/3-T/4,[`${T/3} + ${T/4} = ${T/3+T/4}`,`${T} − ${T/3+T/4}`],`${T-T/3-T/4}`,['fw-word']);}],
+ [4,()=>{const d1=rp(2,4),d2=rp(2,4),T=d1*d2*rp(2,5)*1;return O(ex(`£${T}`),`Sam has <b>£${T}</b>. He spends <b>${fr(1,d1)}</b> of it, then <b>${fr(1,d2)}</b> of the <b>remainder</b>. How much is left?`,(T-T/d1)-(T-T/d1)/d2,[`After the first spend: ${T-T/d1}`,`Second spend: ${(T-T/d1)/d2}`],`${(T-T/d1)-(T-T/d1)/d2}`,['fw-word']);}],
+ [4,()=>{const k=rp(2,8),d=rp(3,6);const n=d-rp(1,d-1);return O(model(d,d-n,`${n} parts left`),`Ben has a book. He reads <b>${fr(d-n,d)}</b> of it and has <b>${n*k}</b> pages left. How many pages are there <b>in total</b>?`,d*k,[`${fr(n,d)} is ${n*k} pages`,`1 part = ${k}`],`${d*k}`,['fw-word']);}],
+ [4,()=>{const d=rp(4,9),n=rp(1,d-2),T=d*rp(3,8);return O(ex(`${T} pupils`),`In a club of <b>${T}</b>, <b>${fr(n,d)}</b> are boys. How many are <b>girls</b>?`,T-n*T/d,[`Boys: ${n*T/d}`,`${T} − ${n*T/d}`],`${T-n*T/d}`,['fw-word']);}],
+ [5,()=>{const k=rp(2,6),a=rp(1,2),b=rp(1,3),d=a+b+rp(2,3);return O(model(d,a+b,`${a}+${b} of ${d}`),`A cake is cut into <b>${d*k}</b> slices. <b>${fr(a,d)}</b> are eaten on Monday and <b>${fr(b,d)}</b> on Tuesday. How many slices are left?`,(d-a-b)*k,[`Eaten: ${a*k+b*k}`,`${d*k} − ${a*k+b*k}`],`${(d-a-b)*k}`,['fw-word']);}],
+ [5,()=>{const d=rp(3,6),T=d*rp(3,8),r=rp(2,4);return O(ex(`£${T}`),`Mia has <b>£${T}</b>. She gives <b>${fr(1,d)}</b> to her brother, then <b>£${r}</b> to a friend. How much does she have left?`,T-T/d-r,[`${T} ÷ ${d} = ${T/d}`,`${T} − ${T/d} − ${r}`],`${T-T/d-r}`,['fw-word']);}],
+ [5,()=>{const a=rp(2,5),b=a+rp(1,3),k=rp(2,6);return O(ex(`${fr(a,b)} of the journey`),`A driver has travelled <b>${fr(a,b)}</b> of a journey and has <b>${(b-a)*k} km</b> left. How long is the whole journey in km?`,b*k,[`${fr(b-a,b)} = ${(b-a)*k} km`,`1 part = ${k} km`],`${b*k}`,['fw-word']);}],
+ [6,()=>{const k=rp(2,5),T=60*k;return O(ex(`${T} sweets`),`A bag has <b>${T}</b> sweets. <b>${fr(1,3)}</b> are red and <b>${fr(1,4)}</b> are green. Of the rest, <b>${fr(1,5)}</b> are yellow. How many are yellow?`,(T-T/3-T/4)/5,[`Red + green = ${T/3+T/4}`,`Rest = ${T-T/3-T/4}`,`${fr(1,5)} of rest`],`${(T-T/3-T/4)/5}`,['fw-word']);}],
+ [6,()=>{const d=rp(3,7),n=rp(1,d-1),m=rp(2,5);const T=d*m*rp(2,4);return O(ex(`${fr(n,d)} of ${fr(1,m)}`),`<b>${fr(n,d)}</b> of a school are in Year 11, and <b>${fr(1,m)}</b> of Year 11 take art. There are <b>${T}</b> pupils in the school. How many <b>take art</b>?`,T*n/d/m,[`Year 11: ${T*n/d}`,`÷ ${m}`],`${T*n/d/m}`,['fw-word']);}],
+ [7,()=>{const k=rp(2,5),r=rp(2,4);const T=12*k;return O(ex(`${T} cm`),`A rope is <b>${T} cm</b>. <b>${fr(1,3)}</b> is cut off, then <b>${fr(1,4)}</b> of the <b>remaining</b> rope. How long is the rope that is left?`,(T-T/3)-(T-T/3)/4,[`After the first cut: ${T-T/3}`,`Second cut: ${(T-T/3)/4}`],`${(T-T/3)-(T-T/3)/4}`,['fw-word']);}],
+ [7,()=>{const k=rp(2,6);return O(ex(`${fr(3,5)} of ${fr(2,3)}`),`A tank is <b>${fr(2,3)}</b> full. <b>${fr(3,5)}</b> of the water is used. The tank holds <b>${15*k} litres</b> when full. How many litres are <b>left</b>?`,15*k*(2/3)*(2/5),[`Water: ${10*k}`,`Left: ${fr(2,5)} of ${10*k}`],`${4*k}`,['fw-word']);}],
+ [5,()=>{const d=rp(3,8),k=rp(2,9);return O(ex(`${fr(1,d)} of ${d*k}`),`Find <b>${fr(1,d)}</b> of <b>${d*k}</b> and then double it.`,2*k,[`${d*k} ÷ ${d} = ${k}`,`× 2`],`${2*k}`,['fw-amt']);}],
+ [4,()=>{const T=rp(2,6)*20;return O(ex(`${T} g`),`Find <b>${fr(3,4)}</b> of <b>${T} g</b>.`,T*3/4,[`${T} ÷ 4 × 3`],`${T*3/4}`,['fw-amt']);}],
+ [3,()=>{const d=rp(3,9),k=rp(2,9),n=rp(2,d-1);return O(ex(`${fr(n,d)} of ${d*k}`),`Find <b>${fr(n,d)}</b> of <b>${d*k} m</b>.`,n*k,[`${d*k} ÷ ${d} × ${n}`],`${n*k}`,['fw-amt']);}]
+]);
+defV('PM',[
+ [2,()=>{const r=pick([5,10,15,20,25,30,40]);return O(ex(`increase by ${r}%`),`What is the <b>multiplier</b> for an increase of <b>${r}%</b>?`,1+r/100,[`100% + ${r}% = ${100+r}%`,`${100+r} ÷ 100`],`${1+r/100}`,['fw-mult']);}],
+ [2,()=>{const r=pick([5,10,15,20,25,30,40]);return O(ex(`decrease by ${r}%`),`What is the <b>multiplier</b> for a decrease of <b>${r}%</b>?`,1-r/100,[`100% − ${r}% = ${100-r}%`,`${100-r} ÷ 100`],`${1-r/100}`,['fw-mult']);}],
+ [2,()=>{const r=pick([2,4,6,8,12,16,18,24,35,45]);return O(ex(`increase by ${r}%`),`What is the <b>multiplier</b> for an increase of <b>${r}%</b>?`,1+r/100,[`${100+r} ÷ 100`],`${1+r/100}`,['fw-mult']);}],
+ [2,()=>{const m=pick([1.1,1.2,1.25,1.3,1.5,1.05,1.15,1.35]);return O(ex(`multiplier ${m}`),`A multiplier of <b>${m}</b> means an <b>increase</b> of how many percent?`,dpr((m-1)*100,0),[`${m} − 1 = ${dpr(m-1,2)}`,`× 100`],`${dpr((m-1)*100,0)}`,['fw-mult']);}],
+ [2,()=>{const m=pick([0.9,0.8,0.75,0.85,0.7,0.95,0.6,0.65]);return O(ex(`multiplier ${m}`),`A multiplier of <b>${m}</b> means a <b>decrease</b> of how many percent?`,dpr((1-m)*100,0),[`1 − ${m} = ${dpr(1-m,2)}`],`${dpr((1-m)*100,0)}`,['fw-mult']);}],
+ [3,()=>{const r=pick([10,20,25,15,30,5]),P=rp(2,9)*20;return O(ex(`£${P} + ${r}%`),`Increase <b>£${P}</b> by <b>${r}%</b> using a multiplier. What is the new amount in £?`,dpr(P*(1+r/100),2),[`Multiplier ${1+r/100}`,`${P} × ${1+r/100}`],`${dpr(P*(1+r/100),2)}`,['fw-mult'],2);}],
+ [3,()=>{const r=pick([10,20,25,15,30,5]),P=rp(2,9)*20;return O(ex(`£${P} − ${r}%`),`Decrease <b>£${P}</b> by <b>${r}%</b> using a multiplier. What is the new amount in £?`,dpr(P*(1-r/100),2),[`Multiplier ${1-r/100}`,`${P} × ${1-r/100}`],`${dpr(P*(1-r/100),2)}`,['fw-mult'],2);}],
+ [3,()=>{const P=rp(2,9)*10;return O(ex(`£${P} + 20% VAT`),`A price is <b>£${P}</b> before VAT. VAT is <b>20%</b>. Using a multiplier, what is the price including VAT in £?`,P*1.2,[`Multiplier 1.2`,`${P} × 1.2`],`${dpr(P*1.2,2)}`,['fw-mult'],2);}],
+ [3,()=>{const r=pick([10,20,25,30,40,50]),P=rp(2,9)*20;return O(ex(`${r}% off £${P}`),`A coat costs <b>£${P}</b>. In a sale it is <b>${r}% off</b>. What is the sale price in £?`,P*(1-r/100),[`Multiplier ${1-r/100}`],`${dpr(P*(1-r/100),2)}`,['fw-mult'],2);}],
+ [4,()=>{const r=pick([2.5,3.5,1.5,4.5]);return O(ex(`increase by ${r}%`),`What is the multiplier for an increase of <b>${r}%</b>?`,dpr(1+r/100,3),[`${100+r} ÷ 100`],`${dpr(1+r/100,3)}`,['fw-mult'],3);}],
+ [4,()=>{const r=pick([12.5,7.5,2.5,17.5]);return O(ex(`decrease by ${r}%`),`What is the multiplier for a decrease of <b>${r}%</b>?`,dpr(1-r/100,3),[`${100-r} ÷ 100`],`${dpr(1-r/100,3)}`,['fw-mult'],3);}],
+ [4,()=>{const m=pick([1.04,1.07,1.09,1.12,1.18,1.22]);return O(ex(`multiplier ${m}`),`A multiplier of <b>${m}</b> is an increase of how many percent?`,dpr((m-1)*100,0),[`${m} − 1`],`${dpr((m-1)*100,0)}`,['fw-mult']);}],
+ [5,()=>{const r=pick([20,25,10,50]),P=rp(2,9)*20;const N=dpr(P*(1+r/100),2);return O(ex(`new price £${N}, +${r}%`),`After a <b>${r}% increase</b> a price is <b>£${N}</b>. What was the <b>original</b> price in £?`,P,[`Multiplier ${1+r/100}`,`${N} ÷ ${1+r/100}`],`${P}`,['fw-mult']);}],
+ [5,()=>{const r=pick([20,25,10,50]),P=rp(2,9)*20;const N=dpr(P*(1-r/100),2);return O(ex(`sale price £${N}, ${r}% off`),`In a sale of <b>${r}% off</b> a price is <b>£${N}</b>. What was the <b>original</b> price in £?`,P,[`Multiplier ${1-r/100}`,`${N} ÷ ${1-r/100}`],`${P}`,['fw-mult']);}],
+ [5,()=>{const a=pick([10,20,25]);return O(ex(`+${a}% then −${a}%`),`A price is increased by <b>${a}%</b> and then decreased by <b>${a}%</b>. The overall multiplier is <b>${1+a/100} × ${1-a/100}</b>. What is it?`,dpr((1+a/100)*(1-a/100),4),[`${1+a/100} × ${1-a/100}`],`${dpr((1+a/100)*(1-a/100),4)}`,['fw-mult'],4);}],
+ [5,()=>{const r=pick([10,20,30]);return O(ex(`+${r}% twice`),`A price increases by <b>${r}%</b> two years in a row. What is the single multiplier for the two years?`,dpr(Math.pow(1+r/100,2),4),[`${1+r/100}² `],`${dpr(Math.pow(1+r/100,2),4)}`,['fw-mult'],4);}],
+ [6,()=>{const r=pick([2,3,4,5,6]),n=rp(2,4),P=rp(2,9)*100;return O(ex(`£${P}, ${r}% for ${n} years`),`£<b>${P}</b> grows by <b>${r}%</b> each year for <b>${n} years</b>. How much is it worth, to the nearest penny? (Use the multiplier ${1+r/100} to the power ${n}.)`,dpr(P*Math.pow(1+r/100,n),2),[`${P} × ${1+r/100}^${n}`],`${dpr(P*Math.pow(1+r/100,n),2)}`,['fw-mult'],2);}],
+ [6,()=>{const r=pick([10,20,25,40]),n=2,P=rp(2,9)*100;return O(ex(`£${P}, −${r}% for ${n} years`),`A car worth <b>£${P*10}</b> loses <b>${r}%</b> of its value each year. What is it worth after <b>${n} years</b> in £?`,dpr(P*10*Math.pow(1-r/100,n),2),[`${P*10} × ${1-r/100}²`],`${dpr(P*10*Math.pow(1-r/100,n),2)}`,['fw-mult'],2);}],
+ [6,()=>{const a=pick([10,20]),b=pick([5,15,30]);return O(ex(`+${a}% then +${b}%`),`A price is increased by <b>${a}%</b> and then by <b>${b}%</b>. What is the overall multiplier?`,dpr((1+a/100)*(1+b/100),4),[`${1+a/100} × ${1+b/100}`],`${dpr((1+a/100)*(1+b/100),4)}`,['fw-mult'],4);}],
+ [4,()=>{const m=pick([1.2,1.5,1.25,1.1]),P=rp(2,9)*20;return O(ex(`× ${m}`),`Multiply <b>${P}</b> by the multiplier <b>${m}</b>.`,dpr(P*m,2),[`${P} × ${m}`],`${dpr(P*m,2)}`,['fw-mult'],2);}]
+]);
+const MIXES={B1:['CO','MA','QF'],B2:['MM','WP','PM'],B3:['CO','MA','MM','QF','WP','PM']};
+Object.keys(MIXES).forEach(k=>{QT[k]=()=>{const g=pick(MIXES[k]),r=QT[g]();r.k=g;return r;};});
+const SK=[['Comparing and ordering fractions','CO',DS.CO],['Adding and subtracting mixed numbers','MA',DS.MA],['Multiplying and dividing mixed numbers','MM',DS.MM],['One quantity as a fraction of another','QF',DS.QF],['Worded fraction problems','WP',DS.WP],['Percentage multipliers','PM',DS.PM],
+ ['Comparing and mixed numbers boss mix','B1',null,3],['Amounts and multipliers boss mix','B2',null,5],['All fractions boss mix','B3',null,7]];
+const stage=d=>d<=3?'easy':d<=6?'medium':'hard';
+const ENT=[];SK.forEach(([nm,k,ds,dd])=>{if(ds){if(ds.length!==VN[k])throw new Error('difficulty count mismatch for '+k+': '+ds.length+' vs '+VN[k]);ds.forEach((d,v)=>ENT.push({nm:nm+' · '+stage(d),k:k+'~'+v,d,i:ENT.length}));}else ENT.push({nm:nm+' · '+stage(dd),k,d:dd,i:ENT.length});});
+ENT.sort((a,b)=>a.d-b.d||a.i-b.i);
+const POOL=ENT.map(e=>[e.k]);
+const plain=h=>String(h).replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+const num=s=>{const v=parseFloat(String(s).replace('−','-'));return isNaN(v)?null:{v,n:null,d:1};};
+const qq=(key,cur)=>{const E=ENT.find(e=>e.k===key)||{d:5};return{v:1,tags:(cur.t||[]).slice(),diff:E.d,score:E.d,qt:key,eq:plain(cur.q)};};
+const qmeta=lv=>{const E=ENT[lv-1];return levelFromSamples(()=>({tags:QT[E.k]().t||[],diff:E.d,score:E.d}),24);};
+window.__fw={QT,POOL,ENT,VN};
+
+REG.push({id:'fracwork',name:'Fraction Workout',emoji:'🍰',color:'#e8590c',cat:'Number',qmeta,
+ desc:'GCSE fraction skills: compare and order fractions, add, subtract, multiply and divide mixed numbers, write one quantity as a fraction of another, worded fraction problems and percentage multipliers. Every question is easy, medium or hard.',
+ skills:['comparing fractions','mixed numbers','fractions of amounts','worded problems','percentage multipliers'],levels:ENT.map(e=>e.nm),unit:'Question',
+ how:'',
+ art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4"><circle cx="60" cy="40" r="30"/><path d="M60 10v60M30 40h60"/></svg>',
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,retry:true,winTitle:'Well worked!'});}});
 })();
 
 /* ---------- Size It Up: convert units, compare numbers, name number types ----------

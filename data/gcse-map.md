@@ -23,13 +23,13 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Powers and roots | 7/7 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Ball Factory |
 | ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer, Set Sorter |
-| ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Maths Word Bank, Gap Closer |
-| ✅ | Adding and subtracting fractions | 3/3 | Fraction Factory, Gap Closer |
-| ✅ | Multiplying and dividing fractions | 3/3 | Fraction Factory, Gap Closer |
-| ✅ | Fractions of amounts and worded fraction problems | 4/4 | Fraction Factory, Gap Closer |
+| ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Maths Word Bank, Gap Closer, Fraction Workout |
+| ✅ | Adding and subtracting fractions | 3/3 | Fraction Factory, Gap Closer, Fraction Workout |
+| ✅ | Multiplying and dividing fractions | 3/3 | Fraction Factory, Gap Closer, Fraction Workout |
+| ✅ | Fractions of amounts and worded fraction problems | 4/4 | Fraction Factory, Gap Closer, Fraction Workout |
 | ✅ | Fractions, decimals and recurring decimals | 3/3 | Percent Shop, Maths Word Bank, Fraction Factory |
 | ✅ | Percentages of amounts | 5/5 | Percent Shop, Maths Word Bank |
-| ✅ | Percentage change and reverse percentages | 4/4 | Percent Shop, Maths Word Bank, Gap Closer |
+| ✅ | Percentage change and reverse percentages | 4/4 | Percent Shop, Maths Word Bank, Gap Closer, Fraction Workout |
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop, Maths Word Bank |
 | ✅ | Standard form | 3/3 | Standard Form Sprint |
 | ✅ | Indices | 3/3 | Power Balance, Maths Word Bank |
@@ -166,6 +166,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Locus Lab: 10/13 skills mapped to a knowledge point
 - Set Sorter: 8/11 skills mapped to a knowledge point
 - Histogram Hunt: 11/13 skills mapped to a knowledge point
+- Fraction Workout: 7/9 skills mapped to a knowledge point
 
 ## Number
 
@@ -227,27 +228,27 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Name and write fractions from diagrams — Fraction Factory, Maths Word Bank
 - ✅ Equivalent fractions — Fraction Factory, Maths Word Bank
 - ✅ Simplify fractions — Fraction Factory, Maths Word Bank
-- ✅ Order and compare fractions — Gap Closer, Maths Word Bank
+- ✅ Order and compare fractions — Gap Closer, Fraction Workout, Maths Word Bank
 - ✅ Convert between mixed numbers and improper fractions — Fraction Factory, Maths Word Bank
 
 ### Adding and subtracting fractions (3/3 covered)
 
 - ✅ Add and subtract fractions with the same denominator — Fraction Factory
 - ✅ Add and subtract fractions with different denominators — Fraction Factory
-- ✅ Add and subtract mixed numbers — Gap Closer
+- ✅ Add and subtract mixed numbers — Gap Closer, Fraction Workout
 
 ### Multiplying and dividing fractions (3/3 covered)
 
 - ✅ Multiply fractions — Fraction Factory
 - ✅ Divide fractions — Fraction Factory
-- ✅ Multiply and divide mixed numbers — Gap Closer
+- ✅ Multiply and divide mixed numbers — Gap Closer, Fraction Workout
 
 ### Fractions of amounts and worded fraction problems (4/4 covered)
 
 - ✅ Find a fraction of an amount — Fraction Factory
-- ✅ Write one quantity as a fraction of another — Gap Closer
+- ✅ Write one quantity as a fraction of another — Gap Closer, Fraction Workout
 - ✅ Find the whole from a fraction of it — Fraction Factory
-- ✅ Solve worded fraction problems — Gap Closer
+- ✅ Solve worded fraction problems — Gap Closer, Fraction Workout
 
 ### Fractions, decimals and recurring decimals (3/3 covered)
 
@@ -266,7 +267,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Percentage change and reverse percentages (4/4 covered)
 
 - ✅ Increase and decrease an amount by a percentage — Percent Shop, Maths Word Bank
-- ✅ Percentage multipliers — Gap Closer, Maths Word Bank
+- ✅ Percentage multipliers — Gap Closer, Fraction Workout, Maths Word Bank
 - ✅ Percentage change (profit, loss, increase, decrease) — Percent Shop, Maths Word Bank
 - ✅ Reverse percentages (find the original) — Percent Shop, Maths Word Bank
 
@@ -1025,3 +1026,5 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Set Sorter: All sets boss mix
 - Histogram Hunt: Polygons and histograms boss mix
 - Histogram Hunt: All histograms boss mix
+- Fraction Workout: Amounts and multipliers boss mix
+- Fraction Workout: All fractions boss mix

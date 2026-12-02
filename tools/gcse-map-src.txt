@@ -59,21 +59,21 @@ n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F ~ numbers:^HCF and LCM
 n-frac-name ~ Name and write fractions from diagrams ~ F ~ fraction:^Name the fraction;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
 n-frac-equiv ~ Equivalent fractions ~ F ~ fraction:^Equivalent;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
 n-frac-simplify ~ Simplify fractions ~ F ~ fraction:^Simplify;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
-n-frac-order ~ Order and compare fractions ~ F ~ gaps:^Comparing fractions;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
+n-frac-order ~ Order and compare fractions ~ F ~ gaps:^Comparing fractions;fracwork:^Comparing;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
 n-frac-mixed ~ Convert between mixed numbers and improper fractions ~ F ~ fraction:^Mixed;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
 # N-frac-addsub ~ Adding and subtracting fractions
 n-frac-add-same ~ Add and subtract fractions with the same denominator ~ F ~ fraction:^Add · same
 n-frac-add-diff ~ Add and subtract fractions with different denominators ~ F ~ fraction:^Add · different;fraction:^Subtract · different
-n-frac-mixed-addsub ~ Add and subtract mixed numbers ~ F ~ gaps:^Mixed numbers
+n-frac-mixed-addsub ~ Add and subtract mixed numbers ~ F ~ gaps:^Mixed numbers;fracwork:^Adding\ and\ subtracting\ mixed
 # N-frac-muldiv ~ Multiplying and dividing fractions
 n-frac-mul ~ Multiply fractions ~ F ~ fraction:^Multiply fractions
 n-frac-div ~ Divide fractions ~ F ~ fraction:^Divide fractions
-n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F ~ gaps:^Mixed numbers
+n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F ~ gaps:^Mixed numbers;fracwork:^Multiplying\ and\ dividing\ mixed
 # N-frac-of ~ Fractions of amounts and worded fraction problems
 n-frac-of ~ Find a fraction of an amount ~ F ~ fraction:^Fraction of an amount
-n-frac-express ~ Write one quantity as a fraction of another ~ F ~ gaps:^One quantity
+n-frac-express ~ Write one quantity as a fraction of another ~ F ~ gaps:^One quantity;fracwork:^One\ quantity
 n-frac-reverse ~ Find the whole from a fraction of it ~ F ~ fraction:^Reverse
-n-frac-problems ~ Solve worded fraction problems ~ F ~ gaps:^Fraction problems
+n-frac-problems ~ Solve worded fraction problems ~ F ~ gaps:^Fraction problems;fracwork:^Worded
 # N-frd ~ Fractions, decimals and recurring decimals
 n-frac-dec ~ Convert between fractions and decimals ~ F ~ percent:^Convert;glossary:^Fractions,\ decimals\ and\ recurring\ decimals words
 n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating;glossary:^Fractions,\ decimals\ and\ recurring\ decimals words
@@ -86,7 +86,7 @@ n-pct-convert ~ Convert between percentages, fractions and decimals ~ F ~ percen
 n-pct-express ~ Write one quantity as a percentage of another ~ F ~ percent:^Test scores;glossary:^Percentages\ of\ amounts words
 # N-pct-change ~ Percentage change and reverse percentages
 n-pct-incdec ~ Increase and decrease an amount by a percentage ~ F ~ percent:^Sale prices;percent:^Increase;glossary:^Percentage\ change\ and\ reverse\ percentages words
-n-pct-multiplier ~ Percentage multipliers ~ F ~ gaps:^Percentage multipliers;glossary:^Percentage\ change\ and\ reverse\ percentages words
+n-pct-multiplier ~ Percentage multipliers ~ F ~ gaps:^Percentage multipliers;fracwork:^Percentage\ multipliers;glossary:^Percentage\ change\ and\ reverse\ percentages words
 n-pct-change ~ Percentage change (profit, loss, increase, decrease) ~ F ~ percent:^Percentage change;glossary:^Percentage\ change\ and\ reverse\ percentages words
 n-pct-reverse ~ Reverse percentages (find the original) ~ F ~ percent:^Reverse;glossary:^Percentage\ change\ and\ reverse\ percentages words
 # N-pct-interest ~ Interest, growth and decay
