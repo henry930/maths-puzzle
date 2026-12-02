@@ -53,7 +53,7 @@ n-factor-pairs ~ Factor pairs and composite numbers ~ F ~ factors:.;glossary:^Fa
 n-prime-factors ~ Write a number as a product of prime factors ~ F ~ numbers:^Prime factors;glossary:^Prime\ factors,\ HCF\ and\ LCM words
 n-hcf ~ Highest common factor (HCF) ~ F ~ numbers:^Highest common factor;glossary:^Prime\ factors,\ HCF\ and\ LCM words
 n-lcm ~ Lowest common multiple (LCM) ~ F ~ numbers:^Lowest common multiple;glossary:^Prime\ factors,\ HCF\ and\ LCM words
-n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F ~ gaps:^HCF and LCM from;glossary:^Prime\ factors,\ HCF\ and\ LCM words
+n-hcf-lcm-venn ~ HCF and LCM using prime factors and Venn diagrams ~ F ~ gaps:^HCF and LCM from;sets:^Listing\ sets;glossary:^Prime\ factors,\ HCF\ and\ LCM words
 n-hcf-lcm-problems ~ Solve problems using HCF and LCM ~ F ~ numbers:^HCF and LCM problems;glossary:^Prime\ factors,\ HCF\ and\ LCM words
 # N-frac-basic ~ Fraction basics: naming, equivalent, simplifying, ordering
 n-frac-name ~ Name and write fractions from diagrams ~ F ~ fraction:^Name the fraction;glossary:^Fraction\ basics:\ naming,\ equivalent,\ simplifying,\ ordering words
@@ -374,8 +374,8 @@ p-product ~ The product rule for counting ~ F ~ chance:^Counting · menus;chance
 p-arrange ~ Arrangements and permutations ~ H ~ chance:^Counting · arrangements;glossary:^Listing\ outcomes,\ sample\ spaces\ and\ counting words
 # P-tables ~ Two-way tables, Venn diagrams and frequency trees
 p-two-way ~ Two-way tables ~ F ~ chance:^Two-way tables;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
-p-venn ~ Venn diagrams ~ F ~ chance:^Venn diagrams;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
-p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H ~ gaps:^Set notation;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
+p-venn ~ Venn diagrams ~ F ~ chance:^Venn diagrams;sets:^(Set\ notation\ on\ a\ Venn\ diagram|Union\ and\ intersection\ counting|Listing\ sets|Three\-set\ Venn\ diagrams|Worded\ and\ algebra\ problems|Probability\ from\ Venn\ diagrams);glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
+p-venn-set ~ Set notation and Venn diagrams (A ∪ B, A ∩ B, A′) ~ H ~ gaps:^Set notation;sets:^(Set\ notation\ on\ a\ Venn\ diagram|Subsets\ and\ set\-builder|Membership|Three\-set\ Venn\ diagrams);glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
 p-freq-tree ~ Frequency trees ~ F ~ chance:^Overlapping events;chance:^Frequency trees;glossary:^Two\-way\ tables,\ Venn\ diagrams\ and\ frequency\ trees words
 # P-comb ~ Combined events: and, or, at least one
 p-or ~ Mutually exclusive events: the “or” rule ~ F ~ chance:^Bag · “or”
