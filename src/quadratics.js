@@ -28,7 +28,7 @@ const pr=(f,n)=>Array.from({length:n},(_,i)=>f(i+1));
 
 
 
-const QT={},VN={};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return r;};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return r;};});};
+const QT={},VN={};const att=(r,id,i)=>{const k=typeof TM_QQ!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_QQ[id+'~'+i]||TM_QQ[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};const V=(id,arr)=>{VN[id]=arr.length;QT[id]=()=>{const i=R(0,arr.length-1),r=arr[i]();r.v=id+'.'+i;return att(r,id,i);};arr.forEach((g,i)=>{QT[id+'~'+i]=()=>{const r=g();r.v=id+'.'+i;return att(r,id,i);};});};
 const mk=arr=>arr.map(g=>()=>int(g));
 const FGc=FG.C;const {para}=FG;
 const poly=(a,b,c)=>{let t=(a===1?'':a===-1?'−':sg(a))+'x<sup>2</sup>';if(b)t+=(b>0?' + ':' − ')+(Math.abs(b)===1?'':Math.abs(b))+'x';if(c)t+=(c>0?' + ':' − ')+Math.abs(c);return t;};

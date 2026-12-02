@@ -153,3 +153,6 @@ After every cleared question the game picks the next one from the player's recor
 
 ## Show-me-how lessons: Simultaneous Showdown
 `src/tutsim.js` holds four animated lessons (add, subtract, match a letter first, substitution). `TM_SI` maps question variants to them; `simult.js` appends the button through `att()`. Same pattern as `src/standform.js`.
+
+## Show-me-how lessons: Quadratic Quest
+`src/tutquad.js` holds five animated lessons (expanding double brackets, factorising, solving by factorising, completing the square, the quadratic formula). `TM_QQ` maps the question groups EX, FC, SV, CS and QF onto them; `quadratics.js` appends the button through `att()`.
