@@ -6769,6 +6769,295 @@ LES('n-index-eq','l-idx-eq','solving index equations',()=>({b:R(2,5),x:R(2,4),k:
 /* tidy the old thin entries that would otherwise still be offered for the same levels */
 })();
 
+/* ---------- full worked lessons: fractions family. Each step is one idea, so a level can pick just the steps it needs (see lessec.js) ---------- */
+(function(){
+const H=LH,G=LG,F=LF;
+const swap=(pt,old)=>{KPL[pt]=(KPL[pt]||[]).filter(x=>x!==old);};
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+const sm=(n,d)=>{const g=gcd(Math.abs(n),d);return[n/g,d/g];};
+const FS=(n,d)=>{const[a,b]=sm(n,d);return b===1?String(a):F(a,b);};
+const mx=(w,n,d)=>`${w} ${F(n,d)}`;
+const bar=(k,n,col)=>{const f=FG.free(280,56),w=240/n;for(let i=0;i<n;i++)f.poly([[20+i*w,10],[20+(i+1)*w,10],[20+(i+1)*w,44],[20+i*w,44]],i<k?(col||'#74c0fc'):'#fff','#343a40');return f.svg();};
+const PAIRS=[[2,3],[3,4],[2,5],[3,5],[4,5],[5,6],[3,7],[5,8],[7,10]];
+const dec=(n,d)=>{let s=String(Math.round(n/d*1e6)/1e6);return s;};
+
+/* ===== 1. fraction basics: naming, equivalent, simplify, mixed numbers, ordering ===== */
+const basicsGen=()=>{const d=R(4,9),k=R(1,d-1),m=R(2,5),h=R(2,6),pr=pick(PAIRS),w=R(2,5),d2=R(3,7),k2=R(1,d2-1);
+ let q=pick([3,4,5,6]),s=pick([4,6,8,10,12]);while(q===s)s=pick([4,6,8,10,12]);let p=R(1,q-1),r=R(1,s-1);if(p*s===r*q)r=r===1?2:r-1;
+ return{d,k,m,h,a:pr[0],b:pr[1],w,d2,k2,q,s,p,r};};
+const basics=({d,k,m,h,a,b,w,d2,k2,q,s,p,r})=>{
+ const L=lcm(q,s),x=p*L/q,y=r*L/s;
+ return[
+ [`Naming a fraction. The BOTTOM says how many equal parts the whole is cut into. The TOP says how many of those parts you have. Here ${k} of ${d} equal parts are shaded.`,[`${F(k,d)} = ${k} parts out of ${d}`],`top = parts taken · bottom = parts in the whole`,bar(k,d)],
+ [`Equivalent fractions: multiply the top AND the bottom by the same number. ${F(k,d)} × ${m}/${m} = ${G(F(k*m,d*m))}. It is the same amount cut into smaller pieces. To check: divide both back.`,[`${F(k,d)} = ${F(k*m,d*m)}`,`× ${m} on the top and the bottom`],`same number top and bottom`],
+ [`Simplify: divide the top and the bottom by their highest common factor. ${F(a*h,b*h)}: both numbers go into ${h}. ${a*h} ÷ ${h} = ${a} and ${b*h} ÷ ${h} = ${b}, so it simplifies to ${G(F(a,b))}. It is finished when no number divides both.`,[`HCF of ${a*h} and ${b*h} is ${h}`,`${F(a*h,b*h)} = ${F(a,b)}`],`÷ top and bottom by the HCF`],
+ [`Mixed number → improper fraction: whole × bottom + top, over the same bottom. ${mx(w,k2,d2)}: ${w} × ${d2} = ${w*d2}, plus ${k2} = ${w*d2+k2}. So ${G(F(w*d2+k2,d2))}.`,[`${w} × ${d2} + ${k2} = ${w*d2+k2}`,`${mx(w,k2,d2)} = ${F(w*d2+k2,d2)}`]],
+ [`Improper → mixed number: divide the top by the bottom. ${F(w*d2+k2,d2)}: ${w*d2+k2} ÷ ${d2} = ${w} remainder ${k2}. The whole part is ${w}; the remainder goes over ${d2}. Answer ${G(mx(w,k2,d2))}.`,[`${w*d2+k2} ÷ ${d2} = ${w} r ${k2}`,`= ${mx(w,k2,d2)}`]],
+ [`Comparing: give both fractions the SAME bottom. ${F(p,q)} and ${F(r,s)}. The lowest common multiple of ${q} and ${s} is ${L}. ${F(p,q)} = ${F(x,L)} and ${F(r,s)} = ${F(y,L)}. So ${x>y?F(p,q)+' is bigger':F(r,s)+' is bigger'}.`,[`${F(p,q)} = ${F(x,L)}`,`${F(r,s)} = ${F(y,L)}`,`compare ${x} and ${y}`],`same bottom, then compare the tops`]];};
+LES('n-frac-name','l-frb-full','fraction basics',basicsGen,basics);
+LES('n-frac-equiv','l-frb-full2','equivalent fractions',basicsGen,basics);
+LES('n-frac-simplify','l-frb-full3','simplifying fractions',basicsGen,basics);
+LES('n-frac-order','l-frb-full4','ordering fractions',basicsGen,basics);
+LES('n-frac-mixed','l-frb-full5','mixed numbers',basicsGen,basics);
+
+/* ===== 2. adding and subtracting ===== */
+const asGen=()=>{const pr=pick([[3,4],[2,5],[3,5],[4,6],[6,8],[4,5],[2,3]]);const q=pr[0],s=pr[1];let p=R(1,q-1),r=R(1,s-1);const d=R(5,9);
+ const w1=R(1,4),w2=R(1,3),a1=R(1,q-1),b1=R(1,s-1);
+ return{q,s,p,r,d,a:R(1,d-2),b:R(1,d-2),w1,w2,a1,b1};};
+const addsub=({q,s,p,r,d,a,b,w1,w2,a1,b1})=>{
+ const L=lcm(q,s),x=p*L/q,y=r*L/s,big=x>=y,hi=big?[x,L,p,q]:[y,L,r,s];
+ const sumN=a1*(L/q)+b1*(L/s),whole=w1+w2+Math.floor(sumN/L),rem=sumN%L;
+ const A=w1*q+a1,B=w2*s+b1,subx=w1*L/q*q/q;
+ return[
+ [`Same bottom: add the TOPS and keep the bottom the same. ${F(a,d)} + ${F(b,d)} = ${F(a+'+'+b,d)} = ${G(FS(a+b,d))}. Never add the bottoms: the pieces stay the same size.`,[`${F(a,d)} + ${F(b,d)}`,`= ${F(a+b,d)}`,`= ${FS(a+b,d)}`],`add the tops, keep the bottom`,bar(a,d)],
+ [`Different bottoms: first make them the SAME. ${F(p,q)} + ${F(r,s)}: the lowest common multiple of ${q} and ${s} is ${L}. Change both: ${F(p,q)} = ${F(x,L)} and ${F(r,s)} = ${F(y,L)}.`,[`LCM of ${q} and ${s} = ${L}`,`${F(p,q)} = ${F(x,L)}`,`${F(r,s)} = ${F(y,L)}`]],
+ [`Then add the tops: ${F(x,L)} + ${F(y,L)} = ${F(x+y,L)}. Simplify (or write as a mixed number if the top is bigger): ${G(FS(x+y,L))}.`,[`${x} + ${y} = ${x+y}`,`${F(x+y,L)} = ${FS(x+y,L)}`]],
+ [`Subtracting is the same, with the common bottom first. ${F(hi[2],hi[3])} − ${F(big?r:p,big?s:q)} = ${F(hi[0],L)} − ${F(big?y:x,L)} = ${F(hi[0]-(big?y:x),L)} = ${G(FS(hi[0]-(big?y:x),L))}. Put the larger fraction first.`,[`${F(hi[0],L)} − ${F(big?y:x,L)}`,`= ${F(hi[0]-(big?y:x),L)}`]],
+ [`Adding mixed numbers: add the WHOLE numbers, then the fractions. ${mx(w1,a1,q)} + ${mx(w2,b1,s)}. Wholes: ${w1} + ${w2} = ${w1+w2}. Fractions: ${F(a1,q)} + ${F(b1,s)} = ${F(a1*(L/q),L)} + ${F(b1*(L/s),L)} = ${F(sumN,L)}${sumN>=L?'. That is more than 1, so carry 1 to the wholes.':'.'} Answer ${G(rem?mx(whole,...sm(rem,L)):String(whole))}.`,[`wholes ${w1+w2}`,`fractions ${F(sumN,L)}`,`total ${rem?mx(whole,...sm(rem,L)):whole}`]],
+ [`Mixed subtraction, the safe way: turn both into improper fractions. ${mx(w1+2,a1,q)} − ${F(b1,s)}: ${mx(w1+2,a1,q)} = ${F((w1+2)*q+a1,q)}. Then subtract with a common bottom ${L}: ${F(((w1+2)*q+a1)*(L/q),L)} − ${F(b1*(L/s),L)} = ${F(((w1+2)*q+a1)*(L/q)-b1*(L/s),L)} = ${G(FS(((w1+2)*q+a1)*(L/q)-b1*(L/s),L))}.`,[`${mx(w1+2,a1,q)} = ${F((w1+2)*q+a1,q)}`,`common bottom ${L}`]]];};
+LES('n-frac-add-same','l-fras-full','adding fractions',asGen,addsub);
+LES('n-frac-add-diff','l-fras-full2','adding and subtracting fractions',asGen,addsub);
+LES('n-frac-mixed-addsub','l-fras-full3','adding and subtracting mixed numbers',asGen,addsub);
+
+/* ===== 3. multiplying and dividing ===== */
+const mdGen=()=>{const a=R(1,5),b=R(a+1,8),c=R(1,5),d=R(c+1,8),w1=R(1,3),n1=R(1,3),m1=R(n1+1,5),w2=R(1,3),n2=R(1,3),m2=R(n2+1,5);return{a,b,c,d,w1,n1,m1,w2,n2,m2};};
+const muldiv=({a,b,c,d,w1,n1,m1,w2,n2,m2})=>{
+ const A=w1*m1+n1,B=w2*m2+n2;
+ return[
+ [`Multiply fractions: TOP × TOP and BOTTOM × BOTTOM. ${F(a,b)} × ${F(c,d)} = ${F(a+' × '+c,b+' × '+d)} = ${F(a*c,b*d)} = ${G(FS(a*c,b*d))}. Simplify at the end. (Or cancel first: a top and a bottom with a common factor can be divided down before multiplying.)`,[`${a} × ${c} = ${a*c}`,`${b} × ${d} = ${b*d}`,`${FS(a*c,b*d)}`],`tops × tops, bottoms × bottoms`],
+ [`Mixed numbers: turn them into improper fractions FIRST. ${mx(w1,n1,m1)} × ${mx(w2,n2,m2)} = ${F(A,m1)} × ${F(B,m2)} = ${F(A*B,m1*m2)} = ${G(FS(A*B,m1*m2))}. Never multiply the wholes and fractions separately.`,[`${mx(w1,n1,m1)} = ${F(A,m1)}`,`${mx(w2,n2,m2)} = ${F(B,m2)}`,`${F(A*B,m1*m2)} = ${FS(A*B,m1*m2)}`]],
+ [`The reciprocal of a fraction is the fraction flipped: the reciprocal of ${F(a,b)} is ${G(F(b,a))}. A whole number is a fraction over 1, so the reciprocal of ${b} is ${F(1,b)}.`,[`${F(a,b)} → ${F(b,a)}`,`${b} → ${F(1,b)}`],`flip it`],
+ [`Divide fractions: KEEP the first, CHANGE ÷ to ×, FLIP the second. ${F(a,b)} ÷ ${F(c,d)} = ${F(a,b)} × ${F(d,c)} = ${F(a*d,b*c)} = ${G(FS(a*d,b*c))}.`,[`${F(a,b)} ÷ ${F(c,d)}`,`= ${F(a,b)} × ${F(d,c)}`,`= ${FS(a*d,b*c)}`],`keep · change · flip`],
+ [`Divide mixed numbers: improper fractions, then keep-change-flip. ${mx(w1,n1,m1)} ÷ ${mx(w2,n2,m2)} = ${F(A,m1)} ÷ ${F(B,m2)} = ${F(A,m1)} × ${F(m2,B)} = ${G(FS(A*m2,m1*B))}.`,[`${F(A,m1)} × ${F(m2,B)}`,`= ${FS(A*m2,m1*B)}`]],
+ [`A fraction of a fraction means MULTIPLY. ${F(a,b)} of ${F(c,d)} = ${F(a,b)} × ${F(c,d)} = ${G(FS(a*c,b*d))}. A unit fraction has top 1: ${F(1,b)} of ${F(c,d)} = ${F(c,d*b)}.`,[`"of" → ×`,`${F(a,b)} × ${F(c,d)} = ${FS(a*c,b*d)}`]]];};
+LES('n-frac-mul','l-frmd-full','multiplying fractions',mdGen,muldiv);
+LES('n-frac-div','l-frmd-full2','dividing fractions',mdGen,muldiv);
+LES('n-frac-mixed-muldiv','l-frmd-full3','multiplying and dividing mixed numbers',mdGen,muldiv);
+
+/* ===== 4. fractions of amounts and word problems ===== */
+const amGen=()=>{const d=pick([3,4,5,6,8]),n=R(1,d-1),t=R(3,12),x=R(2,9),y=pick([20,25,30,40,50,60]);
+ const a2=pick([3,4,5]),b2=pick([3,4,5,6]);return{d,n,t,x:R(5,40),y:pick([50,60,80,120]),a2,b2,v:R(2,9)};};
+const amounts=({d,n,t,x,y,a2,b2,v})=>{
+ const N=d*t,part=n*t,tot=N*2,spent=tot/4,left=tot-spent,second=left/3;
+ const Y=y,X=Math.floor(Math.random()*0)+Math.min(x,Y-1);
+ return[
+ [`Fraction of an amount: DIVIDE by the bottom, then MULTIPLY by the top. ${F(n,d)} of ${N}: ${N} ÷ ${d} = ${t}, then × ${n} = ${G(part)}. The divide finds one part; the multiply takes the number of parts you want.`,[`${N} ÷ ${d} = ${t}`,`${t} × ${n} = ${part}`],`÷ bottom, × top`,bar(n,d)],
+ [`One quantity as a fraction of another: put "the part" over "the whole" and simplify. ${X} out of ${Y} is ${F(X,Y)} = ${G(FS(X,Y))}. Both quantities must be in the same units first.`,[`${F(X,Y)}`,`= ${FS(X,Y)}`],`part over whole, then simplify`],
+ [`Find the whole: ${F(n,d)} of a number is ${part}. ${n} parts are worth ${part}, so ONE part is ${part} ÷ ${n} = ${t}. The whole is ${d} parts: ${t} × ${d} = ${G(N)}. Check: ${F(n,d)} of ${N} = ${part} ✓.`,[`${n} parts = ${part}`,`1 part = ${t}`,`${d} parts = ${N}`],`÷ top, × bottom`],
+ [`Two-stage problems: do them in order, working with what is LEFT. A shop has £${tot}. It spends ${F(1,4)}: £${spent}, leaving £${left}. Then it spends ${F(1,3)} of what is left: £${second}. Left now: £${left-second}. The second fraction is of the NEW amount.`,[`${F(1,4)} of ${tot} = ${spent}, left ${left}`,`${F(1,3)} of ${left} = ${second}, left ${left-second}`]],
+ [`Fractions and ratio. A ratio ${a2} : ${b2} splits a whole into ${a2+b2} equal parts. The first share is ${F(a2,a2+b2)} of the whole and the second is ${F(b2,a2+b2)}. So ${F(a2,a2+b2)} of ${(a2+b2)*v*3} is ${G(a2*v*3)}.`,[`${a2} + ${b2} = ${a2+b2} parts`,`${F(a2,a2+b2)} and ${F(b2,a2+b2)}`]]];};
+LES('n-frac-of','l-fram-full','fraction of an amount',amGen,amounts);
+LES('n-frac-express','l-fram-full2','one quantity as a fraction of another',amGen,amounts);
+LES('n-frac-reverse','l-fram-full3','finding the whole from a fraction',amGen,amounts);
+LES('n-frac-problems','l-fram-full4','worded fraction problems',amGen,amounts);
+
+/* ===== 5. fractions, decimals, percentages ===== */
+const fdGen=()=>{const q=pick([2,4,5,8,10,20,25]),p=R(1,q-1),rp=pick([[1,3],[2,3],[1,6],[5,6],[4,9],[1,7],[5,12]]),t=R(1,8),a=R(1,8),dd=pick([[4,11],[7,11],[3,11]]);return{q,p,rp,a,t};};
+const fdec=({q,p,rp,a,t})=>{
+ const dp=dec(p,q),pc=Math.round(p/q*1000)/10;
+ const isT=n=>{let m=n;while(m%2===0)m/=2;while(m%5===0)m/=5;return m===1;};
+ const q2=[12,15,16,25,30,40,9,7][R(0,7)];
+ return[
+ [`Fraction → decimal: divide the top by the bottom. ${F(p,q)} = ${p} ÷ ${q} = ${G(dp)}. If it will not divide neatly, use a calculator and keep the digits.`,[`${p} ÷ ${q}`,`= ${dp}`],`top ÷ bottom`],
+ [`Fraction → percentage: turn it into a decimal and multiply by 100 (or make the bottom 100). ${F(p,q)} = ${dp} = ${G(pc+'%')}. Going back: ${pc}% = ${F(pc,100)}, then simplify.`,[`${dp} × 100 = ${pc}`,`${F(p,q)} = ${pc}%`],`÷ then × 100`],
+ [`Terminating or recurring? Simplify the fraction. Look at the BOTTOM's prime factors. Only 2s and 5s → the decimal STOPS (terminating). Any other prime factor → it repeats forever. ${F(1,q2)}: ${q2} = ${[2,3,5,7].filter(f=>q2%f===0).join(' × ')}… ${isT(q2)?'only 2s and 5s, so terminating':'has another prime, so recurring'}.`,[`${F(7,20)}: 20 = 2×2×5 → terminating`,`${F(5,12)}: 12 = 2×2×3 → recurring`],`bottom only 2s and 5s ⇒ terminating`],
+ [`A recurring decimal: ${F(rp[0],rp[1])} = ${dec(rp[0],rp[1])}… The dots mean the pattern repeats forever: ${F(1,3)} = 0.333… = 0.3̇.`,[`${F(1,3)} = 0.333…`,`${F(5,6)} = 0.8333…`],`repeating digits get a dot`],
+ [`Recurring → fraction (one repeating digit). x = 0.${t}${t}${t}… Multiply by 10: 10x = ${t}.${t}${t}… Subtract: 9x = ${t}. So x = ${G(FS(t,9))}. For two repeating digits multiply by 100 and subtract to get 99x.`,[`x = 0.${t}${t}${t}…`,`10x − x = ${t}`,`x = ${FS(t,9)}`],`subtract to cancel the repeat`]];};
+LES('n-frac-dec','l-frd-full','fractions and decimals',fdGen,fdec);
+LES('n-dec-recurring','l-frd-full2','recurring decimals',fdGen,fdec);
+LES('n-dec-rec-frac','l-frd-full3','recurring decimals to fractions',fdGen,fdec);
+['n-frac-name','n-frac-equiv','n-frac-simplify','n-frac-order','n-frac-mixed','n-frac-add-same','n-frac-add-diff','n-frac-mixed-addsub','n-frac-mul','n-frac-div','n-frac-mixed-muldiv','n-frac-of','n-frac-express','n-frac-reverse','n-frac-problems','n-frac-dec','n-dec-recurring','n-dec-rec-frac'].forEach(pt=>{const k=(KPL[pt]||[]).filter(id=>id.includes('-full'));if(k.length)KPL[pt]=k;});
+})();
+
+/* ---------- full worked lessons: percentages family ---------- */
+(function(){
+const H=LH,G=LG,F=LF;
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const m2=x=>{const r=Math.round(x*100)/100;return String(r);};
+const money=x=>'£'+(Math.round(x*100)/100).toFixed(Math.round(x*100)%100===0?0:2);
+
+/* ===== 1. percentages of amounts and conversions ===== */
+const pbGen=()=>{const N=pick([40,60,80,120,160,200,240,300,360,480]),p=pick([15,35,45,60,12,18,28,65,85]),a=R(2,9),b=R(10,20),sc=pick([25,30,40,50,60,80,120]),part=R(7,40);
+ return{N,p,sc,part:R(5,sc-3),k:pick([4,5,8,10,20,25]),j:R(1,4)};};
+const pbasic=({N,p,sc,part,k,j})=>{
+ const ten=N/10,fv=N/20;
+ const kk=Math.max(1,Math.min(j,k-1));
+ const pct=Math.round(part/sc*1000)/10;
+ return[
+ [`"Percent" means OUT OF 100. 37% = 37 out of every 100 = ${F(37,100)} = 0.37. A grid of 100 squares with 37 shaded shows 37%.`,[`37% = ${F(37,100)}`,`37% = 0.37`],`% = out of 100`],
+ [`Converting. Percentage → decimal: ÷ 100. Decimal → percentage: × 100. Fraction → percentage: write it out of 100, or divide the top by the bottom then × 100. ${F(kk,k)} = ${m2(kk/k)} = ${G(m2(kk/k*100)+'%')}.`,[`65% = 0.65`,`0.08 = 8%`,`${F(kk,k)} = ${m2(kk/k*100)}%`],`÷ 100 or × 100`],
+ [`Easy ones first. 10% = ÷ 10. 50% = ÷ 2. 25% = ÷ 4. 1% = ÷ 100. So 10% of ${N} = ${G(ten)}, 50% of ${N} = ${N/2}, 25% of ${N} = ${N/4}.`,[`10% of ${N} = ${ten}`,`50% of ${N} = ${N/2}`,`1% of ${N} = ${m2(N/100)}`],`10% → ÷ 10`],
+ [`Build up from 10%, 5% and 1%. ${p}% of ${N}: ${p>=10?`${Math.floor(p/10)*10}% = ${m2(ten*Math.floor(p/10))}`:''}${p%10>=5?`, 5% = ${m2(ten/2)}`:''}${p%5?`, ${p%5}% = ${m2(N/100*(p%5))}`:''}. Add them up: ${G(m2(N*p/100))}.`,[`${p}% of ${N}`,`= ${m2(N*p/100)}`],`split ${p}% into easy parts`],
+ [`Any percentage: ÷ 100 to find 1%, then × the percentage. ${p}% of ${N} = ${N} ÷ 100 × ${p} = ${m2(N/100)} × ${p} = ${G(m2(N*p/100))}. With a calculator: ${N} × 0.${String(p).padStart(2,'0')}.`,[`${N} ÷ 100 = ${m2(N/100)}`,`× ${p} = ${m2(N*p/100)}`],`÷ 100 × %`],
+ [`Express as a percentage: part ÷ whole × 100. A test: ${part} out of ${sc}. ${part} ÷ ${sc} = ${m2(part/sc)}, × 100 = ${G(pct+'%')}. Both numbers must be in the same units.`,[`${part} ÷ ${sc} × 100`,`= ${pct}%`],`part ÷ whole × 100`],
+ [`Parts of a total. A pie chart has 360° in a full circle, so ${p}% is ${p} ÷ 100 × 360 = ${G(m2(p*3.6))}°. The percentages in a whole always add to 100%.`,[`${p}% of 360° = ${m2(p*3.6)}°`,`all parts add to 100%`]]];};
+for(const[pt,id,nm]of[['n-pct-meaning','l-pcb-full','what percent means'],['n-pct-easy','l-pcb-full2','easy percentages'],['n-pct-any','l-pcb-full3','percentage of an amount'],['n-pct-convert','l-pcb-full4','fractions, decimals and percentages'],['n-pct-express','l-pcb-full5','one amount as a percentage']])LES(pt,id,nm,pbGen,pbasic);
+
+/* ===== 2. increase, decrease, change ===== */
+const pcGen=()=>{const N=pick([40,60,80,120,150,200,250,400,500]),p=pick([10,15,20,25,30,35,12.5,5,8]),c=R(20,90);return{N,p:Math.round(p),c,cost:pick([50,80,120,200,250]),sell:0,vat:pick([20,5]),dd:R(2,6)};};
+const pchange=({N,p,c,cost,vat,dd})=>{
+ const inc=1+p/100,dec=1-p/100,newv=N*inc,oldv=N,change=Math.round(Math.abs(N*dec-N)*100)/100;
+ const sell=cost+R(1,4)*cost/10*(Math.random()<.5?1:-1);const prof=Math.round((sell-cost)*100)/100,pr=Math.round(prof/cost*1000)/10;
+ const sale=N*dec;
+ return[
+ [`Increase by ${p}%: use the MULTIPLIER 1 + ${p/100} = ${m2(inc)}. New amount = ${N} × ${m2(inc)} = ${G(m2(N*inc))}. One step, no need to find the percentage separately.`,[`100% + ${p}% = ${100+p}%`,`multiplier ${m2(inc)}`,`${N} × ${m2(inc)} = ${m2(N*inc)}`],`increase: 1 + p/100`],
+ [`Decrease by ${p}%: multiplier 1 − ${p/100} = ${m2(dec)}. New amount = ${N} × ${m2(dec)} = ${G(m2(N*dec))}. In a sale, "${p}% off" ${money(N)} gives ${G(money(sale))}.`,[`100% − ${p}% = ${100-p}%`,`multiplier ${m2(dec)}`,`${N} × ${m2(dec)} = ${m2(sale)}`],`decrease: 1 − p/100`],
+ [`Percentage change = CHANGE ÷ ORIGINAL × 100. From ${N} to ${m2(N*inc)}: change = ${m2(N*inc-N)}. ${m2(N*inc-N)} ÷ ${N} × 100 = ${G(p+'%')} increase. Always divide by the ORIGINAL (the starting value).`,[`change = ${m2(N*inc-N)}`,`÷ ${N} × 100 = ${p}%`],`change ÷ original × 100`],
+ [`Profit and loss. Bought for ${money(cost)}, sold for ${money(sell)}. ${prof>=0?'Profit':'Loss'} = ${money(Math.abs(prof))}. Percentage ${prof>=0?'profit':'loss'} = ${money(Math.abs(prof))} ÷ ${money(cost)} × 100 = ${G(Math.abs(pr)+'%')}. The original is the COST price.`,[`${prof>=0?'profit':'loss'} = ${m2(Math.abs(prof))}`,`÷ ${cost} × 100 = ${Math.abs(pr)}%`]],
+ [`VAT, tax and tips are increases. A ${money(N)} item with ${vat}% VAT: multiplier ${m2(1+vat/100)}. ${money(N)} × ${m2(1+vat/100)} = ${G(money(N*(1+vat/100)))}. A tip or commission of ${vat}% is just ${vat}% OF the amount.`,[`× ${m2(1+vat/100)}`,`= ${m2(N*(1+vat/100))}`]],
+ [`Comparing offers: turn each offer into a NEW PRICE and compare. ${p}% off ${money(N)} = ${money(N*dec)}. Or a ${money(Math.round(N*p/200))} voucher: ${money(N-Math.round(N*p/200))}. Pick the lower price. Check by finding the same quantity for each.`,[`${p}% off → ${money(N*dec)}`,`voucher → ${money(N-Math.round(N*p/200))}`]],
+ [`Percentage POINTS are not percent. If a pass rate goes from ${50}% to ${50+dd}%, it rose by ${G(dd+' percentage points')}. The percentage INCREASE is ${dd} ÷ 50 × 100 = ${G(m2(dd*2)+'%')}.`,[`${50}% → ${50+dd}%`,`${dd} percentage points`,`${m2(dd*2)}% increase`]]];};
+for(const[pt,id,nm]of[['n-pct-incdec','l-pcc-full','increasing and decreasing by a percentage'],['n-pct-change','l-pcc-full2','percentage change'],['n-pct-multiplier','l-pcc-full3','percentage multipliers']])LES(pt,id,nm,pcGen,pchange);
+
+/* ===== 3. reverse percentages ===== */
+const rvGen=()=>{const W=pick([40,50,80,120,160,200,250,400]),p=pick([10,15,20,25,30,40]),x=R(2,9);return{W,p,x,mult:pick([1.2,1.15,0.8,0.85,1.1,0.75])};};
+const rever=({W,p,x,mult})=>{
+ const nw=W*(1-p/100),nwi=W*(1+p/100),V=W*mult;
+ return[
+ [`Reverse percentages: you are given the NEW amount and must find the ORIGINAL. The new amount is a percentage of the original, NOT of itself. So never take ${p}% off the new price.`,[`new = original × multiplier`,`original = new ÷ multiplier`],`original = new ÷ multiplier`],
+ [`Sale. A coat costs ${money(nw)} after a ${p}% discount. ${100-p}% of the original is ${money(nw)}. Multiplier ${m2(1-p/100)}. Original = ${money(nw)} ÷ ${m2(1-p/100)} = ${G(money(W))}. Check: ${money(W)} × ${m2(1-p/100)} = ${money(nw)} ✓.`,[`${100-p}% = ${m2(nw)}`,`÷ ${m2(1-p/100)}`,`original = ${m2(W)}`]],
+ [`Increase. After a ${p}% rise a price is ${money(nwi)}. ${100+p}% of the original = ${money(nwi)}. Original = ${money(nwi)} ÷ ${m2(1+p/100)} = ${G(money(W))}. For a rise you DIVIDE by more than 1.`,[`${100+p}% = ${m2(nwi)}`,`÷ ${m2(1+p/100)} = ${m2(W)}`]],
+ [`Find the whole from a part. ${p}% of a number is ${W*p/100}. 1% = ${m2(W*p/100)} ÷ ${p} = ${m2(W/100)}. 100% = ${m2(W/100)} × 100 = ${G(m2(W))}. Divide by the percentage, then multiply by 100.`,[`${p}% = ${m2(W*p/100)}`,`1% = ${m2(W/100)}`,`100% = ${m2(W)}`]],
+ [`With a multiplier. Value now ${m2(V)}, multiplier ${mult}. Original = ${m2(V)} ÷ ${mult} = ${G(m2(W))}. If the question says "increased by ${m2(Math.abs(mult-1)*100)}%" or "decreased by", build the multiplier first.`,[`${m2(V)} ÷ ${mult}`,`= ${m2(W)}`]]];};
+for(const[pt,id,nm]of[['n-pct-reverse','l-pcr-full','reverse percentages']])LES(pt,id,nm,rvGen,rever);
+
+/* ===== 4. interest, growth, decay ===== */
+const inGen=()=>{const P=pick([200,500,800,1000,1500,2000]),r=pick([2,3,4,5,6]),t=R(2,6);return{P,r,t,n:R(2,4),d1:pick([10,20,25]),d2:pick([10,15,20])};};
+const inter=({P,r,t,n,d1,d2})=>{
+ const si=P*r*t/100,cmp=P*Math.pow(1+r/100,n),succ=(1+d1/100)*(1-d2/100);
+ return[
+ [`Simple interest is the SAME amount every year: I = P × R × T ÷ 100. £${P} at ${r}% for ${t} years: ${P} × ${r} × ${t} ÷ 100 = ${G(money(si))}. Total = ${money(P+si)}. To find another unknown, rearrange: R = I × 100 ÷ (P × T).`,[`I = ${P} × ${r} × ${t} ÷ 100`,`I = ${m2(si)}`],`I = PRT ÷ 100`],
+ [`Compound interest is interest on interest. Each year multiply by ${m2(1+r/100)}. After ${n} years: £${P} × ${m2(1+r/100)}<sup>${n}</sup> = ${G(money(cmp))}. The index is the number of years.`,[`multiplier ${m2(1+r/100)}`,`${P} × ${m2(1+r/100)}<sup>${n}</sup>`,`= ${m2(cmp)}`],`× (1 + r/100)<sup>n</sup>`],
+ [`Successive changes: MULTIPLY the multipliers, do not add percentages. Up ${d1}% then down ${d2}%: ${m2(1+d1/100)} × ${m2(1-d2/100)} = ${m2(succ)}. That is ${succ>=1?'an increase':'a decrease'} of ${G(m2(Math.abs(succ-1)*100)+'%')} overall.`,[`${m2(1+d1/100)} × ${m2(1-d2/100)}`,`= ${m2(succ)}`],`multiply the multipliers`],
+ [`Growth and decay. Growth uses 1 + r (a car that gains ${r}% a year). Decay or depreciation uses 1 − r. A £${P} item losing ${r}% a year is worth ${P} × ${m2(1-r/100)}<sup>${n}</sup> = ${G(money(P*Math.pow(1-r/100,n)))} after ${n} years.`,[`growth: × ${m2(1+r/100)}`,`decay: × ${m2(1-r/100)}`,`${m2(P*Math.pow(1-r/100,n))} after ${n} years`]],
+ [`Simple vs compound: after ${t} years simple gives ${money(P+si)}, compound gives ${money(P*Math.pow(1+r/100,t))}. Compound is always higher after year 1 because the interest earns interest.`,[`simple ${m2(P+si)}`,`compound ${m2(P*Math.pow(1+r/100,t))}`]]];};
+for(const[pt,id,nm]of[['n-pct-simple-int','l-pci-full','simple interest'],['n-pct-compound','l-pci-full2','compound interest'],['n-pct-growth','l-pci-full3','growth and decay']])LES(pt,id,nm,inGen,inter);
+['n-pct-meaning','n-pct-easy','n-pct-any','n-pct-convert','n-pct-express','n-pct-incdec','n-pct-change','n-pct-multiplier','n-pct-reverse','n-pct-simple-int','n-pct-compound','n-pct-growth'].forEach(pt=>{const k=(KPL[pt]||[]).filter(id=>id.includes('-full'));if(k.length)KPL[pt]=k;});
+})();
+
+/* ---------- full worked lessons: algebra core (equations, expanding, factorising, quadratics factorising, algebra skills) ---------- */
+(function(){
+const H=LH,G=LG,F=LF;
+const gcd=(a,b)=>b?gcd(b,Math.abs(a)%Math.abs(b)||0):Math.abs(a);
+const sup=(v,e)=>v+'<sup>'+e+'</sup>';
+const X2=sup('x',2);
+const tx=(c,v,first)=>{const a=Math.abs(c);let body=(a===1&&v)?v:(a+v);return(first?(c<0?'−':''):(c<0?' − ':' + '))+body;};
+const poly=ts=>ts.filter(t=>t[0]!==0).map((t,i)=>tx(t[0],t[1]||'',i===0)).join('')||'0';
+const sg=n=>n<0?'− '+(-n):'+ '+n;
+const mxs=n=>n<0?'−'+(-n):''+n;
+const fr=(n,d)=>{const g=gcd(n,d);n/=g;d/=g;if(d<0){n=-n;d=-d;}return d===1?''+n:F(n,d);};
+const link=(arr,id,nm,gen,steps)=>arr.forEach((pt,i)=>LES(pt,id+(i?'2'.replace('2',i+1):''),nm,gen,steps));
+const keep=pts=>pts.forEach(pt=>{const k=(KPL[pt]||[]).filter(id=>id.includes('-full'));if(k.length)KPL[pt]=k;});
+const g0=()=>({});
+
+/* ===== 1. linear equations ===== */
+const eqn=()=>{
+ const x=R(2,9),a=R(2,6),b=R(2,12),k=R(2,5);
+ const c1=a*x+b,c2=a*x-b,x3=-R(1,6),c3=a*x3+b;
+ const p=R(a+2,a+6),q=a,bb=R(1,9),cc=(p-q)*x+bb;
+ const D=R(2,6),w=R(1,6),fz=R(2,4),fp=R(1,fz-1>0?fz-1:1)||1;
+ const fq=pick([2,3,4,5]),fpp=pick([1,2,3].filter(v=>v!==fq)),kk=R(2,6);
+ const fa=R(2,6),fb=R(1,fa*3)*1;let fbb=fb%fa===0?fb+1:fb;
+ const d1=R(2,9),b1=R(2,9);
+ return[
+ [`An equation is a BALANCE. Whatever you do to one side you must do to the other. The aim is to get x on its own. Undo the operations in the REVERSE order they were applied: adding is undone by subtracting, multiplying by dividing.`,[`x + ${b} = ${x+b}`,`− ${b} both sides`,`x = ${x}`],`do the same to both sides`],
+ [`One-step equations. x + ${b} = ${x+b}: subtract ${b} from both sides, x = ${G(x)}. ${a}x = ${a*x}: divide both sides by ${a}, x = ${G(x)}. x − ${b} = ${x-b}: ADD ${b}, x = ${G(x)}.`,[`x + ${b} = ${x+b} → x = ${x}`,`${a}x = ${a*x} → x = ${x}`,`x − ${b} = ${x-b} → x = ${x}`],`undo it`],
+ [`Dividing by a number. x ÷ ${k} = ${x}: MULTIPLY both sides by ${k}. x = ${x} × ${k} = ${G(x*k)}. A fraction bar means divide: x/${k} = ${x} is the same equation.`,[`x/${k} = ${x}`,`× ${k} both sides`,`x = ${x*k}`]],
+ [`Two-step. ${a}x + ${b} = ${c1}. The x was multiplied by ${a} FIRST then ${b} added, so undo in reverse: subtract ${b}, then divide by ${a}.`,[`${a}x + ${b} = ${c1}`,`${a}x = ${c1-b}`,`x = ${x}`],`reverse order`],
+ [`Minus in the equation. ${a}x − ${b} = ${c2}: ADD ${b} to both sides: ${a}x = ${c2+b}. Divide by ${a}: x = ${G(x)}.`,[`${a}x − ${b} = ${c2}`,`${a}x = ${c2+b}`,`x = ${x}`]],
+ [`Negative answers are fine. ${a}x + ${b} = ${c3}. Subtract ${b}: ${a}x = ${c3-b}. Divide by ${a}: x = ${G(x3)}. Dividing a negative by a positive gives a negative.`,[`${a}x + ${b} = ${c3}`,`${a}x = ${c3-b}`,`x = ${x3}`]],
+ [`x on both sides. ${p}x + ${bb} = ${q}x + ${cc}. Subtract the SMALLER x term (${q}x) from both sides so x ends up on one side only: ${p-q}x + ${bb} = ${cc}. Now it is a two-step equation: ${p-q}x = ${cc-bb}, x = ${G(x)}.`,[`${p}x + ${bb} = ${q}x + ${cc}`,`${p-q}x + ${bb} = ${cc}`,`${p-q}x = ${cc-bb}`,`x = ${x}`],`collect the x terms on one side`],
+ [`Fractions. (${fpp}/${fq})x = ${fpp*kk}: multiply both sides by ${fq} to clear the bottom: ${fpp}x = ${fpp*kk*fq}. Divide by ${fpp}: x = ${G(kk*fq)}. For x/${fa} + ${b1} = ${kk+b1}: subtract ${b1} to get x/${fa} = ${kk}, then multiply by ${fa}: x = ${kk*fa}.`,[`${F(fpp,fq)}x = ${fpp*kk}`,`${fpp}x = ${fpp*kk*fq}`,`x = ${kk*fq}`]],
+ [`Unknown on the right (flipped). ${c1} = ${a}x + ${b}. It is the same equation read backwards. Swap the two sides to get ${a}x + ${b} = ${c1} and solve as normal: x = ${G(x)}. Do not change signs when you swap.`,[`${c1} = ${a}x + ${b}`,`${a}x + ${b} = ${c1}`,`x = ${x}`],`swap the sides`],
+ [`Fraction answers. ${a}x = ${fbb}: divide both sides by ${a}. x = ${F(fbb,a)}${gcd(fbb,a)>1?' = '+fr(fbb,a):''}. Leave the answer as a fraction if it does not divide exactly. Check: ${a} × ${F(fbb,a)} = ${fbb} ✓.`,[`${a}x = ${fbb}`,`x = ${F(fbb,a)}`],`keep it exact`],
+ [`Always check. Put your answer back into the ORIGINAL equation: ${a}x + ${b} = ${c1} with x = ${x}: ${a} × ${x} + ${b} = ${a*x} + ${b} = ${c1} ✓. If both sides match, it is right.`,[`${a}(${x}) + ${b} = ${c1} ✓`]]];};
+link(['a-eq-onestep','a-eq-twostep','a-eq-neg','a-eq-both','a-eq-frac','a-eq-flipped'],'l-eqn-full','solving a linear equation',g0,eqn);
+keep(['a-eq-onestep','a-eq-twostep','a-eq-neg','a-eq-both','a-eq-frac','a-eq-flipped']);
+
+/* ===== 2. expanding brackets ===== */
+const expd=()=>{
+ const a=R(2,7),b=R(2,9),c=R(2,5),d=R(2,6),e=R(2,9),m=R(2,4);
+ const y='y';
+ return[
+ [`Expanding means removing the brackets by MULTIPLYING the outside by EVERY term inside. a(b + c) = a×b + a×c. The picture: a rectangle of height a and width (x + ${b}) is split into two rectangles with areas ${a}x and ${a*b}.`,[`${a}(x + ${b})`,`= ${a}×x + ${a}×${b}`,`= ${a}x + ${a*b}`],`multiply every term`],
+ [`Positive numbers. ${a}(x + ${b}) = ${a}x + ${a*b}. With a minus: ${a}(x − ${b}) = ${a}x − ${a*b}. The sign in front of each term stays with it.`,[`${a}(x + ${b}) = ${a}x + ${a*b}`,`${a}(x − ${b}) = ${a}x − ${a*b}`]],
+ [`A number in front of x inside: ${a}(${c}x + ${b}). Multiply the numbers: ${a}×${c} = ${a*c}, and ${a}×${b} = ${a*b}. So ${G(a*c+'x + '+a*b)}.`,[`${a}(${c}x + ${b})`,`= ${a*c}x + ${a*b}`]],
+ [`Negative outside. −${a}(x − ${b}): multiply by −${a}. −${a} × x = −${a}x and −${a} × −${b} = +${a*b} (two negatives make a positive). Answer ${G('−'+a+'x + '+a*b)}. The most common error is forgetting to flip BOTH signs.`,[`−${a}(x − ${b})`,`= −${a}x + ${a*b}`,`−${a}(x + ${b}) = −${a}x − ${a*b}`],`negative × negative = positive`],
+ [`A letter outside. x(x + ${b}) = x×x + x×${b} = ${G(X2+' + '+b+'x')}. Remember x × x = ${X2}. With a number too: ${c}x(x + ${b}) = ${c}${X2} + ${c*b}x.`,[`x(x + ${b}) = ${X2} + ${b}x`,`${c}x(x + ${b}) = ${c}${X2} + ${c*b}x`]],
+ [`Three or more terms. ${a}(${X2} + ${b}x + ${c}) = ${a}${X2} + ${a*b}x + ${a*c}. Do one term at a time, from left to right, and write each product before moving on. A four-term bracket works the same way.`,[`${a}(${X2} + ${b}x + ${c})`,`= ${a}${X2} + ${a*b}x + ${a*c}`]],
+ [`Two letters. ${a}(x + y) = ${a}x + ${a}y. And xy outside: x(y + ${b}) = xy + ${b}x. Different letters are multiplied side by side: x × y = xy, and they do not combine with x terms.`,[`${a}(x + ${y}) = ${a}x + ${a}${y}`,`x(${y} + ${b}) = x${y} + ${b}x`]],
+ [`Higher powers. x²(x + ${b}): ADD the indices when multiplying the same letter: x² × x = x³. So x²(x + ${b}) = ${G(sup('x',3)+' + '+b+X2)}. And ${a}x³(${c}x − ${d}) = ${a*c}x⁴ − ${a*d}x³.`,[`x²(x + ${b}) = x³ + ${b}x²`,`x² × x = x³`,`x³ × x = x⁴`],`add the indices`],
+ [`Check your work: put x = 2 into the question and your answer. ${a}(x + ${b}) at x = 2 gives ${a}×${2+b} = ${a*(2+b)}. ${a}x + ${a*b} at x = 2 gives ${2*a} + ${a*b} = ${2*a+a*b} ✓. Same value both times means they match.`,[`${a}(2 + ${b}) = ${a*(2+b)}`,`${a}×2 + ${a*b} = ${a*(2+b)} ✓`]]];};
+link(['a-expand-single','a-expand-neg','a-expand-letters'],'l-exp-full','expanding a bracket',g0,expd);
+keep(['a-expand-single','a-expand-neg','a-expand-letters']);
+
+/* ===== 3. factorising common factors and grouping ===== */
+const fact=()=>{
+ const g=R(2,6),a=R(1,4),b=R(1,5),c=R(2,5),d=R(2,6),p=R(2,4);
+ const A=g*a,B=g*b;
+ return[
+ [`Factorising is EXPANDING in reverse: put the brackets back. Find the biggest thing that goes into EVERY term (number and letter), write it outside, and put what is left inside. Always check by expanding.`,[`6x + 9`,`= 3(2x + 3)`,`expand: 3×2x + 3×3 ✓`],`reverse of expanding`],
+ [`Numbers only. ${A}x + ${B*c}: the highest common factor of ${A} and ${B*c} is ${gcd(A,B*c)}. Write ${gcd(A,B*c)}( ), then divide each term by ${gcd(A,B*c)}: ${G(gcd(A,B*c)+'('+poly([[A/gcd(A,B*c),'x'],[B*c/gcd(A,B*c)]])+')')}. If a term disappears completely you must leave a 1, never nothing.`,[`${A}x + ${B*c}`,`HCF = ${gcd(A,B*c)}`,`= ${gcd(A,B*c)}(${poly([[A/gcd(A,B*c),'x'],[B*c/gcd(A,B*c)]])})`]],
+ [`A letter in common. ${X2} + ${b+2}x: both terms have an x. Take it out: ${G('x(x + '+(b+2)+')')}. Check: x × x = ${X2} ✓ and x × ${b+2} = ${b+2}x ✓.`,[`${X2} + ${b+2}x`,`= x(x + ${b+2})`],`x goes into both`],
+ [`Number AND letter. ${2*g}${X2} + ${3*g}x: the number HCF is ${g}, and x is in both. Take out BOTH: ${G(g+'x('+2+'x + '+3+')')}. Always take out the HIGHEST factor, or the bracket can still be factorised.`,[`${2*g}${X2} + ${3*g}x`,`HCF = ${g}x`,`= ${g}x(2x + 3)`],`take out the whole HCF`],
+ [`Minus signs. ${A}x − ${B*d}: HCF ${gcd(A,B*d)}, so ${G(gcd(A,B*d)+'('+poly([[A/gcd(A,B*d),'x'],[-B*d/gcd(A,B*d)]])+')')}. Keep each term's sign. Three terms: ${g}${X2} + ${g*b}x + ${g*c} = ${g}(${X2} + ${b}x + ${c}).`,[`${A}x − ${B*d} = ${gcd(A,B*d)}(${poly([[A/gcd(A,B*d),'x'],[-B*d/gcd(A,B*d)]])})`]],
+ [`Two letters. ${g*2}xy + ${g*3}x: HCF is ${g}x. Divide each term: ${g*2}xy ÷ ${g}x = 2y, ${g*3}x ÷ ${g}x = 3. Answer ${G(g+'x(2y + 3)')}. When a letter appears in only SOME terms it cannot be taken out.`,[`${g*2}xy + ${g*3}x`,`= ${g}x(2y + 3)`]],
+ [`Grouping (four terms). ${p}x + ${p}y + ${c}x + ${c}y. Group in pairs: ${p}(x + y) + ${c}(x + y). The SAME bracket appears twice, so take it out: ${G('(x + y)('+p+' + '+c+')')}. If the brackets do not match, swap the order of the terms.`,[`${p}x + ${p}y + ${c}x + ${c}y`,`= ${p}(x + y) + ${c}(x + y)`,`= (x + y)(${p} + ${c})`],`same bracket twice`],
+ [`Check by expanding: ${g}x(2x + 3) = ${g*2}${X2} + ${g*3}x ✓. If expanding does not give you back the question, something is wrong. Also check that nothing more can be taken out of the bracket.`,[`${g}x(2x + 3)`,`= ${2*g}${X2} + ${3*g}x ✓`]]];};
+link(['a-factorise-common','a-factorise-grouping'],'l-fac-full','factorising',g0,fact);
+keep(['a-factorise-common','a-factorise-grouping']);
+
+/* ===== 4. factorising quadratics ===== */
+const qfac=()=>{
+ const p=R(2,5),q=R(p+1,8);
+ const ps=[p,q],s=p+q,pr=p*q;
+ const u=R(2,7),v=R(2,7)+u+1; // for minus-at-end
+ const bigs=Math.max(u,v),lows=Math.min(u,v);
+ const a1=R(2,3),q1=R(1,4),s1=R(1,4);
+ const ps1=1*s1,qr1=q1*a1; // (x+q1)(a1x+s1): a=a1, b=s1+a1q1, c=q1s1
+ const bq=s1+a1*q1,cq=q1*s1,aq=a1;
+ const base=R(2,7);
+ return[
+ [`To factorise ${X2} + bx + c, find TWO numbers that MULTIPLY to c and ADD to b. Those two numbers go in the brackets: (x + ?)(x + ?).`,[`${X2} + ${s}x + ${pr}`,`multiply to ${pr}, add to ${s}`,`${p} and ${q}`],`multiply to c, add to b`],
+ [`All positive. ${X2} + ${s}x + ${pr}: factor pairs of ${pr}: ${Array.from({length:pr},(_,i)=>i+1).filter(i=>pr%i===0&&i<=Math.sqrt(pr)).map(i=>i+'×'+pr/i).join(', ')}. Which pair adds to ${s}? ${p} + ${q} = ${s}. So ${G('(x + '+p+')(x + '+q+')')}.`,[`${p} × ${q} = ${pr}`,`${p} + ${q} = ${s}`,`(x + ${p})(x + ${q})`]],
+ [`Minus in the middle, plus at the end. ${X2} − ${s}x + ${pr}: the numbers multiply to a POSITIVE and add to a NEGATIVE, so both are NEGATIVE: ${G('(x − '+p+')(x − '+q+')')}.`,[`${X2} − ${s}x + ${pr}`,`−${p} × −${q} = ${pr}`,`(x − ${p})(x − ${q})`],`both negative`],
+ [`Minus at the end. ${X2} + ${bigs-lows}x − ${u*v}: the numbers multiply to a NEGATIVE so one is + and one is −. They add to +${bigs-lows}, so the bigger one is positive: ${G('(x + '+bigs+')(x − '+lows+')')}. Check: ${bigs}×${lows} = ${bigs*lows}${bigs*lows===u*v?' ✓':''}.`,[`${X2} + ${bigs-lows}x − ${u*v}`,`${bigs} × −${lows} = −${bigs*lows}`,`${bigs} + (−${lows}) = ${bigs-lows}`],`bigger number: sign of b`],
+ [`Difference of two squares. ${X2} − ${base*base}: there is NO x term. The brackets are the SAME numbers with opposite signs: ${G('(x + '+base+')(x − '+base+')')}. With a number in front: ${4}${X2} − ${9*base*base} = (2x + ${3*base})(2x − ${3*base}). It only works for a square MINUS a square.`,[`${X2} − ${base*base}`,`= (x + ${base})(x − ${base})`,`√${base*base} = ${base}`],`square − square`],
+ [`Number in front, ${aq}${X2} + ${bq}x + ${cq}. Multiply ${aq} × ${cq} = ${aq*cq}. Find two numbers that multiply to ${aq*cq} and add to ${bq}: ${s1} and ${aq*q1}. Split the middle: ${aq}${X2} + ${aq*q1}x + ${s1}x + ${cq}. Group in pairs: ${aq}x(x + ${q1}) + ${s1}(x + ${q1}). The bracket (x + ${q1}) is common, so the answer is ${G('(x + '+q1+')('+aq+'x + '+s1+')')}.`,[`${aq}${X2} + ${bq}x + ${cq}`,`= (x + ${q1})(${aq}x + ${s1})`,`expand to check`],`split the middle term`],
+ [`Take out a common factor FIRST. ${2*base}${X2} + ${2*base*(p+q)}x + ${2*base*p*q} has a common factor ${2*base}: = ${2*base}(${X2} + ${p+q}x + ${p*q}) = ${G(2*base+'(x + '+p+')(x + '+q+')')}. Common factor first makes the numbers smaller.`,[`${2*base}(${X2} + ${p+q}x + ${p*q})`,`= ${2*base}(x + ${p})(x + ${q})`],`common factor first`],
+ [`Perfect squares. ${X2} + ${2*base}x + ${base*base} = (x + ${base})(x + ${base}) = ${G('(x + '+base+')²')}. The two numbers are the same: ${base}×${base} = ${base*base} and ${base}+${base} = ${2*base}.`,[`${X2} + ${2*base}x + ${base*base}`,`= (x + ${base})²`]],
+ [`Solving. If (x + ${p})(x + ${q}) = 0 then one bracket must be 0. x + ${p} = 0 → x = ${G(-p)}. x + ${q} = 0 → x = ${G(-q)}. Move everything to ONE side so the other side is 0 before factorising. The solutions have the OPPOSITE signs to the numbers in the brackets.`,[`(x + ${p})(x + ${q}) = 0`,`x = −${p} or x = −${q}`],`product = 0 → a bracket = 0`],
+ [`Check by expanding: (x + ${p})(x + ${q}) = ${X2} + ${q}x + ${p}x + ${pr} = ${X2} + ${s}x + ${pr} ✓. Multiply first × first, outer, inner, last × last (FOIL).`,[`(x + ${p})(x + ${q})`,`= ${X2} + ${s}x + ${pr} ✓`]]];};
+link(['a-factorise-quad1','a-factorise-dots','a-factorise-quad2','a-quad-factorise'],'l-qf-full','factorising a quadratic',g0,qfac);
+keep(['a-factorise-quad1','a-factorise-dots','a-factorise-quad2','a-quad-factorise']);
+
+/* ===== 5. algebra skills: notation, substitution, formulae, proof, inequalities ===== */
+const alg=()=>{
+ const a=R(2,6),b=R(2,9),x=R(2,6),y=R(2,5),n=R(2,9),r=R(2,5),s=R(2,5),t=R(2,6);
+ const lk=[R(2,6),R(1,5),R(2,6),R(1,5)];
+ const u=R(2,9),v=R(2,6),tt=R(2,5);
+ const k=R(2,5),c=R(3,9),m=R(2,5),i0=R(1,4),i1=R(5,12);
+ const bnd=R(2,9);
+ return[
+ [`Notation: 3x means 3 × x. ab means a × b. ${X2} means x × x (not 2x). a/b means a ÷ b. We leave out the × sign between a number and a letter and always write the number first.`,[`3x = 3 × x`,`${X2} = x × x`,`ab = a × b`],`the × sign is hidden`],
+ [`Substituting: replace each letter with its number, using brackets. ${a}x + ${b} when x = ${x}: ${a}(${x}) + ${b} = ${a*x} + ${b} = ${G(a*x+b)}. Remember: power first, then multiply, then add (BIDMAS). ${X2} when x = ${x} is ${x}² = ${x*x}.`,[`${a}x + ${b}, x = ${x}`,`= ${a*x} + ${b} = ${a*x+b}`]],
+ [`Negative numbers. (−${y})² = ${y*y} (negative × negative is positive). But −${y}² = −${y*y}. In ${a}x² when x = −${y}: square FIRST: ${a} × (−${y})² = ${a} × ${y*y} = ${G(a*y*y)}. Always put negatives in brackets.`,[`${X2} when x = −${y}: (−${y})² = ${y*y}`,`${a}${X2} = ${a*y*y}`],`always use brackets`],
+ [`Two letters. ${a}p + ${b}q when p = ${x} and q = −${y}: ${a}(${x}) + ${b}(−${y}) = ${a*x} − ${b*y} = ${G(a*x-b*y)}. Adding a negative is the same as subtracting.`,[`${a}(${x}) + ${b}(−${y})`,`= ${a*x} − ${b*y} = ${a*x-b*y}`]],
+ [`Collecting like terms: add or subtract terms with the SAME letter part. ${lk[0]}x + ${lk[1]}y + ${lk[2]}x − ${lk[3]}y = ${G((lk[0]+lk[2])+'x '+((lk[1]-lk[3])<0?'− ':'+ ')+Math.abs(lk[1]-lk[3])+'y')}. x terms and y terms (and ${X2} terms) are all different and cannot combine.`,[`${lk[0]}x + ${lk[2]}x = ${lk[0]+lk[2]}x`,`${lk[1]}y − ${lk[3]}y = ${lk[1]-lk[3]}y`],`like terms only`],
+ [`Using a formula. v = u + at, with u = ${u}, a = ${v}, t = ${tt}. Substitute: v = ${u} + ${v} × ${tt} = ${u} + ${v*tt} = ${G(u+v*tt)}. Do the multiplication before the addition.`,[`v = u + at`,`v = ${u} + ${v}(${tt})`,`v = ${u+v*tt}`]],
+ [`Writing a formula. A plumber charges £${c} call-out plus £${m} per hour. For h hours: cost C = ${c} + ${m}h. The fixed amount is a number on its own; the rate is multiplied by the letter. Check with h = 2: C = ${c} + ${2*m} = ${c+2*m}.`,[`C = ${c} + ${m}h`,`h = 2: C = ${c+2*m}`]],
+ [`Changing the subject. y = ${a}x + ${b}, make x the subject. Undo in reverse: subtract ${b}: y − ${b} = ${a}x. Divide by ${a}: ${G('x = (y − '+b+')/'+a)}. Do the same thing to the WHOLE of each side.`,[`y = ${a}x + ${b}`,`y − ${b} = ${a}x`,`x = (y − ${b}) ÷ ${a}`],`reverse order`],
+ [`Harder: the subject appears twice. ${a}x + t = ${m}x + w: collect all the x terms on one side, everything else on the other: ${a}x − ${m}x = w − t, then FACTORISE: x(${a} − ${m}) = w − t, so ${G('x = (w − t)/('+a+' − '+m+')')}. For y = ${X2} + k: subtract k then take the square root: x = √(y − k).`,[`${a}x + t = ${m}x + w`,`${a}x − ${m}x = w − t`,`x(${a} − ${m}) = w − t`],`factorise out the subject`],
+ [`Identities. To show (x + ${b})² ≡ ${X2} + ${2*b}x + ${b*b}, expand the left: (x + ${b})(x + ${b}) = ${X2} + ${b}x + ${b}x + ${b*b} = ${X2} + ${2*b}x + ${b*b} ✓. Start with one side, work until it matches the other.`,[`(x + ${b})(x + ${b})`,`= ${X2} + ${2*b}x + ${b*b}`,`left = right ✓`],`≡ means true for every x`],
+ [`Proof. Any even number is 2n. Any odd number is 2n + 1. Consecutive numbers: n and n + 1. Sum of two consecutive numbers: n + (n + 1) = 2n + 1, which is odd. Always write what each expression stands for, then simplify and say why it is always even or odd.`,[`even: 2n`,`odd: 2n + 1`,`n + (n+1) = 2n + 1 → odd`],`n stands for any whole number`],
+ [`Inequalities. Solve like an equation: ${a}x − ${bnd} < ${a*bnd}: add ${bnd}, ${a}x < ${a*bnd+bnd}, divide x < ${G(fr(a*bnd+bnd,a))}. If you multiply or divide by a NEGATIVE, FLIP the sign: −2x > 6 gives x < −3. On a number line, an open circle means not included (< >) and a filled circle means included (≤ ≥).`,[`${a}x − ${bnd} < ${a*bnd}`,`${a}x < ${a*bnd+bnd}`,`x < ${fr(a*bnd+bnd,a)}`],`flip when ÷ by a negative`],
+ [`Integers that satisfy. List the whole numbers for −${i0} ≤ x < ${i1}. Start at −${i0} (included) and stop one before ${i1} (not included): ${Array.from({length:i1+i0},(_,j)=>j-i0).join(', ')}. Count carefully whether the ends are included.`,[`−${i0} ≤ x < ${i1}`,`${Array.from({length:i1+i0},(_,j)=>j-i0).join(', ')}`]],
+ [`Brackets in an equation. ${a}(x + ${b}) = ${a*(x+b)}. Method 1: divide both sides by ${a}: x + ${b} = ${x+b}, x = ${G(x)}. Method 2: expand first: ${a}x + ${a*b} = ${a*(x+b)}, subtract: ${a}x = ${a*x}, x = ${x}.`,[`${a}(x + ${b}) = ${a*(x+b)}`,`x + ${b} = ${x+b}`,`x = ${x}`]],
+ [`Forming equations. Perimeter of a rectangle with sides x and x + ${b} is ${4*x+2*b}. 2(x + (x + ${b})) = ${4*x+2*b} → 2(2x + ${b}) = ${4*x+2*b} → 4x + ${2*b} = ${4*x+2*b} → ${G('x = '+x)}. Define what x stands for, make an equation from the words, then solve it.`,[`2(2x + ${b}) = ${4*x+2*b}`,`4x + ${2*b} = ${4*x+2*b}`,`x = ${x}`]]];};
+link(['a-notation','a-subst','a-collect','a-formula-subst','a-formula-derive','a-subject-simple','a-subject-hard','a-identity','a-proof','a-ineq-notation','a-ineq-solve','a-ineq-int','a-eq-brackets','a-eq-form'],'l-alg-full','working with algebra',g0,alg);
+keep(['a-notation','a-subst','a-collect','a-formula-subst','a-formula-derive','a-subject-simple','a-subject-hard','a-identity','a-proof','a-ineq-notation','a-ineq-solve','a-ineq-int','a-eq-brackets','a-eq-form']);
+})();
+
 /* ---------- short "just the part you need" lessons: for each level type, pick the steps of a full lesson that it uses ----------
    KSL.<game> = [[regex on skill name, button label, [[lessonId,[step numbers]],...]], ...]   (first match wins) */
 (function(){
@@ -6812,6 +7101,131 @@ KSL.indices=[
  [/^(Review index equations|Mixed index equations)/,'solving an index equation',[[E,[0,2,4]]]],
  [/^Operate: same base/,'writing as the same base',[[E,[6]]]],
  [/^Operate: different bases/,'different bases, then the laws',[[E,[4,6]]]]
+];
+})();
+(function(){
+const B='l-frb-full',A='l-fras-full',M='l-frmd-full',Q='l-fram-full',D='l-frd-full',P1='l-pcb-full',P2='l-pcc-full',P3='l-pcr-full',P4='l-pci-full';
+KSL.fraction=[
+ [/^(Name the fraction|Unit fractions)/,'naming a fraction',[[B,[0]]]],
+ [/^Equivalent fractions/,'equivalent fractions',[[B,[1]]]],
+ [/^(Simplify|Simplify & HCF)/,'simplifying a fraction',[[B,[2]]]],
+ [/^Mixed → improper/,'mixed to improper',[[B,[3]]]],
+ [/^Mixed & improper/,'mixed and improper',[[B,[3,4]]]],
+ [/^Compare & order/,'comparing fractions',[[B,[1,5]]]],
+ [/^Add · same/,'adding with the same bottom',[[A,[0,2]]]],
+ [/^(Add|Subtract) · different/,'different bottoms',[[A,[1,2,3]]]],
+ [/^(Add mixed|Mixed numbers \+)/,'adding and subtracting mixed numbers',[[A,[4,5]]]],
+ [/^Multiply fractions/,'multiplying fractions',[[M,[0,1]]]],
+ [/^Reciprocals/,'reciprocals',[[M,[2]]]],
+ [/^Divide fractions/,'dividing fractions',[[M,[2,3,4]]]],
+ [/^Fractions of fractions/,'a fraction of a fraction',[[M,[5]]]],
+ [/^Fraction of an amount/,'a fraction of an amount',[[Q,[0]]]],
+ [/^Express as a fraction/,'one amount as a fraction',[[Q,[1]]]],
+ [/^(Reverse fractions|Reverse problems)/,'finding the whole',[[Q,[2]]]],
+ [/^(Word problems)/,'a fraction word problem',[[Q,[0,3]]]],
+ [/^Ratio & fractions/,'ratio and fractions',[[Q,[4]]]],
+ [/^Fractions & decimals/,'fraction to decimal',[[D,[0]]]],
+ [/^Fractions & percentages/,'fraction to percentage',[[D,[1]]]],
+ [/^Terminating (and recurring decimals|or recurring)/,'terminating or recurring',[[D,[2,3]]]],
+ [/^Recurring decimals/,'recurring decimal to fraction',[[D,[3,4]]]],
+ [/^(Brackets|Fractions in algebra)/,'fraction arithmetic',[[A,[1,2]],[M,[0]]]]
+];
+KSL.fracwork=[
+ [/^Comparing and ordering/,'comparing fractions',[[B,[1,5]]]],
+ [/^One quantity/,'one quantity as a fraction',[[Q,[1]]]],
+ [/^Worded fraction/,'a fraction word problem',[[Q,[0,2,3]]]],
+ [/^Adding and subtracting mixed/,'mixed numbers',[[A,[1,4,5]]]],
+ [/^Percentage multipliers/,'percentage multipliers',[[P2,[0,1]]]],
+ [/^Multiplying and dividing mixed/,'mixed numbers ×÷',[[M,[1,3,4]]]]
+];
+KSL.percent=[
+ [/^Percent of a grid/,'what percent means',[[P1,[0]]]],
+ [/^(10%|Mental)/,'easy percentages',[[P1,[2,3]]]],
+ [/^(Convert fractions|Awkward conversions)/,'converting to percentages',[[P1,[1]]]],
+ [/^(Any percentage|Sale prices)/,'a percentage of an amount',[[P1,[4]]]],
+ [/^(Test scores|Express as a percentage)/,'one amount as a percentage',[[P1,[5]]]],
+ [/^(Parts of a total|Pie charts)/,'parts of a total',[[P1,[6]]]],
+ [/^Increase \(/,'a percentage increase',[[P2,[0,4]]]],
+ [/^Increase with/,'increase with a multiplier',[[P2,[0]]]],
+ [/^Decrease with/,'decrease with a multiplier',[[P2,[1]]]],
+ [/^Multipliers/,'multipliers',[[P2,[0,1]]]],
+ [/^Percentage points/,'percentage points',[[P2,[6]]]],
+ [/^Percentage change/,'percentage change',[[P2,[2]]]],
+ [/^Profit & loss/,'profit and loss',[[P2,[3]]]],
+ [/^(Tax, tips|Comparing offers)/,'tax, tips and offers',[[P2,[4,5]]]],
+ [/^(Find the whole|Reverse percentages|Reverse with)/,'reverse percentages',[[P3,[0,2,3,4]]]],
+ [/^Reverse · sales/,'reverse sale',[[P3,[0,1]]]],
+ [/^Simple interest/,'simple interest',[[P4,[0]]]],
+ [/^Interest/,'interest',[[P4,[0,1]]]],
+ [/^Successive/,'successive changes',[[P4,[2]]]],
+ [/^(Compound growth|Depreciation)/,'growth and decay',[[P4,[1,3]]]],
+ [/^Ratio & percentage/,'ratio and percentage',[[P1,[5]],[Q,[4]]]]
+];
+})();
+(function(){
+const E='l-eqn-full',X='l-exp-full',C='l-fac-full',Q='l-qf-full',A='l-alg-full';
+KSL.balance=[
+ [/^(Boss|Fraction answers: ax \+ b)/,'solving any equation',[[E,[0,3,6,9]]]],
+ [/^Fraction answers/,'an answer that is a fraction',[[E,[9]]]],
+ [/^Fractions: \(p\/q\)x|^Flipped: \(p\/q\)x/,'an equation with a fraction of x',[[E,[7]]]],
+ [/^(x\/a \+ b|x\/a − b|Fractions on both)/,'dividing then adding',[[E,[2,3,7]]]],
+ [/^(x\/a|Flipped: x\/a)/,'x divided by a number',[[E,[2]]]],
+ [/^(Flipped: x on both|x on both|Flipped: .*x on both)/,'x on both sides',[[E,[6]]]],
+ [/^Negative answers/,'a negative answer',[[E,[5]]]],
+ [/^Flipped/,'an equation written backwards',[[E,[8]]]],
+ [/^Negatives/,'a minus sign in the equation',[[E,[4]]]],
+ [/^(Two-step)/,'a two-step equation',[[E,[3]]]],
+ [/^(x \+ a|Multiples)/,'a one-step equation',[[E,[1]]]],
+ [/./,'solving the equation',[[E,[0,1,3]]]]
+];
+KSL.expand=[
+ [/^(Boss|Mega)/,'expanding a bracket',[[X,[0,1,3,4,6,7]]]],
+ [/^[^(]*\(−|^−a\(−|negative outside|Negative|^−/,'a negative outside',[[X,[3]]]],
+ [/xyz|Three letters/,'three letters',[[X,[6]]]],
+ [/y/,'two letters',[[X,[6,7]]]],
+ [/x[²³⁴]|Cubes|powers|Five terms|Four terms: x\(x|Four terms: ax/,'powers of x',[[X,[4,5,7]]]],
+ [/^(Four terms|Three terms)/,'a longer bracket',[[X,[5]]]],
+ [/^(x\(|ax\(|Variable outside|Letter outside)/,'a letter outside',[[X,[4]]]],
+ [/./,'a simple bracket',[[X,[0,1,2]]]]
+];
+KSL.factorise=[
+ [/^(Boss|Challenge: three letters with|Squares and products)/,'any factorising',[[C,[1,3,4,5,6]]]],
+ [/Four terms|Five terms|grouping/,'grouping',[[C,[6]]]],
+ [/Three letters|three letters/,'three letters',[[C,[5]]]],
+ [/two letters|Two letters|Two-letter|Take out xy|Either letter/,'two letters',[[C,[5]]]],
+ [/Number AND letter|Number and letter|Cubes|Squared/,'number and letter',[[C,[3]]]],
+ [/Take out the letter|A squared letter|letter factor/,'a common letter',[[C,[2]]]],
+ [/Three terms|Mostly minus/,'three terms',[[C,[1,4]]]],
+ [/./,'a common number factor',[[C,[1]]]]
+];
+KSL.quad=[
+ [/^Boss/,'factorising and solving',[[Q,[0,1,2,3,5]]]],
+ [/^Solve/,'solving a quadratic',[[Q,[8]],[Q,[1]]]],
+ [/Take out a factor first|Common factor/,'a common factor first',[[Q,[6]]]],
+ [/Perfect squares/,'a perfect square',[[Q,[7]]]],
+ [/Number in front|4x² − 9/,'a number in front of x²',[[Q,[5]]]],
+ [/Difference of two squares/,'difference of two squares',[[Q,[4]]]],
+ [/Minus in the middle/,'minus in the middle',[[Q,[2]]]],
+ [/Minus at the end/,'minus at the end',[[Q,[3]]]],
+ [/Mixed|Larger/,'finding the two numbers',[[Q,[0,2,3]]]],
+ [/./,'two positive numbers',[[Q,[0,1]]]]
+];
+KSL.algebra=[
+ [/boss mix/,'algebra skills',[[A,[1,4,7,13]]]],
+ [/^Substituting negative/,'negative numbers',[[A,[2]]]],
+ [/^(Substituting two|Mixed substitution)/,'two letters',[[A,[3]]]],
+ [/^Substituting/,'substituting',[[A,[1,2]]]],
+ [/^Collecting/,'like terms',[[A,[4]]]],
+ [/^Using formulae/,'a formula',[[A,[5]]]],
+ [/^Writing formulae/,'writing a formula',[[A,[6]]]],
+ [/^Rearranging formulae: simple/,'changing the subject',[[A,[7]]]],
+ [/^Rearranging formulae: harder/,'subject appearing twice',[[A,[7,8]]]],
+ [/^Equations with brackets/,'brackets in an equation',[[A,[13]]]],
+ [/^Unknown on both sides/,'x on both sides',[['l-eqn-full',[6]]]],
+ [/^Forming equations/,'forming an equation',[[A,[14]]]],
+ [/^Algebraic proof/,'algebraic proof',[[A,[10]]]],
+ [/^Identities/,'identities',[[A,[9]]]],
+ [/^Inequalit|^Solving inequalities/,'inequalities',[[A,[11,12]]]]
 ];
 })();
 
