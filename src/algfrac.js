@@ -19,7 +19,8 @@ const rs=(a,b)=>{let v=0;while(!v)v=R(a,b)*(R(0,1)?1:-1);return v;};   /* nonzer
 const sg=n=>n<0?'−'+(-n):String(n);
 const SIGN='<br><small>(it may be negative: use the − key)</small>';
 const QT={},VN={},DS={};
-const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return r;};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
+const att=(r,id,i)=>{const k=typeof TM_AF!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_AF[id+'~'+i]||TM_AF[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};
+const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return att(r,id,i);};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return att(r,id,i);};});};
 const rp=R;
 /* SM: simplifying */
 const fq=(sa,sb)=>()=>{const a=sa*rp(1,5),b=sb*rp(1,5);if(a===b)return null;return O(ex(`${fr(Qd(a+b,a*b),xa(a))} = x + ?`),`Simplify ${fr(Qd(a+b,a*b),xa(a))}. It equals <b>x + ?</b>. Find <b>?</b>.${SIGN}`,b,[`${Qd(a+b,a*b)} = ${br(a)}${br(b)}`,`Cancel ${br(a)}`],sg(b),['af-simp']);};

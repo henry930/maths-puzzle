@@ -10876,6 +10876,50 @@ REG.push({id:'vectors',name:'Vector Voyage',emoji:'🧭',color:'#1971c2',cat:'Ge
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,retry:true,winTitle:'Voyage complete!'});}});
 })();
 
+/* ---------- animated lessons for Fraction Fusion (“🎓 Show me how”) ----------
+   af-simplify, af-addsub, af-muldiv, af-solve.  TM_AF maps question groups onto them. */
+const TM_AF={};
+(function(){
+const sg=n=>n<0?'−'+Math.abs(n):String(n);
+const hl=(s,col)=>`<span style="color:${col||'#e03131'};font-weight:900">${s}</span>`;
+const LN=(rows,sp)=>rows.map((r,i)=>ctr(tt('l'+i,r,0,2+i*(sp||28),{sz:21})));
+const FR=(n,d)=>`<span class="fr"><i>${n}</i><i>${d}</i></span>`;
+const gc=(a,b)=>b?gc(b,a%b):a;
+const cx=n=>n===1?'x':n===-1?'−x':sg(n)+'x';
+TUTREG['af-simplify']={name:'simplifying an algebraic fraction',tags:['af-simp'],gen:()=>({k:R(2,6),a:R(1,5),m:R(2,9)}),frames:({k,a,m})=>{
+  const top=`${a===1?'':k*a}x + ${k*m}`,e=FR(top.replace(/^1x/,'x'),k),F=[];const ans=`${a===1?(k===1?'':''):a}x + ${m}`;
+  F.push(TF(`Simplify this fraction. We look for a number that goes into every term on the top and into the bottom.`,`simplify`,LN([e],50)));
+  F.push(TF(`${a===1?k+'x':k*a+'x'} and ${k*m} both divide by ${k}, and so does the bottom, ${k}.`,`divide everything by ${k}`,LN([e,hl('÷ '+k+' on every term')],50)));
+  F.push(TF(`Top: ${k*a}x ÷ ${k} = ${a===1?'':a}x, and ${k*m} ÷ ${k} = ${m}. Bottom: ${k} ÷ ${k} = 1.`,`${a===1?'':a}x + ${m}`,LN([`${e} = ${hl(FR((a===1?'':a)+'x + '+m,1))}`],50)));
+  F.push(TF(`A bottom of 1 can be dropped. So the answer is ${a===1?'':a}x + ${m}.`,`${a===1?'':a}x + ${m}`,LN([`${e} =`,hl(ans,'#2f9e44'),'every term divided by '+k+' ✓'],50)));
+  return{title:'Simplifying algebraic fractions',frames:F};}};
+TUTREG['af-addsub']={name:'adding algebraic fractions',tags:['af-addsub'],gen:()=>{let a,b;do{a=R(2,4);b=R(a+1,6);}while(gc(a,b)>1);return{a,b,m:pick(['+','−'])};},frames:({a,b,m})=>{
+  const L=a*b,e=`${FR('x',a)} ${m} ${FR('x',b)}`,F=[],c1=L/a,c2=L/b,top=m==='+'?c1+c2:c1-c2;
+  F.push(TF(`${m==='+'?'Add':'Subtract'} these two fractions. The bottoms are different, so first find a common denominator.`,`different bottoms`,LN([e],50)));
+  F.push(TF(`The lowest common multiple of ${a} and ${b} is ${L}. Both fractions need ${L} on the bottom.`,`common denominator ${L}`,LN([e,hl('LCM of '+a+' and '+b+' = '+L)],50)));
+  F.push(TF(`Multiply the first fraction by ${c1} over ${c1}, and the second by ${c2} over ${c2}. Top and bottom are multiplied by the same number.`,`× ${c1} and × ${c2}`,LN([`${e} = ${FR(cx(c1),L)} ${m} ${FR(cx(c2),L)}`],50)));
+  F.push(TF(`Same bottom now. ${m==='+'?'Add':'Subtract'} the tops: ${cx(c1)} ${m} ${cx(c2)} = ${cx(top)}. Keep the bottom ${L}.`,`${cx(top)} over ${L}`,LN([`${FR(cx(c1),L)} ${m} ${FR(cx(c2),L)}`,`= ${hl(FR(cx(top),L))}`],50)));
+  F.push(TF(`So ${e.replace(/<[^>]+>/g,' ').replace(/\s+/g,' ')} = ${cx(top)} over ${L}.`,`${FR(cx(top),L)}`,LN([`${e} =`,hl(FR(cx(top),L),'#2f9e44')],50)));
+  return{title:'Adding algebraic fractions',frames:F};}};
+TUTREG['af-muldiv']={name:'multiplying algebraic fractions',tags:['af-muldiv'],gen:()=>({a:R(2,5),b:R(2,5),c:R(2,4)}),frames:({a,b,c})=>{
+  const e=`${FR(a+'x',b)} × ${FR(b*c,'x')}`,F=[];
+  F.push(TF(`Multiply these fractions. Before we multiply, look for things that can be cancelled.`,`multiply and cancel`,LN([e],50)));
+  F.push(TF(`Multiply tops together and bottoms together: ${a}x times ${b*c}, over ${b} times x.`,`${a}x × ${b*c} over ${b} × x`,LN([`${e} = ${FR(a+'x × '+b*c,b+' × x')}`],50)));
+  F.push(TF(`The x on top cancels with the x on the bottom.`,`cancel x`,LN([`${FR(a+hl('x')+' × '+b*c,b+' × '+hl('x'))}`,`${hl('x cancels')}`],50)));
+  F.push(TF(`${b*c} on top and ${b} on the bottom: ${b*c} ÷ ${b} = ${c}. So we are left with ${a} × ${c}.`,`${a} × ${c} = ${a*c}`,LN([`${FR(a+' × '+b*c,b)}`,`${b*c} ÷ ${b} = ${hl(c)}`],50)));
+  F.push(TF(`The answer is ${a*c}. All the letters have cancelled, so we get just a number.`,`${a*c}`,LN([`${e} =`,hl(a*c,'#2f9e44')],50)));
+  return{title:'Multiplying algebraic fractions',frames:F};}};
+TUTREG['af-solve']={name:'solving an equation with a fraction',tags:['af-eq'],gen:()=>({a:R(2,5),p:R(1,6),q:R(2,6)}),frames:({a,p,q})=>{
+  const e=`${FR('x + '+p,a)} = ${q}`,F=[],x=a*q-p;
+  F.push(TF(`Solve this equation. x is stuck on the top of a fraction.`,`solve for x`,LN([e],50)));
+  F.push(TF(`Get rid of the bottom by multiplying both sides by ${a}.`,`× ${a} on both sides`,LN([e,hl('× '+a+' both sides')],50)));
+  F.push(TF(`The left side becomes x + ${p}. The right side becomes ${a} × ${q} = ${a*q}.`,`x + ${p} = ${a*q}`,LN([`${e}`,`x + ${p} = ${hl(a*q)}`],50)));
+  F.push(TF(`Take away ${p} from both sides: x = ${a*q} − ${p} = ${x}.`,`x = ${x}`,LN([`x + ${p} = ${a*q}`,hl(`x = ${a*q} − ${p} = ${x}`,'#2f9e44')],50)));
+  F.push(TF(`Check: put x = ${x} back. ${x} + ${p} = ${x+p}, and ${x+p} ÷ ${a} = ${q}. It works.`,`check ✓`,LN([`x = ${x}`,`check: (${x} + ${p}) ÷ ${a} = ${q} ✓`],50)));
+  return{title:'Equations with fractions',frames:F};}};
+Object.assign(TM_AF,{SM:'af-simplify',AS:'af-addsub',MD:'af-muldiv',EQ:'af-solve'});
+})();
+
 /* ---------- Fraction Fusion: algebraic fractions ----------
    Simplify, add, subtract, multiply, divide, solve equations, excluded values, substitution and word problems.
    Answers are numbers typed on the calculator pad. Game id: algfrac. */
@@ -10897,7 +10941,8 @@ const rs=(a,b)=>{let v=0;while(!v)v=R(a,b)*(R(0,1)?1:-1);return v;};   /* nonzer
 const sg=n=>n<0?'−'+(-n):String(n);
 const SIGN='<br><small>(it may be negative: use the − key)</small>';
 const QT={},VN={},DS={};
-const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return r;};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
+const att=(r,id,i)=>{const k=typeof TM_AF!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_AF[id+'~'+i]||TM_AF[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};
+const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return att(r,id,i);};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return att(r,id,i);};});};
 const rp=R;
 /* SM: simplifying */
 const fq=(sa,sb)=>()=>{const a=sa*rp(1,5),b=sb*rp(1,5);if(a===b)return null;return O(ex(`${fr(Qd(a+b,a*b),xa(a))} = x + ?`),`Simplify ${fr(Qd(a+b,a*b),xa(a))}. It equals <b>x + ?</b>. Find <b>?</b>.${SIGN}`,b,[`${Qd(a+b,a*b)} = ${br(a)}${br(b)}`,`Cancel ${br(a)}`],sg(b),['af-simp']);};
@@ -11040,6 +11085,43 @@ REG.push({id:'algfrac',name:'Fraction Fusion',emoji:'🧪',color:'#9c36b5',cat:'
  mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[lv-1],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,retry:true,winTitle:'Fused!'});}});
 })();
 
+/* ---------- animated lessons for Function Factory (“🎓 Show me how”) ----------
+   fn-value, fn-comp, fn-inverse.  TM_FN maps question groups onto them. */
+const TM_FN={};
+(function(){
+const sg=n=>n<0?'−'+Math.abs(n):String(n);
+const hl=(s,col)=>`<span style="color:${col||'#e03131'};font-weight:900">${s}</span>`;
+const LN=rows=>rows.map((r,i)=>ctr(tt('l'+i,r,0,2+i*28,{sz:21})));
+const par=n=>n<0?'('+sg(n)+')':String(n);
+const lin=(a,b)=>`${a===1?'':a}x${b?(b>0?' + ':' − ')+Math.abs(b):''}`;
+TUTREG['fn-value']={name:'finding a function value',tags:['fn-val'],gen:()=>({a:R(2,6),b:R(-8,9),t:pick([-4,-3,-2,-1,1,2,3,4,5,6])}),frames:({a,b,t})=>{
+  const F=[],e=`f(x) = ${lin(a,b)}`,v=a*t+b;
+  F.push(TF(`${e}. We want f(${sg(t)}).`,`f(${sg(t)}) = ?`,LN([e,`find  f(${sg(t)})`])));
+  F.push(TF(`f(${sg(t)}) means: put ${sg(t)} in the place of every x.`,`replace x by ${sg(t)}`,LN([e,`f(${hl(sg(t))}) = ${a} × ${hl(par(t))}${b?(b>0?' + ':' − ')+Math.abs(b):''}`])));
+  F.push(TF(`Multiply first: ${a} × ${par(t)} = ${sg(a*t)}.`,`${a} × ${par(t)} = ${sg(a*t)}`,LN([e,`f(${sg(t)}) = ${a} × ${par(t)}${b?(b>0?' + ':' − ')+Math.abs(b):''}`,`= ${hl(sg(a*t))}${b?(b>0?' + ':' − ')+Math.abs(b):''}`])));
+  F.push(TF(`Then ${b?(b>0?'add':'subtract')+' '+Math.abs(b):'that is the answer'}: ${sg(a*t)}${b?(b>0?' + ':' − ')+Math.abs(b):''} = ${sg(v)}.`,`f(${sg(t)}) = ${sg(v)}`,LN([e,`f(${sg(t)}) = ${sg(a*t)}${b?(b>0?' + ':' − ')+Math.abs(b):''}`,hl(`f(${sg(t)}) = ${sg(v)}`,'#2f9e44')])));
+  return{title:'Finding f(a number)',frames:F};}};
+TUTREG['fn-comp']={name:'composite functions',tags:['fn-comp'],gen:()=>({a:R(1,6),b:R(2,5),t:R(1,6),fg:R(0,1)===1}),frames:({a,b,t,fg})=>{
+  const f=`f(x) = x + ${a}`,g=`g(x) = ${b}x`,F=[];const first=fg?'g':'f',second=fg?'f':'g',name=fg?'fg':'gf';
+  const inner=fg?b*t:t+a,outer=fg?inner+a:b*inner;
+  F.push(TF(`${f} and ${g}. We want ${name}(${t}).`,`${name}(${t}) = ?`,LN([f,g,`find ${name}(${t})`])));
+  F.push(TF(`${name}(${t}) means ${first===second?'':second+'('+first+'('+t+'))'}. Work from the inside out: do ${first} first, then ${second}.`,`${first} first, then ${second}`,LN([f,g,`${name}(${t}) = ${second}(${hl(first+'('+t+')')})`])));
+  F.push(TF(`${first}(${t}) = ${fg?b+' × '+t:t+' + '+a} = ${inner}.`,`${first}(${t}) = ${inner}`,LN([f,g,`${first}(${t}) = ${hl(inner)}`])));
+  F.push(TF(`Now put ${inner} into ${second}: ${second}(${inner}) = ${fg?inner+' + '+a:b+' × '+inner} = ${outer}.`,`${second}(${inner}) = ${outer}`,LN([f,g,`${first}(${t}) = ${inner}`,`${second}(${inner}) = ${hl(outer)}`])));
+  F.push(TF(`So ${name}(${t}) = ${outer}. Notice that ${fg?'gf':'fg'}(${t}) is usually different: the order matters.`,`${name}(${t}) = ${outer}`,LN([hl(`${name}(${t}) = ${outer}`,'#2f9e44'),`${fg?'gf':'fg'}(${t}) = ${fg?b*(t+a):b*t+a}  (different!)`])));
+  return{title:'Composite functions',frames:F};}};
+TUTREG['fn-inverse']={name:'inverse functions',tags:['fn-inv'],gen:()=>({a:R(2,6),b:R(1,9),s:R(1,9)}),frames:({a,b,s})=>{
+  const e=`f(x) = ${a}x + ${b}`,y=a*s+b,F=[];
+  F.push(TF(`${e}. Find f inverse of ${y}. That means: which input gives the output ${y}?`,`f⁻¹(${y}) = ?`,LN([e,`find  f⁻¹(${y})`])));
+  F.push(TF(`Draw f as a machine. Start with x, multiply by ${a}, then add ${b}.`,`x → ×${a} → +${b}`,LN([e,`x  →  ×${a}  →  +${b}  →  ${y}`])));
+  F.push(TF(`To go backwards, reverse the steps and do the opposite of each one. Start from ${y}.`,`undo the machine`,LN([e,`x  →  ×${a}  →  +${b}  →  ${hl(y)}`,`${hl('undo:')}  ${y}  →  −${b}  →  ÷${a}`])));
+  F.push(TF(`Undo the add ${b}: ${y} − ${b} = ${a*s}.`,`${y} − ${b} = ${a*s}`,LN([e,`x → ×${a} → +${b} → ${y}`,`${y}  →  −${b}  →  ${hl(a*s)}`])));
+  F.push(TF(`Undo the times ${a}: ${a*s} ÷ ${a} = ${s}.`,`${a*s} ÷ ${a} = ${s}`,LN([e,`x → ×${a} → +${b} → ${y}`,`${y}  →  −${b}  →  ${a*s}  →  ÷${a}  →  ${hl(s)}`])));
+  F.push(TF(`So f inverse of ${y} is ${s}. Check: f(${s}) = ${a} × ${s} + ${b} = ${y}.`,`f⁻¹(${y}) = ${s}`,LN([hl(`f⁻¹(${y}) = ${s}`,'#2f9e44'),`check: f(${s}) = ${a*s} + ${b} = ${y} ✓`])));
+  return{title:'Inverse functions',frames:F};}};
+Object.assign(TM_FN,{FV:'fn-value',CP:'fn-comp',IN:'fn-inverse'});
+})();
+
 /* ---------- Function Factory: functions ----------
    Function notation, composite and inverse functions, domain and range, graph transformations, reading graphs of f(x).
    Answers are numbers typed on the calculator pad. Game id: funcs. */
@@ -11061,7 +11143,8 @@ const SIGN='<br><small>(it may be negative: use the − key)</small>';
 const rs=(a,b)=>{let v=0;while(!v)v=R(a,b)*(R(0,1)?1:-1);return v;};
 const rp=R;
 const QT={},VN={},DS={};
-const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return r;};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return r;};});};
+const att=(r,id,i)=>{const k=typeof TM_FN!=='undefined'&&typeof tutBtn!=='undefined'&&(TM_FN[id+'~'+i]||TM_FN[id]);if(k&&r.vis!=null)r.vis+=tutBtn(k);return r;};
+const defV=(id,arr)=>{DS[id]=arr.map(a=>a[0]);const g=arr.map(a=>()=>int(a[1]));VN[id]=g.length;QT[id]=()=>{const i=R(0,g.length-1),r=g[i]();r.v=id+'.'+i;return att(r,id,i);};g.forEach((f,i)=>{QT[id+'~'+i]=()=>{const r=f();r.v=id+'.'+i;return att(r,id,i);};});};
 const F=(s)=>`f(x) = ${s}`;
 const gfig=(fn,x0,x1,y0,y1)=>{const p=FG.plane({x0,x1,y0,y1});p.curve(fn);return p.svg();};
 const lineG=(m,c)=>gfig(x=>m*x+c,-6,8,-8,12);
