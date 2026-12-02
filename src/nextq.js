@@ -15,7 +15,29 @@
      3  not struggling, INTENSIVE mode (the student's setting for this game, S.mode==='intense')
                                       -> stay on the same skill and go up one level.  At the top of the skill, move to the skill that needs work most.
    S = u.st[game] (see recTry in core.js): S.h = last 40 attempts {l,ok,s,t}, S.mode = 'intense' or unset. */
+/* MY LEVEL (profile setting, see levelOf in core.js): when a student has chosen Easy / Medium / Hard, o.band (0 / 1 / 2) limits every suggestion to
+   questions of that level, whatever the rules above say ("different skill", "step up" and "stay" all happen inside the level).  When every question of the
+   level in this game is cleared, the student is moved up to the next level that has questions: the result then carries levelUp (the new band) and core.js
+   saves it.  With no level chosen (o.band null) nothing changes. */
+const NQ_BAND=['Easy','Medium','Hard'];
 const NQ_DEF={struggle:.5,secure:.8,prior:.6,stuckAfter:6};   /* stuckAfter: this many "stay on this" in a row -> offer other games */
+/* the level the student is really on in this game: their chosen band, skipped past levels this game has no questions in, moved up while the level is all cleared.
+   Returns {b:band|null, up:true when it moved up because the level was finished} */
+function nqEffBand(G,d,band){
+  if(band==null||band<0)return{b:null,up:false};
+  const all=[...Array(G.levels.length)].map((_,i)=>i+1),bo=l=>{const m=levelMeta(G,l);return m?BAND(m.diff):1;};
+  const present=[0,1,2].filter(b=>all.some(l=>bo(l)===b));
+  if(!present.length)return{b:null,up:false};
+  let b=present.find(x=>x>=band);if(b==null)b=present[present.length-1];
+  let up=false;
+  for(;;){const nb=present.find(x=>x>b);if(nb!=null&&all.filter(l=>bo(l)===b).every(l=>d[l])){b=nb;up=true;}else break;}
+  return{b,up};
+}
+function nqPick(G,o){
+  const eb=nqEffBand(G,o.d||{},o.band),r=nqPick0(G,Object.assign({},o,{band:eb.b}));
+  if(eb.b!=null){r.band=eb.b;if(eb.up){r.levelUp=eb.b;if(r.label)r.label='🎉 Level up: '+NQ_BAND[eb.b]+'! '+r.label;}}
+  return r;
+}
 let _nqRep={k:'',n:0},_nqStay={k:'',n:0};                                   /* how many times in a row we repeated this question */
 const nqSkill=(G,l)=>String(G.levels[l-1]).replace(STAGE_RE,'');
 function nqStats(G,d,S,cfg){
@@ -34,8 +56,8 @@ function nqStats(G,d,S,cfg){
   });
   return{stat,sc,all,H};
 }
-function nqPick(G,o){
-  const cfg=Object.assign({},NQ_DEF,G.nq||{}),{lv,again,d,S}=o,now=o.now||Date.now(),rnd=o.rnd||Math.random;
+function nqPick0(G,o){
+  const cfg=Object.assign({},NQ_DEF,G.nq||{}),{lv,again,d,S}=o,now=o.now||Date.now(),rnd=o.rnd||Math.random,want=o.band==null?null:o.band;   /* want: the level (band) to stay in, or null = no level chosen */
   const unit=(G.unit||'Question').toLowerCase(),intense=!!(S&&S.mode==='intense');
   const {stat,sc,all,H}=nqStats(G,d,S,cfg);
   const cur=nqSkill(G,lv),cs=stat[cur],clean=l=>d[l]&&!d[l].s;
@@ -50,28 +72,39 @@ function nqPick(G,o){
 
   /* 1. struggling: same skill, same level */
   const lastFails=H.length>=3&&H.slice(-3).every(h=>!h.ok),hardWon=d[lv]&&d[lv].s===2&&cs.state!=='secure';
-  if(cs.state==='struggling'||lastFails||hardWon){
+  const tb=want!=null?want:curBand,onBand=bandOf(lv)===tb;                            /* tb: the level we stay in; a question picked by hand from another level is "off level" */
+  const sameLevel=all.filter(l=>l!==lv&&nqSkill(G,l)===cur&&bandOf(l)===tb);
+  if((cs.state==='struggling'||lastFails||hardWon)&&(want==null||onBand||sameLevel.length)){
     const skey=cur+'|'+curBand;_nqStay=_nqStay.k===skey?{k:skey,n:_nqStay.n+1}:{k:skey,n:1};
     const suggest=_nqStay.n>=cfg.stuckAfter;if(suggest)_nqStay.n=0;                      /* stuck for a long time: the game offers other games (see showWin) */
     const S2=x=>suggest?Object.assign(x,{suggest:true}):x;
     const key=G.id+'#'+lv,rep=_nqRep.k===key?_nqRep.n:0;
-    const sameLevel=all.filter(l=>l!==lv&&nqSkill(G,l)===cur&&bandOf(l)===curBand);
     /* alternate: fresh numbers of this question, then another question of the same skill and level (if there is one) */
-    if(again&&(rep%2===0||!sameLevel.length)){_nqRep={k:key,n:rep+1};return S2({again:true,label:'Stay on this: one more like it ▶',why:'practice'});}
+    if(again&&onBand&&(rep%2===0||!sameLevel.length)){_nqRep={k:key,n:rep+1};return S2({again:true,label:'Stay on this: one more like it ▶',why:'practice'});}
     if(sameLevel.length){const pick=choose(sameLevel,l=>-(clean(l)?1:0)+near(l)-(recentL.includes(l)?.8:0));_nqRep={k:G.id+'#'+pick,n:1};return S2(lvl(pick,'Stay on this:',true));}
     _nqRep={k:key,n:rep+1};return S2(lvl(lv,'Stay on this:',true));
   }
   _nqRep={k:'',n:0};_nqStay={k:'',n:0};
 
   /* 3. intensive training: same skill, one level up */
-  const harder=all.filter(l=>nqSkill(G,l)===cur&&sc(l)>sc(lv)+.01).sort((a,b)=>sc(a)-sc(b));
+  const inLevel=l=>want==null||bandOf(l)===want;                                      /* with a chosen level, everything below stays inside it */
+  const harder=all.filter(l=>nqSkill(G,l)===cur&&inLevel(l)&&sc(l)>sc(lv)+.01).sort((a,b)=>sc(a)-sc(b));
   if(intense&&harder.length)return lvl(harder.find(l=>!clean(l))||harder[0],'Step up:');
   /* intensive, top of the skill: go to the skill that needs work most and start at its easiest question not cleared cleanly yet */
   if(intense){
-    const first=[...new Set(all.filter(l=>nqSkill(G,l)!==cur).map(l=>nqSkill(G,l)))].map(k=>all.filter(l=>nqSkill(G,l)===k&&!clean(l)).sort((a,b)=>sc(a)-sc(b))[0]).filter(Boolean);
+    const first=[...new Set(all.filter(l=>nqSkill(G,l)!==cur).map(l=>nqSkill(G,l)))].map(k=>all.filter(l=>nqSkill(G,l)===k&&inLevel(l)&&!clean(l)).sort((a,b)=>sc(a)-sc(b))[0]).filter(Boolean);
     if(first.length)return lvl(choose(first,need),'New skill:');
   }
 
+  /* 2a. a level is chosen: only questions of that level.  Not cleared yet first (a different skill if possible), then keep practising inside the level */
+  if(want!=null){
+    const inB=all.filter(l=>bandOf(l)===want),un=inB.filter(l=>!d[l]),oth=un.filter(l=>nqSkill(G,l)!==cur),pool=oth.length?oth:un;
+    if(pool.length)return lvl(choose(pool,l=>need(l)+near(l)),oth.length?'Next skill:':'Next:');
+    const rest=inB.filter(l=>l!==lv),shaky=rest.filter(l=>!clean(l));                 /* the top level is all cleared: nothing higher to move to */
+    if(rest.length)return lvl(choose(shaky.length?shaky:rest,l=>need(l)+near(l)),'Practice:');
+    if(again)return{again:true,label:'Next puzzle ▶'};
+    return{none:true,label:'All done! Tap to close'};
+  }
   /* 2. normal: same level, different skill; if this level is finished everywhere else, go up a level */
   const others=all.filter(l=>nqSkill(G,l)!==cur);
   for(let b=curBand;b<=2;b++){

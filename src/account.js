@@ -36,8 +36,9 @@ async function rpc(fn,args){
 
 /* ---------- merge two progress blobs ---------- */
 function mergeData(a,b){
-  const out={done:{},rv:{},plays:{},st:{}};
+  const out={done:{},rv:{},plays:{},st:{},pl:null};
   [a,b].forEach(src=>{if(!src)return;
+    if(src.pl&&(!out.pl||src.pl.t>out.pl.t))out.pl=src.pl;                         /* my level (profile setting): the newest choice wins */
     for(const id in (src.done||{}))for(const l in src.done[id]){
       const r=src.done[id][l],cur=((out.done[id]=out.done[id]||{})[l]);
       if(!cur)out.done[id][l]=Object.assign({},r);
@@ -51,12 +52,13 @@ function mergeData(a,b){
         if(typeof v==='number')o[part][x]=Math.max(o[part][x]||0,v);
         else{const c=o[part][x]=o[part][x]||{};for(const f in v)c[f]=Math.max(c[f]||0,v[f]||0);}}
       if(s.mode&&!o.mode)o.mode=s.mode;                                         /* setting: the first source (this device) wins */
+      if(s.up&&(!o.up||s.up.t>o.up.t))o.up=s.up;                               /* level moved up in this game: the newest wins */
       if(s.h&&s.h.length){const seen=new Set((o.h||[]).map(x=>x.l+'@'+x.t));o.h=(o.h||[]).concat(s.h.filter(x=>!seen.has(x.l+'@'+x.t))).sort((x,y)=>x.t-y.t).slice(-40);}   /* recent attempts: union, newest 40 */
    }
   });
   return out;
 }
-const dataOf=u=>({v:2,done:u.done,rv:u.rv||{},plays:u.plays||{},st:u.st||{}});
+const dataOf=u=>({v:2,done:u.done,rv:u.rv||{},plays:u.plays||{},st:u.st||{},pl:u.pl||null});
 
 /* ---------- session ---------- */
 const getSess=()=>LS.get('pz-sess',null);
@@ -65,8 +67,8 @@ const setSess=s=>{if(s)LS.set('pz-sess',s);else try{localStorage.removeItem('pz-
 function adoptUser(name,remoteData,h,legacyMerge){
   let u=DB.users[name];
   if(!u)u=DB.users[name]={created:Date.now(),done:{},rv:{},ev:[]};
-  const m=mergeData(u,remoteData);u.done=m.done;u.rv=m.rv;u.plays=m.plays;u.st=m.st;u.h=CLOUD?undefined:h;if(!u.ev)u.ev=[];
-  if(legacyMerge){const g=DB.users.Guest;if(g){const m2=mergeData(u,g);u.done=m2.done;u.rv=m2.rv;u.plays=m2.plays;u.st=m2.st;delete DB.users.Guest;}}
+  const m=mergeData(u,remoteData);u.done=m.done;u.rv=m.rv;u.plays=m.plays;u.st=m.st;u.pl=m.pl||undefined;u.h=CLOUD?undefined:h;if(!u.ev)u.ev=[];
+  if(legacyMerge){const g=DB.users.Guest;if(g){const m2=mergeData(u,g);u.done=m2.done;u.rv=m2.rv;u.plays=m2.plays;u.st=m2.st;u.pl=m2.pl||undefined;delete DB.users.Guest;}}
   DB.cur=name;done=u.done;
   setSess({name,h});LS.set('pz-last',name);persist();
 }
@@ -176,11 +178,20 @@ function showProfile(gid){
   const intenseOn=()=>{const S=G&&stOf(G.id);return !!(S&&S.mode==='intense');};
   const modeBtn=G&&G.qmeta?`<div class="row"><button class="btn alt" id="pmode"></button></div><p class="small">Normal: when a skill goes well you move to a different skill at the same level. Intensive: you stay on one skill and get harder questions. If you are struggling you always stay on the same skill and level.</p>`:'';
   const rows=G?`<h3 class="pgt">${G.emoji} ${esc(G.name)} — your level</h3>${modeBtn}<div class="sk">${skillHtml(G)}</div>`:'';
-  const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p><div class="plist">${rows}</div>
+  const lvBlock=`<h3 class="pgt">🎚 My level</h3><div class="seg" id="plv">${['Auto','Easy','Medium','Hard'].map((t,i)=>`<button data-b="${i-1}">${t}</button>`).join('')}</div><p class="small" id="plvn"></p>`;
+  const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p>${lvBlock}<div class="plist">${rows}</div>
    <p class="small">Points: first clear of a question = 50 + 10 × question number (up to question 20). Replaying a question gives +5.</p>
    <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
   {const mb=$('#pmode',o);if(mb){const paint=()=>{mb.textContent=intenseOn()?'🔥 Intensive training: ON':'🎯 Normal training (tap for intensive)';};paint();
     mb.onclick=()=>{const S=stOf(G.id);if(!S)return;if(S.mode==='intense')delete S.mode;else S.mode='intense';persist();paint();};}}
+  {const paint=()=>{const b=u.pl&&u.pl.b!=null?u.pl.b:-1;
+      o.querySelectorAll('#plv button').forEach(x=>x.classList.toggle('on',+x.dataset.b===b));
+      const here=G&&G.qmeta?levelOf(G.id):null;
+      $('#plvn',o).innerHTML=b<0?'Auto: the games suggest questions from any level, whatever suits you best.'
+        :`You are only suggested <b>${BAND_NAME[b]}</b> questions. When you clear every question of your level in a game, that game moves you up to the next level by itself.`
+         +(here!=null&&here!==b?` <b>In ${esc(G.name)} you are already on ${BAND_NAME[here]}.</b>`:'');};
+    o.querySelectorAll('#plv button').forEach(x=>x.onclick=()=>{setMyLevel(+x.dataset.b<0?null:+x.dataset.b);paint();});
+    paint();}
   $('#pcx',o).onclick=()=>o.remove();
   $('#psw',o).onclick=()=>{o.remove();logout();};
   const sh=$('#psh',o);if(sh)sh.onclick=()=>copyText(progressCode(),'Progress code copied — send it to your teacher');
@@ -256,7 +267,7 @@ async function bootAccount(){
   if(s&&DB.users[s.name]){DB.cur=s.name;loadUser();
     if(CLOUD){
       const r=await rpc('pz_login',{p_name:s.name,p_hash:s.h});
-      if(r&&r.ok){const u=me(),m=mergeData(u,r.data);u.done=m.done;u.rv=m.rv;u.plays=m.plays;u.st=m.st;done=u.done;LS.set('pz-v3',DB);dirty=true;pushNow();renderMenu();flushEvents();}
+      if(r&&r.ok){const u=me(),m=mergeData(u,r.data);u.done=m.done;u.rv=m.rv;u.plays=m.plays;u.st=m.st;u.pl=m.pl||undefined;done=u.done;LS.set('pz-v3',DB);dirty=true;pushNow();renderMenu();flushEvents();}
       else if(r&&(r.error==='bad_pin'||r.error==='no_user')){setSess(null);DB.cur=null;done={};showLogin(true);}
     }
   }else if(s&&CLOUD){ // session but no local cache: pull from the cloud

@@ -56,6 +56,44 @@ for(const mode of [undefined,'intense'])for(const [name,prof] of Object.entries(
   out[key]={stay:+(c.stay/c.total).toFixed(2),moveSkill:+(c.skill/c.total).toFixed(2),stepUp:+(c.up/c.total).toFixed(2),hardShare:+(hard/c.total).toFixed(2),maxStayRun:maxStay,popups:pops};
   console.log(key.padEnd(24),JSON.stringify(out[key]));
 }
+/* ---- MY LEVEL: a student with a chosen level (band 0/1/2 = Easy/Medium/Hard) is only ever suggested questions of that level, and moves up
+        by themselves exactly when every question of the level is cleared.  (The test game has 4 skills x 3 stages, stage = band.) ---- */
+function runBand(prof,mode,band0,steps=120){
+  const G=ctx.G,d={},S={h:[],mode},all=[...Array(G.levels.length)].map((_,i)=>i+1);
+  let band=band0,lv=all.find(l=>st(l)===band0),ups=0,offLevel=0,total=0;
+  for(let i=0;i<steps;i++){
+    const p=prof(sk(lv),st(lv));let fails=0;
+    while(rnd()>p&&fails<4){S.h.push({l:lv,ok:0,s:2,t:i*6e4});fails++;}
+    const sg=fails>=2?2:fails===1?1:0;
+    S.h.push({l:lv,ok:1,s:sg,t:i*6e4});if(S.h.length>40)S.h.shift();
+    const r=d[lv];d[lv]=r?{n:r.n+1,s:sg}:{n:1,s:sg};
+    const nx=ctx.nqPick(G,{lv,again:true,first:false,d,S,now:i*6e4,rnd,band});total++;
+    const finished=b=>all.filter(l=>st(l)===b).every(l=>d[l]);
+    if(nx.levelUp!=null){                                                    /* upgrade only when the whole old level is cleared, and only upwards */
+      if(!finished(band)||nx.levelUp<=band)fail('bad level up from '+band+': '+JSON.stringify(nx));
+      band=nx.levelUp;ups++;
+    }else if(band<2&&finished(band))fail('level finished but no level up (band '+band+')');
+    if(nx.band!==band)fail('result band '+nx.band+' differs from the student level '+band);
+    const next=nx.again?lv:nx.lv;
+    if(!nx.none){total++;if(st(next)!==band){offLevel++;fail('suggested outside level '+band+': '+JSON.stringify(nx)+' from Q'+lv);}}
+    if(nx.none)break;lv=next;
+  }
+  return{band,ups,offLevel,total};
+}
+for(const mode of [undefined,'intense'])for(const [name,prof] of Object.entries(profiles))for(const b0 of [0,1,2]){
+  let off=0,ups=0,end=[0,0,0];
+  for(let s=0;s<Math.min(STUDENTS,60);s++){const r=runBand(prof,mode,b0);off+=r.offLevel;ups+=r.ups;end[r.band]++;}
+  if(off)fail('outside-level suggestions for '+(mode||'normal')+'/'+name+' level '+b0);
+  if(name==='strong'&&b0===0&&!(end[2]>0))fail('strong students starting on Easy should reach Hard ('+(mode||'normal')+')');
+  if(b0===2&&ups)fail('nobody can level up from Hard');
+}
+console.log('my level: suggestions stay inside the chosen level; level-ups only when the level is fully cleared');
+{ /* a level the game has no questions in is skipped, and a student who has cleared Easy and Medium but chose Easy is moved straight up */
+  const G=ctx.G,all=[...Array(G.levels.length)].map((_,i)=>i+1),d={};
+  all.filter(l=>st(l)<2).forEach(l=>d[l]={n:1,s:0});
+  const e=ctx.nqEffBand(G,d,0);if(e.b!==2||!e.up)fail('Easy+Medium cleared and Easy chosen should land on Hard: '+JSON.stringify(e));
+  if(ctx.nqEffBand(G,{},null).b!==null)fail('no level chosen must stay no level');
+}
 if(!(out['normal/weakAll'].popups>0&&out['normal/strong'].popups===0))fail('popup should appear for students stuck a long time and never for strong ones');
 if(!(out['normal/weakAll'].stay>out['normal/strong'].stay))fail('weak students should stay more than strong ones');
 if(!(out['normal/strong'].moveSkill>.5))fail('strong normal students should mostly move to other skills');
