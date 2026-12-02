@@ -316,3 +316,36 @@ KSL.surds=[
  [/^(Exact|Perimeter)/,'exact lengths and areas',[[SU,[2,3,5]]]]
 ];
 })();
+(function(){
+const A='l-ra-full',P='l-rp-full',U='l-ru-full';
+KSL.ratio=[
+ [/^Ratio boss/,'ratio',[[A,[0,3,4]]]],
+ [/^Proportion and units boss/,'proportion and units',[[P,[0,3]],[U,[0,6]]]],
+ [/^Higher boss/,'higher ratio and proportion',[[P,[4,5]],[U,[9]]]],
+ [/^Simplifying/,'simplifying a ratio',[[A,[0]]]],
+ [/^Writing a ratio/,'the form 1 : n',[[A,[1]]]],
+ [/^Equivalent and comparing/,'comparing ratios',[[A,[0,2]]]],
+ [/^Sharing/,'sharing in a ratio',[[A,[3]]]],
+ [/^Ratios with one part/,'one part known',[[A,[4]]]],
+ [/^Ratios and differences/,'a difference given',[[A,[5]]]],
+ [/^Ratios and fractions/,'ratios and fractions',[[A,[6]]]],
+ [/^Ratios with three/,'three-part ratios',[[A,[7]]]],
+ [/^Direct proportion equations/,'direct proportion equations',[[P,[4,5]]]],
+ [/^Direct proportion/,'direct proportion',[[P,[0]]]],
+ [/^Recipes/,'scaling a recipe',[[P,[1]]]],
+ [/^Best buys/,'best buys',[[P,[2]]]],
+ [/^Inverse proportion equations/,'inverse proportion equations',[[P,[6]]]],
+ [/^Inverse proportion/,'inverse proportion',[[P,[3]]]],
+ [/^Proportion graphs/,'proportion graphs',[[P,[4,6]]]],
+ [/^Metric/,'metric units',[[U,[0]]]],
+ [/^Time/,'time',[[U,[1]]]],
+ [/^Money/,'currency',[[U,[2]]]],
+ [/^Compound unit/,'compound units',[[U,[4]]]],
+ [/^Area and volume scale/,'area and volume scale factors',[[U,[9]]]],
+ [/^Similar shapes/,'scale factors',[[U,[9]]]],
+ [/^Map scales/,'map scales',[[U,[5]]]],
+ [/^Speed/,'speed',[[U,[6]]]],
+ [/^Density/,'density',[[U,[7]]]],
+ [/^Pressure/,'pressure',[[U,[8]]]]
+];
+})();
