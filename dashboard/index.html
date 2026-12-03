@@ -22,6 +22,7 @@ tr.click{cursor:pointer}tr.click:hover td{background:var(--s1-wash)}.sc{overflow
 svg text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2)}
 .tip{position:fixed;pointer-events:none;z-index:9;background:var(--surface);color:var(--ink);border:1px solid var(--axis);border-radius:8px;padding:7px 10px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.15);display:none;max-width:260px}.tip b{font-size:15px;display:block}.tip span{color:var(--ink2)}
 .link{background:none;border:0;color:var(--s1);padding:0;cursor:pointer;font-size:14px;text-decoration:underline}
+.lglist{border-top:1px solid var(--grid)}.lgbox{border-bottom:1px solid var(--grid)}.lgbox.open{background:var(--s1-wash)}.lg{padding:10px 4px;cursor:pointer;-webkit-tap-highlight-color:transparent}.lg:hover{background:var(--s1-wash)}.lg1{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.lgk{font-weight:600}.lgk.bad{color:#dc3c3d}@media (prefers-color-scheme:dark){.lgk.bad{color:#f18a59}}.lgt{color:var(--ink2);font-size:13px;white-space:nowrap}.lg2{color:var(--ink2);font-size:13px;margin-top:1px}.lg3{font:13px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;margin-top:3px;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.lgbox.open .lg3{-webkit-line-clamp:unset;display:block}.lgd{padding:4px 8px 12px}@media (max-width:600px){.dash{padding:10px}.card{padding:12px}.tile .v{font-size:22px}}
 .qbox{font:600 17px/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--surface);border:1px solid var(--grid);border-radius:8px;padding:10px 12px;margin:2px 0;overflow-wrap:anywhere}.q{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px}.hit{fill:transparent}.hit:focus{outline:none}.mk.hov{filter:brightness(1.15)}
 @media (forced-colors:active){.mk{stroke:CanvasText;stroke-width:1}}
 </style></head><body><div class="dash"><div class="wrap">
@@ -182,11 +183,15 @@ function logCard(app,evs){
   const sel=h('select',{'aria-label':'Filter by game',onchange:e=>{ST.logGame=e.target.value;ST.logN=50;render();}},h('option',{value:''},'All games'),gs.map(g=>h('option',{value:g,selected:g===ST.logGame},gname(g))));
   const c=h('div',{class:'card'},h('h2',{},'Full activity log'),h('p',{class:'sub'},fmtN(rowsAll.length)+' answers in this range, newest first.'),h('div',{class:'bar',style:'margin:6px 0 10px'},sel,h('select',{'aria-label':'Filter by result',onchange:e=>{ST.logKind=e.target.value;ST.logN=50;ST.open='';render();}},[['','All results'],['wrong','Wrong attempts only'],['complete','Finished questions only']].map(([v,l])=>h('option',{value:v,selected:v===ST.logKind},l))),h('button',{onclick:()=>csvLog(rowsAll)},'Copy log as CSV')));
   const all=ST.per[ST.student]||ST.events.filter(e=>e.n===ST.student);
-  const key=e=>e.t+'|'+e.g+'|'+e.l+'|'+e.k;const rowsEl=[];
-  rowsAll.slice(0,n).forEach(e=>{const open=ST.open===key(e);const hasQ=!!(e.pq&&e.pq.eq);
-    rowsEl.push(h('tr',{class:'click',tabindex:0,'aria-expanded':String(open),onclick:()=>{ST.open=open?'':key(e);render();},onkeydown:ev=>{if(ev.key==='Enter'){ST.open=open?'':key(e);render();}}},h('td',{},(open?'▾ ':'▸ ')+fmtDT(e.t)),h('td',{},gname(e.g)),h('td',{class:'n'},e.l),h('td',{},hasQ?h('span',{class:'q'},e.pq.eq.length>46?e.pq.eq.slice(0,45)+'…':e.pq.eq):h('span',{class:'sub',style:'margin:0'},'(question not recorded)')),h('td',{},kindLabel(e)),h('td',{class:'n'},e.secs?fmtT(e.secs/60):'–'),h('td',{class:'n'},e.gain?'+'+e.gain:'–')));
-    if(open)rowsEl.push(h('tr',{},h('td',{colspan:7,style:'background:var(--s1-wash);padding:12px 14px'},qDetail(e,all))));});
-  c.append(h('div',{class:'sc'},h('table',{},h('thead',{},h('tr',{},['When','Game','Level','Question','Result','Time','Points'].map((x,i)=>h('th',{class:[2,5,6].includes(i)?'n':''},x)))),h('tbody',{},rowsEl))));
+  const key=e=>e.t+'|'+e.g+'|'+e.l+'|'+e.k;const list=h('div',{class:'lglist'});
+  rowsAll.slice(0,n).forEach(e=>{const open=ST.open===key(e);const hasQ=!!(e.pq&&e.pq.eq);const bad=e.k==='wrong'||e.k==='fail';
+    const toggle=()=>{ST.open=open?'':key(e);render();};
+    const head=h('div',{class:'lg',role:'button',tabindex:0,'aria-expanded':String(open),onclick:toggle,onkeydown:ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}}},
+      h('div',{class:'lg1'},h('span',{class:'lgk'+(bad?' bad':'')},(open?'▾ ':'▸ ')+kindLabel(e)),h('span',{class:'lgt'},fmtDT(e.t))),
+      h('div',{class:'lg2'},gname(e.g)+' · level '+e.l+(e.secs?' · '+fmtT(e.secs/60):'')+(e.gain?' · +'+e.gain+' pts':'')),
+      h('div',{class:'lg3'},hasQ?e.pq.eq:h('span',{class:'sub',style:'margin:0'},'(question not recorded)')));
+    list.append(h('div',{class:'lgbox'+(open?' open':'')},head,open?h('div',{class:'lgd'},qDetail(e,all)):null));});
+  c.append(list);
   if(rowsAll.length>n)c.append(h('div',{class:'bar',style:'margin:10px 0 0'},h('button',{onclick:()=>{ST.logN+=100;render();}},'Show more ('+(rowsAll.length-n)+' left)')));
   app.append(c);
 }
@@ -201,7 +206,7 @@ function qDetail(e,all){
     else if(x.k==='right')what=h('span',{},'Correct',d.typed?[': ',h('b',{},String(d.typed))]:'');
     else if(x.k==='complete'){const pf=d.perf||{};const bits=[];if(pf.hints)bits.push(pf.hints+' hint'+(pf.hints>1?'s':''));if(pf.undos)bits.push(pf.undos+' undo'+(pf.undos>1?'s':''));if(pf.moves)bits.push(pf.moves+' moves');if(pf.restarts)bits.push(pf.restarts+' restart'+(pf.restarts>1?'s':''));what=h('span',{},'Finished the question'+(x.secs?' in '+fmtT(x.secs/60):''),bits.length?' ('+bits.join(', ')+')':'',x.gain?' · +'+x.gain+' points':'');}
     else what=h('span',{},x.k);
-    return h('div',{style:'padding:4px 0;border-top:1px solid var(--grid);'+(x===e?'font-weight:600':'')},h('span',{class:'sub',style:'margin:0 8px 0 0'},fmtDT(x.t)),what);});
+    return h('div',{style:'padding:6px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere;'+(x===e?'font-weight:600':'')},h('div',{class:'sub',style:'margin:0;font-size:12px;font-weight:400'},fmtDT(x.t)),what);});
   box.append(h('div',{class:'sub',style:'margin:6px 0 2px'},same.length>1?'Attempts on this question':'Attempt'),...rows);
   if(!same.some(x=>(x.d||{}).typed)&&same.every(x=>x.k!=='wrong'&&x.k!=='fail'))box.append(h('div',{class:'sub',style:'margin:6px 0 0'},'The answer typed is only recorded for wrong attempts and, from now on, correct answers in the quiz-style games.'));
   return box;
