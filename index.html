@@ -1893,7 +1893,7 @@ REG.push({id:'grid',name:'Number Grid',emoji:'🧩',color:'#7c5cff',
  cat:'Arithmetic',levels:['2×2 · add only','2×2 · + and −','2×2 · + − ×','2×2 · digits up to 15','3×3 · add only','3×3 · + and −','3×3 · × and +','3×3 · + − ×','3×3 · digits up to 12','3×3 · digits up to 15','3×3 · digits up to 20','3×3 · boss: up to 25'],
  how:'Tap a digit from the tray, then tap a square. Each line is worked out in order, left to right (or top to bottom). Make every answer match!',
  art:'<div class="minigrid"><b>4</b><i>+</i><b>2</b><i>=</i><b>6</b></div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const LV=[[2,['+'],9],[2,['+','−'],9],[2,['+','−','×'],9],[2,['+','−','×'],15],[3,['+'],9],[3,['+','−'],9],[3,['+','×'],9],[3,['+','−','×'],9],[3,['+','−','×'],12],[3,['+','−','×'],15],[3,['+','−','×'],20],[3,['+','−','×'],25]][lv-1];const n=LV[0],opsA=LV[1],top=LV[2];
   const ap=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:a*b;
   let P,placed,lock,selDigit=null,over=false;
@@ -1908,7 +1908,7 @@ REG.push({id:'grid',name:'Number Grid',emoji:'🧩',color:'#7c5cff',
       if([...rowR,...colR].every(x=>x>=0&&x<=400)&&new Set([...rowR,...colR]).size>=n+1)return{dig,hop,vop,g,rowR,colR};
     }
   }
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     P=gen();placed=Array.from({length:n},()=>Array(n).fill(null));lock=Array.from({length:n},()=>Array(n).fill(false));selDigit=null;over=false;draw();
   }
   function line(kind,k){ // returns {full,ok}
@@ -2024,9 +2024,9 @@ REG.push({id:'digits',name:'Digit Detective',emoji:'🕵️',color:'#e8478b',cat
  levels:['Add · 2-digit','Add · 3-digit','Subtract · 3-digit','Multiply · 2-digit × 1-digit','Multiply · 3-digit × 1-digit','Multiply · 2-digit × 2-digit','Divide · 2-digit ÷ 1-digit','Divide · 3-digit ÷ 1-digit','Divide · 2-digit ÷ 2-digit','Divide · 3-digit ÷ 2-digit','Divide with remainder · easy','Divide with remainder · boss'],
  how:'Some digits are hidden. Tap a ? box, then type a digit so that the whole calculation is correct. More than one answer can work — any correct one wins!',
  art:'<div class="minidd">4<u>?</u> ÷ 7 = <u>?</u></div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const L=LVS[lv-1];let P,vals,sel,locked,over=false;
-  function build2(){P=gen(L);vals=P.nums.map(s=>[...s]);locked=new Set();P.blanks.forEach(([i,j])=>vals[i][j]='');sel=0;over=false;draw();}
+  function build2(){return seedBlock(ctx,'',build2_);}function build2_(){P=gen(L);vals=P.nums.map(s=>[...s]);locked=new Set();P.blanks.forEach(([i,j])=>vals[i][j]='');sel=0;over=false;draw();}
   const key=(i,j)=>i+','+j;
   function nextBlank(from){for(let k=1;k<=P.blanks.length;k++){const b=(from+k)%P.blanks.length,[i,j]=P.blanks[b];if(vals[i][j]==='')return b;}return from;}
   function draw(msg){
@@ -2108,10 +2108,10 @@ REG.push({id:'sudoku',name:'Sudoku',emoji:'🔲',color:'#2a6cc0',cat:'Logic',
  levels:['4×4 · easy','4×4 · medium','4×4 · hard','6×6 · easy','6×6 · medium','6×6 · hard','9×9 · easy','9×9 · medium','9×9 · tricky','9×9 · hard','9×9 · expert','9×9 · master'],
  how:'Fill the grid so every row, every column and every box contains each number exactly once. Tap a square, then a number. Use ✏️ to jot small notes of possibilities. Blue numbers are given.',
  art:'<div class="minisd"><b>1</b><b></b><b></b><b>3</b><b></b><b>4</b><b>2</b><b></b></div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const [n,br,bc,gv]=LV[lv-1];let P,val,notes,sel,pencil=false,over=false;
   const cs=Math.floor(Math.min(n===9?52:72,(Math.min(innerWidth,540)-34)/n));
-  function build(){const t=make(n,br,bc,gv);P=t;val=P.puz.slice();notes=Array.from({length:n*n},()=>new Set());sel=0;over=false;pencil=false;draw();}
+  function build(){return seedBlock(ctx,'',build_);}function build_(){const t=make(n,br,bc,gv);P=t;val=P.puz.slice();notes=Array.from({length:n*n},()=>new Set());sel=0;over=false;pencil=false;draw();}
   function conflicts(){
     const bad=new Set();
     for(let i=0;i<n*n;i++){const v=val[i];if(!v)continue;const r=Math.floor(i/n),c=i%n;
@@ -2490,10 +2490,10 @@ REG.push({id:'euler',name:'One-Stroke Drawing',emoji:'✏️',color:'#d9480f',ca
  levels:['The envelope','The star','The pentagon star','Easy network','Network','Bigger network','Large network','Giant network','Königsberg bridges: possible?','Possible or not? (7 points)','Possible or not? (8 points)','Possible or not? (9 points)'],
  how:'Tap a dot to start, then tap the next dot to trace a line. Every line must be drawn exactly once. Tip: look at how many lines meet at each dot! In the last questions, first decide: is it possible?',
  art:'<svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M20 85H80V50H20ZM20 85L80 50M80 85L20 50M20 50L50 15L80 50"/></svg>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   let G,feasible,phase,cur,used,path,showDeg=false,over=false;
   const question=lv>=9;
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     if(FIXED[lv])G=FIXED[lv];else{const[n,e]=PAR[lv];G=genG(n,e,question?Math.random()<.5:true);}
     const odd=degs(G).filter(d=>d%2).length;feasible=odd===0||odd===2;
     used=Array(G.E.length).fill(false);path=[];cur=null;over=false;showDeg=false;
@@ -2534,6 +2534,7 @@ REG.push({id:'euler',name:'One-Stroke Drawing',emoji:'✏️',color:'#d9480f',ca
     draw(odd.length===0?'No odd points: you can start anywhere and you will finish where you started.':odd.length===2?`Exactly 2 odd points (shown in red). Start at one of them — you will finish at the other.`:`${odd.length} odd points (red). A one-stroke path can have only 0 or 2 odd points.`);
   }
   function answer(yes){
+    ctx.q=Object.assign({},ctx.q||{},{eq:'Can this drawing be traced in one stroke, without lifting the pen or repeating a line?',tags:[]});ctx.log(yes===feasible?'right':'wrong',{typed:yes?'Yes':'No',expect:feasible?'Yes':'No'});
     if(yes===feasible){
       const d=degs(G),odd=d.filter(x=>x%2).length;showDeg=true;
       if(feasible){phase='draw';draw(`Correct! It has ${odd} odd point${odd===1?'':'s'}, so it can be done. Now prove it by drawing it!`);}
@@ -3591,7 +3592,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
  levels:['x + a = b','Multiples: 2x = b','Two-step: 2x + a = b','Two-step: ax + b = c','Negatives: x − a = b','Negatives: ax − b = c','x on both sides (easy)','x on both sides','x on both sides + negatives','x on both sides · bigger numbers','Negative answers','Boss equations','x/a = b','x/a = b · bigger','x/a + b = c','x/a − b = c','Fractions: (p/q)x = c','Fractions: (p/q)x + b = c','x/a + b = x + c','Fractions on both sides','Flipped: b = x + a','Flipped: b = ax','Flipped: b = ax + a','Flipped: c = ax + b','Flipped negatives','Flipped: x on both sides','Flipped: x/a','Flipped: (p/q)x','Fraction answers: ax = b','Fraction answers: ax + b = c','Fraction answers: x on both sides','Boss 2: all equation types'].flatMap(n=>['warm-up','easy','medium','hard','tough'].map(d=>n+' · '+d)),
  how:'Drop an x or 1 weight on a pan to add it to BOTH sides. Drag a tile off a pan to take ALL of it away from both sides (tap a tile to take away just one). The tiles show the totals. On the base, swing the pointer right (×) or left (÷), flip +/− for negatives, then press Apply. Get x alone.',
  art:'<div class="minibal">⚖️</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   let nUndo=0,nHint=0,nRestart=0,E,E0,snap=[],over=false,busy=false,ang=0,vel=0,tgt=0,raf=0,drag=null,kick=0,steps=[],solvedTxt=null;
   const W=()=>Math.max(260,Math.min(root.clientWidth||340,440));
   root.innerHTML=`<div class="sc"><div class="sc-top"><div class="sc-box"><div class="sc-lab">Weights</div><div class="sc-wts"><div class="wt xw" data-k="x">x</div><div class="wt uw" data-k="n">1</div></div></div><div class="sc-eq" id="eq"></div></div>
@@ -3713,7 +3714,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     setTimeout(()=>{busy=false;commit(()=>{E=nE;},'pop',null,info);},380);
   }
   /* ---------- buttons ---------- */
-  function build(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
+  function build(){return seedBlock(ctx,'',build_);}function build_(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
   $('#un').onclick=()=>{if(busy||over||!snap.length)return;nUndo++;over=false;const sn=snap.pop();E=sn.E;steps=JSON.parse(sn.st);update();};
   $('#rs').onclick=()=>{if(busy||over)return;nRestart++;E=clone(E0);snap=[];steps=[];over=false;update();};
   $('#nw').onclick=build;
@@ -3975,9 +3976,9 @@ REG.push({id:'match',name:'Number Match',emoji:'🔢',color:'#e8590c',cat:'Arith
  levels:LV.map((s,i)=>['Pairs of 10 · small board','Pairs of 10','Pairs of 10 · bigger','Pairs of 10 · big board','Sums only · target 10','Target 12','Target 12 · up to 11','Target 15','Target 20','Target 20 · sums only','Target 25','Boss: target 100'][i]),
  how:'Tap two numbers that are EQUAL or ADD UP TO the target. In the first four questions they must be able to “see” each other (only cleared gaps between them, along a row, column, diagonal or reading order); later questions let you match any two numbers. No moves left? Press ➕ Add numbers to copy the remaining numbers onto the end (the fewer times you need it, the better!).',
  art:'<div class="minibal">🔢</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const s=LV[lv-1];let g,sel,adds,over,cleared;
-  function start(){g=mkBoard(s);sel=null;adds=99;over=false;cleared=0;draw();}
+  function start(){return seedBlock(ctx,'',start_);}function start_(){g=mkBoard(s);sel=null;adds=99;over=false;cleared=0;draw();}
   function draw(msg){
     const left=g.filter(v=>v!=null).length;
     let h=`<div class="nm"><div class="nm-t">Target: <b>${s.T}</b> &nbsp; ${s.eq===false?'(sums only)':'(equal pairs also work)'}</div><div class="nm-g" style="grid-template-columns:repeat(${COLS},1fr)">`;
@@ -4570,7 +4571,7 @@ REG.push({id:'factors',name:'Ball Factory',emoji:'🔵',color:'#0b7285',cat:'Ari
  how:'Type how many rows to use, then press Arrange. If the balls fill every row perfectly, you have found two factors (rows and columns)! Orange balls are left over — then that row count is NOT a factor. 1 and the number itself are given. Find ALL the other factors, then press “That’s all”.',
  art:'<div class="minibal fx">🔵🔵🔵<br>🔵🔵🔵</div>',
  mount(root,lv,ctx){
-  const N=NS[lv-1];ctx.q=tagFactors(N);const F=facs(N),found=new Set([1,N]),pairs=[[1,N]];let r=1;
+  const N=NS[lv-1];ctx.q=tagFactors(N);ctx.q.eq='Find every factor of '+N;ctx.q.qk='N';ctx.q.no=N;const F=facs(N),found=new Set([1,N]),pairs=[[1,N]];let r=1;
   root.innerHTML=`<div class="fc"><div class="fc-top"><div class="fc-ttl">✅ Factor pairs you found</div><div class="fc-pairs" id="fcpr"></div></div><div class="fc-tip">${TIPS[N]||'Find every number that divides '+N+' exactly. (1 and '+N+' are free!)'}</div>
    <div class="fc-n">🔵 <b>${N}</b> balls</div>
    <div class="fc-board" id="fcb"></div>
@@ -5011,7 +5012,7 @@ REG.push({id:'times',name:'Times Table Tricks',emoji:'✖️',color:'#d6336c',ca
       if(!nx){draw();ctx.timeout(()=>ctx.win('Row complete!',`${K}× table: ${Array.from({length:9},(_,i)=>K*(i+1)).join(', ')}`),500);return;}
       sel=nx;draw();
     }else{
-      ctx.log('wrong',{row:K,col:sel,typed:buf,expect:exp(sel)});
+      ctx.q={eq:`${K} × ${sel} = ?`,qk:`T${K}`,no:sel,tags:['n-tables'],diff:1};ctx.log('wrong',{row:K,col:sel,typed:buf,expect:exp(sel)});
       const td=$('#tttbl td.sel');shake(td);$('#ttm').innerHTML=`❌ ${K} × ${sel} isn’t ${buf}. 💡 ${HINT[K]}`;buf='';
       ctx.timeout(draw,350);
     }

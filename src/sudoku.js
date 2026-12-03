@@ -33,10 +33,10 @@ REG.push({id:'sudoku',name:'Sudoku',emoji:'🔲',color:'#2a6cc0',cat:'Logic',
  levels:['4×4 · easy','4×4 · medium','4×4 · hard','6×6 · easy','6×6 · medium','6×6 · hard','9×9 · easy','9×9 · medium','9×9 · tricky','9×9 · hard','9×9 · expert','9×9 · master'],
  how:'Fill the grid so every row, every column and every box contains each number exactly once. Tap a square, then a number. Use ✏️ to jot small notes of possibilities. Blue numbers are given.',
  art:'<div class="minisd"><b>1</b><b></b><b></b><b>3</b><b></b><b>4</b><b>2</b><b></b></div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const [n,br,bc,gv]=LV[lv-1];let P,val,notes,sel,pencil=false,over=false;
   const cs=Math.floor(Math.min(n===9?52:72,(Math.min(innerWidth,540)-34)/n));
-  function build(){const t=make(n,br,bc,gv);P=t;val=P.puz.slice();notes=Array.from({length:n*n},()=>new Set());sel=0;over=false;pencil=false;draw();}
+  function build(){return seedBlock(ctx,'',build_);}function build_(){const t=make(n,br,bc,gv);P=t;val=P.puz.slice();notes=Array.from({length:n*n},()=>new Set());sel=0;over=false;pencil=false;draw();}
   function conflicts(){
     const bad=new Set();
     for(let i=0;i<n*n;i++){const v=val[i];if(!v)continue;const r=Math.floor(i/n),c=i%n;
