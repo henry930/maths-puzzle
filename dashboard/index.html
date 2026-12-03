@@ -113,8 +113,15 @@ const tbl=(head,rows,txt=[0])=>h('div',{class:'sc'},h('table',{},h('thead',{},h(
 /* ---------- views ---------- */
 function tile(l,v,d){return h('div',{class:'tile'},h('div',{class:'l'},l),h('div',{class:'v'},v),d?h('div',{class:'d'},d):null);}
 function playerStats(p){const d=(p.data&&p.data.done)||{};let pts=0,lv=0;const g={};for(const id in d){const ls=Object.keys(d[id]);g[id]={lv:ls.length,top:Math.max(...ls.map(Number)),p:ls.reduce((s,l)=>s+(d[id][l].p||0),0),best:Math.min(...ls.map(l=>d[id][l].t).filter(x=>x!=null&&x>0).concat([Infinity])),plays:((p.data&&p.data.plays)||{})[id]||0};lv+=ls.length;pts+=g[id].p;}return{pts,lv,g};}
+function openQ(e,all){ST.sy=window.scrollY;ST.oe=e;ST.oall=all;history.pushState({q:1},'');render();window.scrollTo(0,0);}
+function closeQ(){ST.oe=null;render();window.scrollTo(0,ST.sy||0);}
+window.addEventListener('popstate',()=>{if(ST.oe)closeQ();});
+function qPage(app){const e=ST.oe;const bad=e.k==='wrong'||e.k==='fail';
+  app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>history.back()},'← Back')),
+    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)),qDetail(e,ST.oall)));}
 function render(){
-  const app=document.getElementById('app');app.replaceChildren();const evs=visible();const days=daysOf(evs);
+  const app=document.getElementById('app');app.replaceChildren();
+  if(ST.oe){qPage(app);return;}const evs=visible();const days=daysOf(evs);
   const rangeSel=h('select',{'aria-label':'Date range',onchange:e=>{ST.range=e.target.value==='all'?'all':+e.target.value;render();}},[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days'],['all','All time']].map(([v,l])=>h('option',{value:v,selected:String(ST.range)===String(v)},l)));
   const stuSel=h('select',{'aria-label':'Student',onchange:async e=>{await pick(e.target.value);}},h('option',{value:''},'All students'),ST.players.map(p=>h('option',{value:p.name,selected:p.name===ST.student},p.name)));
   const metrics=[['min','Minutes'],['q','Questions'],['p','Points']];
@@ -184,13 +191,11 @@ function logCard(app,evs){
   const c=h('div',{class:'card'},h('h2',{},'Full activity log'),h('p',{class:'sub'},fmtN(rowsAll.length)+' answers in this range, newest first.'),h('div',{class:'bar',style:'margin:6px 0 10px'},sel,h('select',{'aria-label':'Filter by result',onchange:e=>{ST.logKind=e.target.value;ST.logN=50;ST.open='';render();}},[['','All results'],['wrong','Wrong attempts only'],['complete','Finished questions only']].map(([v,l])=>h('option',{value:v,selected:v===ST.logKind},l))),h('button',{onclick:()=>csvLog(rowsAll)},'Copy log as CSV')));
   const all=ST.per[ST.student]||ST.events.filter(e=>e.n===ST.student);
   const key=e=>e.t+'|'+e.g+'|'+e.l+'|'+e.k;const list=h('div',{class:'lglist'});
-  rowsAll.slice(0,n).forEach(e=>{const open=ST.open===key(e);const hasQ=!!(e.pq&&e.pq.eq);const bad=e.k==='wrong'||e.k==='fail';
-    const toggle=()=>{ST.open=open?'':key(e);render();};
-    const head=h('div',{class:'lg',role:'button',tabindex:0,'aria-expanded':String(open),onclick:toggle,onkeydown:ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();toggle();}}},
-      h('div',{class:'lg1'},h('span',{class:'lgk'+(bad?' bad':'')},(open?'▾ ':'▸ ')+kindLabel(e)),h('span',{class:'lgt'},fmtDT(e.t))),
-      h('div',{class:'lg2'},gname(e.g)+' · level '+e.l+(e.secs?' · '+fmtT(e.secs/60):'')+(e.gain?' · +'+e.gain+' pts':'')),
-      h('div',{class:'lg3'},hasQ?e.pq.eq:h('span',{class:'sub',style:'margin:0'},'(question not recorded)')));
-    list.append(h('div',{class:'lgbox'+(open?' open':'')},head,open?h('div',{class:'lgd'},qDetail(e,all)):null));});
+  rowsAll.slice(0,n).forEach(e=>{const bad=e.k==='wrong'||e.k==='fail';
+    const go=()=>openQ(e,evs);
+    list.append(h('div',{class:'lgbox'},h('div',{class:'lg',role:'button',tabindex:0,onclick:go,onkeydown:ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();go();}}},
+      h('div',{class:'lg1'},h('span',{class:'lgk'+(bad?' bad':'')},kindLabel(e)),h('span',{class:'lgt'},fmtDT(e.t)+'  ›')),
+      h('div',{class:'lg2'},gname(e.g)+' · level '+e.l+(e.secs?' · '+fmtT(e.secs/60):'')+(e.gain?' · +'+e.gain+' pts':'')))));});
   c.append(list);
   if(rowsAll.length>n)c.append(h('div',{class:'bar',style:'margin:10px 0 0'},h('button',{onclick:()=>{ST.logN+=100;render();}},'Show more ('+(rowsAll.length-n)+' left)')));
   app.append(c);
