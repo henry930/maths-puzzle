@@ -60,7 +60,7 @@ function mountQuiz(root,ctx,o){
       const hint=tries>=3&&cur.ex?'<br><span class="tg-hint">💡 '+String(cur.ex).split('<br><b>Answer')[0]+'</span>':'';   /* after 3 tries, show the working (not the answer) */
       buf='';cst=Calc.fresh();draw('❌ Not quite — try again.'+hint);return;}
     if(ok)right++;else slips++;
-    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
+    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:cur.parts?pv.join(','):buf}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
     draw((ok?'✅ Correct! '+(rnd?buf+' rounds to '+cur.ans+' to '+cur.dp+' d.p. ':''):'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){
