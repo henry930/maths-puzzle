@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "note": "Teaching-level knowledge points grouped under the six content areas of the DfE national GCSE Maths content. Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Point ids are permanent.",
  "areas": [
   {
@@ -96,6 +96,15 @@
          "skills": [
           "Place value and decimals words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "× 10 · small whole numbers",
+          "× 10 and × 100 · whole numbers",
+          "Decimals × 10",
+          "Decimals × 100"
+         ]
         }
        ]
       },
@@ -115,6 +124,15 @@
          "skills": [
           "Place value and decimals words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "÷ 10 · whole numbers",
+          "÷ 100 · whole numbers",
+          "Whole numbers ÷ 10",
+          "Whole numbers ÷ 100"
+         ]
         }
        ]
       }
@@ -124,7 +142,8 @@
      "games": [
       "numbers",
       "sizeup",
-      "glossary"
+      "glossary",
+      "daily5"
      ],
      "status": "full"
     },
@@ -159,6 +178,22 @@
          "skills": [
           "Mental arithmetic and times tables words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Pairs to 10 · 1 to 5",
+          "Pairs to 10 · 6 to 9",
+          "Take away from 10",
+          "Pairs to 20 · 11 to 15",
+          "Pairs to 20 · 16 to 19",
+          "Take away from 20",
+          "Pairs to 100 · tens",
+          "Pairs to 100 · ending in 5",
+          "Pairs to 100 · any number",
+          "Pairs to 1000 · hundreds",
+          "Take away from 100"
+         ]
         }
        ]
       },
@@ -185,6 +220,58 @@
          "game": "glossary",
          "skills": [
           "Mental arithmetic and times tables words"
+         ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "2× table · 1 to 4",
+          "2× table · 5 to 8",
+          "2× table · 9 to 12",
+          "2× table · flipped and mixed",
+          "10× table · 1 to 4",
+          "10× table · 5 to 8",
+          "10× table · 9 to 12",
+          "10× table · flipped and mixed",
+          "5× table · 1 to 4",
+          "5× table · 5 to 8",
+          "5× table · 9 to 12",
+          "5× table · flipped and mixed",
+          "3× table · 1 to 4",
+          "3× table · 5 to 8",
+          "3× table · 9 to 12",
+          "3× table · flipped and mixed",
+          "4× table · 1 to 4",
+          "4× table · 5 to 8",
+          "4× table · 9 to 12",
+          "4× table · flipped and mixed",
+          "Review · tables 2, 10, 5, 3, 4",
+          "9× table · 1 to 4",
+          "9× table · 5 to 8",
+          "9× table · 9 to 12",
+          "9× table · flipped and mixed",
+          "6× table · 1 to 4",
+          "6× table · 5 to 8",
+          "6× table · 9 to 12",
+          "6× table · flipped and mixed",
+          "8× table · 1 to 4",
+          "8× table · 5 to 8",
+          "8× table · 9 to 12",
+          "8× table · flipped and mixed",
+          "7× table · 1 to 4",
+          "7× table · 5 to 8",
+          "7× table · 9 to 12",
+          "7× table · flipped and mixed",
+          "Review · tables 2 to 9",
+          "11× table · 1 to 4",
+          "11× table · 5 to 8",
+          "11× table · 9 to 12",
+          "11× table · flipped and mixed",
+          "12× table · 1 to 4",
+          "12× table · 5 to 8",
+          "12× table · 9 to 12",
+          "12× table · flipped and mixed",
+          "Review · all tables up to 12 × 12"
          ]
         }
        ]
@@ -259,6 +346,31 @@
          "skills": [
           "Mental arithmetic and times tables words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Take away from 10",
+          "Take away from 20",
+          "Add single digits · past 10",
+          "Take away · back past 10",
+          "Add tens",
+          "Two-digit + one-digit · no bridging",
+          "Two-digit − one-digit · no bridging",
+          "Two-digit + one-digit · bridging",
+          "Two-digit − one-digit · bridging",
+          "Add a multiple of ten",
+          "Take away a multiple of ten",
+          "Two-digit + two-digit · no bridging",
+          "Two-digit − two-digit · no bridging",
+          "Two-digit + two-digit · bridging",
+          "Two-digit − two-digit · bridging",
+          "Add 9, 11, 19 and 21",
+          "Take away from 100",
+          "Three-digit + tens and hundreds",
+          "Take away to below zero",
+          "Take away a negative"
+         ]
         }
        ]
       },
@@ -307,6 +419,34 @@
          "skills": [
           "Mental arithmetic and times tables words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "2× table · divide, first half",
+          "2× table · divide, second half",
+          "10× table · divide, first half",
+          "10× table · divide, second half",
+          "5× table · divide, first half",
+          "5× table · divide, second half",
+          "3× table · divide, first half",
+          "3× table · divide, second half",
+          "4× table · divide, first half",
+          "4× table · divide, second half",
+          "9× table · divide, first half",
+          "9× table · divide, second half",
+          "6× table · divide, first half",
+          "6× table · divide, second half",
+          "8× table · divide, first half",
+          "8× table · divide, second half",
+          "7× table · divide, first half",
+          "7× table · divide, second half",
+          "11× table · divide, first half",
+          "11× table · divide, second half",
+          "12× table · divide, first half",
+          "12× table · divide, second half",
+          "Review · all divisions up to 144 ÷ 12"
+         ]
         }
        ]
       }
@@ -316,6 +456,7 @@
      "games": [
       "match",
       "glossary",
+      "daily5",
       "times",
       "quicksums"
      ],
@@ -366,6 +507,15 @@
          "skills": [
           "Negative numbers words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Negative + positive",
+          "Take away to below zero",
+          "Negative − positive",
+          "Take away a negative"
+         ]
         }
        ]
       },
@@ -385,6 +535,13 @@
          "skills": [
           "Negative numbers words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Multiply with negatives",
+          "Divide with negatives"
+         ]
         }
        ]
       }
@@ -394,7 +551,8 @@
      "games": [
       "numbers",
       "sizeup",
-      "glossary"
+      "glossary",
+      "daily5"
      ],
      "status": "full"
     },
@@ -504,6 +662,15 @@
          "skills": [
           "Powers and roots words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Squares · 1 to 6",
+          "Squares · 7 to 12",
+          "Square roots · 1 to 6",
+          "Square roots · 7 to 12"
+         ]
         }
        ]
       },
@@ -529,6 +696,13 @@
          "game": "glossary",
          "skills": [
           "Powers and roots words"
+         ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Cubes · 1 to 5 and 10",
+          "Cube roots"
          ]
         }
        ]
@@ -682,6 +856,7 @@
       "indices",
       "sizeup",
       "glossary",
+      "daily5",
       "numbers"
      ],
      "status": "full"
@@ -1386,6 +1561,17 @@
          "skills": [
           "Fraction of an amount"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "Half of an amount",
+          "A quarter of an amount",
+          "A third of an amount",
+          "A fifth and a tenth of an amount",
+          "Three quarters of an amount",
+          "Two thirds of an amount"
+         ]
         }
        ]
       },
@@ -1446,6 +1632,7 @@
      "total": 4,
      "games": [
       "fraction",
+      "daily5",
       "gaps",
       "fracwork"
      ],
@@ -1562,6 +1749,17 @@
          "skills": [
           "Percentages of amounts words"
          ]
+        },
+        {
+         "game": "daily5",
+         "skills": [
+          "50% of an amount",
+          "10% of an amount",
+          "25% of an amount",
+          "20% of an amount",
+          "1% and 5% of an amount",
+          "75% of an amount"
+         ]
         }
        ]
       },
@@ -1627,7 +1825,8 @@
      "total": 5,
      "games": [
       "percent",
-      "glossary"
+      "glossary",
+      "daily5"
      ],
      "status": "full"
     },

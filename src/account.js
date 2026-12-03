@@ -52,6 +52,7 @@ function mergeData(a,b){
         if(typeof v==='number')o[part][x]=Math.max(o[part][x]||0,v);
         else{const c=o[part][x]=o[part][x]||{};for(const f in v)c[f]=Math.max(c[f]||0,v[f]||0);}}
       if(s.mode&&!o.mode)o.mode=s.mode;                                         /* setting: the first source (this device) wins */
+      if(s.m&&(!o.m||(s.m.t||0)>(o.m.t||0)))o.m=s.m;                           /* Daily Five state: the newest session wins */
       if(s.up&&(!o.up||s.up.t>o.up.t))o.up=s.up;                               /* level moved up in this game: the newest wins */
       if(s.h&&s.h.length){const seen=new Set((o.h||[]).map(x=>x.l+'@'+x.t));o.h=(o.h||[]).concat(s.h.filter(x=>!seen.has(x.l+'@'+x.t))).sort((x,y)=>x.t-y.t).slice(-40);}   /* recent attempts: union, newest 40 */
    }

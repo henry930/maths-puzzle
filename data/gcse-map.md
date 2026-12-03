@@ -16,19 +16,19 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 | | Topic | Points covered | Game(s) |
 |---|---|---|---|
-| ✅ | Place value and decimals | 5/5 | Number Ninja, Size It Up, Maths Word Bank |
-| ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Maths Word Bank, Times Table Tricks, Quick Sums |
-| ✅ | Negative numbers | 3/3 | Number Ninja, Size It Up, Maths Word Bank |
+| ✅ | Place value and decimals | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Daily Five |
+| ✅ | Mental arithmetic and times tables | 4/4 | Number Match, Maths Word Bank, Daily Five, Times Table Tricks, Quick Sums |
+| ✅ | Negative numbers | 3/3 | Number Ninja, Size It Up, Maths Word Bank, Daily Five |
 | ✅ | Order of operations and calculator skills | 3/3 | Number Ninja, Maths Word Bank, Gap Closer, Iteration Station |
-| ✅ | Powers and roots | 8/8 | Power Balance, Size It Up, Maths Word Bank, Number Ninja |
+| ✅ | Powers and roots | 8/8 | Power Balance, Size It Up, Maths Word Bank, Daily Five, Number Ninja |
 | ✅ | Factors, multiples and primes | 5/5 | Number Ninja, Size It Up, Maths Word Bank, Ball Factory |
 | ✅ | Prime factors, HCF and LCM | 5/5 | Number Ninja, Maths Word Bank, Gap Closer, Set Sorter |
 | ✅ | Fraction basics: naming, equivalent, simplifying, ordering | 5/5 | Fraction Factory, Maths Word Bank, Gap Closer, Fraction Workout |
 | ✅ | Adding and subtracting fractions | 3/3 | Fraction Factory, Gap Closer, Fraction Workout |
 | ✅ | Multiplying and dividing fractions | 3/3 | Fraction Factory, Gap Closer, Fraction Workout |
-| ✅ | Fractions of amounts and worded fraction problems | 4/4 | Fraction Factory, Gap Closer, Fraction Workout |
+| ✅ | Fractions of amounts and worded fraction problems | 4/4 | Fraction Factory, Daily Five, Gap Closer, Fraction Workout |
 | ✅ | Fractions, decimals and recurring decimals | 3/3 | Percent Shop, Maths Word Bank, Fraction Factory |
-| ✅ | Percentages of amounts | 5/5 | Percent Shop, Maths Word Bank |
+| ✅ | Percentages of amounts | 5/5 | Percent Shop, Maths Word Bank, Daily Five |
 | ✅ | Percentage change and reverse percentages | 4/4 | Percent Shop, Maths Word Bank, Gap Closer, Fraction Workout |
 | ✅ | Interest, growth and decay | 3/3 | Percent Shop, Maths Word Bank |
 | ✅ | Standard form | 3/3 | Standard Form Sprint |
@@ -143,6 +143,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - Power Balance: 52/63 skills mapped to a knowledge point
 - Log Lab: 103/109 skills mapped to a knowledge point
 - Quick Sums: 85/105 skills mapped to a knowledge point
+- Daily Five: 128/130 skills mapped to a knowledge point
 - Trig Trail: 113/113 skills mapped to a knowledge point
 - Measure Master: 29/32 skills mapped to a knowledge point
 - Data Detective: 17/20 skills mapped to a knowledge point
@@ -179,21 +180,21 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 - ✅ Place value and ordering of integers — Number Ninja, Size It Up, Maths Word Bank
 - ✅ Place value and ordering of decimals — Number Ninja, Size It Up, Maths Word Bank
 - ✅ Add and subtract decimals — Number Ninja, Maths Word Bank
-- ✅ Multiply decimals — Number Ninja, Maths Word Bank
-- ✅ Divide by decimals — Number Ninja, Maths Word Bank
+- ✅ Multiply decimals — Number Ninja, Maths Word Bank, Daily Five
+- ✅ Divide by decimals — Number Ninja, Maths Word Bank, Daily Five
 
 ### Mental arithmetic and times tables (4/4 covered)
 
-- ✅ Number bonds and pairs to 10, 20, 100 — Number Match, Maths Word Bank
-- ✅ Times tables up to 12 × 12 — Times Table Tricks, Maths Word Bank
-- ✅ Add and subtract integers (mental and written) — Quick Sums, Maths Word Bank
-- ✅ Multiply and divide integers (written methods) — Quick Sums, Maths Word Bank
+- ✅ Number bonds and pairs to 10, 20, 100 — Number Match, Maths Word Bank, Daily Five
+- ✅ Times tables up to 12 × 12 — Times Table Tricks, Maths Word Bank, Daily Five
+- ✅ Add and subtract integers (mental and written) — Quick Sums, Maths Word Bank, Daily Five
+- ✅ Multiply and divide integers (written methods) — Quick Sums, Maths Word Bank, Daily Five
 
 ### Negative numbers (3/3 covered)
 
 - ✅ Order and compare negative numbers — Number Ninja, Size It Up, Maths Word Bank
-- ✅ Add and subtract negative numbers — Number Ninja, Maths Word Bank
-- ✅ Multiply and divide negative numbers — Number Ninja, Maths Word Bank
+- ✅ Add and subtract negative numbers — Number Ninja, Maths Word Bank, Daily Five
+- ✅ Multiply and divide negative numbers — Number Ninja, Maths Word Bank, Daily Five
 
 ### Order of operations and calculator skills (3/3 covered)
 
@@ -203,8 +204,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Powers and roots (8/8 covered)
 
-- ✅ Square numbers and square roots — Power Balance, Size It Up, Maths Word Bank
-- ✅ Cube numbers and cube roots — Power Balance, Size It Up, Maths Word Bank
+- ✅ Square numbers and square roots — Power Balance, Size It Up, Maths Word Bank, Daily Five
+- ✅ Cube numbers and cube roots — Power Balance, Size It Up, Maths Word Bank, Daily Five
 - ✅ Powers and index notation — Power Balance, Maths Word Bank
 - ✅ Laws of indices (multiply, divide, power of a power) — Power Balance, Maths Word Bank
 - ✅ Zero and negative indices (H) — Power Balance, Maths Word Bank
@@ -250,7 +251,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ### Fractions of amounts and worded fraction problems (4/4 covered)
 
-- ✅ Find a fraction of an amount — Fraction Factory
+- ✅ Find a fraction of an amount — Fraction Factory, Daily Five
 - ✅ Write one quantity as a fraction of another — Gap Closer, Fraction Workout
 - ✅ Find the whole from a fraction of it — Fraction Factory
 - ✅ Solve worded fraction problems — Gap Closer, Fraction Workout
@@ -264,7 +265,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 ### Percentages of amounts (5/5 covered)
 
 - ✅ Percentages as parts of 100 (grids and diagrams) — Percent Shop, Maths Word Bank
-- ✅ Find 10%, 25%, 50% and 1% of an amount — Percent Shop, Maths Word Bank
+- ✅ Find 10%, 25%, 50% and 1% of an amount — Percent Shop, Maths Word Bank, Daily Five
 - ✅ Find any percentage of an amount — Percent Shop, Maths Word Bank
 - ✅ Convert between percentages, fractions and decimals — Percent Shop, Maths Word Bank
 - ✅ Write one quantity as a percentage of another — Percent Shop, Maths Word Bank
@@ -895,6 +896,8 @@ These are mostly "Boss" and mixed questions that practise several knowledge poin
 - Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the products to fill
 - Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — only the remainders to fill
 - Quick Sums: Fill the gaps · Divide: 3-digit ÷ 2-digit, 2-digit answer — a mix of boxes to fill
+- Daily Five: Doubles up to 49
+- Daily Five: Halves of even numbers
 - Measure Master: Area boss mix
 - Measure Master: Volume boss mix
 - Measure Master: Surface area and circles boss mix
