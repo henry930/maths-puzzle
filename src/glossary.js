@@ -55,6 +55,7 @@ const MC=(vis,q,good,bad,exp,t)=>{
   const all=[good].concat(bad);if(new Set(all).size!==all.length||bad.length<3)return null;
   const opts=sh(all),ci=opts.indexOf(good);
   const cur={vis,q,ans:ci,start:-1,nopad:true,chosen:null,ex:exp+'<br><b>Answer: '+esc2(good)+'</b>',t,opts};
+  cur.optsText=opts.map(o=>String(o&&o.t!=null?o.t:o).replace(/<[^>]+>/g,''));
   cur.after=(root,api)=>{
     const box=root.querySelector('#chp');if(!box)return;const done=cur.chosen!=null;
     box.className='tg-opts';

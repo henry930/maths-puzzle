@@ -49,7 +49,7 @@ const fmtDT=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',h
 const kindLabel=e=>e.k==='complete'?(e.first?'Finished (first time)':'Finished'):e.k==='wrong'?'Wrong attempt':e.k==='right'?'Correct answer':e.k==='fail'?'Failed attempt':e.k;
 const errLabel=x=>{if(!x)return '';const t=String(x).replace(/[\[\]"]/g,'');return t==='wrong_value'?'wrong value':t==='not_simplified'?'not fully simplified':t.replace(/_/g,' ');};
 const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
-function pq(q){if(!q)return null;if(typeof q==='object'){return{eq:String(q.eq!=null?q.eq:(q.t||q.text||JSON.stringify(q).slice(0,200))),diff:q.diff!=null?q.diff:null,tags:Array.isArray(q.tags)?q.tags:[],sd:q.sd!=null?q.sd:null,qk:q.qk!=null?q.qk:null,no:q.no!=null?q.no:null};}if(typeof q==='string'&&q[0]==='{'){try{const o=JSON.parse(q);return{eq:String(o.eq||''),diff:o.diff,tags:Array.isArray(o.tags)?o.tags:[]};}catch(e){const m=/"eq":\s*"((?:[^"\\]|\\.)*)/.exec(q);return m?{eq:m[1].replace(/\\"/g,'"'),diff:null,tags:[]}:{eq:q.slice(0,200)};}}return{eq:String(q)};}
+function pq(q){if(!q)return null;if(typeof q==='object'){return{eq:String(q.eq!=null?q.eq:(q.t||q.text||JSON.stringify(q).slice(0,200))),diff:q.diff!=null?q.diff:null,tags:Array.isArray(q.tags)?q.tags:[],sd:q.sd!=null?q.sd:null,qk:q.qk!=null?q.qk:null,no:q.no!=null?q.no:null,opts:Array.isArray(q.opts)?q.opts:null};}if(typeof q==='string'&&q[0]==='{'){try{const o=JSON.parse(q);return{eq:String(o.eq||''),diff:o.diff,tags:Array.isArray(o.tags)?o.tags:[]};}catch(e){const m=/"eq":\s*"((?:[^"\\]|\\.)*)/.exec(q);return m?{eq:m[1].replace(/\\"/g,'"'),diff:null,tags:[]}:{eq:q.slice(0,200)};}}return{eq:String(q)};}
 const norm=e=>{const d=e.detail||{};const c=e.kind==='complete';return{d,pq:pq(d.q),t:new Date(e.at).getTime(),n:e.name,g:e.game,l:e.level,k:e.kind,secs:c?Math.min(+d.secs||0,CAP):0,gain:c?(+d.gain||0):0,first:c&&(+d.n===1)};};
 /* ---------- tooltip ---------- */
 const tip=()=>document.getElementById('tip');
@@ -208,11 +208,13 @@ function qDetail(e,all){
   const box=h('div',{});const q=e.pq;
   if(!q||!q.eq){box.append(h('div',{class:'sub',style:'margin:0'},'This game does not record the question text, so only the result is available: '+kindLabel(e).toLowerCase()+(e.secs?' in '+fmtT(e.secs/60):'')+'.'));return box;}
   box.append(h('div',{class:'sub',style:'margin:0 0 2px'},gname(e.g)+' · level '+e.l+(q.diff!=null?' · difficulty '+q.diff:'')),h('div',{class:'qbox'},q.eq));
+  if(q.opts&&q.opts.length)box.append(h('div',{class:'sub',style:'margin:4px 0 8px;overflow-wrap:anywhere'},'Options: '+q.opts.join('  ·  ')));
   if(q.tags&&q.tags.length)box.append(h('div',{class:'sub',style:'margin:4px 0 8px'},'Skills: '+q.tags.slice(0,6).join(' · ')));
   const same=all.filter(x=>x.g===e.g&&x.l===e.l&&x.pq&&x.pq.eq===q.eq&&Math.abs(x.t-e.t)<=30*60000).sort((a,b)=>a.t-b.t);
   const rows=same.map(x=>{const d=x.d||{};let what;
-    if(x.k==='wrong'||x.k==='fail')what=h('span',{},'Typed ',h('b',{},d.typed!=null&&d.typed!==''?String(d.typed):'(nothing)'),d.expect!=null?[' — correct answer ',h('b',{},String(d.expect))]:'',d.err?' ('+errLabel(d.err)+')':'');
-    else if(x.k==='right')what=h('span',{},'Correct',d.typed?[': ',h('b',{},String(d.typed))]:'');
+    const st=d.stage?[h('i',{},d.stage),h('br')]:[];
+    if(x.k==='wrong'||x.k==='fail')what=h('span',{},st,(d.opts?'Chose ':'Typed '),h('b',{},d.typed!=null&&d.typed!==''?String(d.typed):'(nothing)'),d.expect!=null?[' — correct answer ',h('b',{},String(d.expect))]:'',d.err?' ('+errLabel(d.err)+')':'');
+    else if(x.k==='right')what=h('span',{},st,'Correct',d.typed?[': ',h('b',{},String(d.typed))]:'');
     else if(x.k==='complete'){const pf=d.perf||{};const bits=[];if(pf.hints)bits.push(pf.hints+' hint'+(pf.hints>1?'s':''));if(pf.undos)bits.push(pf.undos+' undo'+(pf.undos>1?'s':''));if(pf.moves)bits.push(pf.moves+' moves');if(pf.restarts)bits.push(pf.restarts+' restart'+(pf.restarts>1?'s':''));what=h('span',{},'Finished the question'+(x.secs?' in '+fmtT(x.secs/60):''),bits.length?' ('+bits.join(', ')+')':'',x.gain?' · +'+x.gain+' points':'');}
     else what=h('span',{},x.k);
     return h('div',{style:'padding:6px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere;'+(x===e?'font-weight:600':'')},h('div',{class:'sub',style:'margin:0;font-size:12px;font-weight:400'},fmtDT(x.t)),what);});

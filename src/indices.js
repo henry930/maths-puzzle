@@ -618,6 +618,7 @@ function drillQ(k,title,stages,ex){
   q.visf=(buf,answered)=>{const ls=q.lines.map(l=>`<div class="wk-l">✓ ${l}</div>`).join(''),s=stages[q.i];
     return `<div class="px wk"><div class="wk-top">${title}</div><div class="wk-ls">${ls}</div>${answered||!s?'':`<div class="wk-q">${s.q}</div><div class="wk-opts">${s.opts.map((o,j)=>`<button class="wk-o" data-j="${j}">${o.t}</button>`).join('')}</div>${q.hint?`<div class="wk-h">💡 ${q.hint}</div>`:''}`}</div>`;};
   q.after=(root,api)=>{root.querySelectorAll('.wk-o').forEach(b=>b.onclick=()=>{const s=stages[q.i],o=s.opts[+b.dataset.j];
+    api.log(o.ok?'right':'wrong',{typed:plain(o.t),expect:plain((s.opts.find(x=>x.ok)||{}).t||''),stage:plain(s.q),opts:s.opts.map(x=>plain(x.t))});
     if(o.ok){q.lines.push(s.line);q.hint='';q.i++;if(q.i>=stages.length){api.set(q.slips?'0':'1');api.submit();}else api.set(api.buf());}
     else{q.slips++;q.hint=s.hint||'Not that one. Think again.';api.set(api.buf());}});};
   q.qf=()=>'';q.stages=stages;return q;}

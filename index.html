@@ -966,7 +966,7 @@ function replayParam(){try{const p=new URLSearchParams(location.search);const r=
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
 function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
-function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(){},win(){},q:null,perf:null});
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);},win(){},q:null,perf:null});
   document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
   nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
   const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
@@ -1727,7 +1727,7 @@ function mountQuiz(root,ctx,o){
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);if(cur.optsText&&ctx.q&&typeof ctx.q==='object')ctx.q.opts=cur.optsText;draw();};
   /* after 3 wrong tries on a retry game: let the player see the answer and move on instead of being stuck */
   const skipBtn=()=>(o.retry&&o.single&&!answered&&!cur.parts&&tries>=3)?'<br><button class="btn alt skp" style="margin-top:6px">Show the answer · try another ▶</button>':'';
   const bindSkip=()=>{root.querySelectorAll('.skp').forEach(b=>b.onclick=()=>{answered=true;slips++;res.push({qt:cur.k||qs[qi],ok:false});ctx.log('wrong',{typed:'(gave up)',expect:cur.ans,err:'skipped'});draw('❌ Not this time. '+cur.ex,false);});};
@@ -1747,7 +1747,7 @@ function mountQuiz(root,ctx,o){
           if(over>0)window.scrollBy(0,over);}}}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
-    if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
+    if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,log:(k,d)=>ctx.log(k,d),redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
     if($('#nx'))$('#nx').onclick=advance;
     bindSkip();
   }
@@ -1776,12 +1776,12 @@ function mountQuiz(root,ctx,o){
     const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):(near(p.v,cur.ans)||rnd);let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
     if(!ok&&o.retry&&!cur.parts){                      /* retry:true → a wrong answer is not the end: the player keeps trying the same question */
-      answered=false;slips++;tries++;ctx.log('wrong',{typed:buf,expect:cur.ans,err:val?'not_simplified':'wrong_value'});
+      answered=false;slips++;tries++;ctx.log('wrong',{typed:(cur.optsText&&cur.optsText[+buf]!=null?cur.optsText[+buf]:buf),expect:(cur.optsText&&cur.optsText[+cur.ans]!=null?cur.optsText[+cur.ans]:cur.ans),err:val?'not_simplified':'wrong_value'});
       if(cur.nopad){(cur.tried=cur.tried||[]).push(+buf);cur.chosen=null;}
       const hint=tries>=3&&cur.ex?'<br><span class="tg-hint">💡 '+String(cur.ex).split('<br><b>Answer')[0]+'</span>':'';   /* after 3 tries, show the working (not the answer) */
       buf='';cst=Calc.fresh();draw('❌ Not quite — try again.'+hint);return;}
     if(ok)right++;else slips++;
-    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:cur.parts?pv.join(','):buf}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
+    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:cur.parts?pv.join(','):(cur.optsText&&cur.optsText[+buf]!=null?cur.optsText[+buf]:buf)}:{typed:cur.parts?pv.join(','):(cur.optsText&&cur.optsText[+buf]!=null?cur.optsText[+buf]:buf),expect:cur.parts?cur.parts.map(q=>q.ans).join(','):(cur.optsText&&cur.optsText[+cur.ans]!=null?cur.optsText[+cur.ans]:cur.ans),err:val?'not_simplified':'wrong_value'});
     draw((ok?'✅ Correct! '+(rnd?buf+' rounds to '+cur.ans+' to '+cur.dp+' d.p. ':''):'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){
@@ -9256,6 +9256,7 @@ function drillQ(k,title,stages,ex){
   q.visf=(buf,answered)=>{const ls=q.lines.map(l=>`<div class="wk-l">✓ ${l}</div>`).join(''),s=stages[q.i];
     return `<div class="px wk"><div class="wk-top">${title}</div><div class="wk-ls">${ls}</div>${answered||!s?'':`<div class="wk-q">${s.q}</div><div class="wk-opts">${s.opts.map((o,j)=>`<button class="wk-o" data-j="${j}">${o.t}</button>`).join('')}</div>${q.hint?`<div class="wk-h">💡 ${q.hint}</div>`:''}`}</div>`;};
   q.after=(root,api)=>{root.querySelectorAll('.wk-o').forEach(b=>b.onclick=()=>{const s=stages[q.i],o=s.opts[+b.dataset.j];
+    api.log(o.ok?'right':'wrong',{typed:plain(o.t),expect:plain((s.opts.find(x=>x.ok)||{}).t||''),stage:plain(s.q),opts:s.opts.map(x=>plain(x.t))});
     if(o.ok){q.lines.push(s.line);q.hint='';q.i++;if(q.i>=stages.length){api.set(q.slips?'0':'1');api.submit();}else api.set(api.buf());}
     else{q.slips++;q.hint=s.hint||'Not that one. Think again.';api.set(api.buf());}});};
   q.qf=()=>'';q.stages=stages;return q;}
@@ -15367,6 +15368,7 @@ const MC=(vis,q,good,bad,steps,res,t,fixed)=>{
   const all=[good].concat(bad);if(new Set(all).size!==all.length)return null;
   const opts=fixed?all.slice().sort((a,b)=>fixed.indexOf(a)-fixed.indexOf(b)):sh(all),ci=opts.indexOf(good);
   const cur={vis,q,ans:ci,start:-1,nopad:true,chosen:null,ex:X(steps,res||good),t,opts};
+  cur.optsText=opts.map(o=>String(o&&o.t!=null?o.t:o).replace(/<[^>]+>/g,''));
   cur.after=(root,api)=>{
     const box=root.querySelector('#chp');if(!box)return;const done=cur.chosen!=null;
     box.className='tg-opts';
@@ -16200,6 +16202,7 @@ const MC=(vis,q,good,bad,exp,t)=>{
   const all=[good].concat(bad);if(new Set(all).size!==all.length||bad.length<3)return null;
   const opts=sh(all),ci=opts.indexOf(good);
   const cur={vis,q,ans:ci,start:-1,nopad:true,chosen:null,ex:exp+'<br><b>Answer: '+esc2(good)+'</b>',t,opts};
+  cur.optsText=opts.map(o=>String(o&&o.t!=null?o.t:o).replace(/<[^>]+>/g,''));
   cur.after=(root,api)=>{
     const box=root.querySelector('#chp');if(!box)return;const done=cur.chosen!=null;
     box.className='tg-opts';
