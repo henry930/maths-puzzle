@@ -131,6 +131,23 @@ function shake(e){if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.
 
 let introStop=null;
 let demoSt=null;
+/* Seeded questions: every question is generated from a saved seed, so it can be rebuilt exactly (teacher dashboard "open this question"). */
+function mkRand(seed){let s=seed>>>0;return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function qSeed(game,key,j){return hash32(game+'|'+key+'|'+j);}
+function withSeed(seed,fn){const old=Math.random;Math.random=mkRand(seed);try{return fn();}finally{Math.random=old;}}
+/* Fixed question bank: question (game, key, j) is always the same question and answer for every player. Which j a player gets next favours the ones they have seen least. */
+function pickJ(game,key,M){let S;try{S=JSON.parse(localStorage.getItem('pz-seen')||'{}');}catch(e){S={};}
+  let best=[],min=1e9;for(let j=1;j<=M;j++){const n=S[game+'|'+key+'|'+j]||0;if(n<min){min=n;best=[j];}else if(n===min)best.push(j);}
+  const j=best[Math.floor(Math.random()*best.length)];S[game+'|'+key+'|'+j]=min+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
+function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!=='')};}catch(e){return null;}}
+/* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
+function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
+function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(){},win(){},q:null,perf:null});
+  document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
+  nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
+  const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
 function demoBegin(g){ // remount the REAL game at level 1 with a seeded question, no saving/logging
   const root=$('#groot');demoSt={g,oldRand:Math.random,oldCtx:ctx,lv:ctx?ctx.lv:1};
   try{ctx.cleanups.forEach(f=>{try{f()}catch(e){}});}catch(e){}
@@ -174,7 +191,7 @@ function openGame(id,lv,fromRoute){
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'')+(typeof kpBtn!=='undefined'?`<div>${kpBtn(g,lv)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
   ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
-    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:this.q},detail):detail);},
+    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no}):this.q},detail):detail);},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},
     timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h},
     win(title,text,again,againLabel,opt){const gain=markDone(id,lv),first=gain===lvPts(lv);const chip=pills.children[lv-1];if(chip)chip.classList.add('dn');const nx=pickNext(id,lv,again,first);if(opt&&opt.stay){const nb=$('#nw');if(nb&&!nx.none){nb.textContent=nx.label;nb.onclick=()=>goNext(id,nx,again);}}showWin(title,text+(gain?` <b class="gain">+${gain} pts ⭐</b>`:''),again,nx,opt&&opt.stay);}};

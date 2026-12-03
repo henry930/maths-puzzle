@@ -114,13 +114,13 @@ REG.push({id:'quad',name:'Quadratic Factoriser',emoji:'🔷',color:'#d6336c',cat
  levels:LV.map(l=>l.n),
  how:'Step 1: find two numbers that MULTIPLY to the number shown and ADD to the middle number (for 2x² + 7x + 6 the multiply number is 2 × 6 = 12). Step 2: write the brackets. Watch the signs!',
  art:'<div class="minibal tx">(x+3)(x+4)</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const sp=LV[lv-1];let Q,stage,sl,sel,buf,pair,cfg;
   root.innerHTML=`<div class="qd"><div class="qd-top" id="qt"></div><div class="qd-title" id="qti"></div><div class="qd-row" id="qr"></div><div class="qd-split" id="qs"></div><div class="msg" id="qm">&nbsp;</div><div class="ex-pad" id="qpad"></div><div class="toolrow"><button class="btn alt" id="qh">💡 Hint</button><button class="btn alt" id="qn">New question ⏭</button></div></div>`;
   const msg=h=>{$('#qm').innerHTML=h||'&nbsp;';};
   const mono=()=>Q.m===1&&Q.n===1;
   // stages: 0 = take out the common factor first, 1 = find the pair, 2 = brackets, 3 = solve, 4 = common-factor brackets
-  function build(){Q=gen(sp);ctx.q=tagQuad(Q);ctx.q.eq=eqText();stage=Q.kind==='cf'?4:Q.kind==='cf2'?0:1;pair=null;msg('');setStage();}
+  function build(){return seedBlock(ctx,'',build_);}function build_(){Q=gen(sp);ctx.q=tagQuad(Q);ctx.q.eq=eqText();stage=Q.kind==='cf'?4:Q.kind==='cf2'?0:1;pair=null;msg('');setStage();}
   const eqText=()=>(Q.kind==='cf2'?poly(Q.F.a,Q.F.b,Q.F.c):poly(Q.a,Q.b,Q.c))+(Q.solve?' = 0':'');
   function setStage(){
     cfg={n:stage===0?1:stage===1?2:stage===3?2:stage===4?3:(mono()?2:4)};

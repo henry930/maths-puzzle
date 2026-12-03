@@ -279,7 +279,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
  levels:LV.map(l=>l.n),
  how:'',
  art:'<div class="minibal sm">🧮<br>＋−×÷</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const L=LV[lv-1];let sh,val,cur,wr,hl,slips,done,bad;
   root.innerHTML=`<div class="qs"><div class="qs-top"><span class="qs-eq" id="qseq"></span><button class="btn alt" id="qsw">🎬 How to do</button></div><div class="qs-g" id="qsg"></div><div class="msg" id="qsm">&nbsp;</div><div class="qs-pad" id="qsp"></div><div class="toolrow"><button class="btn alt" id="qsh">💡 Hint</button></div></div>`;
   const $q=s=>root.querySelector(s),msg=h=>{$q('#qsm').innerHTML=h||'&nbsp;';};
@@ -339,7 +339,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
     o.querySelector('#qsx').onclick=closeHow;
     play();
   }
-  function start(){
+  function start(){return seedBlock(ctx,'',start_);}function start_(){
     sh=L.mk();window.__qsSheet=sh;   /* test hook */val={};wr={};hl={};slips=0;done=false;bad=null;cur=sh.order[0];ctx.q=qq(L,lv,sh);
     $q('#qseq').textContent=sh.eq;msg('&nbsp;');draw();
   }

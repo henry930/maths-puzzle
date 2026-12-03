@@ -142,7 +142,7 @@ REG.push({id:'transform',name:'Transform Quest',emoji:'🪞',color:'#087f5b',cat
  levels:LV.map(l=>l.n),
  how:'Read the instruction, then tap the grid points where the corners of the transformed shape (the image) should be. Tap a placed point again to remove it. Use 💡 for a visual clue.',
  art:'<svg viewBox="0 0 120 80" width="130" height="90"><path d="M15 60L45 60L30 20Z" fill="#fff" opacity=".9"/><path d="M105 60L75 60L90 20Z" fill="#fff" opacity=".5" stroke="#fff"/><path d="M60 8V76" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/></svg>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const L=LV[lv-1],mode=L.mode||'make';let task,shape,img,placed,over,hintOn,wrong,opts,tried;
   const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const isInt=pts=>pts.every(p=>Number.isInteger(p[0])&&Number.isInteger(p[1]));
@@ -164,7 +164,7 @@ REG.push({id:'transform',name:'Transform Quest',emoji:'🪞',color:'#087f5b',cat
     let g=0;while(ds.length<3&&g++<300){const t=pick(fill)();if(!seen.has(t.d)&&sig(t)!==right){seen.add(t.d);ds.push(t);}}
     return shuf([task.d,...ds.map(t=>t.d)]);
   }
-  function newTask(){
+  function newTask(){return seedBlock(ctx,'',newTask_);}function newTask_(){
     let tries=0;
     for(;;){tries++;task=L.g();const S=shapeFor(L.shape,L.small),I=S.map(task.f);
       if(!(ok(I)&&isInt(I)&&!S.every((p,i)=>same(p,I[i])))&&tries<20000)continue;
