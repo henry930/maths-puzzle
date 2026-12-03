@@ -20,24 +20,24 @@
 n-place-int ~ Place value and ordering of integers ~ F ~ numbers:^Place value;sizeup:^Comparing whole numbers;glossary:^Place\ value\ and\ decimals words
 n-place-dec ~ Place value and ordering of decimals ~ F ~ numbers:^Place value;sizeup:^Comparing decimals;glossary:^Place\ value\ and\ decimals words
 n-dec-addsub ~ Add and subtract decimals ~ F ~ numbers:^Adding and subtracting decimals;glossary:^Place\ value\ and\ decimals words
-n-dec-mul ~ Multiply decimals ~ F ~ numbers:^Multiplying decimals;glossary:^Place\ value\ and\ decimals words;daily5:^(Decimals|×\ 10)
-n-dec-div ~ Divide by decimals ~ F ~ numbers:^Dividing by decimals;glossary:^Place\ value\ and\ decimals words;daily5:^(Whole\ numbers\ ÷|÷\ )
+n-dec-mul ~ Multiply decimals ~ F ~ numbers:^Multiplying decimals;glossary:^Place\ value\ and\ decimals words
+n-dec-div ~ Divide by decimals ~ F ~ numbers:^Dividing by decimals;glossary:^Place\ value\ and\ decimals words
 # N-mental ~ Mental arithmetic and times tables
-n-bonds ~ Number bonds and pairs to 10, 20, 100 ~ F ~ match:.;glossary:^Mental\ arithmetic\ and\ times\ tables words;daily5:^(Pairs\ to|Take\ away\ from)
-n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.;glossary:^Mental\ arithmetic\ and\ times\ tables words;daily5:^(\d+×\ table\ ·\ (\d|flipped)|Review\ ·\ (tables|all\ tables))
-n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract));glossary:^Mental\ arithmetic\ and\ times\ tables words;daily5:^(Add|Take\ away|Two-digit|Three-digit)
-n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide));glossary:^Mental\ arithmetic\ and\ times\ tables words;daily5:(divide|Review\ ·\ all\ divisions)
+n-bonds ~ Number bonds and pairs to 10, 20, 100 ~ F ~ match:.;glossary:^Mental\ arithmetic\ and\ times\ tables words
+n-tables ~ Times tables up to 12 × 12 ~ F ~ times:.;glossary:^Mental\ arithmetic\ and\ times\ tables words
+n-add-sub ~ Add and subtract integers (mental and written) ~ F ~ quicksums:^(Add|Subtract|Missing digits · (Add|Subtract));glossary:^Mental\ arithmetic\ and\ times\ tables words
+n-mul-div ~ Multiply and divide integers (written methods) ~ F ~ quicksums:^(Multiply|Divide|Missing digits · (Multiply|Divide));glossary:^Mental\ arithmetic\ and\ times\ tables words
 # N-neg ~ Negative numbers
 n-neg-order ~ Order and compare negative numbers ~ F ~ numbers:^Ordering negative;sizeup:^Comparing negative numbers;glossary:^Negative\ numbers words
-n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtracting negatives;glossary:^Negative\ numbers words;daily5:^(Negative|Take\ away\ (to\ below|a\ negative))
-n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives;glossary:^Negative\ numbers words;daily5:with\ negatives
+n-neg-addsub ~ Add and subtract negative numbers ~ F ~ numbers:^Adding and subtracting negatives;glossary:^Negative\ numbers words
+n-neg-muldiv ~ Multiply and divide negative numbers ~ F ~ numbers:^Multiplying and dividing negatives;glossary:^Negative\ numbers words
 # N-bidmas ~ Order of operations and calculator skills
 n-bidmas ~ Order of operations (BIDMAS) ~ F ~ numbers:^Order of operations;glossary:^Order\ of\ operations\ and\ calculator\ skills words
 n-calc-use ~ Use a calculator efficiently (brackets, memory, fraction keys) ~ F ~ gaps:^Calculator;iterate:^Calculator;glossary:^Order\ of\ operations\ and\ calculator\ skills words
 n-inverse ~ Use inverse operations to check an answer ~ F ~ numbers:^Inverse operations;glossary:^Order\ of\ operations\ and\ calculator\ skills words
 # N-pow ~ Powers and roots
-n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words;daily5:^(Squares|Square\ roots)
-n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words;daily5:^(Cubes|Cube\ roots)
+n-squares ~ Square numbers and square roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words
+n-cubes ~ Cube numbers and cube roots ~ F ~ indices:^(Squares and cubes|Square and cube roots);sizeup:^Square and cube;glossary:^Powers\ and\ roots words
 n-powers ~ Powers and index notation ~ F ~ indices:^(Repeated multiplication|Evaluate powers|Find the missing base|Build a power|Powers of 10$|Powers in calculations|Negative bases|Compare powers|Prime factors as powers|Review powers and roots);glossary:^Powers\ and\ roots words
 n-index-laws ~ Laws of indices (multiply, divide, power of a power) ~ F ~ indices:^(Index law: (multiply|divide|power of a power)|Build (multiplying powers|dividing powers|change the power|power of a power));glossary:^Powers\ and\ roots words
 n-index-zeroneg ~ Zero and negative indices ~ H ~ indices:^(Zero index|Build zero index|Zero index in expressions|Negative index|Build negative index|Negative index of a fraction|Powers of ten as decimals|Review zero and negative indices);glossary:^Powers\ and\ roots words
@@ -71,7 +71,7 @@ n-frac-mul ~ Multiply fractions ~ F ~ fraction:^Multiply fractions
 n-frac-div ~ Divide fractions ~ F ~ fraction:^Divide fractions
 n-frac-mixed-muldiv ~ Multiply and divide mixed numbers ~ F ~ gaps:^Mixed numbers;fracwork:^Multiplying\ and\ dividing\ mixed
 # N-frac-of ~ Fractions of amounts and worded fraction problems
-n-frac-of ~ Find a fraction of an amount ~ F ~ fraction:^Fraction of an amount;daily5:^(Half|A\ (quarter|third|fifth)|Three\ quarters|Two\ thirds)
+n-frac-of ~ Find a fraction of an amount ~ F ~ fraction:^Fraction of an amount
 n-frac-express ~ Write one quantity as a fraction of another ~ F ~ gaps:^One quantity;fracwork:^One\ quantity
 n-frac-reverse ~ Find the whole from a fraction of it ~ F ~ fraction:^Reverse
 n-frac-problems ~ Solve worded fraction problems ~ F ~ gaps:^Fraction problems;fracwork:^Worded
@@ -81,7 +81,7 @@ n-dec-recurring ~ Terminating and recurring decimals ~ F ~ fraction:^Terminating
 n-dec-rec-frac ~ Convert recurring decimals to fractions ~ H ~ fraction:^Recurring decimals;glossary:^Fractions,\ decimals\ and\ recurring\ decimals words
 # N-pct-basic ~ Percentages of amounts
 n-pct-meaning ~ Percentages as parts of 100 (grids and diagrams) ~ F ~ percent:^Percent of a grid;glossary:^Percentages\ of\ amounts words
-n-pct-easy ~ Find 10%, 25%, 50% and 1% of an amount ~ F ~ percent:^10%;glossary:^Percentages\ of\ amounts words;daily5:^\d+%
+n-pct-easy ~ Find 10%, 25%, 50% and 1% of an amount ~ F ~ percent:^10%;glossary:^Percentages\ of\ amounts words
 n-pct-any ~ Find any percentage of an amount ~ F ~ percent:^Any percentage;glossary:^Percentages\ of\ amounts words
 n-pct-convert ~ Convert between percentages, fractions and decimals ~ F ~ percent:^Convert;glossary:^Percentages\ of\ amounts words
 n-pct-express ~ Write one quantity as a percentage of another ~ F ~ percent:^Test scores;glossary:^Percentages\ of\ amounts words
