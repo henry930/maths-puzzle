@@ -252,7 +252,7 @@ REG.push({id:'factorise',name:'Factorise It!',emoji:'🧩',color:'#7048e8',cat:'
  levels:LV.map(l=>l.n),
  how:'Tap a part of a term and enter one of its factors on the number pad — a number, a letter, or both together (for 9n² you can enter 9, n, n² or 9n). It splits into factor × something, e.g. 30x → 5 × 6x. If the next term you tap has that same factor, it splits automatically; otherwise you enter its factor yourself. Tap any part again to split it further (6x → 2 × 3x). Tap a × to join two parts back together. A split only lasts about 30 seconds. When the same factor appears in EVERY term, the common factor turns green — tap it and the factorised expression appears on the next line. Keep going until nothing more can be taken out.',
  art:'<div class="minibal tx">6(2x+3)</div>',anim:factAnim,
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const spec=LV[lv-1];
   if(spec.grp)return mountQuiz(root,ctx,{single:true,game:'factorise',QT:GQT,pool:[spec.grp],parse:gnum,compact:true,winTitle:'Grouping star!'});
   let terms,orig,L,CF,chains,tok,selI,selJ,buf,steps,ended,lastBlk,lastI;const timers=[];
@@ -262,7 +262,7 @@ REG.push({id:'factorise',name:'Factorise It!',emoji:'🧩',color:'#7048e8',cat:'
   const cp=ts=>ts.map(t=>({c:t.c,p:Object.assign({},t.p)}));
   const clearTimers=()=>{timers.splice(0).forEach(clearTimeout);};
   const absT=t=>({c:Math.abs(t.c),p:Object.assign({},t.p)});
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     let q;do{q=gen(spec);}while(!q);
     const set=spec.L===1?[pick(SETS1)]:spec.L===3?pick(SETS3):pick(SETS2),mp={x:set[0],y:set[1]||set[0],z:set[2]||set[0]};
     terms=q.terms.map(t=>{const p={};for(const k in t.p){const nk=mp[k]||k;p[nk]=(p[nk]||0)+t.p[k];}return{c:t.c,p};});

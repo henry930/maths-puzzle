@@ -112,12 +112,12 @@ REG.push({id:'lines',name:'Line Hunter',emoji:'📈',color:'#0c8599',cat:'Algebr
  levels:['Gradient only (1 star)','Gradient only (2 stars)','Negative gradients','Intercept only','Intercept only · steeper','Both m and c','Both · steeper & negative','Fractional gradients','Three stars','Three stars · tricky','Horizontal lines','Boss line'].concat(LV.slice(12).map(x=>x.nm)),
  how:'Use the − and + buttons to change m (gradient = how steep) and c (where the line crosses the y-axis). Make the line pass through all the stars!',
  art:'<div class="minibal">📈</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   let P,m,c,done;
   const S=34,O=7*S+10;
   const md=()=>P.s.mode||'star';
   const needsCheck=()=>md()==='read'||md()==='eq';
-  function newQ(){P=gen(lv);ctx.q=tagLine(P);const s=P.s;m=s.fixM?P.m:0;c=s.fixC?P.c:0;done=false;draw();}
+  function newQ(){return seedBlock(ctx,'',newQ_);}function newQ_(){P=gen(lv);ctx.q=tagLine(P);const s=P.s;m=s.fixM?P.m:0;c=s.fixC?P.c:0;done=false;draw();}
   function ys(x){return m*x+c}
   const starsHit=()=>P.st.every(p=>Math.abs(ys(p[0])-p[1])<1e-9);
   const exact=()=>Math.abs(m-P.m)<1e-9&&Math.abs(c-P.c)<1e-9;

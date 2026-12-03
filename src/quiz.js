@@ -3,10 +3,11 @@
 function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=DF[k];for(let v=0;v<Math.max(n,1);v++)E.push({nm:nm+' · '+(d<=3?'easy':d<=6?'medium':'hard'),k:n?k+'~'+v:k,d,i:E.length});});return E.sort((a,b)=>a.d-b.d||a.i-b.i);}
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
+  const RP=replayParam();ctx=replayCtx(ctx,root);
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
-  const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();if(cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
+  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   /* after 3 wrong tries on a retry game: let the player see the answer and move on instead of being stuck */
   const skipBtn=()=>(o.retry&&o.single&&!answered&&!cur.parts&&tries>=3)?'<br><button class="btn alt skp" style="margin-top:6px">Show the answer · try another ▶</button>':'';
   const bindSkip=()=>{root.querySelectorAll('.skp').forEach(b=>b.onclick=()=>{answered=true;slips++;res.push({qt:cur.k||qs[qi],ok:false});ctx.log('wrong',{typed:'(gave up)',expect:cur.ans,err:'skipped'});draw('❌ Not this time. '+cur.ex,false);});};

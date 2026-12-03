@@ -222,9 +222,9 @@ REG.push({id:'chance',name:'Chance Lab',emoji:'🎰',color:'#c2255c',cat:'Probab
  levels:ENT.map(e=>e.nm),
  how:'Read the picture, then tap a box and type your answer: the top box is the numerator and the bottom box is the denominator, like 3 over 10 (any equivalent fraction is accepted). If the question asks for a decimal or a whole number, just fill in the top box. You can use the keypad or your keyboard (Tab switches boxes).',
  art:'<div class="minich">🎲🎲</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const key=POOL[lv-1][0];let cur,num,den,fld,answered,solved,tries;
-  function start(){cur=QT[key]();num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
+  function start(){cur=seedBlock(ctx,key,()=>QT[key](),qBank({QT}));num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch">
      <div class="ch-vis">${cur.vis}</div><div class="ch-q">${cur.q}</div>

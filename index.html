@@ -953,6 +953,23 @@ function shake(e){if(!e)return;e.classList.remove('shake');void e.offsetWidth;e.
 
 let introStop=null;
 let demoSt=null;
+/* Seeded questions: every question is generated from a saved seed, so it can be rebuilt exactly (teacher dashboard "open this question"). */
+function mkRand(seed){let s=seed>>>0;return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
+function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+function qSeed(game,key,j){return hash32(game+'|'+key+'|'+j);}
+function withSeed(seed,fn){const old=Math.random;Math.random=mkRand(seed);try{return fn();}finally{Math.random=old;}}
+/* Fixed question bank: question (game, key, j) is always the same question and answer for every player. Which j a player gets next favours the ones they have seen least. */
+function pickJ(game,key,M){let S;try{S=JSON.parse(localStorage.getItem('pz-seen')||'{}');}catch(e){S={};}
+  let best=[],min=1e9;for(let j=1;j<=M;j++){const n=S[game+'|'+key+'|'+j]||0;if(n<min){min=n;best=[j];}else if(n===min)best.push(j);}
+  const j=best[Math.floor(Math.random()*best.length)];S[game+'|'+key+'|'+j]=min+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
+function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!=='')};}catch(e){return null;}}
+/* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
+function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
+function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(){},win(){},q:null,perf:null});
+  document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
+  nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
+  const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
 function demoBegin(g){ // remount the REAL game at level 1 with a seeded question, no saving/logging
   const root=$('#groot');demoSt={g,oldRand:Math.random,oldCtx:ctx,lv:ctx?ctx.lv:1};
   try{ctx.cleanups.forEach(f=>{try{f()}catch(e){}});}catch(e){}
@@ -996,7 +1013,7 @@ function openGame(id,lv,fromRoute){
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'')+(typeof kpBtn!=='undefined'?`<div>${kpBtn(g,lv)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
   ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
-    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:this.q},detail):detail);},
+    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no}):this.q},detail):detail);},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},
     timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h},
     win(title,text,again,againLabel,opt){const gain=markDone(id,lv),first=gain===lvPts(lv);const chip=pills.children[lv-1];if(chip)chip.classList.add('dn');const nx=pickNext(id,lv,again,first);if(opt&&opt.stay){const nb=$('#nw');if(nb&&!nx.none){nb.textContent=nx.label;nb.onclick=()=>goNext(id,nx,again);}}showWin(title,text+(gain?` <b class="gain">+${gain} pts ⭐</b>`:''),again,nx,opt&&opt.stay);}};
@@ -1706,10 +1723,11 @@ async function bootAccount(){
 function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=DF[k];for(let v=0;v<Math.max(n,1);v++)E.push({nm:nm+' · '+(d<=3?'easy':d<=6?'medium':'hard'),k:n?k+'~'+v:k,d,i:E.length});});return E.sort((a,b)=>a.d-b.d||a.i-b.i);}
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
+  const RP=replayParam();ctx=replayCtx(ctx,root);
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
-  const start=()=>{qs=Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=o.QT[qs[qi]]();if(cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
+  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
   /* after 3 wrong tries on a retry game: let the player see the answer and move on instead of being stuck */
   const skipBtn=()=>(o.retry&&o.single&&!answered&&!cur.parts&&tries>=3)?'<br><button class="btn alt skp" style="margin-top:6px">Show the answer · try another ▶</button>':'';
   const bindSkip=()=>{root.querySelectorAll('.skp').forEach(b=>b.onclick=()=>{answered=true;slips++;res.push({qt:cur.k||qs[qi],ok:false});ctx.log('wrong',{typed:'(gave up)',expect:cur.ans,err:'skipped'});draw('❌ Not this time. '+cur.ex,false);});};
@@ -2864,9 +2882,9 @@ REG.push({id:'chance',name:'Chance Lab',emoji:'🎰',color:'#c2255c',cat:'Probab
  levels:ENT.map(e=>e.nm),
  how:'Read the picture, then tap a box and type your answer: the top box is the numerator and the bottom box is the denominator, like 3 over 10 (any equivalent fraction is accepted). If the question asks for a decimal or a whole number, just fill in the top box. You can use the keypad or your keyboard (Tab switches boxes).',
  art:'<div class="minich">🎲🎲</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const key=POOL[lv-1][0];let cur,num,den,fld,answered,solved,tries;
-  function start(){cur=QT[key]();num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
+  function start(){cur=seedBlock(ctx,key,()=>QT[key](),qBank({QT}));num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch">
      <div class="ch-vis">${cur.vis}</div><div class="ch-q">${cur.q}</div>
@@ -3188,10 +3206,10 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
   'Complementary, supplementary & reflex','Turns, clocks & compass','Angle facts & bisectors','Triangles II','Triangles with algebra','Quadrilaterals','Lines, points & quadrilaterals with algebra','Parallel lines with algebra','Parallel lines & triangles','Polygons II','How many sides?','Angles in ratios','Circle theorems 1 (H)','Circle theorems 2 (H)','Cyclic quadrilaterals (H)','Bearings','Boss 2 · GCSE mix'],
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
   const pool=POOL[lv-1];let qs,qi,right,cur,buf,answered,res;
-  function start(){qs=Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
-  function next(){cur=QT[qs[qi]]();buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
+  function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
+  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}));buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch"><div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>
      <div class="ch-vis">${cur.svg}</div><div class="ch-q">${cur.q}</div>
@@ -3363,7 +3381,7 @@ REG.push({id:'transform',name:'Transform Quest',emoji:'🪞',color:'#087f5b',cat
  levels:LV.map(l=>l.n),
  how:'Read the instruction, then tap the grid points where the corners of the transformed shape (the image) should be. Tap a placed point again to remove it. Use 💡 for a visual clue.',
  art:'<svg viewBox="0 0 120 80" width="130" height="90"><path d="M15 60L45 60L30 20Z" fill="#fff" opacity=".9"/><path d="M105 60L75 60L90 20Z" fill="#fff" opacity=".5" stroke="#fff"/><path d="M60 8V76" stroke="#fff" stroke-width="3" stroke-dasharray="4 4"/></svg>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const L=LV[lv-1],mode=L.mode||'make';let task,shape,img,placed,over,hintOn,wrong,opts,tried;
   const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
   const isInt=pts=>pts.every(p=>Number.isInteger(p[0])&&Number.isInteger(p[1]));
@@ -3385,7 +3403,7 @@ REG.push({id:'transform',name:'Transform Quest',emoji:'🪞',color:'#087f5b',cat
     let g=0;while(ds.length<3&&g++<300){const t=pick(fill)();if(!seen.has(t.d)&&sig(t)!==right){seen.add(t.d);ds.push(t);}}
     return shuf([task.d,...ds.map(t=>t.d)]);
   }
-  function newTask(){
+  function newTask(){return seedBlock(ctx,'',newTask_);}function newTask_(){
     let tries=0;
     for(;;){tries++;task=L.g();const S=shapeFor(L.shape,L.small),I=S.map(task.f);
       if(!(ok(I)&&isInt(I)&&!S.every((p,i)=>same(p,I[i])))&&tries<20000)continue;
@@ -3830,12 +3848,12 @@ REG.push({id:'lines',name:'Line Hunter',emoji:'📈',color:'#0c8599',cat:'Algebr
  levels:['Gradient only (1 star)','Gradient only (2 stars)','Negative gradients','Intercept only','Intercept only · steeper','Both m and c','Both · steeper & negative','Fractional gradients','Three stars','Three stars · tricky','Horizontal lines','Boss line'].concat(LV.slice(12).map(x=>x.nm)),
  how:'Use the − and + buttons to change m (gradient = how steep) and c (where the line crosses the y-axis). Make the line pass through all the stars!',
  art:'<div class="minibal">📈</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   let P,m,c,done;
   const S=34,O=7*S+10;
   const md=()=>P.s.mode||'star';
   const needsCheck=()=>md()==='read'||md()==='eq';
-  function newQ(){P=gen(lv);ctx.q=tagLine(P);const s=P.s;m=s.fixM?P.m:0;c=s.fixC?P.c:0;done=false;draw();}
+  function newQ(){return seedBlock(ctx,'',newQ_);}function newQ_(){P=gen(lv);ctx.q=tagLine(P);const s=P.s;m=s.fixM?P.m:0;c=s.fixC?P.c:0;done=false;draw();}
   function ys(x){return m*x+c}
   const starsHit=()=>P.st.every(p=>Math.abs(ys(p[0])-p[1])<1e-9);
   const exact=()=>Math.abs(m-P.m)<1e-9&&Math.abs(c-P.c)<1e-9;
@@ -4769,7 +4787,7 @@ REG.push({id:'expand',name:'Break Bracket',emoji:'🏹',color:'#e8590c',cat:'Alg
  levels:SPECS.map(s=>s.n),
  how:'The number (or term) outside the bracket must multiply EVERY term inside. Tap an arrow’s box, type the answer using the keypad, then press ✓. Watch the signs: − × − = +, and x × x = x²!',
  art:'<div class="minibal">🏹</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const spec=SPECS[lv-1],COL=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9'];
   let Q,L,buf,act,done;
   root.innerHTML=`<div class="ex"><div class="ex-stage" id="exs"><svg id="exsv"></svg><div class="ex-expr" id="exe"></div></div>
@@ -4782,7 +4800,7 @@ REG.push({id:'expand',name:'Break Bracket',emoji:'🏹',color:'#e8590c',cat:'Alg
     ks.forEach(k=>{const b=el('button','key'+(k==='del'?' del':'')+(L.includes(k)?' var':''),k==='del'?'⌫':k==='neg'?'−':k==='sq'?'²':k==='pow'?'xⁿ':k);b.dataset.k=k;b.onclick=()=>press(k);pad.appendChild(b);});
     const ok=el('button','key ok','Check ✓');ok.dataset.k='ok';ok.style.gridColumn='1 / -1';ok.onclick=()=>press('ok');pad.appendChild(ok);
   }
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     const q=spec.g();
     const nl=spec.L||(lv<=20?1:2);
     const set=lv<=4?['x','y','z']:pick(SETS);
@@ -5289,7 +5307,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
  levels:LV.map(l=>l.n),
  how:'',
  art:'<div class="minibal sm">🧮<br>＋−×÷</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const L=LV[lv-1];let sh,val,cur,wr,hl,slips,done,bad;
   root.innerHTML=`<div class="qs"><div class="qs-top"><span class="qs-eq" id="qseq"></span><button class="btn alt" id="qsw">🎬 How to do</button></div><div class="qs-g" id="qsg"></div><div class="msg" id="qsm">&nbsp;</div><div class="qs-pad" id="qsp"></div><div class="toolrow"><button class="btn alt" id="qsh">💡 Hint</button></div></div>`;
   const $q=s=>root.querySelector(s),msg=h=>{$q('#qsm').innerHTML=h||'&nbsp;';};
@@ -5349,7 +5367,7 @@ REG.push({id:'quicksums',name:'Quick Sums',emoji:'🧮',color:'#e8590c',cat:'Ari
     o.querySelector('#qsx').onclick=closeHow;
     play();
   }
-  function start(){
+  function start(){return seedBlock(ctx,'',start_);}function start_(){
     sh=L.mk();window.__qsSheet=sh;   /* test hook */val={};wr={};hl={};slips=0;done=false;bad=null;cur=sh.order[0];ctx.q=qq(L,lv,sh);
     $q('#qseq').textContent=sh.eq;msg('&nbsp;');draw();
   }
@@ -5637,7 +5655,7 @@ REG.push({id:'factorise',name:'Factorise It!',emoji:'🧩',color:'#7048e8',cat:'
  levels:LV.map(l=>l.n),
  how:'Tap a part of a term and enter one of its factors on the number pad — a number, a letter, or both together (for 9n² you can enter 9, n, n² or 9n). It splits into factor × something, e.g. 30x → 5 × 6x. If the next term you tap has that same factor, it splits automatically; otherwise you enter its factor yourself. Tap any part again to split it further (6x → 2 × 3x). Tap a × to join two parts back together. A split only lasts about 30 seconds. When the same factor appears in EVERY term, the common factor turns green — tap it and the factorised expression appears on the next line. Keep going until nothing more can be taken out.',
  art:'<div class="minibal tx">6(2x+3)</div>',anim:factAnim,
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const spec=LV[lv-1];
   if(spec.grp)return mountQuiz(root,ctx,{single:true,game:'factorise',QT:GQT,pool:[spec.grp],parse:gnum,compact:true,winTitle:'Grouping star!'});
   let terms,orig,L,CF,chains,tok,selI,selJ,buf,steps,ended,lastBlk,lastI;const timers=[];
@@ -5647,7 +5665,7 @@ REG.push({id:'factorise',name:'Factorise It!',emoji:'🧩',color:'#7048e8',cat:'
   const cp=ts=>ts.map(t=>({c:t.c,p:Object.assign({},t.p)}));
   const clearTimers=()=>{timers.splice(0).forEach(clearTimeout);};
   const absT=t=>({c:Math.abs(t.c),p:Object.assign({},t.p)});
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     let q;do{q=gen(spec);}while(!q);
     const set=spec.L===1?[pick(SETS1)]:spec.L===3?pick(SETS3):pick(SETS2),mp={x:set[0],y:set[1]||set[0],z:set[2]||set[0]};
     terms=q.terms.map(t=>{const p={};for(const k in t.p){const nk=mp[k]||k;p[nk]=(p[nk]||0)+t.p[k];}return{c:t.c,p};});
@@ -5872,13 +5890,13 @@ REG.push({id:'quad',name:'Quadratic Factoriser',emoji:'🔷',color:'#d6336c',cat
  levels:LV.map(l=>l.n),
  how:'Step 1: find two numbers that MULTIPLY to the number shown and ADD to the middle number (for 2x² + 7x + 6 the multiply number is 2 × 6 = 12). Step 2: write the brackets. Watch the signs!',
  art:'<div class="minibal tx">(x+3)(x+4)</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const sp=LV[lv-1];let Q,stage,sl,sel,buf,pair,cfg;
   root.innerHTML=`<div class="qd"><div class="qd-top" id="qt"></div><div class="qd-title" id="qti"></div><div class="qd-row" id="qr"></div><div class="qd-split" id="qs"></div><div class="msg" id="qm">&nbsp;</div><div class="ex-pad" id="qpad"></div><div class="toolrow"><button class="btn alt" id="qh">💡 Hint</button><button class="btn alt" id="qn">New question ⏭</button></div></div>`;
   const msg=h=>{$('#qm').innerHTML=h||'&nbsp;';};
   const mono=()=>Q.m===1&&Q.n===1;
   // stages: 0 = take out the common factor first, 1 = find the pair, 2 = brackets, 3 = solve, 4 = common-factor brackets
-  function build(){Q=gen(sp);ctx.q=tagQuad(Q);ctx.q.eq=eqText();stage=Q.kind==='cf'?4:Q.kind==='cf2'?0:1;pair=null;msg('');setStage();}
+  function build(){return seedBlock(ctx,'',build_);}function build_(){Q=gen(sp);ctx.q=tagQuad(Q);ctx.q.eq=eqText();stage=Q.kind==='cf'?4:Q.kind==='cf2'?0:1;pair=null;msg('');setStage();}
   const eqText=()=>(Q.kind==='cf2'?poly(Q.F.a,Q.F.b,Q.F.c):poly(Q.a,Q.b,Q.c))+(Q.solve?' = 0':'');
   function setStage(){
     cfg={n:stage===0?1:stage===1?2:stage===3?2:stage===4?3:(mono()?2:4)};

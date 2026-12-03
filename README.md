@@ -198,3 +198,6 @@ The 🎓 Learn the maths button follows the current question in boss/mix levels.
 `dashboard/index.html` shows playing time, questions, points, levels and recent activity for every player (class overview, then a page per student). It reads the same Supabase data as the Teacher board and asks for the same teacher key. Open it at `/dashboard/` or from **Teacher board → Full dashboard**.
 
 It is generated, not hand-edited: edit `tools/dashboard-template.html`, then run `python3 build.py && python3 tools/build-dashboard.py` (the second step stamps in the Supabase details from `src/config.js` and the current game names).
+
+### Fixed question IDs
+Questions are generated from a seed derived from (game, question type, number), so ID `indices-R2-7` is the same question and answer for every player. Which number a player gets next favours the ones they have seen least. The log stores `qk` (type) and `no` (number); the dashboard's "Open this exact question in the game" link uses `?r=<type>.<number>`. Games not yet covered (Times Tables, 24, Euler, Grid, Digits and the other puzzles) open at the level only.

@@ -155,7 +155,7 @@ REG.push({id:'expand',name:'Break Bracket',emoji:'🏹',color:'#e8590c',cat:'Alg
  levels:SPECS.map(s=>s.n),
  how:'The number (or term) outside the bracket must multiply EVERY term inside. Tap an arrow’s box, type the answer using the keypad, then press ✓. Watch the signs: − × − = +, and x × x = x²!',
  art:'<div class="minibal">🏹</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const spec=SPECS[lv-1],COL=['#e8590c','#1c7ed6','#2f9e44','#ae3ec9'];
   let Q,L,buf,act,done;
   root.innerHTML=`<div class="ex"><div class="ex-stage" id="exs"><svg id="exsv"></svg><div class="ex-expr" id="exe"></div></div>
@@ -168,7 +168,7 @@ REG.push({id:'expand',name:'Break Bracket',emoji:'🏹',color:'#e8590c',cat:'Alg
     ks.forEach(k=>{const b=el('button','key'+(k==='del'?' del':'')+(L.includes(k)?' var':''),k==='del'?'⌫':k==='neg'?'−':k==='sq'?'²':k==='pow'?'xⁿ':k);b.dataset.k=k;b.onclick=()=>press(k);pad.appendChild(b);});
     const ok=el('button','key ok','Check ✓');ok.dataset.k='ok';ok.style.gridColumn='1 / -1';ok.onclick=()=>press('ok');pad.appendChild(ok);
   }
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     const q=spec.g();
     const nl=spec.L||(lv<=20?1:2);
     const set=lv<=4?['x','y','z']:pick(SETS);

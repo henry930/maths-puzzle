@@ -280,10 +280,10 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
   'Complementary, supplementary & reflex','Turns, clocks & compass','Angle facts & bisectors','Triangles II','Triangles with algebra','Quadrilaterals','Lines, points & quadrilaterals with algebra','Parallel lines with algebra','Parallel lines & triangles','Polygons II','How many sides?','Angles in ratios','Circle theorems 1 (H)','Circle theorems 2 (H)','Cyclic quadrilaterals (H)','Bearings','Boss 2 · GCSE mix'],
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
   const pool=POOL[lv-1];let qs,qi,right,cur,buf,answered,res;
-  function start(){qs=Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
-  function next(){cur=QT[qs[qi]]();buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
+  function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
+  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}));buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch"><div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>
      <div class="ch-vis">${cur.svg}</div><div class="ch-q">${cur.q}</div>
