@@ -10,7 +10,7 @@
 h1{font-size:22px;margin:0 0 2px}h2{font-size:16px;margin:0 0 2px}.sub{color:var(--ink2);font-size:13px;margin:0 0 12px}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin:0 0 16px}
 .bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0 16px}
-select,input,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:7px 10px}
+select{max-width:100%}select,input,button{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--axis);border-radius:8px;padding:7px 10px}
 button{cursor:pointer}button:hover{background:var(--s1-wash)}button.on{border-color:var(--s1);box-shadow:inset 0 0 0 1px var(--s1);font-weight:600}
 .seg{display:inline-flex;gap:0}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:8px 0 0 8px;margin:0}.seg button:last-child{border-radius:0 8px 8px 0}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:0 0 16px}
@@ -32,8 +32,9 @@ svg text{font:12px system-ui,-apple-system,"Segoe UI",sans-serif;fill:var(--ink2
 <div id="app" hidden></div>
 <div class="tip" id="tip" role="status"></div>
 </div></div>
+<script>__QR__</script>
 <script>
-const CFG=__CFG__;const GAMES=__GAMES__;
+const CFG=__CFG__;const GAMES=__GAMES__;const GLEV=__GLEV__;
 const gname=id=>GAMES[id]||id;
 const SVGNS='http://www.w3.org/2000/svg';
 function h(tag,p,...kids){const e=document.createElement(tag);for(const k in p||{}){const v=p[k];if(v==null||v===false)continue;if(k==='class')e.className=v;else if(k.slice(0,2)==='on')e.addEventListener(k.slice(2),v);else e.setAttribute(k,v===true?'':v);}kids.flat(9).forEach(c=>{if(c==null||c===false)return;e.append(c.nodeType?c:document.createTextNode(String(c)))});return e;}
@@ -49,7 +50,7 @@ const fmtDT=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',h
 const kindLabel=e=>e.k==='complete'?(e.first?'Finished (first time)':'Finished'):e.k==='wrong'?'Wrong attempt':e.k==='right'?'Correct answer':e.k==='fail'?'Failed attempt':e.k;
 const errLabel=x=>{if(!x)return '';const t=String(x).replace(/[\[\]"]/g,'');return t==='wrong_value'?'wrong value':t==='not_simplified'?'not fully simplified':t.replace(/_/g,' ');};
 const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
-function pq(q){if(!q)return null;if(typeof q==='object'){return{eq:String(q.eq!=null?q.eq:(q.t||q.text||JSON.stringify(q).slice(0,200))),diff:q.diff!=null?q.diff:null,tags:Array.isArray(q.tags)?q.tags:[],sd:q.sd!=null?q.sd:null,qk:q.qk!=null?q.qk:null,no:q.no!=null?q.no:null,opts:Array.isArray(q.opts)?q.opts:null};}if(typeof q==='string'&&q[0]==='{'){try{const o=JSON.parse(q);return{eq:String(o.eq||''),diff:o.diff,tags:Array.isArray(o.tags)?o.tags:[]};}catch(e){const m=/"eq":\s*"((?:[^"\\]|\\.)*)/.exec(q);return m?{eq:m[1].replace(/\\"/g,'"'),diff:null,tags:[]}:{eq:q.slice(0,200)};}}return{eq:String(q)};}
+function pq(q){if(!q)return null;if(typeof q==='object'){return{eq:String(q.eq!=null?q.eq:(q.t||q.text||JSON.stringify(q).slice(0,200))),diff:q.diff!=null?q.diff:null,tags:Array.isArray(q.tags)?q.tags:[],sd:q.sd!=null?q.sd:null,qk:q.qk!=null?q.qk:null,no:q.no!=null?q.no:null,qid:q.qid!=null?q.qid:null,opts:Array.isArray(q.opts)?q.opts:null};}if(typeof q==='string'&&q[0]==='{'){try{const o=JSON.parse(q);return{eq:String(o.eq||''),diff:o.diff,tags:Array.isArray(o.tags)?o.tags:[]};}catch(e){const m=/"eq":\s*"((?:[^"\\]|\\.)*)/.exec(q);return m?{eq:m[1].replace(/\\"/g,'"'),diff:null,tags:[]}:{eq:q.slice(0,200)};}}return{eq:String(q)};}
 const norm=e=>{const d=e.detail||{};const c=e.kind==='complete';return{d,pq:pq(d.q),t:new Date(e.at).getTime(),n:e.name,g:e.game,l:e.level,k:e.kind,secs:c?Math.min(+d.secs||0,CAP):0,gain:c?(+d.gain||0):0,first:c&&(+d.n===1)};};
 /* ---------- tooltip ---------- */
 const tip=()=>document.getElementById('tip');
@@ -116,20 +117,22 @@ function playerStats(p){const d=(p.data&&p.data.done)||{};let pts=0,lv=0;const g
 function openQ(e,all){ST.sy=window.scrollY;ST.oe=e;ST.oall=all;history.pushState({q:1},'');render();window.scrollTo(0,0);}
 function closeQ(){ST.oe=null;render();window.scrollTo(0,ST.sy||0);}
 window.addEventListener('popstate',()=>{if(ST.oe)closeQ();});
+const qidTxt=(g,qk,no,l,qid)=>qid!=null?g+'-'+qid:(no!=null?g+'-'+(qk||'L'+l)+'-'+no:g+'-L'+l);
 function gameUrl(e,all){const q=e.pq||{};let u='../'+e.g+'/';
   if(q.no!=null){const same=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&(x.k==='wrong'||x.k==='right')&&x.d&&x.d.typed!=null&&x.d.typed!=='').sort((a,b)=>a.t-b.t).map(x=>x.d.typed);
     u+='?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(same.length?'&a='+same.map(encodeURIComponent).join('%7C'):'');}
   return u+'#'+e.l;}
 function qPage(app){const e=ST.oe;const bad=e.k==='wrong'||e.k==='fail';
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>history.back()},'← Back')),
-    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)+(' · Question ID '+(e.pq&&e.pq.no!=null?e.g+'-'+(e.pq.qk||'L'+e.l)+'-'+e.pq.no:e.g+'-L'+e.l))),qDetail(e,ST.oall),h('div',{style:'margin-top:12px'},h('a',{class:'btn',href:gameUrl(e,ST.oall),style:'text-decoration:none;display:inline-block'},e.pq&&e.pq.no!=null?'Open this exact question in the game ▶':'Open the game at this level ▶'))));}
+    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)+(' · Question ID '+qidTxt(e.g,e.pq&&e.pq.qk,e.pq&&e.pq.no,e.l,e.pq&&e.pq.qid))),qDetail(e,ST.oall),h('div',{style:'margin-top:12px'},h('a',{class:'btn',href:gameUrl(e,ST.oall),style:'text-decoration:none;display:inline-block'},e.pq&&e.pq.no!=null?'Open this exact question in the game ▶':'Open the game at this level ▶'))));}
 function render(){
   const app=document.getElementById('app');app.replaceChildren();
-  if(ST.oe){qPage(app);return;}const evs=visible();const days=daysOf(evs);
+  if(ST.oe){qPage(app);return;}if(ST.tab==='ex'){exRender(app);return;}const evs=visible();const days=daysOf(evs);
   const rangeSel=h('select',{'aria-label':'Date range',onchange:e=>{ST.range=e.target.value==='all'?'all':+e.target.value;render();}},[[7,'Last 7 days'],[30,'Last 30 days'],[90,'Last 90 days'],['all','All time']].map(([v,l])=>h('option',{value:v,selected:String(ST.range)===String(v)},l)));
   const stuSel=h('select',{'aria-label':'Student',onchange:async e=>{await pick(e.target.value);}},h('option',{value:''},'All students'),ST.players.map(p=>h('option',{value:p.name,selected:p.name===ST.student},p.name)));
   const metrics=[['min','Minutes'],['q','Questions'],['p','Points']];
   const seg=h('div',{class:'seg',role:'group','aria-label':'Chart measure'},metrics.map(([k,l])=>h('button',{class:ST.metric===k?'on':'','aria-pressed':String(ST.metric===k),onclick:()=>{ST.metric=k;render();}},l)));
+  app.append(tabsBar());
   app.append(h('div',{class:'bar'},rangeSel,stuSel,h('button',{onclick:load},'Refresh'),h('span',{class:'sub',style:'margin:0'},ST.truncated&&!ST.student?'Showing the latest 5,000 answers; pick a student for their full history.':'')));
   const comp=evs.filter(e=>e.k==='complete'),wrong=evs.filter(e=>e.k==='wrong');const mins=evs.reduce((s,e)=>s+e.secs,0)/60,pts=comp.reduce((s,e)=>s+e.gain,0);
   const who=new Set(evs.map(e=>e.n)).size;const ses=sessions(evs);
@@ -225,6 +228,7 @@ function qDetail(e,all){
 function csvLog(rows){const cc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const t=['When,Game,Level,Question,Result,Typed,Correct answer,Seconds,Points'].concat(rows.map(e=>[new Date(e.t).toISOString(),cc(gname(e.g)),e.l,cc(e.pq?e.pq.eq:''),e.k,cc(e.d.typed),cc(e.d.expect),e.secs,e.gain].join(','))).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Log copied. Paste it into Excel or Sheets.'),()=>prompt('Copy this log:',t));}
 function csv(rows){const head=['Student','Total points','Levels done','Minutes in range','Questions in range','Points in range','Last seen'];const t=[head.join(',')].concat(rows.map(r=>[r.n.replace(/,/g,' '),r.pts,r.lv,Math.round(r.min),r.q,r.gain,r.seen?new Date(r.seen).toISOString():''].join(','))).join('\n');(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>alert('Table copied. Paste it into Excel or Sheets.'),()=>prompt('Copy this table:',t));}
 async function pick(name){ST.student=name;ST.logGame='';ST.logKind='';ST.open='';ST.logN=50;ST.sesN=10;if(name&&!ST.per[name]){const r=await rpc('pz_admin_events',{p_key:ST.key,p_name:name,p_limit:5000});if(r&&r.ok)ST.per[name]=(r.events||[]).map(norm);else ST.per[name]=ST.events.filter(e=>e.n===name);}render();window.scrollTo(0,0);}
+/*__EXJS__*/
 async function load(){
   const gm=document.getElementById('gmsg');gm.textContent='Loading…';gm.className='msg';
   const [a,b]=await Promise.all([rpc('pz_admin',{p_key:ST.key}),rpc('pz_admin_events',{p_key:ST.key,p_name:null,p_limit:5000})]);

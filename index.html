@@ -964,10 +964,21 @@ function pickJ(game,key,M){let S;try{S=JSON.parse(localStorage.getItem('pz-seen'
   const j=best[Math.floor(Math.random()*best.length)];S[game+'|'+key+'|'+j]=min+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
 function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!=='')};}catch(e){return null;}}
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
-function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
+function qidOf(kidx,lv,j){return kidx>=0?(kidx+1)*100+j:lv*1000+j;}
+function seedBlock(ctx,key,fn,M,QT){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.qid=qidOf(QT&&k?Object.keys(QT).indexOf(k):-1,ctx.lv,j);ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
-function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);},win(){},q:null,perf:null});
-  document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
+const EXM=/[?&]ex=1\b/.test(location.search);
+if(EXM){document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('exm'));const st=document.createElement('style');st.textContent='body.exm .overlay,body.exm #gbar,body.exm #glvname,body.exm #howto,body.exm .hero,body.exm #rpnote,body.exm #nw{display:none!important}body.exm{background:#fff}';document.head.appendChild(st);}
+/* bank mode (?bank=1): list the numbered questions of this level to the parent page (teacher exercise builder) */
+function bankMode(ctx,keys,QT,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
+  [...new Set(keys)].forEach(k=>{for(let j=1;j<=M;j++){try{const cur=withSeed(qSeed(ctx.id,k,j),()=>QT[k]());if(!cur||cur.stages)continue;const t=String(textOf(k,cur)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:k,no:j,qid:qidOf(Object.keys(QT).indexOf(k),ctx.lv,j),eq:t.slice(0,300),opts:cur.optsText||null});}catch(e){}}});
+  try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
+/* bank mode for games with one generated task per number (no question types): numbers 1..M of this level */
+function bankSimple(ctx,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
+  for(let j=1;j<=M;j++){try{const t=String(withSeed(qSeed(ctx.id,'L'+ctx.lv,j),textOf)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:'',no:j,qid:qidOf(-1,ctx.lv,j),eq:t.slice(0,300),opts:null});}catch(e){}}
+  try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);if(EXM){try{parent.postMessage({pz:'ex',kind:k,detail:d},'*');}catch(e){}}},win(){if(EXM){const p=this.perf||{};const t=p.moves!=null?'Solved in '+p.moves+' move'+(p.moves===1?'':'s')+(p.best?' (shortest '+p.best+')':'')+(p.hints?', '+p.hints+' hint'+(p.hints>1?'s':''):'')+(p.undos?', '+p.undos+' undo'+(p.undos>1?'s':''):''):'Completed';try{parent.postMessage({pz:'ex',kind:'complete',detail:{typed:t,expect:''}},'*');}catch(e){}}},q:null,perf:null});
+  document.querySelectorAll('#rpnote').forEach(x=>x.remove());{const so=document.createElement('style');so.textContent='.overlay{display:none!important}';document.head.appendChild(so);}const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
   nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
   const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
 function demoBegin(g){ // remount the REAL game at level 1 with a seeded question, no saving/logging
@@ -1013,7 +1024,7 @@ function openGame(id,lv,fromRoute){
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'')+(typeof kpBtn!=='undefined'?`<div>${kpBtn(g,lv)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
   ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
-    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no}):this.q},detail):detail);},
+    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no,qid:this.qid}):this.q},detail):detail);},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},
     timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h},
     win(title,text,again,againLabel,opt){const gain=markDone(id,lv),first=gain===lvPts(lv);const chip=pills.children[lv-1];if(chip)chip.classList.add('dn');const nx=pickNext(id,lv,again,first);if(opt&&opt.stay){const nb=$('#nw');if(nb&&!nx.none){nb.textContent=nx.label;nb.onclick=()=>goNext(id,nx,again);}}showWin(title,text+(gain?` <b class="gain">+${gain} pts ⭐</b>`:''),again,nx,opt&&opt.stay);}};
@@ -1724,10 +1735,11 @@ function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=D
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
   const RP=replayParam();ctx=replayCtx(ctx,root);
+  if(bankMode(ctx,o.pool,o.QT,qBank(o),(k,cur)=>{const q=o.qq?o.qq(k,cur):(o.game?quizQ(o.game,k,cur):null);return q&&q.eq?q.eq:cur.q;}))return;
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);if(cur.optsText&&ctx.q&&typeof ctx.q==='object')ctx.q.opts=cur.optsText;draw();};
+  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o),o.QT);if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);if(cur.optsText&&ctx.q&&typeof ctx.q==='object')ctx.q.opts=cur.optsText;draw();};
   /* after 3 wrong tries on a retry game: let the player see the answer and move on instead of being stuck */
   const skipBtn=()=>(o.retry&&o.single&&!answered&&!cur.parts&&tries>=3)?'<br><button class="btn alt skp" style="margin-top:6px">Show the answer · try another ▶</button>':'';
   const bindSkip=()=>{root.querySelectorAll('.skp').forEach(b=>b.onclick=()=>{answered=true;slips++;res.push({qt:cur.k||qs[qi],ok:false});ctx.log('wrong',{typed:'(gave up)',expect:cur.ans,err:'skipped'});draw('❌ Not this time. '+cur.ex,false);});};
@@ -2884,8 +2896,8 @@ REG.push({id:'chance',name:'Chance Lab',emoji:'🎰',color:'#c2255c',cat:'Probab
  how:'Read the picture, then tap a box and type your answer: the top box is the numerator and the bottom box is the denominator, like 3 over 10 (any equivalent fraction is accepted). If the question asks for a decimal or a whole number, just fill in the top box. You can use the keypad or your keyboard (Tab switches boxes).',
  art:'<div class="minich">🎲🎲</div>',
  mount(root,lv,ctx){ctx=replayCtx(ctx,root);
-  const key=POOL[lv-1][0];let cur,num,den,fld,answered,solved,tries;
-  function start(){cur=seedBlock(ctx,key,()=>QT[key](),qBank({QT}));num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
+  const key=POOL[lv-1][0];if(bankMode(ctx,[key],QT,qBank({QT}),(k,cur)=>{const q=quizQ('chance',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let cur,num,den,fld,answered,solved,tries;
+  function start(){cur=seedBlock(ctx,key,()=>QT[key](),qBank({QT}),QT);num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch">
      <div class="ch-vis">${cur.vis}</div><div class="ch-q">${cur.q}</div>
@@ -3208,9 +3220,9 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
  mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
-  const pool=POOL[lv-1];let qs,qi,right,cur,buf,answered,res;
+  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res;
   function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
-  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}));buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
+  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}),QT);buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch"><div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>
      <div class="ch-vis">${cur.svg}</div><div class="ch-q">${cur.q}</div>
@@ -3592,7 +3604,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
  levels:['x + a = b','Multiples: 2x = b','Two-step: 2x + a = b','Two-step: ax + b = c','Negatives: x − a = b','Negatives: ax − b = c','x on both sides (easy)','x on both sides','x on both sides + negatives','x on both sides · bigger numbers','Negative answers','Boss equations','x/a = b','x/a = b · bigger','x/a + b = c','x/a − b = c','Fractions: (p/q)x = c','Fractions: (p/q)x + b = c','x/a + b = x + c','Fractions on both sides','Flipped: b = x + a','Flipped: b = ax','Flipped: b = ax + a','Flipped: c = ax + b','Flipped negatives','Flipped: x on both sides','Flipped: x/a','Flipped: (p/q)x','Fraction answers: ax = b','Fraction answers: ax + b = c','Fraction answers: x on both sides','Boss 2: all equation types'].flatMap(n=>['warm-up','easy','medium','hard','tough'].map(d=>n+' · '+d)),
  how:'Drop an x or 1 weight on a pan to add it to BOTH sides. Drag a tile off a pan to take ALL of it away from both sides (tap a tile to take away just one). The tiles show the totals. On the base, swing the pointer right (×) or left (÷), flip +/− for negatives, then press Apply. Get x alone.',
  art:'<div class="minibal">⚖️</div>',
- mount(root,lv,ctx){ctx=replayCtx(ctx,root);
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);if(bankSimple(ctx,30,()=>analyse(genL(lv)).eq))return;
   let nUndo=0,nHint=0,nRestart=0,E,E0,snap=[],over=false,busy=false,ang=0,vel=0,tgt=0,raf=0,drag=null,kick=0,steps=[],solvedTxt=null;
   const W=()=>Math.max(260,Math.min(root.clientWidth||340,440));
   root.innerHTML=`<div class="sc"><div class="sc-top"><div class="sc-box"><div class="sc-lab">Weights</div><div class="sc-wts"><div class="wt xw" data-k="x">x</div><div class="wt uw" data-k="n">1</div></div></div><div class="sc-eq" id="eq"></div></div>
@@ -3714,7 +3726,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     setTimeout(()=>{busy=false;commit(()=>{E=nE;},'pop',null,info);},380);
   }
   /* ---------- buttons ---------- */
-  function build(){return seedBlock(ctx,'',build_);}function build_(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
+  function build(){return seedBlock(ctx,'',build_,30);}function build_(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
   $('#un').onclick=()=>{if(busy||over||!snap.length)return;nUndo++;over=false;const sn=snap.pop();E=sn.E;steps=JSON.parse(sn.st);update();};
   $('#rs').onclick=()=>{if(busy||over)return;nRestart++;E=clone(E0);snap=[];steps=[];over=false;update();};
   $('#nw').onclick=build;
