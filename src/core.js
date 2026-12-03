@@ -144,7 +144,7 @@ function replayParam(){try{const p=new URLSearchParams(location.search);const r=
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
 function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
-function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(){},win(){},q:null,perf:null});
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);},win(){},q:null,perf:null});
   document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
   nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
   const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}

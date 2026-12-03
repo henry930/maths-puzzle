@@ -7,7 +7,7 @@ function mountQuiz(root,ctx,o){
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
-  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);draw();};
+  const next=()=>{cur=seedBlock(ctx,qs[qi],()=>o.QT[qs[qi]](),qBank(o));if(!RP&&cur&&typeof kpSet==='function'){if(cur.sk)kpSet(ctx.id,cur.sk);else if(cur.tags&&cur.tags.length)kpTags(ctx,cur.tags);}buf='';cst=Calc.fresh();scrolled=false;tries=0;pv=[];pi=0;answered=false;padOpen=false;ctx.q=o.qq?o.qq(qs[qi],cur):(o.game?quizQ(o.game,qs[qi],cur):null);if(cur.optsText&&ctx.q&&typeof ctx.q==='object')ctx.q.opts=cur.optsText;draw();};
   /* after 3 wrong tries on a retry game: let the player see the answer and move on instead of being stuck */
   const skipBtn=()=>(o.retry&&o.single&&!answered&&!cur.parts&&tries>=3)?'<br><button class="btn alt skp" style="margin-top:6px">Show the answer · try another ▶</button>':'';
   const bindSkip=()=>{root.querySelectorAll('.skp').forEach(b=>b.onclick=()=>{answered=true;slips++;res.push({qt:cur.k||qs[qi],ok:false});ctx.log('wrong',{typed:'(gave up)',expect:cur.ans,err:'skipped'});draw('❌ Not this time. '+cur.ex,false);});};
@@ -27,7 +27,7 @@ function mountQuiz(root,ctx,o){
           if(over>0)window.scrollBy(0,over);}}}
     if(pop&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw(msg,ok);};
     {const fb=$('#ftg',root);if(fb)fb.onclick=()=>{cur.form=1-(cur.form||0);draw(msg,ok);};}   /* games can offer a second form of the same equation */
-    if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
+    if(cur.after)cur.after(root,{open:()=>{if(!answered&&!padOpen){padOpen=true;draw(msg,ok);}},set:s=>{if(!answered){buf=String(s);draw();}},submit,buf:()=>buf,log:(k,d)=>ctx.log(k,d),redraw:()=>draw(msg,ok)});   /* games with their own input (drag-and-drop) set the answer and submit through this */
     if($('#nx'))$('#nx').onclick=advance;
     bindSkip();
   }
@@ -56,12 +56,12 @@ function mountQuiz(root,ctx,o){
     const val=cur.parts?cur.parts.every((q,i)=>near(pv[i],q.ans)):(near(p.v,cur.ans)||rnd);let ok=val;
     if(ok&&cur.simplest&&p.n!=null&&gcd(p.n,p.d)!==1)ok=false,cur.ex='Right value, but the answer must be in its simplest form. '+cur.ex;
     if(!ok&&o.retry&&!cur.parts){                      /* retry:true → a wrong answer is not the end: the player keeps trying the same question */
-      answered=false;slips++;tries++;ctx.log('wrong',{typed:buf,expect:cur.ans,err:val?'not_simplified':'wrong_value'});
+      answered=false;slips++;tries++;ctx.log('wrong',{typed:(cur.optsText&&cur.optsText[+buf]!=null?cur.optsText[+buf]:buf),expect:(cur.optsText&&cur.optsText[+cur.ans]!=null?cur.optsText[+cur.ans]:cur.ans),err:val?'not_simplified':'wrong_value'});
       if(cur.nopad){(cur.tried=cur.tried||[]).push(+buf);cur.chosen=null;}
       const hint=tries>=3&&cur.ex?'<br><span class="tg-hint">💡 '+String(cur.ex).split('<br><b>Answer')[0]+'</span>':'';   /* after 3 tries, show the working (not the answer) */
       buf='';cst=Calc.fresh();draw('❌ Not quite — try again.'+hint);return;}
     if(ok)right++;else slips++;
-    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:cur.parts?pv.join(','):buf}:{typed:cur.parts?pv.join(','):buf,expect:cur.parts?cur.parts.map(q=>q.ans).join(','):cur.ans,err:val?'not_simplified':'wrong_value'});
+    res.push({qt:cur.k||qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:cur.parts?pv.join(','):(cur.optsText&&cur.optsText[+buf]!=null?cur.optsText[+buf]:buf)}:{typed:cur.parts?pv.join(','):(cur.optsText&&cur.optsText[+buf]!=null?cur.optsText[+buf]:buf),expect:cur.parts?cur.parts.map(q=>q.ans).join(','):(cur.optsText&&cur.optsText[+cur.ans]!=null?cur.optsText[+cur.ans]:cur.ans),err:val?'not_simplified':'wrong_value'});
     draw((ok?'✅ Correct! '+(rnd?buf+' rounds to '+cur.ans+' to '+cur.dp+' d.p. ':''):'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){
