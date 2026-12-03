@@ -47,9 +47,9 @@ REG.push({id:'match',name:'Number Match',emoji:'🔢',color:'#e8590c',cat:'Arith
  levels:LV.map((s,i)=>['Pairs of 10 · small board','Pairs of 10','Pairs of 10 · bigger','Pairs of 10 · big board','Sums only · target 10','Target 12','Target 12 · up to 11','Target 15','Target 20','Target 20 · sums only','Target 25','Boss: target 100'][i]),
  how:'Tap two numbers that are EQUAL or ADD UP TO the target. In the first four questions they must be able to “see” each other (only cleared gaps between them, along a row, column, diagonal or reading order); later questions let you match any two numbers. No moves left? Press ➕ Add numbers to copy the remaining numbers onto the end (the fewer times you need it, the better!).',
  art:'<div class="minibal">🔢</div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const s=LV[lv-1];let g,sel,adds,over,cleared;
-  function start(){g=mkBoard(s);sel=null;adds=99;over=false;cleared=0;draw();}
+  function start(){return seedBlock(ctx,'',start_);}function start_(){g=mkBoard(s);sel=null;adds=99;over=false;cleared=0;draw();}
   function draw(msg){
     const left=g.filter(v=>v!=null).length;
     let h=`<div class="nm"><div class="nm-t">Target: <b>${s.T}</b> &nbsp; ${s.eq===false?'(sums only)':'(equal pairs also work)'}</div><div class="nm-g" style="grid-template-columns:repeat(${COLS},1fr)">`;

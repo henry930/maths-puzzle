@@ -25,10 +25,10 @@ REG.push({id:'euler',name:'One-Stroke Drawing',emoji:'✏️',color:'#d9480f',ca
  levels:['The envelope','The star','The pentagon star','Easy network','Network','Bigger network','Large network','Giant network','Königsberg bridges: possible?','Possible or not? (7 points)','Possible or not? (8 points)','Possible or not? (9 points)'],
  how:'Tap a dot to start, then tap the next dot to trace a line. Every line must be drawn exactly once. Tip: look at how many lines meet at each dot! In the last questions, first decide: is it possible?',
  art:'<svg viewBox="0 0 100 100" width="110" height="110" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"><path d="M20 85H80V50H20ZM20 85L80 50M80 85L20 50M20 50L50 15L80 50"/></svg>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   let G,feasible,phase,cur,used,path,showDeg=false,over=false;
   const question=lv>=9;
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     if(FIXED[lv])G=FIXED[lv];else{const[n,e]=PAR[lv];G=genG(n,e,question?Math.random()<.5:true);}
     const odd=degs(G).filter(d=>d%2).length;feasible=odd===0||odd===2;
     used=Array(G.E.length).fill(false);path=[];cur=null;over=false;showDeg=false;
@@ -69,6 +69,7 @@ REG.push({id:'euler',name:'One-Stroke Drawing',emoji:'✏️',color:'#d9480f',ca
     draw(odd.length===0?'No odd points: you can start anywhere and you will finish where you started.':odd.length===2?`Exactly 2 odd points (shown in red). Start at one of them — you will finish at the other.`:`${odd.length} odd points (red). A one-stroke path can have only 0 or 2 odd points.`);
   }
   function answer(yes){
+    ctx.q=Object.assign({},ctx.q||{},{eq:'Can this drawing be traced in one stroke, without lifting the pen or repeating a line?',tags:[]});ctx.log(yes===feasible?'right':'wrong',{typed:yes?'Yes':'No',expect:feasible?'Yes':'No'});
     if(yes===feasible){
       const d=degs(G),odd=d.filter(x=>x%2).length;showDeg=true;
       if(feasible){phase='draw';draw(`Correct! It has ${odd} odd point${odd===1?'':'s'}, so it can be done. Now prove it by drawing it!`);}

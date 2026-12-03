@@ -122,7 +122,7 @@ function gameUrl(e,all){const q=e.pq||{};let u='../'+e.g+'/';
   return u+'#'+e.l;}
 function qPage(app){const e=ST.oe;const bad=e.k==='wrong'||e.k==='fail';
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>history.back()},'← Back')),
-    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)+(e.pq&&e.pq.no!=null?' · Question ID '+e.g+'-'+(e.pq.qk||'L'+e.l)+'-'+e.pq.no:'')),qDetail(e,ST.oall),h('div',{style:'margin-top:12px'},h('a',{class:'btn',href:gameUrl(e,ST.oall),style:'text-decoration:none;display:inline-block'},e.pq&&e.pq.no!=null?'Open this exact question in the game ▶':'Open the game at this level ▶'))));}
+    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)+(' · Question ID '+(e.pq&&e.pq.no!=null?e.g+'-'+(e.pq.qk||'L'+e.l)+'-'+e.pq.no:e.g+'-L'+e.l))),qDetail(e,ST.oall),h('div',{style:'margin-top:12px'},h('a',{class:'btn',href:gameUrl(e,ST.oall),style:'text-decoration:none;display:inline-block'},e.pq&&e.pq.no!=null?'Open this exact question in the game ▶':'Open the game at this level ▶'))));}
 function render(){
   const app=document.getElementById('app');app.replaceChildren();
   if(ST.oe){qPage(app);return;}const evs=visible();const days=daysOf(evs);

@@ -60,9 +60,9 @@ REG.push({id:'digits',name:'Digit Detective',emoji:'🕵️',color:'#e8478b',cat
  levels:['Add · 2-digit','Add · 3-digit','Subtract · 3-digit','Multiply · 2-digit × 1-digit','Multiply · 3-digit × 1-digit','Multiply · 2-digit × 2-digit','Divide · 2-digit ÷ 1-digit','Divide · 3-digit ÷ 1-digit','Divide · 2-digit ÷ 2-digit','Divide · 3-digit ÷ 2-digit','Divide with remainder · easy','Divide with remainder · boss'],
  how:'Some digits are hidden. Tap a ? box, then type a digit so that the whole calculation is correct. More than one answer can work — any correct one wins!',
  art:'<div class="minidd">4<u>?</u> ÷ 7 = <u>?</u></div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const L=LVS[lv-1];let P,vals,sel,locked,over=false;
-  function build2(){P=gen(L);vals=P.nums.map(s=>[...s]);locked=new Set();P.blanks.forEach(([i,j])=>vals[i][j]='');sel=0;over=false;draw();}
+  function build2(){return seedBlock(ctx,'',build2_);}function build2_(){P=gen(L);vals=P.nums.map(s=>[...s]);locked=new Set();P.blanks.forEach(([i,j])=>vals[i][j]='');sel=0;over=false;draw();}
   const key=(i,j)=>i+','+j;
   function nextBlank(from){for(let k=1;k<=P.blanks.length;k++){const b=(from+k)%P.blanks.length,[i,j]=P.blanks[b];if(vals[i][j]==='')return b;}return from;}
   function draw(msg){

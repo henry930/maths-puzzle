@@ -4,7 +4,7 @@ REG.push({id:'grid',name:'Number Grid',emoji:'🧩',color:'#7c5cff',
  cat:'Arithmetic',levels:['2×2 · add only','2×2 · + and −','2×2 · + − ×','2×2 · digits up to 15','3×3 · add only','3×3 · + and −','3×3 · × and +','3×3 · + − ×','3×3 · digits up to 12','3×3 · digits up to 15','3×3 · digits up to 20','3×3 · boss: up to 25'],
  how:'Tap a digit from the tray, then tap a square. Each line is worked out in order, left to right (or top to bottom). Make every answer match!',
  art:'<div class="minigrid"><b>4</b><i>+</i><b>2</b><i>=</i><b>6</b></div>',
- mount(root,lv,ctx){
+ mount(root,lv,ctx){ctx=replayCtx(ctx,root);
   const LV=[[2,['+'],9],[2,['+','−'],9],[2,['+','−','×'],9],[2,['+','−','×'],15],[3,['+'],9],[3,['+','−'],9],[3,['+','×'],9],[3,['+','−','×'],9],[3,['+','−','×'],12],[3,['+','−','×'],15],[3,['+','−','×'],20],[3,['+','−','×'],25]][lv-1];const n=LV[0],opsA=LV[1],top=LV[2];
   const ap=(a,o,b)=>o==='+'?a+b:o==='−'?a-b:a*b;
   let P,placed,lock,selDigit=null,over=false;
@@ -19,7 +19,7 @@ REG.push({id:'grid',name:'Number Grid',emoji:'🧩',color:'#7c5cff',
       if([...rowR,...colR].every(x=>x>=0&&x<=400)&&new Set([...rowR,...colR]).size>=n+1)return{dig,hop,vop,g,rowR,colR};
     }
   }
-  function build(){
+  function build(){return seedBlock(ctx,'',build_);}function build_(){
     P=gen();placed=Array.from({length:n},()=>Array(n).fill(null));lock=Array.from({length:n},()=>Array(n).fill(false));selDigit=null;over=false;draw();
   }
   function line(kind,k){ // returns {full,ok}
