@@ -966,8 +966,14 @@ function replayParam(){try{const p=new URLSearchParams(location.search);const r=
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
 function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
-function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);},win(){},q:null,perf:null});
-  document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
+const EXM=/[?&]ex=1\b/.test(location.search);
+if(EXM){document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('exm'));const st=document.createElement('style');st.textContent='body.exm .overlay,body.exm #gbar,body.exm #glvname,body.exm #howto,body.exm .hero,body.exm #rpnote{display:none!important}body.exm{background:#fff}';document.head.appendChild(st);}
+/* bank mode (?bank=1): list the numbered questions of this level to the parent page (teacher exercise builder) */
+function bankMode(ctx,keys,QT,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
+  [...new Set(keys)].forEach(k=>{for(let j=1;j<=M;j++){try{const cur=withSeed(qSeed(ctx.id,k,j),()=>QT[k]());if(!cur||cur.stages)continue;const t=String(textOf(k,cur)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:k,no:j,eq:t.slice(0,300),opts:cur.optsText||null});}catch(e){}}});
+  try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);if(EXM){try{parent.postMessage({pz:'ex',kind:k,detail:d},'*');}catch(e){}}},win(){},q:null,perf:null});
+  document.querySelectorAll('#rpnote').forEach(x=>x.remove());{const so=document.createElement('style');so.textContent='.overlay{display:none!important}';document.head.appendChild(so);}const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
   nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
   const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
 function demoBegin(g){ // remount the REAL game at level 1 with a seeded question, no saving/logging
@@ -1724,6 +1730,7 @@ function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=D
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
   const RP=replayParam();ctx=replayCtx(ctx,root);
+  if(bankMode(ctx,o.pool,o.QT,qBank(o),(k,cur)=>{const q=o.qq?o.qq(k,cur):(o.game?quizQ(o.game,k,cur):null);return q&&q.eq?q.eq:cur.q;}))return;
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
@@ -2884,7 +2891,7 @@ REG.push({id:'chance',name:'Chance Lab',emoji:'🎰',color:'#c2255c',cat:'Probab
  how:'Read the picture, then tap a box and type your answer: the top box is the numerator and the bottom box is the denominator, like 3 over 10 (any equivalent fraction is accepted). If the question asks for a decimal or a whole number, just fill in the top box. You can use the keypad or your keyboard (Tab switches boxes).',
  art:'<div class="minich">🎲🎲</div>',
  mount(root,lv,ctx){ctx=replayCtx(ctx,root);
-  const key=POOL[lv-1][0];let cur,num,den,fld,answered,solved,tries;
+  const key=POOL[lv-1][0];if(bankMode(ctx,[key],QT,qBank({QT}),(k,cur)=>{const q=quizQ('chance',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let cur,num,den,fld,answered,solved,tries;
   function start(){cur=seedBlock(ctx,key,()=>QT[key](),qBank({QT}));num='';den='';fld='n';answered=false;solved=false;tries=0;ctx.q=quizQ('chance',key,cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch">
@@ -3208,7 +3215,7 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
  mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
-  const pool=POOL[lv-1];let qs,qi,right,cur,buf,answered,res;
+  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res;
   function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
   function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}));buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){

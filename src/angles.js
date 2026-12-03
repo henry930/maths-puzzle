@@ -281,7 +281,7 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
  mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
-  const pool=POOL[lv-1];let qs,qi,right,cur,buf,answered,res;
+  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res;
   function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
   function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}));buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){

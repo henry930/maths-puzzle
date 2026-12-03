@@ -144,8 +144,14 @@ function replayParam(){try{const p=new URLSearchParams(location.search);const r=
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
 function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
-function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);},win(){},q:null,perf:null});
-  document.querySelectorAll('#rpnote').forEach(x=>x.remove());const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
+const EXM=/[?&]ex=1\b/.test(location.search);
+if(EXM){document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('exm'));const st=document.createElement('style');st.textContent='body.exm .overlay,body.exm #gbar,body.exm #glvname,body.exm #howto,body.exm .hero,body.exm #rpnote{display:none!important}body.exm{background:#fff}';document.head.appendChild(st);}
+/* bank mode (?bank=1): list the numbered questions of this level to the parent page (teacher exercise builder) */
+function bankMode(ctx,keys,QT,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
+  [...new Set(keys)].forEach(k=>{for(let j=1;j<=M;j++){try{const cur=withSeed(qSeed(ctx.id,k,j),()=>QT[k]());if(!cur||cur.stages)continue;const t=String(textOf(k,cur)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:k,no:j,eq:t.slice(0,300),opts:cur.optsText||null});}catch(e){}}});
+  try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);if(EXM){try{parent.postMessage({pz:'ex',kind:k,detail:d},'*');}catch(e){}}},win(){},q:null,perf:null});
+  document.querySelectorAll('#rpnote').forEach(x=>x.remove());{const so=document.createElement('style');so.textContent='.overlay{display:none!important}';document.head.appendChild(so);}const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
   nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
   const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
 function demoBegin(g){ // remount the REAL game at level 1 with a seeded question, no saving/logging

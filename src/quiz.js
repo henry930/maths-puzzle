@@ -4,6 +4,7 @@ function makeEntries(SKILLS,DF){const E=[];SKILLS.forEach(([nm,k,n])=>{const d=D
 // shared 5-question quiz engine (pass 4/5)
 function mountQuiz(root,ctx,o){
   const RP=replayParam();ctx=replayCtx(ctx,root);
+  if(bankMode(ctx,o.pool,o.QT,qBank(o),(k,cur)=>{const q=o.qq?o.qq(k,cur):(o.game?quizQ(o.game,k,cur):null);return q&&q.eq?q.eq:cur.q;}))return;
   let qs,qi,right,cur,buf,answered,res,padOpen=false,slips=0,pv=[],pi=0,cst=null,scrolled=false,tries=0;
   const isCalc=()=>!!o.calc&&!!cur&&!cur.nopad&&!cur.parts&&cur.calc!==false;   /* calc:true → the answer pad is the shared calculator keypad (calc.js) */
   const start=()=>{qs=RP?[RP.qt]:Array.from({length:o.single?1:5},()=>pick(o.pool));qi=0;right=0;res=[];next();};
