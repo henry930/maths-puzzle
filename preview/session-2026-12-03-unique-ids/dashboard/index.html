@@ -2529,7 +2529,7 @@ async function pick(name){ST.student=name;ST.logGame='';ST.logKind='';ST.open=''
 ST.tab='act';ST.ex={view:'list',list:null,msg:'',B:null,R:null,code:'',cell:null};
 const exUrl=c=>new URL('../exercise/?c='+c,location.href).href;
 const game_id=(g,it)=>qidTxt(g,it.qk,it.no,ST.ex.B?ST.ex.B.lv:1,it.qid);
-const exKey=q=>q.g+'|'+(q.qk||'')+'|'+q.no;
+const exKey=q=>q.qid!=null?q.g+'|'+q.qid:q.g+'|'+(q.qk||'')+'|L'+(q.l||'')+'|'+q.no;
 function tabsBar(){const t=(k,l)=>h('button',{class:ST.tab===k?'on':'','aria-pressed':String(ST.tab===k),onclick:()=>{ST.tab=k;if(k==='ex'){ST.ex.view='list';exLoadList();}render();}},l);
   return h('div',{class:'bar',style:'margin:0 0 8px'},h('div',{class:'seg',role:'group','aria-label':'Dashboard section'},t('act','Activity'),t('ex','Exercises')));}
 async function exLoadList(){const r=await rpc('pz_ex_list',{p_key:ST.key});ST.ex.list=r&&r.ok?r.exercises:[];ST.ex.msg=r&&r.ok?'':'Could not load your Exercises.';if(ST.tab==='ex')render();}
