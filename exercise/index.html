@@ -70,7 +70,7 @@ function record(ok,typed,expect){if(locked)return;locked=true;const q=EX.qs[qi];
   setTimeout(()=>{qi++;locked=false;ask();},650);}
 addEventListener('message',e=>{
   if(!frame||e.source!==frame.contentWindow)return;const d=e.data;if(!d||d.pz!=='ex')return;
-  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'){const x=d.detail||{};record(d.kind==='right',x.typed,x.expect);}
+  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect);}
 });
 async function finish(){
   const secs=Math.round((Date.now()-t0)/1000);
