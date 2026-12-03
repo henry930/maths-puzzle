@@ -142,17 +142,18 @@ function pickJ(game,key,M){let S;try{S=JSON.parse(localStorage.getItem('pz-seen'
   const j=best[Math.floor(Math.random()*best.length)];S[game+'|'+key+'|'+j]=min+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
 function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!=='')};}catch(e){return null;}}
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
-function seedBlock(ctx,key,fn,M){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
+function qidOf(kidx,lv,j){return kidx>=0?(kidx+1)*100+j:lv*1000+j;}
+function seedBlock(ctx,key,fn,M,QT){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.qid=qidOf(QT&&k?Object.keys(QT).indexOf(k):-1,ctx.lv,j);ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
 const EXM=/[?&]ex=1\b/.test(location.search);
 if(EXM){document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('exm'));const st=document.createElement('style');st.textContent='body.exm .overlay,body.exm #gbar,body.exm #glvname,body.exm #howto,body.exm .hero,body.exm #rpnote,body.exm #nw{display:none!important}body.exm{background:#fff}';document.head.appendChild(st);}
 /* bank mode (?bank=1): list the numbered questions of this level to the parent page (teacher exercise builder) */
 function bankMode(ctx,keys,QT,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
-  [...new Set(keys)].forEach(k=>{for(let j=1;j<=M;j++){try{const cur=withSeed(qSeed(ctx.id,k,j),()=>QT[k]());if(!cur||cur.stages)continue;const t=String(textOf(k,cur)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:k,no:j,eq:t.slice(0,300),opts:cur.optsText||null});}catch(e){}}});
+  [...new Set(keys)].forEach(k=>{for(let j=1;j<=M;j++){try{const cur=withSeed(qSeed(ctx.id,k,j),()=>QT[k]());if(!cur||cur.stages)continue;const t=String(textOf(k,cur)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:k,no:j,qid:qidOf(Object.keys(QT).indexOf(k),ctx.lv,j),eq:t.slice(0,300),opts:cur.optsText||null});}catch(e){}}});
   try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
 /* bank mode for games with one generated task per number (no question types): numbers 1..M of this level */
 function bankSimple(ctx,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
-  for(let j=1;j<=M;j++){try{const t=String(withSeed(qSeed(ctx.id,'L'+ctx.lv,j),textOf)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:'',no:j,eq:t.slice(0,300),opts:null});}catch(e){}}
+  for(let j=1;j<=M;j++){try{const t=String(withSeed(qSeed(ctx.id,'L'+ctx.lv,j),textOf)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:'',no:j,qid:qidOf(-1,ctx.lv,j),eq:t.slice(0,300),opts:null});}catch(e){}}
   try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
 function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);if(EXM){try{parent.postMessage({pz:'ex',kind:k,detail:d},'*');}catch(e){}}},win(){if(EXM){const p=this.perf||{};const t=p.moves!=null?'Solved in '+p.moves+' move'+(p.moves===1?'':'s')+(p.best?' (shortest '+p.best+')':'')+(p.hints?', '+p.hints+' hint'+(p.hints>1?'s':''):'')+(p.undos?', '+p.undos+' undo'+(p.undos>1?'s':''):''):'Completed';try{parent.postMessage({pz:'ex',kind:'complete',detail:{typed:t,expect:''}},'*');}catch(e){}}},q:null,perf:null});
   document.querySelectorAll('#rpnote').forEach(x=>x.remove());{const so=document.createElement('style');so.textContent='.overlay{display:none!important}';document.head.appendChild(so);}const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
@@ -201,7 +202,7 @@ function openGame(id,lv,fromRoute){
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'')+(typeof kpBtn!=='undefined'?`<div>${kpBtn(g,lv)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
   ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
-    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no}):this.q},detail):detail);},
+    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no,qid:this.qid}):this.q},detail):detail);},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},
     timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h},
     win(title,text,again,againLabel,opt){const gain=markDone(id,lv),first=gain===lvPts(lv);const chip=pills.children[lv-1];if(chip)chip.classList.add('dn');const nx=pickNext(id,lv,again,first);if(opt&&opt.stay){const nb=$('#nw');if(nb&&!nx.none){nb.textContent=nx.label;nb.onclick=()=>goNext(id,nx,again);}}showWin(title,text+(gain?` <b class="gain">+${gain} pts ⭐</b>`:''),again,nx,opt&&opt.stay);}};

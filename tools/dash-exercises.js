@@ -1,6 +1,7 @@
 /* ================= Exercises (teacher builds a set of numbered questions, students play it from a link / QR code) ================= */
 ST.tab='act';ST.ex={view:'list',list:null,msg:'',B:null,R:null,code:'',cell:null};
 const exUrl=c=>new URL('../exercise/?c='+c,location.href).href;
+const game_id=(g,it)=>qidTxt(g,it.qk,it.no,ST.ex.B?ST.ex.B.lv:1,it.qid);
 const exKey=q=>q.g+'|'+(q.qk||'')+'|'+q.no;
 function tabsBar(){const t=(k,l)=>h('button',{class:ST.tab===k?'on':'','aria-pressed':String(ST.tab===k),onclick:()=>{ST.tab=k;if(k==='ex'){ST.ex.view='list';exLoadList();}render();}},l);
   return h('div',{class:'bar',style:'margin:0 0 8px'},h('div',{class:'seg',role:'group','aria-label':'Dashboard section'},t('act','Activity'),t('ex','Exercises')));}
@@ -38,17 +39,17 @@ function exBuild(app){const B=ST.ex.B;
   if(B.err)app.append(h('p',{class:'msg err'},B.err));
   if(B.items){
     const groups={};B.items.forEach(it=>{(groups[it.qk]=groups[it.qk]||[]).push(it);});
-    const add=it=>{if(B.sel.length>=100)return;if(!B.sel.some(s=>exKey(s)===exKey(it)))B.sel.push({g:B.game,l:B.lv,qk:it.qk,no:it.no,eq:it.eq});};
+    const add=it=>{if(B.sel.length>=100)return;if(!B.sel.some(s=>exKey(s)===exKey(it)))B.sel.push({g:B.game,l:B.lv,qk:it.qk,no:it.no,qid:it.qid,eq:it.eq});};
     const rm=it=>{B.sel=B.sel.filter(s=>exKey(s)!==exKey(Object.assign({g:B.game},it)));};
     const has=it=>B.sel.some(s=>exKey(s)===exKey(Object.assign({g:B.game},it)));
     const box=h('div',{class:'card'},h('div',{class:'bar',style:'margin:0 0 6px'},h('b',{},B.items.length+' questions in this level'),
       h('button',{onclick:()=>{const pool=B.items.filter(it=>!has(it));for(let i=0;i<5&&pool.length;i++){add(pool.splice(Math.floor(Math.random()*pool.length),1)[0]);}render();}},'Add 5 random'),
       h('button',{onclick:()=>{B.items.forEach(add);render();}},'Add all')));
-    Object.keys(groups).forEach(k=>{box.append(h('div',{class:'sub',style:'margin:10px 0 2px;font-weight:600'},'Type '+k+' · '+groups[k].length+' question'+(groups[k].length>1?'s':'')));
+    Object.keys(groups).forEach(k=>{box.append(h('div',{class:'sub',style:'margin:10px 0 2px;font-weight:600'},(k?'Knowledge point '+k:'Level questions')+' · '+groups[k].length+' question'+(groups[k].length>1?'s':'')));
       groups[k].forEach(it=>{const pk=exKey(Object.assign({g:B.game},it));
         box.append(h('div',{style:'padding:6px 0;border-top:1px solid var(--grid)'},
           h('label',{style:'display:flex;gap:8px;align-items:flex-start;cursor:pointer'},h('input',{type:'checkbox',checked:has(it),style:'width:auto;margin-top:3px',onchange:e=>{if(e.target.checked)add(it);else rm(it);render();}}),
-            h('span',{style:'overflow-wrap:anywhere'},h('b',{},'#'+it.no+'  '),it.eq||'(see preview)',it.opts?h('span',{class:'sub',style:'display:block;margin:2px 0 0'},'Options: '+it.opts.join(' · ')):null)),
+            h('span',{style:'overflow-wrap:anywhere'},h('b',{},game_id(B.game,it)+'  '),it.eq||'(see preview)',it.opts?h('span',{class:'sub',style:'display:block;margin:2px 0 0'},'Options: '+it.opts.join(' · ')):null)),
           h('button',{class:'link',style:'margin:2px 0 0 26px',onclick:()=>{B.prev[pk]=!B.prev[pk];render();}},B.prev[pk]?'Hide preview':'Preview'),
           B.prev[pk]?h('iframe',{src:'../'+B.game+'/?r='+encodeURIComponent(it.qk)+'.'+it.no+'&preview=all#'+B.lv,style:'width:100%;height:460px;border:1px solid var(--grid);border-radius:8px;margin-top:6px;background:#fff'}):null));});});
     app.append(box);}
@@ -56,7 +57,7 @@ function exBuild(app){const B=ST.ex.B;
   const sc=h('div',{class:'card'},h('h2',{},'2. Your Exercise ('+B.sel.length+' question'+(B.sel.length===1?'':'s')+')'));
   if(!B.sel.length)sc.append(h('p',{class:'sub'},'Nothing added yet.'));
   B.sel.forEach((s,i)=>sc.append(h('div',{style:'display:flex;gap:6px;align-items:flex-start;padding:6px 0;border-top:1px solid var(--grid)'},
-    h('span',{style:'flex:1;overflow-wrap:anywhere'},h('b',{},(i+1)+'. '),h('span',{class:'sub',style:'margin:0'},gname(s.g)+' · level '+s.l+' · ID '+s.g+'-'+(s.qk||'L'+s.l)+'-'+s.no+' — '),s.eq||''),
+    h('span',{style:'flex:1;overflow-wrap:anywhere'},h('b',{},(i+1)+'. '),h('span',{class:'sub',style:'margin:0'},gname(s.g)+' · level '+s.l+' · ID '+qidTxt(s.g,s.qk,s.no,s.l,s.qid)+' — '),s.eq||''),
     h('button',{'aria-label':'Move up',disabled:i===0,onclick:()=>{[B.sel[i-1],B.sel[i]]=[B.sel[i],B.sel[i-1]];render();}},'↑'),
     h('button',{'aria-label':'Move down',disabled:i===B.sel.length-1,onclick:()=>{[B.sel[i+1],B.sel[i]]=[B.sel[i],B.sel[i+1]];render();}},'↓'),
     h('button',{'aria-label':'Remove',onclick:()=>{B.sel.splice(i,1);render();}},'✕'))));
@@ -90,7 +91,7 @@ function exResults(app){const E=ST.ex,R=E.R;
   const pct=['Correct','',''].concat(ex.qs.map((q,i)=>{const c=at.filter(a=>(a.answers||[]).some(x=>x.i===i&&x.ok)).length;return Math.round(c/at.length*100)+'%';}));
   rows.push(pct.map((c,i)=>i===0?h('b',{},'% correct'):c));
   app.append(h('div',{class:'card'},h('h2',{},'Results by student'),h('p',{class:'sub'},'Tap ✓ or ✗ to see what the student answered.'),tbl(head,rows,[0])));
-  if(E.cell){const c=E.cell,q=ex.qs[c.q];app.append(h('div',{class:'card'},h('h2',{},c.name+' · Question '+(c.q+1)),h('p',{class:'sub',style:'margin:0 0 6px'},gname(q.g)+' · ID '+q.g+'-'+(q.qk||'L'+q.l)+'-'+q.no),h('div',{class:'qbox'},q.eq||'(see the game)'),
+  if(E.cell){const c=E.cell,q=ex.qs[c.q];app.append(h('div',{class:'card'},h('h2',{},c.name+' · Question '+(c.q+1)),h('p',{class:'sub',style:'margin:0 0 6px'},gname(q.g)+' · ID '+qidTxt(q.g,q.qk,q.no,q.l,q.qid)),h('div',{class:'qbox'},q.eq||'(see the game)'),
     h('p',{style:'margin:8px 0;overflow-wrap:anywhere'},c.x.ok?'Correct. ':'Wrong. ','Answered: ',h('b',{},c.x.typed||'(nothing)'),c.x.ok||!c.x.expect?'':[' · Correct answer: ',h('b',{},c.x.expect)],' · ',c.x.secs+' s'),
     h('a',{class:'btn',href:'../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(c.x.typed?'&a='+encodeURIComponent(c.x.typed):'')+'&preview=all#'+(q.l||1),target:'_blank',rel:'noopener',style:'text-decoration:none'},h('button',{},'Open this exact question in the game ▶'))));}
   /* per question: wrong answers */
@@ -103,6 +104,6 @@ function exResults(app){const E=ST.ex,R=E.R;
   const done=new Set(at.map(a=>a.name.toLowerCase()));const miss=ST.players.filter(p=>!done.has(p.name.toLowerCase())).map(p=>p.name);
   if(miss.length)app.append(h('div',{class:'card'},h('h2',{},'Not finished yet ('+miss.length+')'),h('p',{class:'sub',style:'margin:0;overflow-wrap:anywhere'},miss.join(', '))));}
 function exCsv(R){const cc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const ex=R.exercise;
-  const head=['Student','Score','Total','Seconds','Submitted'].concat(ex.qs.map((q,i)=>'Q'+(i+1)+' '+(q.g+'-'+(q.qk||'L'+q.l)+'-'+q.no)));
+  const head=['Student','Score','Total','Seconds','Submitted'].concat(ex.qs.map((q,i)=>'Q'+(i+1)+' '+qidTxt(q.g,q.qk,q.no,q.l,q.qid)));
   const lines=[head.map(cc).join(',')].concat(R.attempts.map(a=>{const by={};(a.answers||[]).forEach(x=>by[x.i]=x);return[a.name,a.score,a.total,a.secs,a.submitted_at].concat(ex.qs.map((q,i)=>by[i]?(by[i].ok?'correct: ':'wrong: ')+by[i].typed:'')).map(cc).join(',');}));
   const b=new Blob([lines.join('\n')],{type:'text/csv'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='exercise-'+ex.code+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),2000);}

@@ -50,7 +50,7 @@ const fmtDT=t=>new Date(t).toLocaleString('en-GB',{day:'numeric',month:'short',h
 const kindLabel=e=>e.k==='complete'?(e.first?'Finished (first time)':'Finished'):e.k==='wrong'?'Wrong attempt':e.k==='right'?'Correct answer':e.k==='fail'?'Failed attempt':e.k;
 const errLabel=x=>{if(!x)return '';const t=String(x).replace(/[\[\]"]/g,'');return t==='wrong_value'?'wrong value':t==='not_simplified'?'not fully simplified':t.replace(/_/g,' ');};
 const ago=t=>{if(!t)return '–';const m=Math.round((Date.now()-new Date(t))/60000);return m<2?'just now':m<60?m+' min ago':m<1440?Math.round(m/60)+' h ago':Math.round(m/1440)+' d ago';};
-function pq(q){if(!q)return null;if(typeof q==='object'){return{eq:String(q.eq!=null?q.eq:(q.t||q.text||JSON.stringify(q).slice(0,200))),diff:q.diff!=null?q.diff:null,tags:Array.isArray(q.tags)?q.tags:[],sd:q.sd!=null?q.sd:null,qk:q.qk!=null?q.qk:null,no:q.no!=null?q.no:null,opts:Array.isArray(q.opts)?q.opts:null};}if(typeof q==='string'&&q[0]==='{'){try{const o=JSON.parse(q);return{eq:String(o.eq||''),diff:o.diff,tags:Array.isArray(o.tags)?o.tags:[]};}catch(e){const m=/"eq":\s*"((?:[^"\\]|\\.)*)/.exec(q);return m?{eq:m[1].replace(/\\"/g,'"'),diff:null,tags:[]}:{eq:q.slice(0,200)};}}return{eq:String(q)};}
+function pq(q){if(!q)return null;if(typeof q==='object'){return{eq:String(q.eq!=null?q.eq:(q.t||q.text||JSON.stringify(q).slice(0,200))),diff:q.diff!=null?q.diff:null,tags:Array.isArray(q.tags)?q.tags:[],sd:q.sd!=null?q.sd:null,qk:q.qk!=null?q.qk:null,no:q.no!=null?q.no:null,qid:q.qid!=null?q.qid:null,opts:Array.isArray(q.opts)?q.opts:null};}if(typeof q==='string'&&q[0]==='{'){try{const o=JSON.parse(q);return{eq:String(o.eq||''),diff:o.diff,tags:Array.isArray(o.tags)?o.tags:[]};}catch(e){const m=/"eq":\s*"((?:[^"\\]|\\.)*)/.exec(q);return m?{eq:m[1].replace(/\\"/g,'"'),diff:null,tags:[]}:{eq:q.slice(0,200)};}}return{eq:String(q)};}
 const norm=e=>{const d=e.detail||{};const c=e.kind==='complete';return{d,pq:pq(d.q),t:new Date(e.at).getTime(),n:e.name,g:e.game,l:e.level,k:e.kind,secs:c?Math.min(+d.secs||0,CAP):0,gain:c?(+d.gain||0):0,first:c&&(+d.n===1)};};
 /* ---------- tooltip ---------- */
 const tip=()=>document.getElementById('tip');
@@ -117,13 +117,14 @@ function playerStats(p){const d=(p.data&&p.data.done)||{};let pts=0,lv=0;const g
 function openQ(e,all){ST.sy=window.scrollY;ST.oe=e;ST.oall=all;history.pushState({q:1},'');render();window.scrollTo(0,0);}
 function closeQ(){ST.oe=null;render();window.scrollTo(0,ST.sy||0);}
 window.addEventListener('popstate',()=>{if(ST.oe)closeQ();});
+const qidTxt=(g,qk,no,l,qid)=>qid!=null?g+'-'+qid:(no!=null?g+'-'+(qk||'L'+l)+'-'+no:g+'-L'+l);
 function gameUrl(e,all){const q=e.pq||{};let u='../'+e.g+'/';
   if(q.no!=null){const same=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&(x.k==='wrong'||x.k==='right')&&x.d&&x.d.typed!=null&&x.d.typed!=='').sort((a,b)=>a.t-b.t).map(x=>x.d.typed);
     u+='?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(same.length?'&a='+same.map(encodeURIComponent).join('%7C'):'');}
   return u+'#'+e.l;}
 function qPage(app){const e=ST.oe;const bad=e.k==='wrong'||e.k==='fail';
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>history.back()},'← Back')),
-    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)+(' · Question ID '+(e.pq&&e.pq.no!=null?e.g+'-'+(e.pq.qk||'L'+e.l)+'-'+e.pq.no:e.g+'-L'+e.l))),qDetail(e,ST.oall),h('div',{style:'margin-top:12px'},h('a',{class:'btn',href:gameUrl(e,ST.oall),style:'text-decoration:none;display:inline-block'},e.pq&&e.pq.no!=null?'Open this exact question in the game ▶':'Open the game at this level ▶'))));}
+    h('div',{class:'card'},h('h2',{style:'margin:0'},(e.n||ST.student)+' · '+kindLabel(e)),h('p',{class:'sub'},fmtDT(e.t)+(' · Question ID '+qidTxt(e.g,e.pq&&e.pq.qk,e.pq&&e.pq.no,e.l,e.pq&&e.pq.qid))),qDetail(e,ST.oall),h('div',{style:'margin-top:12px'},h('a',{class:'btn',href:gameUrl(e,ST.oall),style:'text-decoration:none;display:inline-block'},e.pq&&e.pq.no!=null?'Open this exact question in the game ▶':'Open the game at this level ▶'))));}
 function render(){
   const app=document.getElementById('app');app.replaceChildren();
   if(ST.oe){qPage(app);return;}if(ST.tab==='ex'){exRender(app);return;}const evs=visible();const days=daysOf(evs);
