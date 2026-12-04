@@ -25,6 +25,8 @@ function ev(q){
   if(!/^[-+*/() 0-9.]+$/.test(s))throw new Error('cannot parse '+q);
   return Function('return('+s+')')();
 }
+/* saved progress is keyed by step index: existing steps must never move (new steps go at the END) */
+{const old=require('./daily5-step-ids.json');old.forEach((id,i)=>{if(!D.STEPS[i]||D.STEPS[i].id!==id)F('step order changed at '+i+' ('+id+'): append new steps at the end so saved progress stays valid');});}
 let n=0;
 D.STEPS.forEach(st=>{
   if(st.items.length<4)F('step too small '+st.id);
