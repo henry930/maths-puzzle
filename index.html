@@ -368,7 +368,7 @@ a.card.news{text-decoration:none;color:inherit}
 .card.game{aspect-ratio:1;padding:0;gap:0;border-radius:20px}
 .card.game .art{flex:1;min-height:0;height:auto;overflow:hidden;font-size:38px}
 .card.game h3{margin:0;padding:8px 10px 10px;font-size:15px;line-height:1.2;text-align:center;min-height:2.6em;display:flex;align-items:center;justify-content:center;background:#fff}
-.sentinel{grid-column:1/-1;height:1px}
+.sentinel{grid-column:1/-1;min-height:44px;border:0;background:transparent;color:#6741d9;font:800 15px inherit;font-family:inherit;cursor:pointer;opacity:.75}
 .card.game .art>*{max-width:100%}
 .card.game .art .minigrid{transform:scale(.7)}
 .card.game .art .miniriver{font-size:34px;letter-spacing:0;white-space:nowrap}
@@ -1133,14 +1133,21 @@ function renderMenu(){
       c.innerHTML=`<div class="gc"><h3>${G.name.replace(/\s*[（(].*$/,"")}<i></i></h3><div class="gpic">${A.svg}</div>${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':NEW_GAMES.includes(G.id)?'<span class="tag new">🆕 New</span>':''}</div>`;}
     else c.innerHTML=`<div class="art">${G.art}${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div><h3>${G.name}</h3>`;
     c.onclick=()=>openGame(G.id,startLv(G));return c;};
+  /* Infinite scroll. Do not rely on IntersectionObserver alone (it only fires when visibility CHANGES, and some browsers/zoom levels never re-fire it):
+     fill() loads more cards while the sentinel is near the viewport, and runs on scroll, resize, load and after every batch.
+     The sentinel is also a real "Show more" button, so a student can always get the rest even if scrolling misbehaves. */
   if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}
-  const BATCH=12;let shown=0;const sent=el('div','sentinel');g.appendChild(sent);
-  const more=()=>{list.slice(shown,shown+BATCH).forEach(G=>g.insertBefore(mkCard(G),sent));shown=Math.min(list.length,shown+BATCH);
-    if(shown>=list.length){sent.remove();if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}}};
+  if(window.__menuFill){['scroll','resize','load','orientationchange'].forEach(ev=>window.removeEventListener(ev,window.__menuFill));window.__menuFill=null;}
+  const BATCH=12;let shown=0;const sent=el('button','sentinel','Show more games ▾');g.appendChild(sent);
+  const stop=()=>{sent.remove();if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}if(window.__menuFill){['scroll','resize','load','orientationchange'].forEach(ev=>window.removeEventListener(ev,window.__menuFill));window.__menuFill=null;}};
+  const more=()=>{list.slice(shown,shown+BATCH).forEach(G=>g.insertBefore(mkCard(G),sent));shown=Math.min(list.length,shown+BATCH);if(shown>=list.length)stop();};
+  const fill=()=>{if($('#menu').hidden)return;let n=0;while(shown<list.length&&sent.isConnected&&sent.getBoundingClientRect().top<innerHeight+600&&n++<20)more();};
+  sent.onclick=()=>{more();setTimeout(fill,0);};
   more();
   if(shown<list.length){
-    if('IntersectionObserver' in window){window.__menuIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){more();const io=window.__menuIO;if(io&&sent.isConnected){io.unobserve(sent);io.observe(sent);}}},{rootMargin:'300px'});window.__menuIO.observe(sent);}   /* re-observe after each batch: IO only fires on a visibility change, so on wide screens (sentinel still inside the margin) loading would stall at the first batch */
-    else while(shown<list.length)more();
+    window.__menuFill=fill;['scroll','resize','load','orientationchange'].forEach(ev=>window.addEventListener(ev,fill,{passive:true}));
+    if('IntersectionObserver' in window){window.__menuIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))fill();},{rootMargin:'600px'});window.__menuIO.observe(sent);}
+    fill();setTimeout(fill,300);setTimeout(fill,1200);   /* layout settles after fonts/art: check again */
   }
 }
 function renderNews(g){
