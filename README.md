@@ -237,3 +237,17 @@ Five minutes a day of fluency training, modelled on Times Tables Rock Stars and 
 **Division in columns and carry support (2026-12-04).** Every division with a 2-digit-or-longer dividend (any divisor except 10/100, which stay place value) and every "remainder when …" question is now worked as short division, digit by digit; the leftover is carried to the next digit as a small number, and remainder questions end with a remainder box. Carry and borrow cells are bigger and highlighted, and the line under the sum reminds the player when a carry (or a borrow, or a carried remainder) is coming into the column they are on.
 
 **Progress report (2026-12-04).** Profile → "📨 Progress report" builds a plain-text report for the last 30 days (Daily Five: days and minutes played, streak, new facts learned, accuracy, steps mastered, current stage and step, level; plus total points and questions cleared in all games) and lets the player send it: Share… (phone share sheet), E-mail (opens their mail app with the text and an optional address, remembered), or Copy. Nothing is sent from our servers.
+
+### Seeing the student's work (Exercises and review links)
+- Review links carry `&a=<answer>&ok=1|0&e=<correct answer>`: the game highlights the option the student chose (green if right, red if wrong) and shows their answer and the correct one at the top.
+- Balance Scale records the student's steps (e.g. `−8 → x = 3`) with the result; they appear on the answer page and in the activity detail.
+
+### Exercise progress is saved after every question
+The student page saves the attempt after each answered question (`pz_ex_progress`, unfinished) and finalises it at the end (`pz_ex_submit`). Leaving halfway keeps what was done and offers "Continue" next time; the teacher sees the student as "in progress".
+
+### Exercise timer, skipping and changing answers
+- The teacher can set a time limit (minutes) when creating an Exercise (`pz_exercises.mins`). The timer is kept on the server (`pz_ex_start` sets `started_at`), so reloading does not reset it. At zero the student's work is submitted automatically; the server accepts a late submit only as the last saved progress.
+- Students can skip questions, go back, and change an answer until they press Submit. After submitting they see only what they answered ("Completed" for puzzles): no marks, no correct answers. The student API strips `ok`, `expect`, steps and events from what it returns.
+
+### One answer pattern
+Typed answers use the tap-to-answer calculator pad (`popup` + `calc` in `mountQuiz`; Angles has the same pad). Percent, Fraction and Indices were moved onto it; Fraction keeps the fraction pad (no calculator) so "simplest form" can still be tested. Balance Scale has a "type a move" pad (tap the scale or ⌨️): `−8`, `+2x`, `−3x/5`, `×3`, `÷2` do the same as dragging a tile or swinging the dial, and are recorded as steps.

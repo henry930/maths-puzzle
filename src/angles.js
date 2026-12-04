@@ -281,23 +281,29 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
  mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
-  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res;
+  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res,padOpen=false,cst=Calc.fresh();
   function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
-  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}),QT);buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
+  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}),QT);buf='';cst=Calc.fresh();padOpen=false;answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch"><div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>
      <div class="ch-vis">${cur.svg}</div><div class="ch-q">${cur.q}</div>
-     <div class="ch-in ${ok===true?'good':ok===false?'bad':''}">${buf?buf+'°':'&nbsp;'}</div><div class="msg">${msg||'&nbsp;'}</div><div id="anp"></div>
+     <div class="ch-in cx ${ok===true?'good':ok===false?'bad':''} ${answered?'':'tap'}" id="chin">${answered?(buf?buf+'°':'&nbsp;'):calcLine(true)}</div><div class="msg">${msg||'&nbsp;'}</div><div id="anp"></div>
      <div class="toolrow">${answered?`<button class="btn" id="nx">${qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
-    if(!answered)$('#anp').appendChild(numpad(press));if($('#nx'))$('#nx').onclick=advance;
+    if(!answered&&padOpen){const pd=$('#anp');pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>🧮 Calculator · type a sum, press =</span><button class="padx" id="padx">✕ Close</button></div>';pd.appendChild(Object.assign(document.createElement('div'),{className:'ch-in cx cxs',innerHTML:calcLine(false)}));pd.appendChild(numpad(press,{calc:true}));$('#padx').onclick=()=>{padOpen=false;draw();};}
+    if(!answered&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw();};if($('#nx'))$('#nx').onclick=advance;
   }
+  const esc=t=>String(t).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+  function calcLine(pop){const h=cst.hist?`<span class="cx-h">${esc(cst.hist)} =</span>`:'',e=cst.err?`<span class="cx-e">${esc(cst.err)}</span>`:'';
+    return h+(buf?`<span class="cx-b ${buf.length>14?'sm':''}">${esc(buf)}</span>`:(pop&&!e?'<span class="ph">Tap here to type or use the calculator 🧮</span>':'&nbsp;'))+e;}
   function press(k){
     if(answered)return;
-    if(k==='del')buf=buf.slice(0,-1);else if(k==='ok')return submit();else if(buf.length<4)buf+=k;draw();
+    cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();
+    const c=$('#chin'),m=root.querySelector('.cxs');if(!c||!m){draw();return;}c.innerHTML=calcLine(true);m.innerHTML=calcLine(false);
   }
   function submit(){
-    if(!buf){draw('Type your answer first.');return;}
-    const v=+buf;answered=true;const ok=Math.abs(v-cur.ans)<=(cur.tol||0);if(ok)right++;res.push({qt:qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:buf}:{typed:buf,expect:cur.ans,err:'wrong_value'});
+    buf=Calc.canon(buf);
+    if(!buf||isNaN(+buf)){draw('Type your answer first.');return;}
+    padOpen=false;const v=+buf;answered=true;const ok=Math.abs(v-cur.ans)<=(cur.tol||0);if(ok)right++;res.push({qt:qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:buf}:{typed:buf,expect:cur.ans,err:'wrong_value'});
     draw((ok?'✅ Correct! ':'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){
@@ -306,7 +312,7 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
     if(right>=4)ctx.win('Angle ace!',`You got ${right}/5 right.`,start,'Play again');
     else{ctx.log('fail',ctx.perf);root.innerHTML=`<div class="ch"><div class="big-emo" style="text-align:center">💪</div><div class="ch-q" style="text-align:center">You got ${right}/5. You need 4 to pass — try again!</div><div class="toolrow"><button class="btn" id="rt">Try again ⟲</button></div></div>`;$('#rt').onclick=start;}
   }
-  ctx.keys=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
+  ctx.keys=e=>{if(answered)return;const k=Calc.fromKeyboard(e);if(k){e.preventDefault&&e.preventDefault();padOpen=true;press(k);if(padOpen&&!document.querySelector('.padsheet'))draw();}};
   start();
  }});
 })();

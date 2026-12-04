@@ -16,7 +16,9 @@ input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:
 .bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar>i{display:block;height:100%;background:var(--pri)}
 iframe{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;border-radius:12px;background:#fff}
 .row{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
-.big{font-size:40px;font-weight:800}.err{color:var(--bad);margin:6px 0}
+.big{font-size:40px;font-weight:800}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 2px}.chips button{padding:6px 0;width:38px;border-radius:9px;font-size:14px;background:transparent;color:var(--ink);border:1px solid var(--line)}.chips button.a{background:var(--pri);color:#fff;border-color:var(--pri)}.chips button.c{outline:3px solid var(--pri);outline-offset:1px}
+.tm{float:right;font-weight:800;font-variant-numeric:tabular-nums;color:var(--pri)}.tm.low{color:var(--bad)}.nav{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.nav button{flex:1 1 90px}.err{color:var(--bad);margin:6px 0}
 </style></head><body><div class="wrap" id="app"></div>
 <script>
 const CFG=__CFG__;
@@ -26,7 +28,7 @@ const code=(new URLSearchParams(location.search).get('c')||'').trim().toLowerCas
 async function rpc(fn,args){try{const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:CFG.key},CFG.key.startsWith('sb_')?{}:{Authorization:'Bearer '+CFG.key}),body:JSON.stringify(args)});if(!r.ok)return{ok:false,error:'server'};return await r.json();}catch(e){return{ok:false,error:'network'};}}
 const sha=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');};
 const getSess=()=>{try{return JSON.parse(localStorage.getItem('pz-sess')||'null');}catch(e){return null;}};
-const show=(...k)=>{$app.replaceChildren(...k);window.scrollTo(0,0);};
+const show=(...k)=>{$app.replaceChildren(...k.filter(x=>x!=null));window.scrollTo(0,0);};
 const msgOf={login:'Please log in again.',not_found:'This Exercise link is not right. Check the code.',network:'Cannot reach the internet. Try again.',server:'Something went wrong. Try again.',already:'You have already finished this Exercise.',closed:'This Exercise is closed.'};
 
 function loginView(note){
@@ -42,7 +44,17 @@ function loginView(note){
   show(h('div',{class:'card'},h('h1',{},'Exercise'),h('p',{class:'sub'},note||'Log in with your arcade player name to start.'),nm,pin,er,h('button',{onclick:go},'Log in'),' ',h('a',{class:'btn alt',href:'../'},'Open the arcade')));
 }
 
-let EX=null,S=null,ans=[],qi=0,t0=0,qt0=0,frame=null;
+let EX=null,S=null,ans=[],cur=0,t0=0,qt0=0,frame=null,evs=[],locked=false,deadline=null,tick=null,done=false,changes=[];
+const nQ=()=>EX.qs.length;
+const plain=x=>x&&/^Solved in/.test(x)?'Completed':x;
+const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+String(s%60).padStart(2,'0');};
+function introView(r){
+  const n=r.qs.length;
+  show(h('div',{class:'card'},h('h1',{},r.title),
+    h('p',{class:'sub'},'Hi '+S.name+'. '+n+' question'+(n>1?'s':'')+'.'+(r.mins?' ⏱ You have '+r.mins+' minute'+(r.mins>1?'s':'')+' in total.':' There is no time limit.')),
+    h('ul',{style:'margin:0 0 12px;padding-left:20px;color:var(--ink2);font-size:14px'},h('li',{},'You can skip a question and come back to it.'),h('li',{},'You can change an answer until you press Submit.'),h('li',{},'You will not see the answers or marks. Your teacher will review your work.'),r.mins?h('li',{},'The timer starts when you press the button. When it reaches zero your work is submitted automatically.'):null),
+    h('button',{onclick:begin},r.partial&&r.partial.answers&&r.partial.answers.length?'Continue':'Start')));
+}
 async function start(){
   if(!code){show(h('div',{class:'card'},h('h1',{},'Exercise'),h('p',{class:'sub'},'Open the link or scan the QR code your teacher gave you.')));return;}
   const s=getSess();if(!s||!s.name||!s.h){loginView();return;}
@@ -50,41 +62,78 @@ async function start(){
   const r=await rpc('pz_ex_get',{p_name:s.name,p_hash:s.h,p_code:code});
   if(!r||!r.ok){if(r&&r.error==='login'){try{localStorage.removeItem('pz-sess');}catch(e){}loginView('Please log in again.');return;}show(h('div',{class:'card'},h('h1',{},'Exercise'),h('p',{class:'err'},msgOf[r&&r.error]||'Could not open this Exercise.'),h('button',{onclick:start},'Try again')));return;}
   EX=r;
-  if(r.attempt){resultView(r.attempt.answers,r.attempt.score,r.attempt.total,true);return;}
-  if(r.closed){show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'err'},msgOf.closed)));return;}
-  show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'sub'},'Hi '+s.name+'. '+r.qs.length+' question'+(r.qs.length>1?'s':'')+'. You get one go at each. You will see how you did at the end, not after each answer.'),h('button',{onclick:begin},'Start')));
+  if(r.attempt){submittedView(r.attempt.answers,true);return;}
+  if(r.closed&&!r.partial){show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'err'},msgOf.closed)));return;}
+  if(r.partial&&r.mins&&r.left===0){ans=fill(r.partial.answers);finish(true);return;}
+  introView(r);
 }
-function begin(){ans=[];qi=0;t0=Date.now();ask();}
-function ask(){
-  if(qi>=EX.qs.length){finish();return;}
-  const q=EX.qs[qi];qt0=Date.now();
-  frame=h('iframe',{src:'../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+'&ex=1&preview=all#'+(q.l||1),title:'Question '+(qi+1)});
-  show(h('div',{class:'card',style:'padding:10px 14px'},h('b',{},'Question '+(qi+1)+' of '+EX.qs.length),h('div',{class:'bar'},h('i',{style:'width:'+Math.round(qi/EX.qs.length*100)+'%'}))),frame,
-    h('div',{style:'margin-top:8px'},h('button',{class:'alt',onclick:()=>record(false,'(skipped)','')},'Skip this question')));
+function fill(list){const a=new Array(nQ()).fill(null);(list||[]).forEach(x=>{if(x&&x.i>=0&&x.i<a.length)a[x.i]=x;});return a;}
+async function begin(){
+  const r=await rpc('pz_ex_start',{p_name:S.name,p_hash:S.h,p_code:code});
+  if(!r||!r.ok){if(r&&r.error==='already'){start();return;}show(h('div',{class:'card'},h('p',{class:'err'},msgOf[r&&r.error]||'Could not start.'),h('button',{onclick:begin},'Try again')));return;}
+  ans=fill(EX.partial&&EX.partial.answers);changes=new Array(nQ()).fill(0);
+  t0=Date.now()-((EX.partial&&EX.partial.secs)||0)*1000;
+  deadline=EX.mins&&r.left!=null?Date.now()+r.left*1000:null;
+  clearInterval(tick);tick=setInterval(onTick,500);
+  const first=ans.findIndex(x=>!x);cur=first<0?0:first;
+  if(first<0&&ans.length)review();else ask(cur);
 }
-let locked=false;
-function record(ok,typed,expect){if(locked)return;locked=true;const q=EX.qs[qi];
-  ans.push({i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),secs:Math.round((Date.now()-qt0)/1000)});
+function onTick(){
+  const t=document.getElementById('tm');
+  if(deadline){const left=Math.ceil((deadline-Date.now())/1000);if(t){t.textContent='⏱ '+fmt(left);t.className='tm'+(left<=60?' low':'');}
+    if(left<=0&&!done){done=true;clearInterval(tick);show(h('div',{class:'card'},h('h2',{},'Time is up'),h('p',{class:'sub'},'Submitting your work…')));finish(true);}}
+}
+function topCard(label){
+  const chips=h('div',{class:'chips'},EX.qs.map((q,i)=>h('button',{class:(ans[i]?'a':'')+(i===cur&&label!=='review'?' c':''),'aria-label':'Question '+(i+1)+(ans[i]?' answered':' not answered'),onclick:()=>ask(i)},String(i+1))));
+  return h('div',{class:'card',style:'padding:10px 14px'},h('b',{},label==='review'?'Check your work':'Question '+(cur+1)+' of '+nQ()),deadline?h('span',{id:'tm',class:'tm'},''):null,chips);
+}
+function ask(i){
+  if(done)return;cur=i;locked=false;evs=[];const q=EX.qs[i];qt0=Date.now();
+  frame=h('iframe',{src:'../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+'&ex=1&preview=all#'+(q.l||1),title:'Question '+(i+1)});
+  const prev=ans[i];
+  const last=i===nQ()-1;
+  show(topCard('q'),
+    prev?h('div',{class:'card',style:'padding:8px 14px;margin:0 0 8px'},h('span',{class:'sub',style:'margin:0'},'Your answer so far: '),h('b',{},plain(prev.typed)||'(none)'),h('span',{class:'sub',style:'margin:0'},' · answer again to change it')):null,
+    frame,
+    h('div',{class:'nav'},h('button',{class:'alt',disabled:i===0?'':null,onclick:()=>i>0&&ask(i-1)},'← Back'),
+      h('button',{class:'alt',onclick:()=>last?review():ask(i+1)},prev?'Next →':'Skip →'),h('button',{onclick:review},'Check & submit')));
+  onTick();
+}
+function record(ok,typed,expect,work,perf){if(locked||done)return;locked=true;const i=cur,q=EX.qs[i];
+  if(ans[i])changes[i]=(changes[i]||0)+1;
+  ans[i]={perf:perf||null,ev:evs.slice(0,60),i,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),work:work||null,secs:Math.round((Date.now()-qt0)/1000),changed:changes[i]||0};
+  save();
   if(frame)frame.style.visibility='hidden';
-  show(h('div',{class:'card'},h('h2',{},'Answer saved ✓'),h('p',{class:'sub'},'Next question…')));
-  setTimeout(()=>{qi++;locked=false;ask();},650);}
-addEventListener('message',e=>{
-  if(!frame||e.source!==frame.contentWindow)return;const d=e.data;if(!d||d.pz!=='ex')return;
-  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect);}
-});
-async function finish(){
+  show(topCard('q'),h('div',{class:'card'},h('h2',{},'Answer saved ✓'),h('p',{class:'sub'},'You can change it later from the numbers above.')));
+  setTimeout(()=>{if(done)return;const nx=ans.findIndex((x,k)=>!x&&k>cur);const any=ans.findIndex(x=>!x);if(nx>=0)ask(nx);else if(any>=0&&cur===nQ()-1)review();else if(cur<nQ()-1)ask(cur+1);else review();},650);}
+function save(){rpc('pz_ex_progress',{p_name:S.name,p_hash:S.h,p_code:code,p_answers:ans.filter(Boolean),p_secs:Math.round((Date.now()-t0)/1000)});}
+function review(){
+  if(done)return;frame=null;
+  const un=ans.filter(x=>!x).length;
+  show(topCard('review'),h('div',{class:'card'},h('h2',{},un?un+' question'+(un>1?'s':'')+' not answered':'All questions answered'),h('p',{class:'sub'},'Tap a number to answer or change it. You will not see marks.'),
+    EX.qs.map((q,i)=>h('div',{class:'row'},h('b',{},(i+1)+'. '),h('span',{},q.eq||''),h('div',{class:'sub',style:'margin:2px 0 4px'},ans[i]?['Your answer: ',h('b',{},plain(ans[i].typed)||'(none)')]:'Not answered'),h('button',{class:'alt',style:'padding:6px 12px',onclick:()=>ask(i)},ans[i]?'Change':'Answer')))),
+    h('div',{class:'card'},h('button',{onclick:()=>{if(un&&!confirm(un+' question'+(un>1?'s are':' is')+' not answered. Submit anyway? You cannot change anything after this.'))return;if(!un&&!confirm('Submit your Exercise? You cannot change anything after this.'))return;finish(false);}},'Submit Exercise')));
+  onTick();
+}
+async function finish(timeup){
+  done=true;clearInterval(tick);
   const secs=Math.round((Date.now()-t0)/1000);
-  const go=async()=>{show(h('div',{class:'card'},'Saving your answers…'));const r=await rpc('pz_ex_submit',{p_name:S.name,p_hash:S.h,p_code:code,p_answers:ans,p_secs:secs});
-    if(r&&r.ok){resultView(ans,r.score,r.total,false);}
+  const go=async()=>{show(h('div',{class:'card'},'Saving your answers…'));const r=await rpc('pz_ex_submit',{p_name:S.name,p_hash:S.h,p_code:code,p_answers:ans.filter(Boolean),p_secs:secs});
+    if(r&&r.ok){submittedView(ans.filter(Boolean),false,timeup);}
     else if(r&&r.error==='already'){start();}
     else show(h('div',{class:'card'},h('h2',{},'Your answers are not saved yet'),h('p',{class:'err'},msgOf[r&&r.error]||'Could not save.'),h('button',{onclick:go},'Try saving again')));};
   go();
 }
-function resultView(a,score,total,again){
-  const rows=(a||[]).map((x,i)=>h('div',{class:'row'},h('b',{},(i+1)+'. '),h('span',{class:x.ok?'ok':'bad'},x.ok?'Correct':'Not correct'),h('div',{},x.eq||''),
-    h('div',{class:'sub',style:'margin:2px 0 0'},'Your answer: ',h('b',{},x.typed||'(none)'),x.ok?'':[' · Correct answer: ',h('b',{},x.expect||'?')])));
-  show(h('div',{class:'card'},h('h1',{},EX.title),h('div',{class:'big'},score+' / '+total),h('p',{class:'sub'},again?'You have already done this Exercise. Here is how you did.':'Well done! Your teacher can see your answers.')),
-    h('div',{class:'card'},h('h2',{},'Your answers'),rows),h('a',{class:'btn alt',href:'../'},'Back to the arcade'));
+function submittedView(a,again,timeup){
+  const by={};(a||[]).forEach(x=>by[x.i]=x);const n=EX.qs.length,got=Object.keys(by).length;
+  const rows=EX.qs.map((q,i)=>h('div',{class:'row'},h('b',{},(i+1)+'. '),h('span',{},q.eq||''),h('div',{class:'sub',style:'margin:2px 0 0'},by[i]?['Your answer: ',h('b',{},plain(by[i].typed)||'(none)')]:'Not answered')));
+  show(h('div',{class:'card'},h('h1',{},'Submitted ✓'),h('p',{class:'sub',style:'margin:0'},EX.title),h('p',{style:'margin:8px 0 0'},again?'You have already submitted this Exercise. ':(timeup?'Time ran out, so your work was submitted automatically. ':'Well done! '),'You answered '+got+' of '+n+' question'+(n>1?'s':'')+'. Your teacher will review your work and give you feedback.')),
+    h('div',{class:'card'},h('h2',{},'What you answered'),rows),h('a',{class:'btn alt',href:'../'},'Back to the arcade'));
 }
+addEventListener('message',e=>{
+  if(!frame||e.source!==frame.contentWindow)return;const d=e.data;if(!d||d.pz!=='ex')return;
+  if(!locked)evs.push({k:d.kind,t:Math.round((Date.now()-qt0)/1000),d:d.detail&&d.detail.typed!=null?String(d.detail.typed).slice(0,120):''});
+  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect,x.work,x.perf);}
+});
 start();
 </script></body></html>

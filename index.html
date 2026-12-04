@@ -1009,7 +1009,7 @@ function withSeed(seed,fn){const old=Math.random;Math.random=mkRand(seed);try{re
 function pickJ(game,key,M){let S;try{S=JSON.parse(localStorage.getItem('pz-seen')||'{}');}catch(e){S={};}
   let best=[],min=1e9;for(let j=1;j<=M;j++){const n=S[game+'|'+key+'|'+j]||0;if(n<min){min=n;best=[j];}else if(n===min)best.push(j);}
   const j=best[Math.floor(Math.random()*best.length)];S[game+'|'+key+'|'+j]=min+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
-function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!=='')};}catch(e){return null;}}
+function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!==''),ok:p.get('ok')==='1'?1:p.get('ok')==='0'?0:null,exp:p.get('e')||'',work:(p.get('w')||'').split('~').filter(x=>x!=='')};}catch(e){return null;}}
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
 function qidOf(kidx,lv,j){return kidx>=0?(kidx+1)*100+j:lv*1000+j;}
 function seedBlock(ctx,key,fn,M,QT){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.qid=qidOf(QT&&k?Object.keys(QT).indexOf(k):-1,ctx.lv,j);ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
@@ -1024,9 +1024,12 @@ function bankMode(ctx,keys,QT,M,textOf){if(!/[?&]bank=1\b/.test(location.search)
 function bankSimple(ctx,M,textOf){if(!/[?&]bank=1\b/.test(location.search))return false;const items=[];
   for(let j=1;j<=M;j++){try{const t=String(withSeed(qSeed(ctx.id,'L'+ctx.lv,j),textOf)||'').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();items.push({qk:'',no:j,qid:qidOf(-1,ctx.lv,j),eq:t.slice(0,300),opts:null});}catch(e){}}
   try{parent.postMessage({pz:'bank',game:ctx.id,lv:ctx.lv,items},'*');}catch(e){}return true;}
-function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);if(EXM){try{parent.postMessage({pz:'ex',kind:k,detail:d},'*');}catch(e){}}},win(){if(EXM){const p=this.perf||{};const t=p.moves!=null?'Solved in '+p.moves+' move'+(p.moves===1?'':'s')+(p.best?' (shortest '+p.best+')':'')+(p.hints?', '+p.hints+' hint'+(p.hints>1?'s':''):'')+(p.undos?', '+p.undos+' undo'+(p.undos>1?'s':''):''):'Completed';try{parent.postMessage({pz:'ex',kind:'complete',detail:{typed:t,expect:''}},'*');}catch(e){}}},q:null,perf:null});
+function replayCtx(ctx,root){const RP=replayParam();if(!RP)return ctx;ctx=Object.assign(Object.create(ctx),{log(k,d){if(window.__rlog)window.__rlog(k,d);if(EXM){try{parent.postMessage({pz:'ex',kind:k,detail:d},'*');}catch(e){}}},win(){if(EXM){const p=this.perf||{};const t=p.moves!=null?'Solved in '+p.moves+' move'+(p.moves===1?'':'s')+(p.best?' (shortest '+p.best+')':'')+(p.hints?', '+p.hints+' hint'+(p.hints>1?'s':''):'')+(p.undos?', '+p.undos+' undo'+(p.undos>1?'s':''):''):'Completed';try{parent.postMessage({pz:'ex',kind:'complete',detail:{typed:t,expect:'',work:p.work||null,perf:{moves:p.moves,best:p.best,hints:p.hints,undos:p.undos,restarts:p.restarts}}},'*');}catch(e){}}},q:null,perf:null});
   document.querySelectorAll('#rpnote').forEach(x=>x.remove());{const so=document.createElement('style');so.textContent='.overlay{display:none!important}';document.head.appendChild(so);}const nb=document.createElement('div');nb.id='rpnote';nb.style.cssText='margin:0 0 10px;padding:10px 12px;border:1px solid #257de0;border-radius:10px;background:rgba(37,125,224,.08);font:14px/1.4 system-ui';
-  nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<br>Their answers: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', '):'');root.parentNode.insertBefore(nb,root);
+  nb.innerHTML='<b>Teacher review</b> — this is the exact question the student saw.'+(RP.typed.length?'<div style="margin-top:6px;font-size:16px">Student\'s answer: '+RP.typed.map(t=>'<b>'+String(t).replace(/[<>&]/g,'')+'</b>').join(', ')+(RP.ok===1?' <b style="color:#1a9a52">✓ correct</b>':RP.ok===0?' <b style="color:#dc3c3d">✗ wrong</b>':'')+(RP.ok===0&&RP.exp?'<br>Correct answer: <b>'+RP.exp.replace(/[<>&]/g,'')+'</b>':'')+'</div>':'')+(RP.work.length?'<div style="margin-top:6px"><b>Student\'s steps:</b>'+RP.work.map((w,i)=>'<div>'+(i+1)+'. '+String(w).replace(/[<>&]/g,'')+'</div>').join('')+'</div>':RP.typed.length&&/^Solved in/.test(RP.typed[0])?'<div style="margin-top:6px;font-size:13px;opacity:.8">The individual steps were not saved for this older attempt.</div>':'');root.parentNode.insertBefore(nb,root);
+  if(RP.typed.length){const col=RP.ok===0?'#dc3c3d':RP.ok===1?'#1a9a52':'#257de0';const nm=t=>String(t).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim().toLowerCase();const want=RP.typed.map(nm);
+    const mark=()=>{root.querySelectorAll('button,.opt,.choice,[role=button]').forEach(el=>{if(el.dataset.pzm)return;const t=nm(el.textContent);if(t&&want.indexOf(t)>=0){el.dataset.pzm='1';el.style.outline='5px solid '+col;el.style.outlineOffset='2px';const b=document.createElement('div');b.textContent=(RP.ok===1?'✓ ':RP.ok===0?'✗ ':'')+'chosen by the student';b.style.cssText='font:700 12px system-ui;color:'+col+';margin-top:4px';el.appendChild(b);}});};
+    try{new MutationObserver(mark).observe(root,{childList:true,subtree:true});}catch(e){}mark();}
   const st=document.createElement('style');st.textContent='#nx{display:none!important}';document.head.appendChild(st);return ctx;}
 function demoBegin(g){ // remount the REAL game at level 1 with a seeded question, no saving/logging
   const root=$('#groot');demoSt={g,oldRand:Math.random,oldCtx:ctx,lv:ctx?ctx.lv:1};
@@ -3313,23 +3316,29 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
  how:'Look at the diagram, work out the angle marked ?, and type the answer in degrees. Get 4 out of 5 right to pass the level. Diagrams are not always drawn to scale!',
  art:'<svg viewBox="0 0 120 80" width="130" height="90" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M10 70H110M10 70L80 15"/><path d="M45 70A35 35 0 0 0 33 46" /></svg>',
  mount(root,lv,ctx){const RP=replayParam();ctx=replayCtx(ctx,root);
-  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res;
+  const pool=POOL[lv-1];if(bankMode(ctx,pool,QT,qBank({QT}),(k,cur)=>{const q=quizQ('angles',k,cur);return q&&q.eq?q.eq:cur.q;}))return;let qs,qi,right,cur,buf,answered,res,padOpen=false,cst=Calc.fresh();
   function start(){qs=RP?[RP.qt]:Array.from({length:5},()=>pick(pool));qi=0;right=0;res=[];next();}
-  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}),QT);buf='';answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
+  function next(){cur=seedBlock(ctx,qs[qi],()=>QT[qs[qi]](),qBank({QT}),QT);buf='';cst=Calc.fresh();padOpen=false;answered=false;ctx.q=quizQ('angles',qs[qi],cur);draw();}
   function draw(msg,ok){
     root.innerHTML=`<div class="ch"><div class="statrow"><span>Question ${qi+1}/5</span><span>✅ ${right} correct (need 4)</span></div>
      <div class="ch-vis">${cur.svg}</div><div class="ch-q">${cur.q}</div>
-     <div class="ch-in ${ok===true?'good':ok===false?'bad':''}">${buf?buf+'°':'&nbsp;'}</div><div class="msg">${msg||'&nbsp;'}</div><div id="anp"></div>
+     <div class="ch-in cx ${ok===true?'good':ok===false?'bad':''} ${answered?'':'tap'}" id="chin">${answered?(buf?buf+'°':'&nbsp;'):calcLine(true)}</div><div class="msg">${msg||'&nbsp;'}</div><div id="anp"></div>
      <div class="toolrow">${answered?`<button class="btn" id="nx">${qi<4?'Next question ▶':'See result ▶'}</button>`:''}</div></div>`;
-    if(!answered)$('#anp').appendChild(numpad(press));if($('#nx'))$('#nx').onclick=advance;
+    if(!answered&&padOpen){const pd=$('#anp');pd.className='padsheet';pd.innerHTML='<div class="padbar"><span>🧮 Calculator · type a sum, press =</span><button class="padx" id="padx">✕ Close</button></div>';pd.appendChild(Object.assign(document.createElement('div'),{className:'ch-in cx cxs',innerHTML:calcLine(false)}));pd.appendChild(numpad(press,{calc:true}));$('#padx').onclick=()=>{padOpen=false;draw();};}
+    if(!answered&&$('#chin'))$('#chin').onclick=()=>{padOpen=!padOpen;draw();};if($('#nx'))$('#nx').onclick=advance;
   }
+  const esc=t=>String(t).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]));
+  function calcLine(pop){const h=cst.hist?`<span class="cx-h">${esc(cst.hist)} =</span>`:'',e=cst.err?`<span class="cx-e">${esc(cst.err)}</span>`:'';
+    return h+(buf?`<span class="cx-b ${buf.length>14?'sm':''}">${esc(buf)}</span>`:(pop&&!e?'<span class="ph">Tap here to type or use the calculator 🧮</span>':'&nbsp;'))+e;}
   function press(k){
     if(answered)return;
-    if(k==='del')buf=buf.slice(0,-1);else if(k==='ok')return submit();else if(buf.length<4)buf+=k;draw();
+    cst.buf=buf;const r=Calc.key(cst,k);buf=cst.buf;if(r==='submit')return submit();
+    const c=$('#chin'),m=root.querySelector('.cxs');if(!c||!m){draw();return;}c.innerHTML=calcLine(true);m.innerHTML=calcLine(false);
   }
   function submit(){
-    if(!buf){draw('Type your answer first.');return;}
-    const v=+buf;answered=true;const ok=Math.abs(v-cur.ans)<=(cur.tol||0);if(ok)right++;res.push({qt:qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:buf}:{typed:buf,expect:cur.ans,err:'wrong_value'});
+    buf=Calc.canon(buf);
+    if(!buf||isNaN(+buf)){draw('Type your answer first.');return;}
+    padOpen=false;const v=+buf;answered=true;const ok=Math.abs(v-cur.ans)<=(cur.tol||0);if(ok)right++;res.push({qt:qs[qi],ok});ctx.log(ok?'right':'wrong',ok?{typed:buf}:{typed:buf,expect:cur.ans,err:'wrong_value'});
     draw((ok?'✅ Correct! ':'❌ Not quite. ')+cur.ex,ok);
   }
   function advance(){
@@ -3338,7 +3347,7 @@ REG.push({id:'angles',name:'Angle Hunter',emoji:'📐',color:'#0b7285',cat:'Geom
     if(right>=4)ctx.win('Angle ace!',`You got ${right}/5 right.`,start,'Play again');
     else{ctx.log('fail',ctx.perf);root.innerHTML=`<div class="ch"><div class="big-emo" style="text-align:center">💪</div><div class="ch-q" style="text-align:center">You got ${right}/5. You need 4 to pass — try again!</div><div class="toolrow"><button class="btn" id="rt">Try again ⟲</button></div></div>`;$('#rt').onclick=start;}
   }
-  ctx.keys=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace'){e.preventDefault();press('del');}else if(e.key==='Enter')press('ok');};
+  ctx.keys=e=>{if(answered)return;const k=Calc.fromKeyboard(e);if(k){e.preventDefault&&e.preventDefault();padOpen=true;press(k);if(padOpen&&!document.querySelector('.padsheet'))draw();}};
   start();
  }});
 })();
@@ -3705,7 +3714,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     <div class="sc-pan" data-p="L"><div class="sc-tiles"></div><div class="sc-dish"></div></div><div class="sc-pan" data-p="Rr"><div class="sc-tiles"></div><div class="sc-dish"></div></div>
     <div class="sc-post"></div><div class="sc-base"><svg class="sc-gauge" id="gauge" viewBox="0 0 170 94"></svg><div class="sc-ctl"><div class="sgn" id="sgn"><i id="sthumb"></i><span data-s="1" class="on">+</span><span data-s="-1">−</span></div><button class="lv go" id="bgo">Apply ×1</button></div></div></div>
    <div class="msg" id="msg">&nbsp;</div><div class="bs-log" id="log"></div>
-   <div class="toolrow"><button class="btn alt" id="un">↶ Undo</button><button class="btn alt" id="rs">⟲ Restart</button><button class="btn alt" id="hn">💡 Hint</button><button class="btn" id="nw">New equation ⏭</button></div></div>`;
+   <div class="toolrow"><button class="btn alt" id="un">↶ Undo</button><button class="btn alt" id="rs">⟲ Restart</button><button class="btn alt" id="hn">💡 Hint</button><button class="btn alt" id="ty" aria-label="Type a move">⌨️ Type a move</button><button class="btn" id="nw">New equation ⏭</button></div></div>`;
   const scene=$('#scene'),svg=$('#svg'),beam=$('#beam'),pans={L:$('.sc-pan[data-p=L]',root),Rr:$('.sc-pan[data-p=Rr]',root)};
   const clone=o=>({L:{x:o.L.x,n:o.L.n},Rr:{x:o.Rr.x,n:o.Rr.n},sol:o.sol});
   function geom(){const w=scene.clientWidth||W(),pw=Math.round(w*.44),h=(w-pw)/2,cx=w/2,fy=58;return{w,pw,h,cx,fy};}
@@ -3756,7 +3765,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     if(balanced()&&(solvedSide(E.L,E.Rr)||solvedSide(E.Rr,E.L))){over=true;const v=solvedSide(E.L,E.Rr)?E.Rr.n:E.L.n;
       $('#msg').innerHTML='✅ x = '+ftxt(v);solvedTxt=ftxt(v);try{const u=me();if(u){u.rv=u.rv||{};u.rv['balance_'+lv]={E0:clone(E0),E:clone(E),steps:JSON.parse(JSON.stringify(steps)),solved:solvedTxt};persist();}}catch(e){}
       $('#eq').innerHTML+=`<div class="el fin">✅ x = ${lab(solvedTxt)}</div>`;$('#eq').scrollTop=1e5;
-      ctx.perf={moves:steps.length,best:ctx.q.steps,undos:nUndo,hints:nHint,restarts:nRestart};ctx.timeout(()=>ctx.win('Balanced!',`x = ${ftxt(v)}. You kept the scale level all the way.`,build,'New equation',{stay:true}),700);}
+      ctx.perf={moves:steps.length,best:ctx.q.steps,undos:nUndo,hints:nHint,restarts:nRestart,work:steps.map(x=>String(x.op||'').replace(/<[^>]+>/g,'')+'  →  '+String(x.eq||'').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim())};ctx.timeout(()=>ctx.win('Balanced!',`x = ${ftxt(v)}. You kept the scale level all the way.`,build,'New equation',{stay:true}),700);}
   }
   function commit(f,anim,msg,info){if(over||busy)return false;snap.push({E:clone(E),st:JSON.stringify(steps)});const ok=f();if(ok===false){snap.pop();return false;}if(info)recordStep(info);update(anim,msg);return true;}
   const addTile=(p,kind,v)=>{E[p]={...E[p],[kind]:add(E[p][kind],v)};};
@@ -3818,6 +3827,42 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     busy=true;root.querySelectorAll('.t').forEach(t=>t.classList.add('squash'));
     setTimeout(()=>{busy=false;commit(()=>{E=nE;},'pop',null,info);},380);
   }
+  /* ---------- type a move: tap the scale (or the ⌨️ button) and type + − × ÷ ---------- */
+  function parseMove(t){
+    t=String(t||'').replace(/\s+/g,'').replace(/[*]/g,'×').replace(/-/g,'−');
+    let m=t.match(/^([+−])(\d+)?(x)?(?:\/(\d+))?$/);
+    if(m){const a=m[2]!=null?+m[2]:(m[3]?1:null);if(a==null||a===0)return{err:'Type how much to add or take away, e.g. −8 or +2x'};const b=m[4]!=null?+m[4]:1;if(b===0)return{err:'You cannot divide by 0'};
+      const kind=m[3]?'x':'n',v=F(m[1]==='−'?-a:a,b);return{type:'w',kind,v};}
+    m=t.match(/^([×÷])(−?)(\d+)$/);
+    if(m){const k=+m[3];if(k===0)return{err:'You cannot '+(m[1]==='×'?'multiply':'divide')+' by 0'};
+      const f=m[1]==='×'?F(m[2]?-k:k):F(m[2]?-1:1,k);return{type:'d',f,mult:m[1]==='×'};}
+    return{err:'Start with + − × or ÷, then a number. Examples: −8   +2x   ×3   ÷2'};
+  }
+  function doMove(txt){
+    const r=parseMove(txt);if(r.err)return r.err;
+    if(over)return 'This equation is already solved.';
+    if(r.type==='w'){kick=r.v[0]<0?-3:3;const ok=commit(()=>addBoth(r.kind,r.v),null,null,{t:'w',kind:r.kind,amt:r.v});return ok===false?'That move did not work.':'';}
+    scale(r.mult,r.f);return '';
+  }
+  let mvSheet=null;
+  function closeMove(){if(mvSheet){mvSheet.remove();mvSheet=null;}}
+  function openMove(){
+    if(over||busy||mvSheet)return;let buf='';
+    const sh=document.createElement('div');sh.className='padsheet mvpad';mvSheet=sh;
+    const draw=(msg)=>{
+      sh.innerHTML='<div class="padbar"><span>⚖️ Type your move: do the same to both pans</span><button class="padx" id="mvx">✕ Close</button></div>'+
+      '<div class="ch-in" style="margin:4px 0;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">'+(buf?buf.replace(/-/g,'−'):'<span style="opacity:.45;font-size:18px;font-weight:600">e.g. −8   +2x   ×3   ÷2</span>')+'</div>'+
+      '<div class="msg" style="min-height:20px;text-align:center;font-size:14px">'+(msg||'&nbsp;')+'</div><div class="npad cp" id="mvk"></div>';
+      const keys=['7','8','9','+','−','×','÷','4','5','6','x','/','del','ok','1','2','3','0'];
+      const k=sh.querySelector('#mvk');
+      keys.forEach(c=>{const b=document.createElement('button');b.className='key'+(c==='del'?' del':c==='ok'?' ok':'');b.textContent=c==='del'?'⌫':c==='ok'?'✓':c;
+        b.onclick=()=>{if(c==='del')buf=buf.slice(0,-1);else if(c==='ok'){const e=doMove(buf);if(e){draw('⚠️ '+e);return;}closeMove();return;}else buf+=c;draw('');};k.appendChild(b);});
+      sh.querySelector('#mvx').onclick=closeMove;};
+    draw('');root.appendChild(sh);
+  }
+  ctx.cleanups.push(closeMove);
+  $('#ty').onclick=openMove;
+  $('#scene').addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.t.chip, .wt'))return;openMove();});
   /* ---------- buttons ---------- */
   function build(){return seedBlock(ctx,'',build_,30);}function build_(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
   $('#un').onclick=()=>{if(busy||over||!snap.length)return;nUndo++;over=false;const sn=snap.pop();E=sn.E;steps=JSON.parse(sn.st);update();};
@@ -4433,7 +4478,7 @@ REG.push({id:'fraction',name:'Fraction Factory',emoji:'🍕',color:'#e8590c',cat
  levels:ENT.map(e=>e.nm),
  how:'Look at the picture, then type your answer as a fraction like 3/4 (use the / key) or a whole number. When it says “simplest form”, divide the top and bottom by the same number until you can’t any more.',
  art:'<div class="minibal">🍕</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,winTitle:'Fraction master!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,compact:true,winTitle:'Fraction master!'});}});
 })();
 
 (function(){
@@ -4657,7 +4702,7 @@ REG.push({id:'percent',name:'Percent Shop',emoji:'🏷️',color:'#2b8a3e',cat:'
  levels:ENT.map(e=>e.nm),
  how:'Type your answer as a number (no % or £ needed). Tip: find 10% first (÷10), then build any other percentage from it. For reverse percentages, work out 1% first.',
  art:'<div class="minibal">🏷️</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'percent',QT,pool:POOL[lv-1],parse:num,slash:false,winTitle:'Percentage pro!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:'percent',QT,pool:POOL[lv-1],parse:num,slash:false,minus:true,dot:true,compact:true,calc:true,winTitle:'Percentage pro!'});}});
 })();
 
 (function(){
@@ -10336,7 +10381,7 @@ window.__ix={TUTS,QT,POOL,D,LV,IDX_I,LOG_I,solve:{sCan,sApply,sEq,sWhy},spokenT}
 const HOW='Stuck? Tap “🎓 Show me how” under any question for a short animated lesson with a voice guide. Operate levels: practise one skill at a time by tapping the right choice at each step; the working builds up as you go. The last two Operate questions use the equation menu. Solve questions: tap the equation to open the operations menu (you type the base, power or number yourself), then type x. Index levels: type the missing number (− for negative, / for a fraction). Build questions: drag ×a or ÷a blocks onto the right pan (some questions also have ( )ⁿ and √ buttons that act on the whole pan), then press Check.';
 const GAME=(id,name,emoji,color,idx,desc,skills,art,win)=>REG.push({id,name,emoji,color,cat:'Algebra',
  qmeta:lv=>qmeta(idx[lv-1]+1),desc,skills,levels:idx.map(i=>LV[i][0]),how:HOW,art,
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[idx[lv-1]],parse:num,slash:true,minus:true,dot:true,compact:true,winTitle:win});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:null,qq,QT,pool:POOL[idx[lv-1]],parse:num,slash:true,minus:true,dot:true,compact:true,calc:true,winTitle:win});}});
 GAME('indices','Power Balance','🔋','#0b7285',IDX_I,
  'Powers and indices on a balance. See why n⁰ = 1, why negative indices flip, what a fractional index means, and how the index laws work. Solve index equations step by step.',
  ['powers and roots','zero, negative and fractional indices','index laws','index equations'],'<div class="minibal">🔋</div>','Power player!');

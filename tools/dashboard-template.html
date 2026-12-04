@@ -120,7 +120,7 @@ window.addEventListener('popstate',()=>{if(ST.oe)closeQ();});
 const qidTxt=(g,qk,no,l,qid)=>qid!=null?g+'-'+qid:(no!=null?g+'-'+(qk||'L'+l)+'-'+no:g+'-L'+l);
 function gameUrl(e,all){const q=e.pq||{};let u='../'+e.g+'/';
   if(q.no!=null){const same=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&(x.k==='wrong'||x.k==='right')&&x.d&&x.d.typed!=null&&x.d.typed!=='').sort((a,b)=>a.t-b.t).map(x=>x.d.typed);
-    u+='?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(same.length?'&a='+same.map(encodeURIComponent).join('%7C'):'');}
+    const ls=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&(x.k==='wrong'||x.k==='right')).sort((a,b)=>a.t-b.t).pop();u+='?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(same.length?'&a='+same.map(encodeURIComponent).join('%7C')+(ls?'&ok='+(ls.k==='right'?1:0):''):'');const cm=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&x.k==='complete'&&x.d&&x.d.perf&&x.d.perf.work).sort((a,b)=>a.t-b.t).pop();if(cm)u+=(same.length?'':'?r='+encodeURIComponent(q.qk||'')+'.'+q.no)+'&w='+cm.d.perf.work.map(encodeURIComponent).join('~');}
   return u+'#'+e.l;}
 function qPage(app){const e=ST.oe;const bad=e.k==='wrong'||e.k==='fail';
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>history.back()},'← Back')),
@@ -218,7 +218,7 @@ function qDetail(e,all){
     const st=d.stage?[h('i',{},d.stage),h('br')]:[];
     if(x.k==='wrong'||x.k==='fail')what=h('span',{},st,(d.opts?'Chose ':'Typed '),h('b',{},d.typed!=null&&d.typed!==''?String(d.typed):'(nothing)'),d.expect!=null?[' — correct answer ',h('b',{},String(d.expect))]:'',d.err?' ('+errLabel(d.err)+')':'');
     else if(x.k==='right')what=h('span',{},st,'Correct',d.typed?[': ',h('b',{},String(d.typed))]:'');
-    else if(x.k==='complete'){const pf=d.perf||{};const bits=[];if(pf.hints)bits.push(pf.hints+' hint'+(pf.hints>1?'s':''));if(pf.undos)bits.push(pf.undos+' undo'+(pf.undos>1?'s':''));if(pf.moves)bits.push(pf.moves+' moves');if(pf.restarts)bits.push(pf.restarts+' restart'+(pf.restarts>1?'s':''));what=h('span',{},'Finished the question'+(x.secs?' in '+fmtT(x.secs/60):''),bits.length?' ('+bits.join(', ')+')':'',x.gain?' · +'+x.gain+' points':'');}
+    else if(x.k==='complete'){const pf=d.perf||{};const bits=[];if(pf.hints)bits.push(pf.hints+' hint'+(pf.hints>1?'s':''));if(pf.undos)bits.push(pf.undos+' undo'+(pf.undos>1?'s':''));if(pf.moves)bits.push(pf.moves+' moves');if(pf.restarts)bits.push(pf.restarts+' restart'+(pf.restarts>1?'s':''));what=h('span',{},'Finished the question'+(x.secs?' in '+fmtT(x.secs/60):''),bits.length?' ('+bits.join(', ')+')':'',x.gain?' · +'+x.gain+' points':'',pf.work&&pf.work.length?h('div',{style:'margin-top:4px;font-size:13px'},pf.work.map((w,k)=>h('div',{},(k+1)+'. '+w))):null);}
     else what=h('span',{},x.k);
     return h('div',{style:'padding:6px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere;'+(x===e?'font-weight:600':'')},h('div',{class:'sub',style:'margin:0;font-size:12px;font-weight:400'},fmtDT(x.t)),what);});
   box.append(h('div',{class:'sub',style:'margin:6px 0 2px'},same.length>1?'Attempts on this question':'Attempt'),...rows);

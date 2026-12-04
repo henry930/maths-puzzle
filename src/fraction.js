@@ -242,5 +242,5 @@ REG.push({id:'fraction',name:'Fraction Factory',emoji:'🍕',color:'#e8590c',cat
  levels:ENT.map(e=>e.nm),
  how:'Look at the picture, then type your answer as a fraction like 3/4 (use the / key) or a whole number. When it says “simplest form”, divide the top and bottom by the same number until you can’t any more.',
  art:'<div class="minibal">🍕</div>',
- mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,winTitle:'Fraction master!'});}});
+ mount(root,lv,ctx){mountQuiz(root,ctx,{single:true,popup:true,game:'fraction',QT,pool:POOL[lv-1],parse:num,slash:true,minus:true,compact:true,winTitle:'Fraction master!'});}});
 })();
