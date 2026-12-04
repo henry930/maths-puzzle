@@ -217,7 +217,7 @@ function probeNext(se,st,p){const it=ITEM[p.ids[p.n]];return{item:it,mode:'free'
 function pickLearn(se,mode){
   const S=se.S,r=se.rng;
   if(se.focus!=null){const st=STEPS[se.focus],un=st.items.filter(it=>!S.it[it.id]),ac=st.items.filter(it=>S.it[it.id]);
-    if(un.length&&(!ac.some(it=>box(S,it.id)<2)||ac.length<3))return{item:un[0],mode:'show',kind:'L'};
+    if(un.length&&(!ac.some(it=>box(S,it.id)<2)||ac.length<3))return{item:un[0],mode:'choice',kind:'L'};
     return{item:pickLow(se,st.items),mode:'free',kind:'L'};}
   const cs=SO.map(k=>({k,f:frontier(S,k)})).filter(c=>c.f);if(!cs.length)return null;
   const P=progress(S);let tot=0;const adv=k=>BYS[k].filter(st=>spr(S,st.i).a).length,open={bond:1,tab:1,add:1,ten:1,pow:adv('add')>=2,fp:adv('tab')>=3,neg:adv('add')>=6,mul:adv('tab')>=10&&adv('add')>=3,col:adv('add')>=4&&adv('bond')>=3};
@@ -226,11 +226,11 @@ function pickLearn(se,mode){
     const f=frontier(S,cs[ci].k);if(!f)return null;const p=spr(S,f.i),inf=info(S,f.i);
     if(p.p&&mode!=='ease')return probeNext(se,f,p.p);
     if(!p.pd&&!p.p&&inf.seen===0&&mode!=='ease'&&f.items.length>=4){const ids=[],pool=f.items.slice();for(let k=0;k<3;k++)ids.push(pool.splice(Math.floor(r()*pool.length),1)[0].id);const q=spw(S,f.i);q.p={ids,n:0,ok:0,fast:0};return probeNext(se,f,q.p);}
-    const act=f.items.filter(it=>S.it[it.id]&&S.it[it.id][0]<3),un=f.items.filter(it=>!S.it[it.id]);
+    const act=f.items.filter(it=>S.it[it.id]&&S.it[it.id][0]<2),un=f.items.filter(it=>!S.it[it.id]);
     const batch=mode==='ease'?3:mode==='stretch'?8:6;
-    if(un.length&&act.length<batch)return{item:un[0],mode:'show',kind:'L'};
+    if(un.length&&act.length<batch)return{item:un[0],mode:'choice',kind:'L'};
     if(act.length)return{item:pickLow(se,act),mode:'free',kind:'L'};
-    if(un.length)return{item:un[0],mode:'show',kind:'L'};
+    if(un.length)return{item:un[0],mode:'choice',kind:'L'};
     spw(S,f.i).a=1;spw(S,f.i).m=1;se.mast.push(f.i);
   }
   return null;
@@ -248,7 +248,7 @@ function pickForm(se,it,mode,kind){
   const maxT=e[0]>=3?2:(e[0]>=2&&e[2]>0)?1:0;                  /* harder forms only once the fact is known */
   const ok=F.filter(f=>f.t<=maxT),c=ok.filter(f=>f.k!==e[5]),L=c.length?c:ok,f=L[Math.floor(se.rng()*L.length)];
   e[5]=f.k;return f;}
-function out(se,item,mode,kind,keep){const e=se.S.it[item.id];if(e&&mode==='free'&&kind!=='P'&&kind!=='E2'&&e[0]<2&&(!e[2]||e[3]>=3))mode='choice';   /* not yet recalled fast on its own: three choices first, so a new fact is never a guess */se.recent.push(item.id);if(se.recent.length>6)se.recent.shift();const st=STEPS[item.sid];
+function out(se,item,mode,kind,keep){const e=se.S.it[item.id];if(e&&mode==='free'&&kind!=='P'&&kind!=='E2'&&e[0]<2&&e[3]>=3)mode='choice';   /* not yet recalled fast on its own: three choices first, so a new fact is never a guess */se.recent.push(item.id);if(se.recent.length>6)se.recent.shift();const st=STEPS[item.sid];
   if(kind==='E'&&mode==='free')mode='choice';                      /* a certain win: the plain question with three choices */
   let f,inst=null;
   if(keep){f={q:keep.q,a:keep.a,k:0,t:0};inst=keep;}              /* asked again after a miss: the very same question */
@@ -264,12 +264,12 @@ function next(se){
   se.sn[qd.item.sid]=(se.sn[qd.item.sid]||0)+1;   /* the same question twice in one sitting only as a re-ask after a miss */
   se.tx[qd.txt]=(se.tx[qd.txt]||0)+1;return qd;}
 function nextRaw(se){
-  const S=se.S,rec=se.win.slice(-8),acc=rec.length>=4?rec.reduce((a,b)=>a+b,0)/rec.length:1;
-  const mode=acc<.75?'ease':(se.win.length>=8&&acc>=.95?'stretch':'norm');se.mode=mode;
+  const S=se.S,rec=se.win.slice(-8),acc=rec.length>=3?rec.reduce((a,b)=>a+b,0)/rec.length:1;
+  const mode=acc<.8?'ease':(se.win.length>=8&&acc>=.95?'stretch':'norm');se.mode=mode;
   if(se.ez>0){se.ez--;const c=pickConf(se,'ease')||(se.lastWrong?{item:se.lastWrong,mode:'show'}:null);if(c)return out(se,c.item,c.mode,'E');}
   if(se.q<3&&se.focus==null){const c=pickConf(se,'norm');if(c)return out(se,c.item,'free','E2');}   /* warm-up: start with questions the player knows */
   const rq=se.rq.find(x=>x.at<=se.q);if(rq){se.rq.splice(se.rq.indexOf(rq),1);return out(se,rq.item,rq.mode,'Q',rq.keep);}
-  const u=se.rng(),w=mode==='ease'?[.25,.15]:mode==='stretch'?[.7,.2]:[.55,.28];
+  const u=se.rng(),w=mode==='ease'?[.25,.15]:mode==='stretch'?[.93,.04]:[.9,.06];   /* about nine in ten questions are new material; one in ten revisits an earlier type */
   const order=u<w[0]?['L','R','C']:u<w[0]+w[1]?['R','L','C']:['C','L','R'];
   for(const k of order){const c=k==='L'?pickLearn(se,mode):k==='R'?pickReview(se):pickConf(se,mode);if(c)return out(se,c.item,c.mode,c.kind);}
   const any=Object.keys(S.it).map(id=>ITEM[id]).filter(Boolean);return out(se,any.length?any[Math.floor(se.rng()*any.length)]:STEPS[0].items[0],'free','F');
@@ -289,9 +289,9 @@ function answer(se,qd,ok,ms){
   if(!se.tch[it.sid]){se.tch[it.sid]=1;if(!spr(S,it.sid).a)spw(S,it.sid).s++;}
   if(mode==='show'){if(e[0]<1)e[0]=1;}   /* a fact just shown comes back through the normal learning path, not as an extra re-ask */
   else if(!ok){e[0]=1;e[3]++;se.wrong[it.id]=(se.wrong[it.id]||0)+1;se.rq.push({item:it,at:se.q+3,mode:'choice',keep:qd.inst||null},{item:it,at:se.q+9,mode:'free',keep:qd.inst||null});}
-  else if(mode==='choice'){if(e[0]<1)e[0]=1;}
+  else if(mode==='choice'){if(e[0]<2)e[0]=2;if(!e[2])e[2]=Math.round(msn*1.3);}   /* a new fact is asked once, with three choices; right = done for now (review will test it on its own later) */
   else if(fast){if(e[0]<2)e[0]=2;else if(e[4]!==se.day){e[0]=Math.min(5,e[0]+1);e[4]=se.day;}}
-  else if(e[0]<1)e[0]=1;
+  else if(e[0]<2)e[0]=2;   /* answered right once on its own: done, no need to ask again now */
   if(ok&&mode==='free')e[2]=e[2]?Math.round(.6*e[2]+.4*msn):Math.round(msn);
   e[1]=se.day;
   if(mode!=='show'||qd.kind==='E')se.win.push(ok?1:0);   /* copying the answer on an easy-win question counts as a win, so the easy streak ends */
@@ -308,6 +308,7 @@ function answer(se,qd,ok,ms){
   const w6=se.win.slice(-6);
   if(w6.length>=6&&w6.reduce((a,b)=>a+b,0)/6<.55&&se.q-se.dem>12){se.dem=se.q;const f=frontier(S,STEPS[it.sid].strand),prev=f?BYS[f.strand][BYS[f.strand].indexOf(f)-1]:null;if(prev&&spr(S,prev.i).a&&!spr(S,prev.i).m){spw(S,prev.i).a=0;se.nd++;}}
   if(!ok)se.lastWrong=it;
+  if(!ok&&qd.kind==='L'&&!(se.ez>0))se.ez=1;   /* a miss on brand-new material: the next question is a certain win */
   {const w=se.win;if(w.length>=2&&w[w.length-1]===0&&w[w.length-2]===0&&!(se.ez>0))se.ez=2;}   /* two wrong in a row: the next two questions are certain wins */
   se.q++;
   return{fast,ok};
