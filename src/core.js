@@ -23,7 +23,8 @@ function markDone(id,lv){
   const sg=struggleOf(ctx&&ctx.perf);
   if(!r){r=done[id][lv]={n:1,t:secs,p:lvPts(lv),s:sg};gain=lvPts(lv);}
   else{r.n++;r.s=sg;gain=r.n<=11?5:0;r.p+=gain;if(secs!=null&&(r.t==null||secs<r.t))r.t=secs;}
-  logEvent(id,lv,'complete',Object.assign({secs,n:r.n,gain},ctx&&ctx.q?{q:ctx.q}:{},ctx&&ctx.perf?{perf:ctx.perf}:{}));
+  const qq=ctx&&ctx.q?((ctx.sd!=null&&typeof ctx.q==='object')?Object.assign({},ctx.q,{sd:ctx.sd,qk:ctx.qk||'',no:ctx.no,qid:ctx.qid}):ctx.q):null;   /* the finished question keeps its unique ID, like right/wrong events do */
+  logEvent(id,lv,'complete',Object.assign({secs,n:r.n,gain},qq?{q:qq}:{},ctx&&ctx.perf?{perf:ctx.perf}:{}));
   recTry(id,lv,true,ctx&&ctx.q,ctx&&ctx.perf,sg);
   if(ctx)ctx.t0=Date.now();persist();return gain;
 }
