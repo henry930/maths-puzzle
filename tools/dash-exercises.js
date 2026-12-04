@@ -113,6 +113,8 @@ function exAnsPage(app,ex){const E=ST.ex,c=E.cell,q=ex.qs[c.q],x=c.x;
   card.append(h('div',{style:'margin:10px 0;padding:10px 12px;border-radius:10px;overflow-wrap:anywhere;background:'+(x.ok?'#e6f6ec':'#fdeaea')},
     h('div',{class:'sub',style:'margin:0'},x.ok?'Correct':'Wrong'),h('div',{style:'font-size:18px'},(q.g==='balance'?'Result: ':'Answered: '),h('b',{},x.typed||'(nothing)')),
     x.ok||!x.expect?null:h('div',{style:'margin-top:4px'},'Correct answer: ',h('b',{},x.expect)),
+    x.perf&&(x.perf.hints||x.perf.undos||x.perf.restarts)?h('div',{class:'sub',style:'margin:6px 0 0'},[x.perf.hints?x.perf.hints+' hint'+(x.perf.hints>1?'s':''):null,x.perf.undos?x.perf.undos+' undo'+(x.perf.undos>1?'s':''):null,x.perf.restarts?x.perf.restarts+' restart'+(x.perf.restarts>1?'s':''):null].filter(Boolean).join(' · ')):null,
+    x.ev&&x.ev.length>1?h('div',{style:'margin-top:8px'},h('div',{class:'sub',style:'margin:0 0 4px'},'Everything the student did:'),x.ev.map(v=>h('div',{style:'padding:3px 0;border-top:1px solid var(--grid);font-size:13px;overflow-wrap:anywhere'},v.t+' s · '+v.k+(v.d?': '+v.d:'')))):null,
     x.work&&x.work.length?h('div',{style:'margin-top:8px'},h('div',{class:'sub',style:'margin:0 0 4px'},'The student\'s steps, in order:'),x.work.map((w,k)=>h('div',{style:'padding:4px 0;border-top:1px solid var(--grid)'},(k+1)+'. '+w))):null,h('div',{class:'sub',style:'margin:4px 0 0'},'Time: '+x.secs+' s')));
   card.append(h('a',{class:'btn',href:link,target:'_blank',rel:'noopener',style:'text-decoration:none;display:inline-block'},'Open this exact question in the game ▶'));
   app.append(card);}

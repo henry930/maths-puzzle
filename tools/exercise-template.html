@@ -57,20 +57,21 @@ async function start(){
 function begin(){ans=[];qi=0;t0=Date.now();ask();}
 function ask(){
   if(qi>=EX.qs.length){finish();return;}
-  const q=EX.qs[qi];qt0=Date.now();
+  const q=EX.qs[qi];qt0=Date.now();evs=[];
   frame=h('iframe',{src:'../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+'&ex=1&preview=all#'+(q.l||1),title:'Question '+(qi+1)});
   show(h('div',{class:'card',style:'padding:10px 14px'},h('b',{},'Question '+(qi+1)+' of '+EX.qs.length),h('div',{class:'bar'},h('i',{style:'width:'+Math.round(qi/EX.qs.length*100)+'%'}))),frame,
     h('div',{style:'margin-top:8px'},h('button',{class:'alt',onclick:()=>record(false,'(skipped)','')},'Skip this question')));
 }
-let locked=false;
-function record(ok,typed,expect,work){if(locked)return;locked=true;const q=EX.qs[qi];
-  ans.push({i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),work:work||null,secs:Math.round((Date.now()-qt0)/1000)});
+let locked=false,evs=[];
+function record(ok,typed,expect,work,perf){if(locked)return;locked=true;const q=EX.qs[qi];
+  ans.push({perf:perf||null,ev:evs.slice(0,60),i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),work:work||null,secs:Math.round((Date.now()-qt0)/1000)});
   if(frame)frame.style.visibility='hidden';
   show(h('div',{class:'card'},h('h2',{},'Answer saved ✓'),h('p',{class:'sub'},'Next question…')));
   setTimeout(()=>{qi++;locked=false;ask();},650);}
 addEventListener('message',e=>{
   if(!frame||e.source!==frame.contentWindow)return;const d=e.data;if(!d||d.pz!=='ex')return;
-  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect,x.work);}
+  if(!locked)evs.push({k:d.kind,t:Math.round((Date.now()-qt0)/1000),d:d.detail&&d.detail.typed!=null?String(d.detail.typed).slice(0,120):''});
+  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect,x.work,x.perf);}
 });
 async function finish(){
   const secs=Math.round((Date.now()-t0)/1000);
