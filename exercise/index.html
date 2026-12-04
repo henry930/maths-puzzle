@@ -52,9 +52,9 @@ async function start(){
   EX=r;
   if(r.attempt){resultView(r.attempt.answers,r.attempt.score,r.attempt.total,true);return;}
   if(r.closed){show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'err'},msgOf.closed)));return;}
-  show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'sub'},'Hi '+s.name+'. '+r.qs.length+' question'+(r.qs.length>1?'s':'')+'. You get one go at each. You will see how you did at the end, not after each answer.'),h('button',{onclick:begin},'Start')));
+  show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'sub'},'Hi '+s.name+'. '+r.qs.length+' question'+(r.qs.length>1?'s':'')+'. You get one go at each. You will see how you did at the end, not after each answer.'),h('button',{onclick:begin},r.partial?'Continue':'Start')));
 }
-function begin(){ans=[];qi=0;t0=Date.now();ask();}
+function begin(){const pt=EX&&EX.partial;ans=pt&&pt.answers?pt.answers.slice():[];qi=ans.length;t0=Date.now()-((pt&&pt.secs)||0)*1000;if(qi>=EX.qs.length){finish();return;}ask();}
 function ask(){
   if(qi>=EX.qs.length){finish();return;}
   const q=EX.qs[qi];qt0=Date.now();evs=[];
@@ -65,6 +65,7 @@ function ask(){
 let locked=false,evs=[];
 function record(ok,typed,expect,work,perf){if(locked)return;locked=true;const q=EX.qs[qi];
   ans.push({perf:perf||null,ev:evs.slice(0,60),i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),work:work||null,secs:Math.round((Date.now()-qt0)/1000)});
+  rpc('pz_ex_progress',{p_name:S.name,p_hash:S.h,p_code:code,p_answers:ans,p_secs:Math.round((Date.now()-t0)/1000)});
   if(frame)frame.style.visibility='hidden';
   show(h('div',{class:'card'},h('h2',{},'Answer saved ✓'),h('p',{class:'sub'},'Next question…')));
   setTimeout(()=>{qi++;locked=false;ask();},650);}

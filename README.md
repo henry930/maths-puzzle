@@ -212,3 +212,6 @@ Every question has one unique ID per game, `<game>-<number>` (for example `indic
 ### Seeing the student's work (Exercises and review links)
 - Review links carry `&a=<answer>&ok=1|0&e=<correct answer>`: the game highlights the option the student chose (green if right, red if wrong) and shows their answer and the correct one at the top.
 - Balance Scale records the student's steps (e.g. `−8 → x = 3`) with the result; they appear on the answer page and in the activity detail.
+
+### Exercise progress is saved after every question
+The student page saves the attempt after each answered question (`pz_ex_progress`, unfinished) and finalises it at the end (`pz_ex_submit`). Leaving halfway keeps what was done and offers "Continue" next time; the teacher sees the student as "in progress".

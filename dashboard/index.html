@@ -2604,25 +2604,25 @@ function exResults(app){const E=ST.ex,R=E.R;
   if(!(R&&E.cell))app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>{E.view='list';exLoadList();render();}},'← All Exercises')));
   if(!R){app.append(h('p',{class:'msg'},'Loading…'));return;}
   if(R.error){app.append(h('p',{class:'msg err'},'Could not load the results.'));return;}
-  const ex=R.exercise,at=R.attempts,n=ex.qs.length;
+  const ex=R.exercise,all=R.attempts,at=all.filter(a=>a.finished!==false),n=ex.qs.length;
   if(E.cell){exAnsPage(app,ex);return;}
   const avg=at.length?at.reduce((s,a)=>s+a.score/Math.max(1,a.total),0)/at.length:0;
   app.append(h('div',{class:'card'},h('h2',{},ex.title),h('p',{class:'sub',style:'margin:0 0 8px'},n+' questions · code '+ex.code+(ex.closed?' · closed':'')),
     h('div',{class:'tiles',style:'margin:0'},h('div',{class:'tile'},h('div',{class:'l'},'Finished'),h('div',{class:'v'},String(at.length))),h('div',{class:'tile'},h('div',{class:'l'},'Class average'),h('div',{class:'v'},at.length?Math.round(avg*100)+'%':'–')),
       h('div',{class:'tile'},h('div',{class:'l'},'Average time'),h('div',{class:'v'},at.length?fmtT(at.reduce((s,a)=>s+a.secs,0)/at.length/60):'–'))),
     h('div',{class:'bar',style:'margin:10px 0 0'},h('button',{class:'on',onclick:()=>{E.view='link';render();}},'Link & QR code'),h('button',{onclick:()=>{E.R=null;exOpenRes(ex.code);}},'Refresh'),at.length?h('button',{onclick:()=>exCsv(R)},'Download CSV'):null)));
-  if(!at.length){app.append(h('p',{class:'msg'},'No one has finished yet.'));return;}
+  if(!all.length){app.append(h('p',{class:'msg'},'No one has started yet.'));return;}
   /* student x question grid */
   const head=['Student','Score','Time'].concat(ex.qs.map((q,i)=>'Q'+(i+1)));
-  const rows=at.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(a=>{const by={};(a.answers||[]).forEach(x=>by[x.i]=x);
-    return[a.name,a.score+'/'+a.total,fmtT(a.secs/60)].concat(ex.qs.map((q,i)=>{const x=by[i];if(!x)return'–';return h('button',{class:'link',style:'text-decoration:none;font-weight:700;color:'+(x.ok?'#1a9a52':'#dc3c3d'),'aria-label':(x.ok?'Correct':'Wrong')+', show answer',onclick:()=>{E.cell={name:a.name,q:i,x};window.scrollTo(0,0);render();}},x.ok?'✓':'✗');}));});
-  const pct=['Correct','',''].concat(ex.qs.map((q,i)=>{const c=at.filter(a=>(a.answers||[]).some(x=>x.i===i&&x.ok)).length;return Math.round(c/at.length*100)+'%';}));
+  const rows=all.slice().sort((a,b)=>a.name.localeCompare(b.name)).map(a=>{const by={};(a.answers||[]).forEach(x=>by[x.i]=x);const fin=a.finished!==false;
+    return[fin?a.name:a.name+' (in progress)',a.score+'/'+(fin?a.total:(a.answers||[]).length+' so far'),fmtT(a.secs/60)].concat(ex.qs.map((q,i)=>{const x=by[i];if(!x)return'–';return h('button',{class:'link',style:'text-decoration:none;font-weight:700;color:'+(x.ok?'#1a9a52':'#dc3c3d'),'aria-label':(x.ok?'Correct':'Wrong')+', show answer',onclick:()=>{E.cell={name:a.name,q:i,x};window.scrollTo(0,0);render();}},x.ok?'✓':'✗');}));});
+  const pct=['Correct','',''].concat(ex.qs.map((q,i)=>{const tot=all.filter(a=>(a.answers||[]).some(x=>x.i===i)).length;const c=all.filter(a=>(a.answers||[]).some(x=>x.i===i&&x.ok)).length;return tot?Math.round(c/tot*100)+'%':'–';}));
   rows.push(pct.map((c,i)=>i===0?h('b',{},'% correct'):c));
   app.append(h('div',{class:'card'},h('h2',{},'Results by student'),h('p',{class:'sub'},'Tap ✓ or ✗ to see what the student answered.'),tbl(head,rows,[0])));
   /* per question: wrong answers */
   const qc=h('div',{class:'card'},h('h2',{},'Questions that caused trouble'),h('p',{class:'sub'},'Most common wrong answers for each question.'));
-  ex.qs.forEach((q,i)=>{const wr=at.map(a=>(a.answers||[]).find(x=>x.i===i)).filter(x=>x&&!x.ok);if(!wr.length)return;const cnt={};wr.forEach(x=>{const k=x.typed||'(nothing)';cnt[k]=(cnt[k]||0)+1;});
-    qc.append(h('div',{style:'padding:8px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere'},h('b',{},'Q'+(i+1)+' · '+wr.length+' of '+at.length+' wrong'),h('div',{class:'sub',style:'margin:2px 0'},q.eq||''),
+  ex.qs.forEach((q,i)=>{const wr=all.map(a=>(a.answers||[]).find(x=>x.i===i)).filter(x=>x&&!x.ok);if(!wr.length)return;const cnt={};wr.forEach(x=>{const k=x.typed||'(nothing)';cnt[k]=(cnt[k]||0)+1;});
+    qc.append(h('div',{style:'padding:8px 0;border-top:1px solid var(--grid);overflow-wrap:anywhere'},h('b',{},'Q'+(i+1)+' · '+wr.length+' of '+all.filter(a=>(a.answers||[]).some(x=>x.i===i)).length+' wrong'),h('div',{class:'sub',style:'margin:2px 0'},q.eq||''),
       h('div',{},Object.entries(cnt).sort((a,b)=>b[1]-a[1]).slice(0,5).map(([k,v])=>h('span',{style:'display:inline-block;margin:2px 8px 2px 0;padding:2px 8px;border:1px solid var(--grid);border-radius:8px'},k+' ×'+v)))));});
   if(qc.children.length>2)app.append(qc);
   /* not finished */
