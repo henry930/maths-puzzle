@@ -2414,7 +2414,7 @@ function playerStats(p){const d=(p.data&&p.data.done)||{};let pts=0,lv=0;const g
 function openQ(e,all){ST.sy=window.scrollY;ST.oe=e;ST.oall=all;history.pushState({q:1},'');render();window.scrollTo(0,0);}
 function closeQ(){ST.oe=null;render();window.scrollTo(0,ST.sy||0);}
 window.addEventListener('popstate',()=>{if(ST.oe)closeQ();});
-const qidTxt=(g,qk,no,l,qid)=>qid!=null?g+'-'+qid:(no!=null?g+'-'+(qk||'L'+l)+'-'+no:g+'-L'+l);
+const qidTxt=(g,qk,no,l,qid)=>qid!=null?g+'-'+qid:(no!=null?g+'-'+(qk||'L'+l)+'-'+no:g+' level '+l+' (older play: no question ID was saved)');
 function gameUrl(e,all){const q=e.pq||{};let u='../'+e.g+'/';
   if(q.no!=null){const same=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&(x.k==='wrong'||x.k==='right')&&x.d&&x.d.typed!=null&&x.d.typed!=='').sort((a,b)=>a.t-b.t).map(x=>x.d.typed);
     const ls=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&(x.k==='wrong'||x.k==='right')).sort((a,b)=>a.t-b.t).pop();u+='?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(same.length?'&a='+same.map(encodeURIComponent).join('%7C')+(ls?'&ok='+(ls.k==='right'?1:0):''):'');const cm=all.filter(x=>x.g===e.g&&x.pq&&x.pq.no===q.no&&(x.pq.qk||'')===(q.qk||'')&&x.k==='complete'&&x.d&&x.d.perf&&x.d.perf.work).sort((a,b)=>a.t-b.t).pop();if(cm)u+=(same.length?'':'?r='+encodeURIComponent(q.qk||'')+'.'+q.no)+'&w='+cm.d.perf.work.map(encodeURIComponent).join('~');}
