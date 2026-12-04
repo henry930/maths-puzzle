@@ -16,7 +16,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   const S=G.m,pct=x=>Math.round(100*x);
   const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const mi=t=>String(t).replace(/-/g,'−');
-  let col=null,k0=0,se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
+  let tick=0,col=null,k0=0,se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
   const log=[];                                                        /* answers of this session: for the summary */
 
   /* ---------------- start screen ---------------- */
@@ -43,7 +43,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     root.innerHTML=`<div class="d5"><div class="d5-hud"><span id="d5t">5:00</span><i class="d5-tb"><b id="d5tb" style="width:100%"></b></i><span id="d5n">0</span></div>
      <div class="d5-card" id="d5c"><div class="d5-q" id="d5q"></div><div class="d5-sub" id="d5s">&nbsp;</div><div class="d5-opts" id="d5o"></div></div>
      <div class="d5-fb" id="d5f">&nbsp;</div><div id="d5pad"></div></div>`;
-    ctx.interval(()=>{if(!se||document.hidden)return;if(qd&&Date.now()-t0>IDLE)return;left--;paint();if(left<=0&&!locked)finishNow();},1000);
+    clearInterval(tick);tick=ctx.interval(()=>{if(!se||document.hidden)return;if(qd&&Date.now()-t0>IDLE)return;left--;paint();if(left<=0&&!locked)finishNow();},1000);
     ctx.keys=e=>{if(!qd||qd.mode==='choice')return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-')key('-');else if(e.key==='.')key('.');else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok');};
     ask();
   }
