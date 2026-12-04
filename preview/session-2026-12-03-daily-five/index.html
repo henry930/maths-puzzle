@@ -5695,12 +5695,14 @@ function out(se,item,mode,kind,keep){const e=se.S.it[item.id];if(e&&mode==='free
   if(kind==='E'&&mode==='free')mode='choice';                      /* a certain win: the plain question with three choices */
   let f,inst=null;
   if(keep){f={q:keep.q,a:keep.a,k:0,t:0};inst=keep;}              /* asked again after a miss: the very same question */
-  else if(st.g&&mode!=='show'&&!['P','E','E2'].includes(kind)&&e&&e[0]>=1&&se.rng()<(kind==='Q'?1:e[0]>=2?.85:.45)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
+  else if(st.g&&mode!=='show'&&!['P','E','E2'].includes(kind)&&e&&e[0]>=1&&se.rng()<(kind==='Q'?1:e[0]>=2?.85:(se.fw&&se.fw.slice(-8).filter(Boolean).length>=5&&se.mode!=='ease')?.7:.45)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
   else f=pickForm(se,item,mode,kind);
   return{item,mode,kind:kind||'',step:st,tip:st.tip,txt:f.q,ans:f.a,fk:f.k,ft:f.t,inst,mult:FMULT[f.t],tgt:Math.round(item.tgt*FMULT[f.t]),opts:mode==='choice'?options(inst?{id:st.id+'.'+inst.n,fk:0,a:f.a}:{id:item.id,fk:f.k,a:f.a}):null,q:se.q};}
 function next(se){
   se.tx=se.tx||{};let qd;
-  for(let t=0;t<7;t++){qd=nextRaw(se);if(!se.tx[qd.txt]||se.mode==='ease'||['Q','W','E','E2'].includes(qd.kind))break;}   /* the same question twice in one sitting only as a re-ask after a miss */
+  const rw=se.win.slice(-8),ra=rw.length>=4?rw.reduce((a,b)=>a+b,0)/rw.length:1,fw=(se.fw||[]).slice(-8),fr=fw.length>=4?fw.reduce((a,b)=>a+b,0)/fw.length:0;
+  se.rep=ra<.75?3:(ra>=.9&&fr>=.6)?1:2;   /* how often one question may come back in a sitting: more when the player is making mistakes, once at most when answers are quick and right */
+  for(let t=0;t<7;t++){qd=nextRaw(se);if((se.tx[qd.txt]||0)<se.rep||['Q','W','E','E2'].includes(qd.kind))break;}   /* the same question twice in one sitting only as a re-ask after a miss */
   se.tx[qd.txt]=(se.tx[qd.txt]||0)+1;return qd;}
 function nextRaw(se){
   const S=se.S,rec=se.win.slice(-8),acc=rec.length>=4?rec.reduce((a,b)=>a+b,0)/rec.length:1;
@@ -5723,7 +5725,7 @@ function demote(S,i,se,cap,casc){
 }
 function answer(se,qd,ok,ms){
   const S=se.S,it=qd.item,mode=qd.mode,e=S.it[it.id]||(S.it[it.id]=[0,se.day,0,0,-1]),tgt=qd.tgt||it.tgt,fast=ok&&ms<=tgt,msn=ms/(qd.mult||1);
-  se.cnt[it.id]=(se.cnt[it.id]||0)+1;
+  se.cnt[it.id]=(se.cnt[it.id]||0)+1;if(mode!=='show')(se.fw=se.fw||[]).push(fast?1:0);
   se.n++;if(ok)se.cor++;
   if(!se.tch[it.sid]){se.tch[it.sid]=1;if(!spr(S,it.sid).a)spw(S,it.sid).s++;}
   if(mode==='show'){if(e[0]<1)e[0]=1;}   /* a fact just shown comes back through the normal learning path, not as an extra re-ask */
