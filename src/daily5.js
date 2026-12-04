@@ -5,7 +5,7 @@
 const D=D5,SEC=300,IDLE=20000;
 const KEY=D.STR;
 REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arithmetic',unit:'Step',
- desc:'Five minutes a day to get quick at the basics: number bonds, times tables, mental add and subtract, × and ÷ by 10, squares, negatives and fractions of amounts. The game picks every question for you and never leaves you stuck.',
+ desc:'Five minutes a day, one stage at a time: the four operations (to 2-digit, with the column method), place value and decimals, negative numbers, powers and roots, percentages and ratio, then fractions. The game picks every question for you and never leaves you stuck.',
  skills:['number bonds','times tables','mental arithmetic','speed and accuracy'],
  levels:D.STEPS.map(s=>s.name),
  how:'Press Start. Answer as fast as you can — the answer appears by itself when it is right. New facts are shown to you first, then you type them. Wrong answers are never a problem: you copy the right one and the game gives you an easy win next.',
@@ -23,11 +23,12 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   function home(){
     const P=D.progress(S),R=D.rank(P.core),today=S.ls===D.dayOf(Date.now());
     const nx=R.next?`${pct(P.core)}% of the way · next: <b>${R.next}</b> at ${pct(R.need)}%`:'You did it!';
-    const bars=D.SO.map(k=>{const b=P.by[k];return `<div class="d5-bar"><span>${KEY[k].e} ${KEY[k].n}</span><i><b style="width:${pct(b.p)}%"></b></i><em>${pct(b.p)}%</em></div>`;}).join('');
+    const bars=P.stg.map((g,i)=>{const lock=i>P.cur;return `<div class="d5-bar${lock?' lock':''}${i===P.cur?' cur':''}"><span>${lock?'🔒':g.e} ${i+1}. ${esc(g.n)}</span><i><b style="width:${pct(g.p)}%"></b></i><em>${lock?'':pct(g.p)+'%'}</em></div>`;}).join('');
     const st=D.STEPS[lv-1],learned=Math.max(S.kmax||0,P.known),H=S.hist||[],now=D.dayOf(Date.now()),old=[...H].reverse().find(x=>x.d<=now-7),wk=learned-(old?old.k:0),mon=H.filter(x=>x.d>now-30).length;
     root.innerHTML=`<div class="d5"><div class="d5-top"><div class="d5-rank">${R.e}<b>${R.n}</b></div><div class="d5-streak">🔥 ${S.sk||0} day${S.sk===1?'':'s'}</div></div>
      <div class="d5-prog"><i><b style="width:${Math.min(100,pct(P.core))}%"></b></i><small>${nx}</small></div>
      <div class="d5-learned"><b>⭐ ${learned}</b> facts learned<small>${wk>0?`+${wk} in the last 7 days`:'Play today to add more!'} · ${mon} day${mon===1?'':'s'} played in the last 30</small></div>
+     <div class="d5-stage">Stage ${P.cur+1} of ${P.stg.length}: <b>${esc(P.stg[P.cur].n)}</b></div>
      <div class="d5-bars">${bars}</div>
      <p class="d5-msg">${today?'✅ You have done your Daily Five today. Play more if you like!':'Five minutes is all it takes. Try to play every day.'}</p>
      <div class="toolrow"><button class="btn go" id="d5go">▶ Start Daily Five</button></div>

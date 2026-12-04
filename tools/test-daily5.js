@@ -8,9 +8,36 @@ const D=require('../src/daily5eng.js');
 const DAYS=+(process.argv[2]&&!process.argv[2].startsWith('--')?process.argv[2]:90);
 let fails=0;const F=m=>{fails++;console.log('FAIL',m);};
 /* ---------- 1. independent answer check ---------- */
+const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹',unsup=t=>+t.split('').map(c=>SUPS.indexOf(c)).join('');
+function ev2(q){let m;const Q=q.replace(/−/g,'-');
+  if((m=/^(\d+) tenths = \?$/.exec(Q)))return m[1]/10;
+  if((m=/^(\d+) hundredths = \?$/.exec(Q)))return m[1]/100;
+  if((m=/^0\.(\d+) = \? tenths$/.exec(Q)))return +('0.'+m[1])*10;
+  if((m=/^(\d+(?: × \d+)+) = (\d+)\^\?$/.exec(Q))){const f=m[1].split(' × ');if(f.some(x=>x!==m[2]))throw new Error('bad power');return f.length;}
+  if((m=/^(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) × (\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) = (\d+)\^\?$/.exec(Q)))return unsup(m[2])+unsup(m[4]);
+  if((m=/^(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) ÷ (\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) = (\d+)\^\?$/.exec(Q)))return unsup(m[2])-unsup(m[4]);
+  if((m=/^(\d+)([⁰¹²³⁴⁵⁶⁷⁸⁹]+) = \?$/.exec(Q)))return (+m[1])**unsup(m[2]);
+  if((m=/^(\d+)\/(\d+) = \?%$/.exec(Q)))return 100*m[1]/m[2];
+  if((m=/^(0\.\d+) = \?%$/.exec(Q)))return Math.round(+m[1]*100);
+  if((m=/^(\d+) out of (\d+) = \?%$/.exec(Q)))return 100*m[1]/m[2];
+  if((m=/^(\d+) (increased|decreased) by (\d+)% = \?$/.exec(Q)))return +m[1]*(1+(m[2]==='increased'?1:-1)*m[3]/100);
+  if((m=/^(\d+) : (\d+) = (\d+) : \?$/.exec(Q)))return m[2]*m[3]/m[1];
+  if((m=/^\? : (\d+) = (\d+) : (\d+)$/.exec(Q)))return m[1]*m[2]/m[3];
+  if((m=/^Simplify (\d+) : (\d+) = \? : (\d+)$/.exec(Q)))return m[1]*m[3]/m[2];
+  if((m=/^Share (\d+) in the ratio (\d+) : (\d+)\. (Larger|Smaller) share = \?$/.exec(Q))){const t=+m[1],a=+m[2],b=+m[3],u=t/(a+b);return u*(m[4]==='Larger'?Math.max(a,b):Math.min(a,b));}
+  if((m=/^Ratio (\d+) : (\d+)\. The \1 share is (\d+), the \2 share = \?$/.exec(Q)))return m[3]/m[1]*m[2];
+  if((m=/^(\d+)\/(\d+) = \?\/(\d+)$/.exec(Q)))return m[1]*m[3]/m[2];
+  if((m=/^(\d+)\/(\d+) = (\d+)\/\?$/.exec(Q)))return m[2]*m[3]/m[1];
+  if((m=/^(\d+) (\d+)\/(\d+) = \?\/(\d+)$/.exec(Q)))return (+m[1]*m[3]+ +m[2])*m[4]/m[3];
+  if((m=/^(\d+)\/(\d+) ([+-]) (\d+)\/(\d+) = \?\/(\d+)$/.exec(Q))){const v=(+m[1]/m[2])+(m[3]==='+'?1:-1)*(+m[4]/m[5]);return v*m[6];}
+  if((m=/^(\d+)\/(\d+) × (\d+)\/(\d+) = \?\/(\d+)$/.exec(Q)))return (m[1]/m[2])*(m[3]/m[4])*m[5];
+  if((m=/^(\d+)\/(\d+) ÷ (\d+)\/(\d+) = \?$/.exec(Q)))return (m[1]/m[2])/(m[3]/m[4]);
+  if((m=/^(\d+) ÷ (\d+)\/(\d+) = \?$/.exec(Q)))return m[1]*m[3]/m[2];
+  return undefined;}
 function ev(q){
+  {const v=ev2(q);if(v!==undefined)return v;}
   let s=q.replace(/−/g,'-').replace(' = ?','').trim(),m;
-  if((m=/^(\d+) \+ \? = (\d+)$/.exec(s)))return +m[2]-+m[1];
+  if((m=/^([\d.]+) \+ \? = ([\d.]+)$/.exec(s)))return +m[2]-+m[1];
   if((m=/^\? \+ (\d+) = (\d+)$/.exec(s)))return +m[2]-+m[1];
   if((m=/^Remainder when (\d+) is divided by (\d+)$/.exec(s)))return +m[1]%+m[2];
   if((m=/^double (\d+)$/.exec(s)))return 2*m[1];
@@ -39,9 +66,9 @@ D.STEPS.forEach(st=>{
 });
 /* every question FORM (swapped, inverse, missing number...) must also be right, distinct and have fixed options */
 let nf=0,multi=0;
-D.STEPS.forEach(st=>st.items.forEach(it=>{const F=D.formsOf(it);if(F.length>1)multi++;const seen=new Set();
-  F.forEach(f=>{nf++;if(seen.has(f.q))F('duplicate form '+it.id+' '+f.q);seen.add(f.q);
-    try{let v,ok;if(/ = \?$/.test(f.q)){v=ev(f.q);ok=Math.abs(v-+f.a)<1e-9;}
+D.STEPS.forEach(st=>st.items.forEach(it=>{const FF=D.formsOf(it);if(FF.length>1)multi++;const seen=new Set();
+  FF.forEach(f=>{nf++;if(seen.has(f.q))F('duplicate form '+it.id+' '+f.q);seen.add(f.q);
+    try{let v,ok;if(ev2(f.q)!==undefined){ok=Math.abs(ev2(f.q)-+f.a)<1e-9;}else if(/ = \?$/.test(f.q)){v=ev(f.q);ok=Math.abs(v-+f.a)<1e-9;}
       else{const [L,Rt]=f.q.split(' = ');v=ev(L.replace('?',f.a)+' = ?');ok=Math.abs(v-ev(Rt+' = ?'))<1e-9;}
       if(!ok)F('form wrong '+it.id+' "'+f.q+'" answer '+f.a);}catch(e){F('form unparsable '+it.id+' "'+f.q+'"');}
     const o=D.options({id:it.id,fk:f.k,a:f.a});if(new Set(o).size!==3||!o.includes(f.a))F('bad form options '+it.id+' '+f.q);
@@ -69,6 +96,13 @@ console.log('checked',n,'facts in',D.STEPS.length,'steps;',nf,'question forms ('
   for(let r=0;r<4;r++)st.items.forEach(it=>D.answer(se2,{item:it,mode:'free',kind:'L',tgt:it.tgt,mult:1,txt:it.q,ans:it.a},true,1500));
   if(!D.spr(S,st.i).a)F('the type was not passed again after it was relearned');
   console.log('take-back test: ok');}
+/* ---------- 1b. stages: later stages open only when the stage before is passed ---------- */
+{const S=D.fresh();let t=Date.UTC(2026,10,1,12),bad=0,maxStage=0,days=0;
+ for(let d=0;d<40;d++){const se=D.sess(S,t+d*864e5,{seed:d});for(let q=0;q<60;q++){const qd=D.next(se);if(!qd)break;
+   const g=D.STAGES.findIndex(x=>x.s.includes(qd.step.strand)),cur=D.curStage(S);if(qd.kind==='L'&&g>cur)bad++;maxStage=Math.max(maxStage,g);D.answer(se,qd,true,Math.round(qd.tgt*.5));}
+   D.finish(se);days++;}
+ if(bad)F('a learning question came from a stage that is not open yet ('+bad+')');
+ console.log('stage gate: no new question from a closed stage in 40 days; furthest stage reached by a fast learner',maxStage+1,'of',D.STAGES.length);}
 /* ---------- 2. simulation ---------- */
 function mb(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const PROFILES={

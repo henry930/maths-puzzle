@@ -704,3 +704,5 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .d5-col .cq{display:block;width:1em;min-height:1.15em;border-bottom:3px dashed #ccc;color:#2b8a3e}
 .d5-col .cq.on{border-color:#f08c00;background:#fff4e0}
 .d5-col .cq.done{border-bottom-color:transparent}
+
+.d5-bar.lock{opacity:.45}.d5-bar.cur span{font-weight:700}.d5-stage{margin:.4rem 0;font-size:.95rem;color:#555;text-align:center}

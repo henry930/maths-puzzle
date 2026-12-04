@@ -706,6 +706,8 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .d5-col .cq{display:block;width:1em;min-height:1.15em;border-bottom:3px dashed #ccc;color:#2b8a3e}
 .d5-col .cq.on{border-color:#f08c00;background:#fff4e0}
 .d5-col .cq.done{border-bottom-color:transparent}
+
+.d5-bar.lock{opacity:.45}.d5-bar.cur span{font-weight:700}.d5-stage{margin:.4rem 0;font-size:.95rem;color:#555;text-align:center}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Questions ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
@@ -5458,8 +5460,8 @@ const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=M
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const fmt=x=>String(parseFloat((+x).toFixed(6)));
 const sgn=n=>n<0?MI+(-n):String(n);
-const STR={bond:{n:'Number bonds',e:'🤝',w:1.3},tab:{n:'Times tables',e:'✖️',w:3.2},add:{n:'Mental add and subtract',e:'➕',w:2},ten:{n:'×10, ÷10 and decimals',e:'🔟',w:1},pow:{n:'Doubles, squares and roots',e:'🔲',w:1.2},neg:{n:'Negative numbers',e:'🌡️',w:1},fp:{n:'Fractions and percentages of amounts',e:'🍕',w:1},mul:{n:'Multiply and divide bigger numbers',e:'🧮',w:1.6},col:{n:'Column method (直式)',e:'📝',w:1.6}};
-const SO=['bond','tab','add','ten','mul','col','pow','neg','fp'];
+const STR={bond:{n:'Number bonds',e:'🤝',w:1.3},tab:{n:'Times tables',e:'✖️',w:3.2},add:{n:'Mental add and subtract',e:'➕',w:2},mul:{n:'Multiply and divide bigger numbers',e:'🧮',w:1.6},col:{n:'Column method (直式)',e:'📝',w:1.6},ten:{n:'Place value and decimals',e:'🔟',w:1.5},neg:{n:'Negative numbers',e:'🌡️',w:1},pow:{n:'Powers, indices and roots',e:'🔲',w:1.5},pct:{n:'Percentages',e:'％',w:1.3},rat:{n:'Ratio',e:'⚖️',w:1.3},fra:{n:'Fractions of amounts',e:'🍕',w:1},frop:{n:'Fraction arithmetic',e:'➗',w:1.3}};
+const SO=['bond','tab','add','mul','col','ten','neg','pow','pct','rat','fra','frop'];
 const STEPS=[],BYS={};SO.forEach(k=>BYS[k]=[]);
 function add(strand,id,name,tip,tgt,kp,qs,g){const i=STEPS.length,items=qs.map((q,j)=>({id:id+'.'+(j+1),sid:i,n:j+1,q:q[0],a:String(q[1]),tgt}));
   const st={i,id,strand,name,tip,tgt,kp,items,g:g||null};   /* g(r) = a generator of fresh numbers of the same type: [question, answer] or null */STEPS.push(st);BYS[strand].push(st);}
@@ -5543,7 +5545,7 @@ N('n4','Take away a negative','Minus a negative is a plus: 4 − (' +MI+ '3) = 4
 N('n5','Multiply with negatives','Same signs → positive, different signs → negative.',4500,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+a+' × '+b+' = ?',-a*b]:t===1?[a+' × '+MI+b+' = ?',-a*b]:[MI+a+' × '+MI+b+' = ?',a*b];});
 N('n6','Divide with negatives','Same rule as multiplying: '+MI+'24 ÷ 4 = '+MI+'6, '+MI+'24 ÷ '+MI+'4 = 6.',5000,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+(a*b)+' ÷ '+b+' = ?',-a]:t===1?[(a*b)+' ÷ '+MI+b+' = ?',-a]:[MI+(a*b)+' ÷ '+MI+b+' = ?',a];});
 /* ----- fractions and percentages of an amount ----- */
-const F=(id,name,tip,tgt,kp,n,f)=>add('fp',id,name,tip,tgt,kp,gen(id,n,f),f);
+const F=(id,name,tip,tgt,kp,n,f)=>add('fra',id,name,tip,tgt,kp,gen(id,n,f),f);
 F('f1','Half of an amount','Halve it: half of 36 = 18.',3500,'n-frac-of',10,r=>{const x=ri(r,3,40)*2;return['½ of '+x+' = ?',x/2];});
 F('f2','A quarter of an amount','Halve twice: ¼ of 48 → 24 → 12.',4000,'n-frac-of',10,r=>{const x=ri(r,2,25)*4;return['¼ of '+x+' = ?',x/4];});
 F('f3','A third of an amount','Split into 3 equal parts: ⅓ of 27 = 9.',4500,'n-frac-of',10,r=>{const x=ri(r,2,20)*3;return['⅓ of '+x+' = ?',x/3];});
@@ -5596,6 +5598,59 @@ CO('ca4','Column add · 3-digit, carrying','Carry whenever a column reaches 10: 
 CO('cs4','Column subtract · 3-digit, borrowing','Borrow from the next column when the top digit is smaller: 623 − 357 → 13 − 7 = 6 …',14000,'n-add-sub',8,gCS(101,999,1),'−');
 CO('cm3','Column multiply · 3-digit × 1-digit','Units first, carrying as you go: 214 × 3 → 4 × 3 = 12 (write 2, carry 1) …',15000,'n-mul-div',8,gMul3,'×');
 CO('cd2','Column divide · 3-digit ÷ 1-digit','Left to right: divide, write the digit, find the remainder, bring down the next digit.',18000,'n-mul-div',8,gDiv3,'÷');
+/* ----- decimals and place value ----- */
+const dec=(n,d)=>String(+(n/10**d).toFixed(d)),SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(d=>SUPD[d]).join('');
+const G=(strand,id,name,tip,tgt,kp,n,f)=>add(strand,id,name,tip,tgt,kp,gen(id,n,f),f);
+G('ten','pv1','Tenths and hundredths','1 tenth = 0.1 and 1 hundredth = 0.01: 3 tenths = 0.3, 45 hundredths = 0.45.',4000,'n-place-value',10,r=>{const t=ri(r,0,2);return t===0?[ri(r,1,9)+' tenths = ?',0]:t===1?[ri(r,11,99)+' hundredths = ?',0]:null;});
+STEPS[STEPS.length-1].items.forEach(it=>{const m=/^(\d+) (tenths|hundredths) = \?$/.exec(it.q);if(m){it.a=dec(+m[1],m[2]==='tenths'?1:2);}});
+STEPS[STEPS.length-1].g=r=>{const t=ri(r,0,2);return t===0?(x=>[x+' tenths = ?',dec(x,1)])(ri(r,1,9)):t===1?(x=>x%10?[x+' hundredths = ?',dec(x,2)]:null)(ri(r,11,99)):(x=>['0.'+x+' = ? tenths',x])(ri(r,1,9));};
+G('ten','de1','Tenths · add and subtract','Think in tenths: 0.3 + 0.4 → 3 tenths + 4 tenths = 7 tenths = 0.7.',4000,'n-dec-addsub',10,r=>{const a=ri(r,1,8),b=ri(r,1,9-a),m=r()<.5;return m?[dec(a,1)+' + '+dec(b,1)+' = ?',dec(a+b,1)]:[dec(a+b,1)+' '+MI+' '+dec(b,1)+' = ?',dec(a,1)];});
+G('ten','de2','Decimal pairs to 1','1 is 10 tenths: 1 − 0.3 = 0.7 because 3 + 7 = 10.',4000,'n-dec-addsub',9,r=>{const a=ri(r,1,9);return r()<.5?['1 '+MI+' '+dec(a,1)+' = ?',dec(10-a,1)]:[dec(a,1)+' + ? = 1',dec(10-a,1)];});
+G('ten','de3','Decimals · 1 d.p. no bridging','Add the whole numbers and the tenths separately: 1.4 + 2.5 → 3 and 0.9 = 3.9.',5500,'n-dec-addsub',10,r=>{const w=ri(r,1,8),t=ri(r,1,7),w2=ri(r,1,8),t2=ri(r,1,9-t);return r()<.5?[dec(w*10+t,1)+' + '+dec(w2*10+t2,1)+' = ?',dec(w*10+t+w2*10+t2,1)]:(w>w2?[dec(w*10+t+t2,1)+' '+MI+' '+dec(w2*10+t2,1)+' = ?',dec(w*10+t-w2*10,1)]:null);});
+G('ten','de4','Decimals · bridging a whole number','Go to the whole number first: 1.8 + 0.7 → 1.8 + 0.2 = 2, then 0.5 more = 2.5.',6500,'n-dec-addsub',10,r=>{const a=ri(r,11,59),b=ri(r,12-a%10+(a%10?0:0),9);return a%10>=3&&(a%10)+b>=10&&b<10?[dec(a,1)+' + '+dec(b,1)+' = ?',dec(a+b,1)]:null;});
+G('ten','de5','Decimal × whole number','Do the digits, then place the point: 0.4 × 3 → 4 × 3 = 12 → 1.2.',6000,'n-dec-muldiv',10,r=>{const a=ri(r,2,9),m=ri(r,2,9);return[dec(a,1)+' × '+m+' = ?',dec(a*m,1)];});
+G('ten','de6','Hundredths · add and subtract','Hundredths work like tens: 0.25 + 0.5 → 25 + 50 = 75 hundredths = 0.75.',6500,'n-dec-addsub',10,r=>{const a=ri(r,11,89),b=ri(r,1,9)*10;return r()<.5?[dec(a,2)+' + '+dec(b,2)+' = ?',dec(a+b,2)]:(a>b?[dec(a,2)+' '+MI+' '+dec(b,2)+' = ?',dec(a-b,2)]:null);});
+/* ----- powers, indices and roots ----- */
+G('pow','pw1','What a power means','A power counts the factors: 3 × 3 × 3 × 3 = 3⁴ because there are four 3s.',4000,'n-powers',9,r=>{const b=ri(r,2,9),k=ri(r,2,5);return[Array(k).fill(b).join(' × ')+' = '+b+'^?',k];});
+G('pow','pw2','Powers of 2','2¹ = 2, 2² = 4, 2³ = 8, 2⁴ = 16 … each power doubles the last.',4000,'n-powers',9,r=>{const k=ri(r,1,10);return['2'+sup(k)+' = ?',2**k];});
+G('pow','pw3','Powers of 10 and 3','10ⁿ is 1 followed by n zeros: 10⁴ = 10000. For 3: 3, 9, 27, 81.',4000,'n-powers',9,r=>{const b=r()<.5?10:3,k=b===10?ri(r,1,6):ri(r,1,5);return[b+sup(k)+' = ?',b**k];});
+G('pow','pw4','Power of one and zero','Any number to the power 1 is itself. Any number to the power 0 is 1.',3500,'n-powers',10,r=>{const b=ri(r,2,15),k=ri(r,0,1);return[b+sup(k)+' = ?',k?b:1];});
+G('pow','pw5','Index laws · multiply and divide','Multiplying adds the powers, dividing subtracts: 3² × 3⁴ = 3⁶ and 5⁶ ÷ 5² = 5⁴.',6000,'n-index-laws',10,r=>{const b=ri(r,2,9),x=ri(r,2,6),y=ri(r,2,5);return r()<.5?[b+sup(x)+' × '+b+sup(y)+' = '+b+'^?',x+y]:[b+sup(x+y)+' ÷ '+b+sup(y)+' = '+b+'^?',x];});
+G('pow','rt3','Square roots · tens and hundreds','√400 = 20 because 20 × 20 = 400.',4500,'n-squares',9,r=>{const k=ri(r,2,10)*10;return['√'+k*k+' = ?',k];});
+/* ----- percentages ----- */
+G('pct','pc1','Fractions as percentages','Percent means out of 100: ½ = 50%, ¼ = 25%, 1/5 = 20%, 1/10 = 10%.',5000,'n-pct-meaning',10,r=>{const d=[2,4,5,10,20],b=d[ri(r,0,4)],a=ri(r,1,b-1);return 100*a%b===0?[a+'/'+b+' = ?%',100*a/b]:null;});
+G('pct','pc2','Decimals as percentages','× 100: 0.35 = 35%, 0.4 = 40%.',4500,'n-pct-meaning',10,r=>{const x=r()<.5?ri(r,1,9)*10:ri(r,11,99);return['0.'+(x<10?'0'+x:String(x).replace(/0+$/,''))+' = ?%',x];});
+G('pct','pc3','Percentages from 10% and 5%','Build it from 10%: 30% = 3 × 10%. 15% = 10% + 5%.',7000,'n-pct-of',10,r=>{const p=[30,40,60,70,90,15,35][ri(r,0,6)],x=ri(r,2,20)*20;return[p+'% of '+x+' = ?',p*x/100];});
+G('pct','pc4','Increase and decrease by a percentage','Find the percentage, then add or take away: 80 increased by 10% → 80 + 8 = 88.',8000,'n-pct-change',10,r=>{const p=[10,20,25,50][ri(r,0,3)],x=ri(r,2,15)*20,up=r()<.5;return[x+' '+(up?'increased':'decreased')+' by '+p+'% = ?',x+(up?1:-1)*p*x/100];});
+G('pct','pc5','One number as a percentage of another','Make the bottom 100: 12 out of 50 → × 2 → 24 out of 100 = 24%.',7000,'n-pct-of',10,r=>{const b=[4,5,10,20,25,50][ri(r,0,5)],a=ri(r,1,b-1);return 100*a%b===0?[a+' out of '+b+' = ?%',100*a/b]:null;});
+/* ----- ratio ----- */
+G('rat','ra1','Equivalent ratios · scale up','Multiply both parts by the same number: 2 : 3 = 8 : 12 (× 4).',6000,'n-ratio',10,r=>{const a=ri(r,1,6),b=ri(r,1,9),k=ri(r,2,6);return a!==b?[a+' : '+b+' = '+a*k+' : ?',b*k]:null;});
+G('rat','ra2','Equivalent ratios · scale down','Divide both parts by the same number: 12 : 18 = 2 : 3 (÷ 6).',6500,'n-ratio',10,r=>{const a=ri(r,1,6),b=ri(r,1,9),k=ri(r,2,6);return a!==b?[a*k+' : '+b*k+' = '+a+' : ?',b]:null;});
+G('rat','ra3','Missing first part','Both sides are the same ratio. ? : 3 = 8 : 12 → the bottom went × 4 (3 → 12), so the top is 8 ÷ 4 = 2.',7500,'n-ratio',10,r=>{const a=ri(r,1,6),b=ri(r,2,9),k=ri(r,2,6);return a!==b?['? : '+b+' = '+a*k+' : '+b*k,a]:null;});
+G('rat','ra4','Simplify a ratio','Divide both by their biggest common factor: 12 : 8 → ÷ 4 → 3 : 2.',7000,'n-ratio',10,r=>{const a=ri(r,1,6),b=ri(r,1,6),k=ri(r,2,6);return a!==b&&(a>1||b>1)?['Simplify '+a*k+' : '+b*k+' = ? : '+b,a]:null;});
+G('rat','ra5','Share in a ratio · one share','Add the parts, find one part, then multiply: share 20 in 1 : 4 → 5 parts, 4 each → 4 and 16.',9000,'n-ratio-share',10,r=>{const a=ri(r,1,5),b=ri(r,1,5),k=ri(r,2,9),big=r()<.5;return a!==b?['Share '+(a+b)*k+' in the ratio '+a+' : '+b+'. '+(big?'Larger':'Smaller')+' share = ?',Math.max(a,b)===a&&big||Math.min(a,b)===a&&!big?a*k:b*k]:null;});
+G('rat','ra6','Ratio · find the other part','One part tells you the size of a share: ratio 2 : 3, the 2 share is 10 → each share 5 → 3 share = 15.',9000,'n-ratio-share',10,r=>{const a=ri(r,1,5),b=ri(r,1,6),k=ri(r,2,9);return a!==b?['Ratio '+a+' : '+b+'. The '+a+' share is '+a*k+', the '+b+' share = ?',b*k]:null;});
+/* ----- fraction arithmetic (answers are whole numbers: the top, the bottom or the result) ----- */
+G('frop','fo1','Equivalent fractions · find the top','Same multiplier top and bottom: ½ = ?/8 → 2 × 4 = 8, so 1 × 4 = 4.',6000,'n-frac-equiv',10,r=>{const b=ri(r,2,6),a=ri(r,1,b-1),k=ri(r,2,5);return[a+'/'+b+' = ?/'+b*k,a*k];});
+G('frop','fo2','Equivalent fractions · find the bottom','The top went × 4, so the bottom does too: 2/3 = 8/? → 3 × 4 = 12.',6500,'n-frac-equiv',10,r=>{const b=ri(r,2,6),a=ri(r,1,b-1),k=ri(r,2,5);return[a+'/'+b+' = '+a*k+'/?',b*k];});
+G('frop','fo3','Simplify fractions','Divide top and bottom by the same number: 6/8 = 3/4 (÷ 2).',7000,'n-frac-equiv',10,r=>{const b=ri(r,2,6),a=ri(r,1,b-1),k=ri(r,2,5);return a*k<b*k?[a*k+'/'+b*k+' = '+a+'/?',b]:null;});
+G('frop','fo4','Add and subtract · same bottom','Bottoms match, so just add or take away the tops: 2/7 + 3/7 = 5/7.',6000,'n-frac-addsub',10,r=>{const b=ri(r,3,12),x=ri(r,1,b-2),y=ri(r,1,b-1-x);return r()<.6?[x+'/'+b+' + '+y+'/'+b+' = ?/'+b,x+y]:[(x+y)+'/'+b+' '+MI+' '+y+'/'+b+' = ?/'+b,x];});
+G('frop','fo5','Add and subtract · different bottoms','Make the bottoms the same first: ½ + ¼ → 2/4 + 1/4 = 3/4.',9000,'n-frac-addsub',10,r=>{const d1=ri(r,2,5),k=ri(r,2,4),d2=d1*k,a=ri(r,1,d1-1),c=ri(r,1,d2-1),t=a*k;return r()<.6?[a+'/'+d1+' + '+c+'/'+d2+' = ?/'+d2,t+c]:(t>c?[a+'/'+d1+' '+MI+' '+c+'/'+d2+' = ?/'+d2,t-c]:null);});
+G('frop','fo6','Improper fractions','A whole is d/d: 2 1/2 = 2/1 + 1/2 → 4/2 + 1/2 = 5/2.',7000,'n-frac-mixed',10,r=>{const b=ri(r,2,6),a=ri(r,1,b-1),w=ri(r,1,4);return[w+' '+a+'/'+b+' = ?/'+b,w*b+a];});
+G('frop','fo7','Multiply fractions','Multiply the tops and the bottoms: 2/3 × 3/4 = 6/12.',9000,'n-frac-muldiv',10,r=>{const b=ri(r,2,5),d=ri(r,2,5),a=ri(r,1,b-1),c=ri(r,1,d-1);return[a+'/'+b+' × '+c+'/'+d+' = ?/'+b*d,a*c];});
+G('frop','fo8','Divide by a fraction','How many fit? 3/4 ÷ 1/4 = 3 quarters ÷ 1 quarter = 3. And 2 ÷ ¼ = 8.',9000,'n-frac-muldiv',10,r=>{const d=ri(r,2,10),k=ri(r,2,6);return r()<.6?[k+'/'+d+' ÷ 1/'+d+' = ?',k]:[k+' ÷ 1/'+d+' = ?',k*d];});
+/* ----- the curriculum: stages. Existing steps keep their index (saved progress); only the strand they belong to moves. ----- */
+{const RM={dbl:'add',half:'add',p1:'pct',p2:'pct',p3:'pct',p4:'pct',p5:'pct',p6:'pct'};
+ STEPS.forEach(st=>{if(RM[st.id])st.strand=RM[st.id];});
+ const ORD={ten:['x10a','x10b','d10a','d100a','pv1','x10d','x100d','d10d','d100d','de1','de2','de3','de4','de5','de6'],
+  pow:['pw1','sq1','sq2','pw2','pw3','pw4','pw5','rt1','rt2','rt3','cu','cr'],
+  pct:['pc1','pc2','p1','p2','p3','p4','p5','p6','pc3','pc4','pc5'],
+  frop:['fo1','fo2','fo3','fo4','fo5','fo6','fo7','fo8']};
+ SO.forEach(k=>{BYS[k].length=0;});STEPS.forEach(st=>BYS[st.strand].push(st));
+ for(const k in ORD){const m={};BYS[k].forEach(st=>m[st.id]=st);BYS[k].splice(0,BYS[k].length,...ORD[k].map(id=>m[id]));}}
+const STAGES=[{n:'Four operations',e:'➕',s:['bond','tab','add','mul','col']},{n:'Place value and decimals',e:'🔟',s:['ten']},{n:'Negative numbers',e:'🌡️',s:['neg']},{n:'Powers, indices and roots',e:'🔲',s:['pow']},{n:'Percentages and ratio',e:'％',s:['pct','rat']},{n:'Fractions',e:'🍕',s:['fra','frop']}];
+const stageOf={};STAGES.forEach((g,i)=>g.s.forEach(k=>stageOf[k]=i));
+const stageSteps=g=>STAGES[g].s.flatMap(k=>BYS[k]);
 /* ----- items and options ----- */
 const ITEM={};STEPS.forEach(s=>s.items.forEach(it=>ITEM[it.id]=it));
 const INT=[0,1,2,4,8,16];
@@ -5642,15 +5697,18 @@ function info(S,i){const st=STEPS[i];let seen=0,l2=0,l3=0;for(const it of st.ite
 const advN=(S,k)=>BYS[k].filter(st=>spr(S,st.i).a).length;
 /* the column method is only many one-digit sums in a row: it opens once the one-digit facts it uses are passed */
 const colReady=(S,st)=>!st.col||(st.col==='+'?advN(S,'add')>=4&&advN(S,'bond')>=3:st.col==='−'?advN(S,'add')>=6&&advN(S,'bond')>=3:st.col==='×'?advN(S,'tab')>=8&&advN(S,'add')>=4:advN(S,'tab')>=12&&advN(S,'add')>=4);
+const stageDone=(S,g)=>{const L=stageSteps(g);return L.filter(st=>spr(S,st.i).a).length>=Math.ceil(.85*L.length);};   /* a stage is complete when 85% of its steps are passed */
+const curStage=S=>{let g=0;while(g<STAGES.length-1&&stageDone(S,g))g++;return g;};
 const frontier=(S,strand)=>{const st=BYS[strand].find(st=>!spr(S,st.i).a)||null;return st&&colReady(S,st)?st:null;};
 function chk(S,i,se){const f=info(S,i),p=spr(S,i);
   if(!p.sec&&STEPS[i].items.filter(x=>S.it[x.id]&&S.it[x.id][0]>=2).length>=Math.ceil(.6*STEPS[i].items.length))spw(S,i).sec=1;   /* the player really had this type (most facts at box 2+) */
   if(!p.a&&(f.l2>=Math.ceil(.8*f.n)||p.s>=4)){const q=spw(S,i);q.a=1;q.w=[];}
   if(!p.m&&f.l3>=f.n){const q=spw(S,i);q.m=1;q.a=1;q.dc=0;if(se)se.mast.push(i);}}
-const CORE=['bond','tab','add','ten','mul','col'];      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
+const CORE=SO;      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
 const fluent=(e,it)=>!!e&&e[0]>=2&&e[2]>0&&e[2]<=it.tgt*1.15;   /* right AND fast on the last try */
 const knownCount=S=>{let k=0;for(const id in S.it){const e=S.it[id];if(e&&e[2]>0)k++;}return k;};   /* facts recalled correctly on their own at least once: the number that always grows */
-function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{known:knownCount(S),by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
+function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});const stg=STAGES.map((g,i)=>{let f=0,n=0;g.s.forEach(k=>{f+=by[k].fl;n+=by[k].n;});return{n:g.n,e:g.e,p:f/n,done:stageDone(S,i)};});
+  return{known:knownCount(S),stg,cur:curStage(S),by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
 const RANKS=[[0,'🌱','Starter'],[.1,'🥉','Bronze'],[.3,'🥈','Silver'],[.5,'🥇','Gold'],[.75,'💎','Platinum'],[.97,'🏆','GCSE Ready']];
 const rank=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;const i=RANKS.indexOf(r),nx=RANKS[i+1];return{e:r[1],n:r[2],next:nx?nx[2]:null,need:nx?nx[0]:1};};
 /* ----- a session = one sitting of about five minutes ----- */
@@ -5663,9 +5721,10 @@ function pickLearn(se,mode){
   if(se.focus!=null){const st=STEPS[se.focus],un=st.items.filter(it=>!S.it[it.id]),ac=st.items.filter(it=>S.it[it.id]);
     if(un.length&&(!ac.some(it=>box(S,it.id)<2)||ac.length<3))return{item:un[0],mode:'choice',kind:'L'};
     return{item:pickLow(se,st.items),mode:'free',kind:'L'};}
-  const cs=SO.map(k=>({k,f:frontier(S,k)})).filter(c=>c.f);if(!cs.length)return null;
-  const P=progress(S);let tot=0;const adv=k=>BYS[k].filter(st=>spr(S,st.i).a).length,open={bond:1,tab:1,add:1,ten:1,pow:adv('add')>=2,fp:adv('tab')>=3,neg:adv('add')>=6,mul:adv('tab')>=10&&adv('add')>=3,col:adv('add')>=4&&adv('bond')>=3};
-  const ws=cs.map(c=>{const w=(open[c.k]||P.core>=.5?1:0)*STR[c.k].w*(1.15-P.by[c.k].p)*(se.ls.slice(-2).includes(c.k)?.3:1);tot+=w;return w;});if(tot<=0){tot=0;cs.forEach((c,i)=>{ws[i]=STR[c.k].w;tot+=ws[i];});}let u=r()*tot,ci=0;while(ci<cs.length-1&&u>ws[ci]){u-=ws[ci];ci++;}se.ls.push(cs[ci].k);
+  const cur=curStage(S),cs=SO.map(k=>({k,f:frontier(S,k)})).filter(c=>c.f&&stageOf[c.k]<=cur);if(!cs.length)return null;
+  const P=progress(S);let tot=0;const adv=k=>advN(S,k),open={};SO.forEach(k=>{open[k]=1;});   /* later stages stay closed until the stage before is passed */
+  open.mul=adv('tab')>=10&&adv('add')>=3;open.col=adv('add')>=4&&adv('bond')>=3;
+  const ws=cs.map(c=>{const w=(open[c.k]?1:0)*STR[c.k].w*(1.15-P.by[c.k].p)*(se.ls.slice(-2).includes(c.k)?.3:1);tot+=w;return w;});if(tot<=0){tot=0;cs.forEach((c,i)=>{ws[i]=STR[c.k].w;tot+=ws[i];});}let u=r()*tot,ci=0;while(ci<cs.length-1&&u>ws[ci]){u-=ws[ci];ci++;}se.ls.push(cs[ci].k);
   for(let g=0;g<8;g++){
     const f=frontier(S,cs[ci].k);if(!f)return null;const p=spr(S,f.i),inf=info(S,f.i);
     if(p.p&&mode!=='ease')return probeNext(se,f,p.p);
@@ -5696,7 +5755,7 @@ function out(se,item,mode,kind,keep){const e=se.S.it[item.id];if(e&&mode==='free
   if(kind==='E'&&mode==='free')mode='choice';                      /* a certain win: the plain question with three choices */
   let f,inst=null;
   if(keep){f={q:keep.q,a:keep.a,k:0,t:0};inst=keep;}              /* asked again after a miss: the very same question */
-  else if(st.g&&mode!=='show'&&!['P','E','E2'].includes(kind)&&e&&e[0]>=1&&se.rng()<(kind==='Q'?1:e[0]>=2?.85:(se.fw&&se.fw.slice(-8).filter(Boolean).length>=5&&se.mode!=='ease')?.7:.45)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
+  else if(st.g&&mode!=='show'&&!['P','E','E2'].includes(kind)&&e&&e[0]>=1&&se.rng()<(kind==='Q'||kind==='X'?.8:e[0]>=2?.85:(se.fw&&se.fw.slice(-8).filter(Boolean).length>=5&&se.mode!=='ease')?.7:.45)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
   else f=pickForm(se,item,mode,kind);
   return{item,mode,kind:kind||'',step:st,tip:st.tip,txt:f.q,ans:f.a,fk:f.k,ft:f.t,inst,mult:FMULT[f.t],tgt:Math.round(item.tgt*FMULT[f.t]),opts:mode==='choice'?options(inst?{id:st.id+'.'+inst.n,fk:0,a:f.a}:{id:item.id,fk:f.k,a:f.a}):null,q:se.q};}
 function next(se){
@@ -5704,7 +5763,7 @@ function next(se){
   const rw=se.win.slice(-8),ra=rw.length>=4?rw.reduce((a,b)=>a+b,0)/rw.length:1,fw=(se.fw||[]).slice(-8),fr=fw.length>=4?fw.reduce((a,b)=>a+b,0)/fw.length:0;
   se.rep=ra<.75?3:(ra>=.9&&fr>=.6)?1:2;   /* how often one question may come back in a sitting: more when the player is making mistakes, once at most when answers are quick and right */
   se.sn=se.sn||{};const cap=ra<.82?9:(ra>=.9&&fr>=.6)?4:6;   /* one type may fill only so much of a sitting; the rest goes to other types */
-  for(let t=0;t<9;t++){qd=nextRaw(se);if(['Q','W','E','E2'].includes(qd.kind)||((se.tx[qd.txt]||0)<se.rep&&(se.sn[qd.item.sid]||0)<cap))break;}
+  for(let t=0;t<9;t++){qd=nextRaw(se);if(['Q','W','E','E2','X'].includes(qd.kind)||((se.tx[qd.txt]||0)<se.rep&&(se.sn[qd.item.sid]||0)<cap))break;}
   se.sn[qd.item.sid]=(se.sn[qd.item.sid]||0)+1;   /* the same question twice in one sitting only as a re-ask after a miss */
   se.tx[qd.txt]=(se.tx[qd.txt]||0)+1;return qd;}
 function nextRaw(se){
@@ -5713,7 +5772,8 @@ function nextRaw(se){
   if(se.ez>0){se.ez--;const c=pickConf(se,'ease')||(se.lastWrong?{item:se.lastWrong,mode:'show'}:null);if(c)return out(se,c.item,c.mode,'E');}
   if(se.q<3&&se.focus==null){const c=pickConf(se,'norm');if(c)return out(se,c.item,'free','E2');}   /* warm-up: start with questions the player knows */
   const rq=se.rq.find(x=>x.at<=se.q);if(rq){se.rq.splice(se.rq.indexOf(rq),1);return out(se,rq.item,rq.mode,'Q',rq.keep);}
-  const u=se.rng(),w=mode==='ease'?[.25,.15]:mode==='stretch'?[.93,.04]:[.9,.06];   /* about nine in ten questions are new material; one in ten revisits an earlier type */
+  if(se.fix){const f=se.fix,st=STEPS[f.sid];if(f.n<10&&st)return out(se,pickLow(se,st.items),'free','X');se.fix=null;}   /* an old type went wrong: keep asking this type until three in a row are right */
+  const u=se.rng(),w=mode==='ease'?[.25,.15]:mode==='stretch'?[.68,.2]:[.68,.2];   /* about 70% of questions are new material; about 30% revisit earlier types */
   const order=u<w[0]?['L','R','C']:u<w[0]+w[1]?['R','L','C']:['C','L','R'];
   for(const k of order){const c=k==='L'?pickLearn(se,mode):k==='R'?pickReview(se):pickConf(se,mode);if(c)return out(se,c.item,c.mode,c.kind);}
   const any=Object.keys(S.it).map(id=>ITEM[id]).filter(Boolean);return out(se,any.length?any[Math.floor(se.rng()*any.length)]:STEPS[0].items[0],'free','F');
@@ -5751,6 +5811,8 @@ function answer(se,qd,ok,ms){
     if(q.w.length>=4&&q.w.filter(v=>!v).length>=3&&q.dd!==se.day)demote(S,it.sid,se,1,true);}}
   const w6=se.win.slice(-6);
   if(w6.length>=6&&w6.reduce((a,b)=>a+b,0)/6<.55&&se.q-se.dem>12){se.dem=se.q;const f=frontier(S,STEPS[it.sid].strand),prev=f?BYS[f.strand][BYS[f.strand].indexOf(f)-1]:null;if(prev&&spr(S,prev.i).a&&!spr(S,prev.i).m){spw(S,prev.i).a=0;se.nd++;}}
+  if(!ok&&['R','C','E2','F'].includes(qd.kind)&&!se.fix)se.fix={sid:it.sid,run:0,n:0};
+  else if(qd.kind==='X'&&se.fix){se.fix.n++;if(ok){if(++se.fix.run>=3)se.fix=null;}else se.fix.run=0;}
   if(!ok)se.lastWrong=it;
   if(!ok&&qd.kind==='L'&&!(se.ez>0))se.ez=1;   /* a miss on brand-new material: the next question is a certain win */
   {const w=se.win;if(w.length>=2&&w[w.length-1]===0&&w[w.length-2]===0&&!(se.ez>0))se.ez=2;}   /* two wrong in a row: the next two questions are certain wins */
@@ -5760,7 +5822,7 @@ function answer(se,qd,ok,ms){
 function finish(se){const S=se.S;S.se++;if(S.ls===se.cal-1)S.sk++;else if(S.ls!==se.cal)S.sk=1;S.ls=se.cal;S.t=Date.now();
   const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.cal,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
   return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],adv:[...new Set(se.adv||[])],gain:P.cf-se.fl0,P,sk:S.sk};}
-return{STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
+return{STAGES,curStage,stageDone,STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;
 
@@ -5771,7 +5833,7 @@ if(typeof module!=='undefined')module.exports=D5;
 const D=D5,SEC=300,IDLE=20000;
 const KEY=D.STR;
 REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arithmetic',unit:'Step',
- desc:'Five minutes a day to get quick at the basics: number bonds, times tables, mental add and subtract, × and ÷ by 10, squares, negatives and fractions of amounts. The game picks every question for you and never leaves you stuck.',
+ desc:'Five minutes a day, one stage at a time: the four operations (to 2-digit, with the column method), place value and decimals, negative numbers, powers and roots, percentages and ratio, then fractions. The game picks every question for you and never leaves you stuck.',
  skills:['number bonds','times tables','mental arithmetic','speed and accuracy'],
  levels:D.STEPS.map(s=>s.name),
  how:'Press Start. Answer as fast as you can — the answer appears by itself when it is right. New facts are shown to you first, then you type them. Wrong answers are never a problem: you copy the right one and the game gives you an easy win next.',
@@ -5789,11 +5851,12 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   function home(){
     const P=D.progress(S),R=D.rank(P.core),today=S.ls===D.dayOf(Date.now());
     const nx=R.next?`${pct(P.core)}% of the way · next: <b>${R.next}</b> at ${pct(R.need)}%`:'You did it!';
-    const bars=D.SO.map(k=>{const b=P.by[k];return `<div class="d5-bar"><span>${KEY[k].e} ${KEY[k].n}</span><i><b style="width:${pct(b.p)}%"></b></i><em>${pct(b.p)}%</em></div>`;}).join('');
+    const bars=P.stg.map((g,i)=>{const lock=i>P.cur;return `<div class="d5-bar${lock?' lock':''}${i===P.cur?' cur':''}"><span>${lock?'🔒':g.e} ${i+1}. ${esc(g.n)}</span><i><b style="width:${pct(g.p)}%"></b></i><em>${lock?'':pct(g.p)+'%'}</em></div>`;}).join('');
     const st=D.STEPS[lv-1],learned=Math.max(S.kmax||0,P.known),H=S.hist||[],now=D.dayOf(Date.now()),old=[...H].reverse().find(x=>x.d<=now-7),wk=learned-(old?old.k:0),mon=H.filter(x=>x.d>now-30).length;
     root.innerHTML=`<div class="d5"><div class="d5-top"><div class="d5-rank">${R.e}<b>${R.n}</b></div><div class="d5-streak">🔥 ${S.sk||0} day${S.sk===1?'':'s'}</div></div>
      <div class="d5-prog"><i><b style="width:${Math.min(100,pct(P.core))}%"></b></i><small>${nx}</small></div>
      <div class="d5-learned"><b>⭐ ${learned}</b> facts learned<small>${wk>0?`+${wk} in the last 7 days`:'Play today to add more!'} · ${mon} day${mon===1?'':'s'} played in the last 30</small></div>
+     <div class="d5-stage">Stage ${P.cur+1} of ${P.stg.length}: <b>${esc(P.stg[P.cur].n)}</b></div>
      <div class="d5-bars">${bars}</div>
      <p class="d5-msg">${today?'✅ You have done your Daily Five today. Play more if you like!':'Five minutes is all it takes. Try to play every day.'}</p>
      <div class="toolrow"><button class="btn go" id="d5go">▶ Start Daily Five</button></div>
