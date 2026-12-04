@@ -59,19 +59,19 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     const o=$('#d5o');o.innerHTML='';
     if(qd.mode==='choice'){
       $('#d5pad').innerHTML='';padNeed='';
-      $('#d5q').innerHTML=qHtml(it.q,'<span class="d5-in">?</span>');
+      $('#d5q').innerHTML=qHtml(qd.txt,'<span class="d5-in">?</span>');
       $('#d5s').innerHTML=tipOn?'💡 '+esc(qd.tip):'Pick the right answer';
       qd.opts.forEach(v=>{const b=el('button','d5-opt',esc(mi(v)));b.onclick=()=>pickOpt(b,v);o.appendChild(b);});
     }else{
-      setPad((it.a.includes('-')||/[−]/.test(it.q)?'-':'')+(it.a.includes('.')||/\./.test(it.q)?'.':''));
-      $('#d5q').innerHTML=qHtml(it.q,'<span class="d5-in" id="d5in">?</span>');
-      $('#d5s').innerHTML=qd.mode==='show'?`👀 The answer is <b>${esc(mi(it.a))}</b> — type it in`:(tipOn?'💡 '+esc(qd.tip):'&nbsp;');
+      setPad((qd.ans.includes('-')||/[−]/.test(qd.txt)?'-':'')+(qd.ans.includes('.')||/\./.test(qd.txt)?'.':''));
+      $('#d5q').innerHTML=qHtml(qd.txt,'<span class="d5-in" id="d5in">?</span>');
+      $('#d5s').innerHTML=qd.mode==='show'?`👀 The answer is <b>${esc(mi(qd.ans))}</b> — type it in`:(tipOn?'💡 '+esc(qd.tip):'&nbsp;');
     }
     paint();
   }
   function draw(){const e=$('#d5in');if(e)e.textContent=buf?mi(buf):'?';}
   function key(k){
-    if(locked||!qd||qd.mode==='choice')return;const a=qd.item.a;
+    if(locked||!qd||qd.mode==='choice')return;const a=qd.ans;
     if(k==='del'){buf=buf.slice(0,-1);draw();return;}
     if(k==='ok'){if(buf)check();return;}
     if(k==='-'){if(buf===''&&a[0]==='-')buf='-';draw();return;}
@@ -80,18 +80,18 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     if(buf.length>=a.length)check();
   }
   function check(){
-    const a=qd.item.a;if(buf===a)right(Date.now()-t0);else if(qd.kind==='W'){buf='';shake($('#d5c'));draw();}else wrong(buf);
+    const a=qd.ans;if(buf===a)right(Date.now()-t0);else if(qd.kind==='W'){buf='';shake($('#d5c'));draw();}else wrong(buf);
   }
   function pickOpt(b,v){
-    if(locked)return;if(v===qd.item.a){b.classList.add('ok');right(Date.now()-t0);}
+    if(locked)return;if(v===qd.ans){b.classList.add('ok');right(Date.now()-t0);}
     else{b.classList.add('bad');b.disabled=true;wrong(v,true);}
   }
-  function qrec(){const it=qd.item;return{eq:it.q,qk:it.id,no:it.n,qid:(it.sid+1)*1000+it.n,tags:[D.STEPS[it.sid].kp],diff:1};}
+  function qrec(){const it=qd.item;return{eq:qd.txt,qk:it.id+(qd.fk?'#'+qd.fk:''),no:it.n,qid:(it.sid+1)*1000+(qd.fk||0)*100+it.n,tags:[D.STEPS[it.sid].kp],diff:qd.ft?1+qd.ft:1};}
   function right(ms){
     if(qd.kind==='W'){locked=true;$('#d5c').classList.add('good');$('#d5f').innerHTML='👍';ctx.timeout(ask,350);return;}   /* copying the right answer after a miss is not scored */
     ms=Math.min(ms,20000);locked=true;
-    const m0=se.mast.length;
-    const r=D.answer(se,qd,true,ms);
+    const m0=se.mast.length,d0=se.dm.length;
+    const r=D.answer(se,qd,true,ms);dmToast(d0);
     logEvent('daily5',qd.item.sid+1,'right',{q:qrec(),ms,mode:qd.mode,kind:qd.kind,fast:r.fast});
     if(qd.mode!=='show')log.push({id:qd.item.id,ok:1,ms});
     const c=$('#d5c');c.classList.add(r.fast?'zip':'good');
@@ -101,18 +101,20 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   }
   function wrong(typed,fromChoice){
     const ms=Math.min(Date.now()-t0,20000),it=qd.item;locked=true;
-    D.answer(se,qd,false,ms);
-    logEvent('daily5',it.sid+1,'wrong',{q:qrec(),typed:String(typed),expect:it.a,ms,mode:qd.mode,kind:qd.kind});
+    const d0=se.dm.length,ans=qd.ans,txt=qd.txt;
+    D.answer(se,qd,false,ms);dmToast(d0);
+    logEvent('daily5',it.sid+1,'wrong',{q:qrec(),typed:String(typed),expect:ans,ms,mode:qd.mode,kind:qd.kind});
     recWrong('daily5',it.sid+1,qrec(),{err:'wrong'});
     log.push({id:it.id,ok:0,ms});
     shake($('#d5c'));
-    $('#d5f').innerHTML=`No problem — it is <b>${esc(mi(it.a))}</b>.${qd.tip?' 💡 '+esc(qd.tip):''}`;
+    $('#d5f').innerHTML=`No problem — it is <b>${esc(mi(ans))}</b>.${qd.tip?' 💡 '+esc(qd.tip):''}`;
     persist();
     /* the player copies the right answer, so it sticks; then an easy question follows (the engine arranges that) */
-    ctx.timeout(()=>{qd={item:it,mode:'show',kind:'W',tip:qd.tip};buf='';locked=false;t0=Date.now();
-      $('#d5o').innerHTML='';setPad((it.a.includes('-')?'-':'')+(it.a.includes('.')?'.':''));
-      $('#d5q').innerHTML=qHtml(it.q,'<span class="d5-in" id="d5in">?</span>');$('#d5s').innerHTML=`✍️ Type <b>${esc(mi(it.a))}</b> to carry on`;},fromChoice?500:700);
+    ctx.timeout(()=>{qd={item:it,mode:'show',kind:'W',tip:qd.tip,txt,ans};buf='';locked=false;t0=Date.now();
+      $('#d5o').innerHTML='';setPad((ans.includes('-')||/[−]/.test(txt)?'-':'')+(ans.includes('.')?'.':''));
+      $('#d5q').innerHTML=qHtml(txt,'<span class="d5-in" id="d5in">?</span>');$('#d5s').innerHTML=`✍️ Type <b>${esc(mi(ans))}</b> to carry on`;},fromChoice?500:700);
   }
+  function dmToast(d0){if(se.dm.length>d0){const i=se.dm[se.dm.length-1];toast('🔧 Let us go back a little: '+D.STEPS[i].name);}}
   function afterAnswer(m0){
     persist();
     if(se.mast.length>m0){const sid=se.mast[se.mast.length-1];if(!isDone('daily5',sid+1))markDone('daily5',sid+1);toast('⭐ Step mastered: '+D.STEPS[sid].name);}
@@ -129,6 +131,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
      <div class="d5-stats"><div><b>${r.cor}</b><small>correct</small></div><div><b>${pct(r.acc)}%</b><small>accuracy</small></div><div><b>🔥 ${r.sk}</b><small>day streak</small></div></div>
      <p class="d5-msg">${msg}</p>
      ${r.mast.length?`<p class="d5-msg">⭐ Mastered: ${r.mast.map(i=>esc(D.STEPS[i].name)).join(', ')}</p>`:''}
+     ${r.dm.length?`<p class="d5-msg">🔧 We will revisit: ${r.dm.map(i=>esc(D.STEPS[i].name)).join(', ')} — then move on again.</p>`:''}
      <p class="d5-msg">${R.e} <b>${R.n}</b> · ${pct(r.P.core)}% of the basics</p>
      ${hard.length?`<div class="d5-hard"><b>Keep an eye on:</b> ${hard.map(it=>`<span>${esc(it.q.replace('?',mi(it.a)))}</span>`).join('')}</div>`:''}
      <div class="toolrow"><button class="btn go" id="d5again">▶ Another 5 minutes</button><button class="btn alt" id="d5home">Done for today</button></div></div></div>`;

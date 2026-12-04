@@ -115,9 +115,39 @@ F('p6','75% of an amount','75% = 50% + 25%, or ¾: 75% of 40 → 20 + 10 = 30.',
 /* ----- items and options ----- */
 const ITEM={};STEPS.forEach(s=>s.items.forEach(it=>ITEM[it.id]=it));
 const INT=[0,1,2,4,8,16];
-function options(it){const a=+it.a,r=mb(hs(it.id));const c=[a+1,a-1,a+10,a-10,a+2,a-2,a*2,Math.round(a/2),+(String(Math.abs(a)).split('').reverse().join('')||0)*(a<0?-1:1)].filter(x=>x!==a&&Number.isFinite(x)&&(a<0||x>=0)).map(fmt);
+function options(it){const a=+it.a,r=mb(hs(it.id+(it.fk?'#'+it.fk:'')));const c=[a+1,a-1,a+10,a-10,a+2,a-2,a*2,Math.round(a/2),+(String(Math.abs(a)).split('').reverse().join('')||0)*(a<0?-1:1)].filter(x=>x!==a&&Number.isFinite(x)&&(a<0||x>=0)).map(fmt);
   const u=[...new Set(c)];const pick=[];while(pick.length<2&&u.length){pick.push(u.splice(Math.floor(r()*u.length),1)[0]);}
   while(pick.length<2)pick.push(fmt(a+pick.length+3));const o=[it.a,...pick];for(let i=2;i>0;i--){const j=Math.floor(r()*(i+1));[o[i],o[j]]=[o[j],o[i]];}return o;}
+
+/* ----- question forms: the same fact seen in different ways (variety, and a gentle rise in difficulty).
+   t0 = the plain question · t1 = swapped / inverse · t2 = a missing number.  A fact only gets harder forms once the player has it. ----- */
+const NUMR='(−?\\d+(?:\\.\\d+)?)',OPR='(\\+|−|×|÷)';
+const RE1=new RegExp('^'+NUMR+' '+OPR+' '+NUMR+' = \\?$'),RE2=new RegExp('^'+NUMR+' '+OPR+' \\? = '+NUMR+'$'),RE3=new RegExp('^\\? '+OPR+' '+NUMR+' = '+NUMR+'$');
+const pnum=t=>parseFloat(String(t).replace(MI,'-')),P2=v=>v<0?'('+sgn(v)+')':sgn(v);
+const FMULT=[1,1.2,1.45];
+function formsOf(it){
+  if(it.F)return it.F;
+  const F=[{k:0,t:0,q:it.q,a:it.a}],seen=new Set([it.q]),A=+it.a,q=it.q;
+  const put=(t,qq,a)=>{if(!seen.has(qq)){seen.add(qq);F.push({k:F.length,t,q:qq,a:String(a)});}};
+  let m,x,op,y,c;
+  if((m=RE1.exec(q))){x=pnum(m[1]);op=m[2];y=pnum(m[3]);c=A;}
+  else if((m=RE2.exec(q))){x=pnum(m[1]);op=m[2];c=pnum(m[3]);y=A;}
+  else if((m=RE3.exec(q))){op=m[1];y=pnum(m[2]);c=pnum(m[3]);x=A;}
+  if(op!==undefined&&[x,y,c].every(Number.isInteger)){
+    const pos=x>=0&&y>=0&&c>=0;
+    if(op==='+'){put(0,P2(y)+' + '+P2(x)+' = ?',c);if(pos){put(1,c+' − '+x+' = ?',y);put(1,c+' − '+y+' = ?',x);put(2,x+' + ? = '+c,y);put(2,'? + '+y+' = '+c,x);}}
+    if(op==='−'&&pos){put(1,c+' + '+y+' = ?',x);put(1,x+' − '+c+' = ?',y);put(2,x+' − ? = '+c,y);put(2,'? − '+y+' = '+c,x);}
+    if(op==='×'){put(0,P2(y)+' × '+P2(x)+' = ?',c);if(pos&&x&&y){put(1,c+' ÷ '+x+' = ?',y);put(1,c+' ÷ '+y+' = ?',x);put(2,x+' × ? = '+c,y);put(2,'? × '+y+' = '+c,x);}}
+    if(op==='÷'&&pos&&y>0&&c>0){put(1,y+' × '+c+' = ?',x);put(1,x+' ÷ '+c+' = ?',y);put(2,x+' ÷ ? = '+c,y);put(2,'? ÷ '+y+' = '+c,x);}
+  }
+  if((m=/^(\d+)² = \?$/.exec(q)))put(0,m[1]+' × '+m[1]+' = ?',A);
+  if((m=/^(\d+)³ = \?$/.exec(q)))put(2,m[1]+' × '+m[1]+' × '+m[1]+' = ?',A);
+  if((m=/^double (\d+) = \?$/.exec(q)))put(1,m[1]+' + '+m[1]+' = ?',A);
+  if((m=/^half of (\d+) = \?$/.exec(q)))put(1,m[1]+' ÷ 2 = ?',A);
+  if((m=/^(½|¼|⅓) of (\d+) = \?$/.exec(q)))put(1,m[2]+' ÷ '+{'½':2,'¼':4,'⅓':3}[m[1]]+' = ?',A);
+  if((m=/^(\d+)% of (\d+) = \?$/.exec(q))){const d={10:10,50:2,25:4,20:5,1:100,5:20}[m[1]];if(d&&Number.isInteger(A))put(1,m[2]+' ÷ '+d+' = ?',A);}
+  it.F=F;return F;
+}
 /* ----- player state ----- */
 const dayOf=ms=>{const d=new Date(ms);return Math.floor((ms-d.getTimezoneOffset()*60000)/864e5);};
 const fresh=()=>({it:{},sp:{},se:0,sk:0,ls:-99,t:0});
@@ -127,16 +157,17 @@ const box=(S,id)=>S.it[id]?S.it[id][0]:-1;
 function info(S,i){const st=STEPS[i];let seen=0,l2=0,l3=0;for(const it of st.items){const e=S.it[it.id];if(e){seen++;if(e[2]>0)l2++;if(e[0]>=3)l3++;}}return{n:st.items.length,seen,l2,l3};}   /* l2 = recalled on its own at least once (speed comes later, from review) */
 const frontier=(S,strand)=>BYS[strand].find(st=>!spr(S,st.i).a)||null;
 function chk(S,i,se){const f=info(S,i),p=spr(S,i);
-  if(!p.a&&(f.l2>=Math.ceil(.8*f.n)||p.s>=4))spw(S,i).a=1;
-  if(!p.m&&f.l3>=f.n){const q=spw(S,i);q.m=1;q.a=1;if(se)se.mast.push(i);}}
+  if(!p.sec&&STEPS[i].items.filter(x=>S.it[x.id]&&S.it[x.id][0]>=2).length>=Math.ceil(.6*STEPS[i].items.length))spw(S,i).sec=1;   /* the player really had this type (most facts at box 2+) */
+  if(!p.a&&(f.l2>=Math.ceil(.8*f.n)||p.s>=4)){const q=spw(S,i);q.a=1;q.w=[];}
+  if(!p.m&&f.l3>=f.n){const q=spw(S,i);q.m=1;q.a=1;q.dc=0;if(se)se.mast.push(i);}}
 const CORE=['bond','tab','add','ten'];      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
 const fluent=(e,it)=>!!e&&e[0]>=2&&e[2]>0&&e[2]<=it.tgt*1.15;   /* right AND fast on the last try */
 function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
 const RANKS=[[0,'🌱','Starter'],[.1,'🥉','Bronze'],[.3,'🥈','Silver'],[.5,'🥇','Gold'],[.75,'💎','Platinum'],[.97,'🏆','GCSE Ready']];
 const rank=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;const i=RANKS.indexOf(r),nx=RANKS[i+1];return{e:r[1],n:r[2],next:nx?nx[2]:null,need:nx?nx[0]:1};};
 /* ----- a session = one sitting of about five minutes ----- */
-function sess(S,now,o){o=o||{};const se={S,now,day:dayOf(now),q:0,win:[],rq:[],recent:[],tch:{},rng:mb(o.seed!=null?o.seed:hs(String(now))),cor:0,n:0,mast:[],dem:-99,focus:o.focus!=null?o.focus:null,wrong:{},fl0:progress(S).cf,mode:'norm',nd:0,ez:0,lastWrong:null};return se;}
-function pickLow(se,items){const S=se.S,r=se.rng;const sc=it=>{const e=S.it[it.id];return(e?e[0]:-1)*10+(e?e[1]-se.day:0)*.01+r()*.5+(se.recent.includes(it.id)?50:0);};return items.slice().sort((a,b)=>sc(a)-sc(b))[0];}
+function sess(S,now,o){o=o||{};const se={S,now,day:dayOf(now),q:0,win:[],rq:[],recent:[],tch:{},rng:mb(o.seed!=null?o.seed:hs(String(now))),cor:0,n:0,mast:[],dem:-99,focus:o.focus!=null?o.focus:null,wrong:{},fl0:progress(S).cf,mode:'norm',nd:0,ez:0,lastWrong:null,ls:[],cnt:{},dm:[]};return se;}
+function pickLow(se,items){const S=se.S,r=se.rng;const sc=it=>{const e=S.it[it.id];return(e?e[0]:-1)*10+(e?e[1]-se.day:0)*.01+r()*.5+(se.recent.includes(it.id)?50:0)+(se.cnt[it.id]||0)*2;};return items.slice().sort((a,b)=>sc(a)-sc(b))[0];}
 function probeNext(se,st,p){const it=ITEM[p.ids[p.n]];return{item:it,mode:'free',kind:'P'};}
 function pickLearn(se,mode){
   const S=se.S,r=se.rng;
@@ -144,13 +175,14 @@ function pickLearn(se,mode){
     if(un.length&&(!ac.some(it=>box(S,it.id)<2)||ac.length<3))return{item:un[0],mode:'show',kind:'L'};
     return{item:pickLow(se,st.items),mode:'free',kind:'L'};}
   const cs=SO.map(k=>({k,f:frontier(S,k)})).filter(c=>c.f);if(!cs.length)return null;
-  const P=progress(S);let tot=0;const ws=cs.map(c=>{const w=(CORE.includes(c.k)||P.core>=.5?1:0)*STR[c.k].w*(1.15-P.by[c.k].p);tot+=w;return w;});if(tot<=0){tot=0;cs.forEach((c,i)=>{ws[i]=STR[c.k].w;tot+=ws[i];});}let u=r()*tot,ci=0;while(ci<cs.length-1&&u>ws[ci]){u-=ws[ci];ci++;}
+  const P=progress(S);let tot=0;const adv=k=>BYS[k].filter(st=>spr(S,st.i).a).length,open={bond:1,tab:1,add:1,ten:1,pow:adv('add')>=2,fp:adv('tab')>=3,neg:adv('add')>=6};
+  const ws=cs.map(c=>{const w=(open[c.k]||P.core>=.5?1:0)*STR[c.k].w*(1.15-P.by[c.k].p)*(se.ls.slice(-2).includes(c.k)?.3:1);tot+=w;return w;});if(tot<=0){tot=0;cs.forEach((c,i)=>{ws[i]=STR[c.k].w;tot+=ws[i];});}let u=r()*tot,ci=0;while(ci<cs.length-1&&u>ws[ci]){u-=ws[ci];ci++;}se.ls.push(cs[ci].k);
   for(let g=0;g<8;g++){
     const f=frontier(S,cs[ci].k);if(!f)return null;const p=spr(S,f.i),inf=info(S,f.i);
     if(p.p&&mode!=='ease')return probeNext(se,f,p.p);
     if(!p.pd&&!p.p&&inf.seen===0&&mode!=='ease'&&f.items.length>=4){const ids=[],pool=f.items.slice();for(let k=0;k<3;k++)ids.push(pool.splice(Math.floor(r()*pool.length),1)[0].id);const q=spw(S,f.i);q.p={ids,n:0,ok:0,fast:0};return probeNext(se,f,q.p);}
     const act=f.items.filter(it=>S.it[it.id]&&S.it[it.id][0]<3),un=f.items.filter(it=>!S.it[it.id]);
-    const batch=mode==='ease'?2:mode==='stretch'?7:5;
+    const batch=mode==='ease'?3:mode==='stretch'?8:6;
     if(un.length&&act.length<batch)return{item:un[0],mode:'show',kind:'L'};
     if(act.length)return{item:pickLow(se,act),mode:'free',kind:'L'};
     if(un.length)return{item:un[0],mode:'show',kind:'L'};
@@ -162,8 +194,16 @@ function pickReview(se){const S=se.S;let best=null,bs=-1e9;for(const id in S.it)
 function pickConf(se,mode){const S=se.S,lo=mode==='ease'?2:3,ids=[];for(const id in S.it)if(S.it[id][0]>=lo&&!se.recent.includes(id))ids.push(id);if(!ids.length)return null;
   if(mode==='ease'){const f=SO.map(k=>frontier(S,k)).filter(Boolean).map(s=>s.i);const near=ids.filter(id=>f.some(i=>Math.abs(ITEM[id].sid-i)<=6));if(near.length)return{item:ITEM[near[Math.floor(se.rng()*near.length)]],mode:'free',kind:'C'};}
   return{item:ITEM[ids[Math.floor(se.rng()*ids.length)]],mode:'free',kind:'C'};}
-function out(se,item,mode,kind){const e=se.S.it[item.id];if(e&&mode==='free'&&kind!=='P'&&e[0]<2&&(!e[2]||e[3]>=3))mode='choice';   /* not yet recalled fast on its own: three choices first, so a new fact is never a guess */se.recent.push(item.id);if(se.recent.length>3)se.recent.shift();const st=STEPS[item.sid];
-  return{item,mode,kind:kind||'',step:st,tip:st.tip,opts:mode==='choice'?options(item):null,q:se.q};}
+function pickForm(se,it,mode,kind){
+  const F=formsOf(it);if(F.length<2||mode==='show'||kind==='P'||kind==='E')return F[0];
+  const e=se.S.it[it.id];if(!e)return F[0];
+  const maxT=e[0]>=3?2:(e[0]>=2&&e[2]>0)?1:0;                  /* harder forms only once the fact is known */
+  const ok=F.filter(f=>f.t<=maxT),c=ok.filter(f=>f.k!==e[5]),L=c.length?c:ok,f=L[Math.floor(se.rng()*L.length)];
+  e[5]=f.k;return f;}
+function out(se,item,mode,kind){const e=se.S.it[item.id];if(e&&mode==='free'&&kind!=='P'&&e[0]<2&&(!e[2]||e[3]>=3))mode='choice';   /* (see below for easy wins) */   /* not yet recalled fast on its own: three choices first, so a new fact is never a guess */se.recent.push(item.id);if(se.recent.length>6)se.recent.shift();const st=STEPS[item.sid];
+  if(kind==='E'&&mode==='free')mode='choice';                      /* a certain win: the plain question with three choices */
+  const f=pickForm(se,item,mode,kind);
+  return{item,mode,kind:kind||'',step:st,tip:st.tip,txt:f.q,ans:f.a,fk:f.k,ft:f.t,mult:FMULT[f.t],tgt:Math.round(item.tgt*FMULT[f.t]),opts:mode==='choice'?options({id:item.id,fk:f.k,a:f.a}):null,q:se.q};}
 function next(se){
   const S=se.S,rec=se.win.slice(-8),acc=rec.length>=4?rec.reduce((a,b)=>a+b,0)/rec.length:1;
   const mode=acc<.7?'ease':(se.win.length>=8&&acc>=.95?'stretch':'norm');se.mode=mode;
@@ -174,8 +214,17 @@ function next(se){
   for(const k of order){const c=k==='L'?pickLearn(se,mode):k==='R'?pickReview(se):pickConf(se,mode);if(c)return out(se,c.item,c.mode,c.kind);}
   const any=Object.keys(S.it).map(id=>ITEM[id]).filter(Boolean);return out(se,any.length?any[Math.floor(se.rng()*any.length)]:STEPS[0].items[0],'free','F');
 }
+/* A step the player had passed starts failing again: take it back (and, if that keeps happening, the step before it too).
+   The facts go back to box 1 and must be recalled alone again; the strand's frontier returns here until they are secure. */
+function demote(S,i,se,cap,casc){
+  const q=spw(S,i);q.a=0;q.m=0;q.sec=0;q.w=[];q.s=0;q.pd=1;q.p=null;q.dc=(q.dc||0)+1;q.dd=se.day;
+  STEPS[i].items.forEach(x=>{const e=S.it[x.id];if(e&&e[0]>cap){e[0]=cap;e[2]=0;}});
+  se.dm.push(i);
+  if(casc&&q.dc>=2){const L=BYS[STEPS[i].strand],j=L.indexOf(STEPS[i]);if(j>0&&spr(S,L[j-1].i).a)demote(S,L[j-1].i,se,2,false);}
+}
 function answer(se,qd,ok,ms){
-  const S=se.S,it=qd.item,mode=qd.mode,e=S.it[it.id]||(S.it[it.id]=[0,se.day,0,0,-1]),tgt=it.tgt,fast=ok&&ms<=tgt;
+  const S=se.S,it=qd.item,mode=qd.mode,e=S.it[it.id]||(S.it[it.id]=[0,se.day,0,0,-1]),tgt=qd.tgt||it.tgt,fast=ok&&ms<=tgt,msn=ms/(qd.mult||1);
+  se.cnt[it.id]=(se.cnt[it.id]||0)+1;
   se.n++;if(ok)se.cor++;
   if(!se.tch[it.sid]){se.tch[it.sid]=1;if(!spr(S,it.sid).a)spw(S,it.sid).s++;}
   if(mode==='show'){if(e[0]<1)e[0]=1;if(!se.rq.some(x=>x.item===it))se.rq.push({item:it,at:se.q+3,mode:'free'});}
@@ -183,12 +232,15 @@ function answer(se,qd,ok,ms){
   else if(mode==='choice'){if(e[0]<1)e[0]=1;}
   else if(fast){if(e[0]<2)e[0]=2;else if(e[4]!==se.day){e[0]=Math.min(5,e[0]+1);e[4]=se.day;}}
   else if(e[0]<1)e[0]=1;
-  if(ok&&mode==='free')e[2]=e[2]?Math.round(.6*e[2]+.4*ms):ms;
+  if(ok&&mode==='free')e[2]=e[2]?Math.round(.6*e[2]+.4*msn):Math.round(msn);
   e[1]=se.day;
   if(mode!=='show'||qd.kind==='E')se.win.push(ok?1:0);   /* copying the answer on an easy-win question counts as a win, so the easy streak ends */
   if(qd.kind==='P'){const p=spr(S,it.sid).p;if(p){p.n++;if(ok)p.ok++;if(fast)p.fast++;
     if(p.n>=3){const q=spw(S,it.sid);q.pd=1;q.p=null;if(p.ok===3&&p.fast>=2){q.a=1;q.m=1;se.mast.push(it.sid);STEPS[it.sid].items.forEach(x=>{const y=S.it[x.id]||(S.it[x.id]=[0,se.day,0,0,-1]);if(y[0]<3){y[0]=3;y[1]=se.day;y[4]=se.day;}if(!y[2])y[2]=Math.round(x.tgt*.8);});}}}}
   chk(S,it.sid,se);
+  {const sp0=spr(S,it.sid),sec=!!sp0.sec;   /* only a type the player really had can be taken back */
+   if(sp0.a&&sec&&qd.kind!=='P'&&mode!=='show'){const q=spw(S,it.sid);q.w=q.w||[];q.w.push(ok?1:0);if(q.w.length>6)q.w.shift();
+    if(q.w.length>=4&&q.w.filter(v=>!v).length>=3&&q.dd!==se.day)demote(S,it.sid,se,1,true);}}
   const w6=se.win.slice(-6);
   if(w6.length>=6&&w6.reduce((a,b)=>a+b,0)/6<.55&&se.q-se.dem>12){se.dem=se.q;const f=frontier(S,STEPS[it.sid].strand),prev=f?BYS[f.strand][BYS[f.strand].indexOf(f)-1]:null;if(prev&&spr(S,prev.i).a&&!spr(S,prev.i).m){spw(S,prev.i).a=0;se.nd++;}}
   if(!ok)se.lastWrong=it;
@@ -197,7 +249,7 @@ function answer(se,qd,ok,ms){
   return{fast,ok};
 }
 function finish(se){const S=se.S;S.se++;if(S.ls===se.day-1)S.sk++;else if(S.ls!==se.day)S.sk=1;S.ls=se.day;S.t=Date.now();
-  const P=progress(S);return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],gain:P.cf-se.fl0,P,sk:S.sk};}
-return{STEPS,STR,SO,BYS,ITEM,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
+  const P=progress(S);return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
+return{STEPS,STR,SO,BYS,ITEM,formsOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;
