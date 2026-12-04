@@ -251,12 +251,16 @@ function out(se,item,mode,kind,keep){const e=se.S.it[item.id];if(e&&mode==='free
   if(kind==='E'&&mode==='free')mode='choice';                      /* a certain win: the plain question with three choices */
   let f,inst=null;
   if(keep){f={q:keep.q,a:keep.a,k:0,t:0};inst=keep;}              /* asked again after a miss: the very same question */
-  else if(st.g&&mode!=='show'&&!['P','E','E2','Q'].includes(kind)&&e&&e[0]>=1&&se.rng()<(e[0]>=2?.85:.6)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
+  else if(st.g&&mode!=='show'&&!['P','E','E2'].includes(kind)&&e&&e[0]>=1&&se.rng()<(kind==='Q'?1:e[0]>=2?.85:.45)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
   else f=pickForm(se,item,mode,kind);
   return{item,mode,kind:kind||'',step:st,tip:st.tip,txt:f.q,ans:f.a,fk:f.k,ft:f.t,inst,mult:FMULT[f.t],tgt:Math.round(item.tgt*FMULT[f.t]),opts:mode==='choice'?options(inst?{id:st.id+'.'+inst.n,fk:0,a:f.a}:{id:item.id,fk:f.k,a:f.a}):null,q:se.q};}
 function next(se){
+  se.tx=se.tx||{};let qd;
+  for(let t=0;t<7;t++){qd=nextRaw(se);if(!se.tx[qd.txt]||se.mode==='ease'||['Q','W','E','E2'].includes(qd.kind))break;}   /* the same question twice in one sitting only as a re-ask after a miss */
+  se.tx[qd.txt]=(se.tx[qd.txt]||0)+1;return qd;}
+function nextRaw(se){
   const S=se.S,rec=se.win.slice(-8),acc=rec.length>=4?rec.reduce((a,b)=>a+b,0)/rec.length:1;
-  const mode=acc<.7?'ease':(se.win.length>=8&&acc>=.95?'stretch':'norm');se.mode=mode;
+  const mode=acc<.75?'ease':(se.win.length>=8&&acc>=.95?'stretch':'norm');se.mode=mode;
   if(se.ez>0){se.ez--;const c=pickConf(se,'ease')||(se.lastWrong?{item:se.lastWrong,mode:'show'}:null);if(c)return out(se,c.item,c.mode,'E');}
   if(se.q<3&&se.focus==null){const c=pickConf(se,'norm');if(c)return out(se,c.item,'free','E2');}   /* warm-up: start with questions the player knows */
   const rq=se.rq.find(x=>x.at<=se.q);if(rq){se.rq.splice(se.rq.indexOf(rq),1);return out(se,rq.item,rq.mode,'Q',rq.keep);}
@@ -278,7 +282,7 @@ function answer(se,qd,ok,ms){
   se.cnt[it.id]=(se.cnt[it.id]||0)+1;
   se.n++;if(ok)se.cor++;
   if(!se.tch[it.sid]){se.tch[it.sid]=1;if(!spr(S,it.sid).a)spw(S,it.sid).s++;}
-  if(mode==='show'){if(e[0]<1)e[0]=1;if(!se.rq.some(x=>x.item===it))se.rq.push({item:it,at:se.q+3,mode:'free'});}
+  if(mode==='show'){if(e[0]<1)e[0]=1;}   /* a fact just shown comes back through the normal learning path, not as an extra re-ask */
   else if(!ok){e[0]=1;e[3]++;se.wrong[it.id]=(se.wrong[it.id]||0)+1;se.rq.push({item:it,at:se.q+3,mode:'choice',keep:qd.inst||null},{item:it,at:se.q+9,mode:'free',keep:qd.inst||null});}
   else if(mode==='choice'){if(e[0]<1)e[0]=1;}
   else if(fast){if(e[0]<2)e[0]=2;else if(e[4]!==se.day){e[0]=Math.min(5,e[0]+1);e[4]=se.day;}}
@@ -292,7 +296,7 @@ function answer(se,qd,ok,ms){
   {const sp=spr(S,it.sid);   /* quick and right again and again, or plenty of time spent doing well: move on, no need to finish the list */
    if(!sp.a&&qd.kind!=='P'&&qd.kind!=='W'&&mode!=='show'&&se.mode!=='ease'){const q=spw(S,it.sid);
     q.fs=ok&&fast?(q.fs||0)+1:ok?q.fs||0:0;q.na=(q.na||0)+1;q.nr=(q.nr||0)+(ok?1:0);q.tm=(q.tm||0)+Math.min(ms,20000)/1000;
-    if(q.fs>=6||(q.tm>=150&&q.na>=14&&q.nr/q.na>=.86)){q.a=1;q.w=[];q.fs=q.tm=q.na=q.nr=0;STEPS[it.sid].items.forEach(x=>{if(!S.it[x.id])S.it[x.id]=[1,se.day,0,0,-1];});(se.adv=se.adv||[]).push(it.sid);}}}
+    if(q.fs>=5||(q.tm>=120&&q.na>=12&&q.nr/q.na>=.86)){q.a=1;q.w=[];q.fs=q.tm=q.na=q.nr=0;STEPS[it.sid].items.forEach(x=>{if(!S.it[x.id])S.it[x.id]=[1,se.day,0,0,-1];});(se.adv=se.adv||[]).push(it.sid);}}}
   {const sp0=spr(S,it.sid),sec=!!sp0.sec;   /* only a type the player really had can be taken back */
    if(sp0.a&&sec&&qd.kind!=='P'&&mode!=='show'){const q=spw(S,it.sid);q.w=q.w||[];q.w.push(ok?1:0);if(q.w.length>6)q.w.shift();
     if(q.w.length>=4&&q.w.filter(v=>!v).length>=3&&q.dd!==se.day)demote(S,it.sid,se,1,true);}}
