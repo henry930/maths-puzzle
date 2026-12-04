@@ -14,11 +14,11 @@ const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=M
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const fmt=x=>String(parseFloat((+x).toFixed(6)));
 const sgn=n=>n<0?MI+(-n):String(n);
-const STR={bond:{n:'Number bonds',e:'🤝',w:1.3},tab:{n:'Times tables',e:'✖️',w:3.2},add:{n:'Mental add and subtract',e:'➕',w:2},mul:{n:'Multiply and divide bigger numbers',e:'🧮',w:1.6},col:{n:'Column method (直式)',e:'📝',w:1.6},ten:{n:'Place value and decimals',e:'🔟',w:1.5},neg:{n:'Negative numbers',e:'🌡️',w:1},pow:{n:'Powers, indices and roots',e:'🔲',w:1.5},pct:{n:'Percentages',e:'％',w:1.3},rat:{n:'Ratio',e:'⚖️',w:1.3},fra:{n:'Fractions of amounts',e:'🍕',w:1},frop:{n:'Fraction arithmetic',e:'➗',w:1.3}};
-const SO=['bond','tab','add','mul','col','ten','neg','pow','pct','rat','fra','frop'];
+const STR={ad:{n:'Addition',e:'➕',w:1},sb:{n:'Subtraction',e:'➖',w:1},mu:{n:'Multiplication',e:'✖️',w:1},dv:{n:'Division',e:'➗',w:1},oo:{n:'Order of operations',e:'🔢',w:1},br:{n:'Brackets',e:'🧩',w:1},ten:{n:'Decimals',e:'🔟',w:1},fra:{n:'Fractions',e:'🍕',w:1},pow:{n:'Powers and roots',e:'🔲',w:1},pct:{n:'Percentages',e:'％',w:1},rat:{n:'Ratio',e:'⚖️',w:1},ex:{n:'Extra practice',e:'🎯',w:1}};
+const SO=['ad','sb','mu','dv','oo','br','ten','fra','pow','pct','rat','ex'];
 const STEPS=[],BYS={};SO.forEach(k=>BYS[k]=[]);
 function add(strand,id,name,tip,tgt,kp,qs,g){const i=STEPS.length,items=qs.map((q,j)=>({id:id+'.'+(j+1),sid:i,n:j+1,q:q[0],a:String(q[1]),tgt}));
-  const st={i,id,strand,name,tip,tgt,kp,items,g:g||null};   /* g(r) = a generator of fresh numbers of the same type: [question, answer] or null */STEPS.push(st);BYS[strand].push(st);}
+  const st={i,id,strand,name,tip,tgt,kp,items,g:g||null};   /* g(r) = a generator of fresh numbers of the same type: [question, answer] or null */STEPS.push(st);(BYS[strand]=BYS[strand]||[]).push(st);}
 function gen(seed,n,f){const r=mb(hs(seed)),out=[],seen=new Set();for(let t=0;t<600&&out.length<n;t++){const x=f(r);if(x&&!seen.has(x[0])){seen.add(x[0]);out.push(x);}}return out;}
 /* ----- number bonds ----- */
 const bd=(T,xs,both)=>xs.flatMap(x=>both?[[x+' + ? = '+T,T-x],['? + '+x+' = '+T,T-x]]:[[x+' + ? = '+T,T-x]]);
@@ -193,16 +193,67 @@ G('frop','fo5','Add and subtract · different bottoms','Make the bottoms the sam
 G('frop','fo6','Improper fractions','A whole is d/d: 2 1/2 = 2/1 + 1/2 → 4/2 + 1/2 = 5/2.',7000,'n-frac-mixed',10,r=>{const b=ri(r,2,6),a=ri(r,1,b-1),w=ri(r,1,4);return[w+' '+a+'/'+b+' = ?/'+b,w*b+a];});
 G('frop','fo7','Multiply fractions','Multiply the tops and the bottoms: 2/3 × 3/4 = 6/12.',9000,'n-frac-muldiv',10,r=>{const b=ri(r,2,5),d=ri(r,2,5),a=ri(r,1,b-1),c=ri(r,1,d-1);return[a+'/'+b+' × '+c+'/'+d+' = ?/'+b*d,a*c];});
 G('frop','fo8','Divide by a fraction','How many fit? 3/4 ÷ 1/4 = 3 quarters ÷ 1 quarter = 3. And 2 ÷ ¼ = 8.',9000,'n-frac-muldiv',10,r=>{const d=ri(r,2,10),k=ri(r,2,6);return r()<.6?[k+'/'+d+' ÷ 1/'+d+' = ?',k]:[k+' ÷ 1/'+d+' = ?',k*d];});
-/* ----- the curriculum: stages. Existing steps keep their index (saved progress); only the strand they belong to moves. ----- */
-{const RM={dbl:'add',half:'add',p1:'pct',p2:'pct',p3:'pct',p4:'pct',p5:'pct',p6:'pct'};
- STEPS.forEach(st=>{if(RM[st.id])st.strand=RM[st.id];});
- const ORD={ten:['x10a','x10b','d10a','d100a','pv1','x10d','x100d','d10d','d100d','de1','de2','de3','de4','de5','de6'],
+/* ----- the simple ladder: addition table, subtraction table, order of operations, brackets ----- */
+const ADT={1:'Adding 1 gives the next number.',2:'Adding 2 skips one number: 2 + 5 → 6, 7.',3:'Count on 3: 3 + 4 → 5, 6, 7.',4:'Count on, or double: 4 + 4 = 8, so 4 + 5 = 9.',5:'5 is half of 10: 5 + 5 = 10, so 5 + 6 = 11.',6:'Make 10 first: 6 + 7 → 6 + 4 = 10, then 3 more = 13.',7:'Make 10 first: 7 + 5 → 7 + 3 = 10, then 2 more = 12.',8:'Make 10 first: 8 + 5 → 8 + 2 = 10, then 3 more = 13.',9:'9 is one less than 10: 9 + 6 → 10 + 6 = 16, minus 1 = 15.'};
+for(let x=1;x<=9;x++)add('ad','ad'+x,x+' + 1 … 9',ADT[x],2500,'n-add-sub',Array.from({length:9},(_,k)=>[x+' + '+(k+1)+' = ?',x+k+1]));
+const SBT={1:'1 less: the number before.',2:'2 less: count back two.',3:'Count back 3, or think 3 + ? = the number.',4:'Think of the addition: 9 − 4 → 4 + 5 = 9.',5:'Think of the addition: 12 − 5 → 5 + 7 = 12.',6:'Think of the addition: 13 − 6 → 6 + 7 = 13.',7:'Take away to 10 first: 15 − 7 → 15 − 5 = 10, then 2 more = 8.',8:'Take away to 10 first: 14 − 8 → 14 − 4 = 10, then 4 more = 6.',9:'Take away 10 and give 1 back: 15 − 9 → 15 − 10 = 5, +1 = 6.'};
+for(let b=1;b<=9;b++)add('sb','sb'+b,'Take away '+b+' · answers 1 … 9',SBT[b],3000,'n-add-sub',Array.from({length:9},(_,k)=>[(b+k+1)+' '+MI+' '+b+' = ?',k+1]));
+G('sb','sn2','Two-digit − two-digit · negative answer','If the second number is bigger, swap them, subtract, then add a minus sign: 23 − 45 → 45 − 23 = 22, so '+MI+'22.',9000,'n-neg-addsub',10,r=>{const a=ri(r,11,60),b=ri(r,a+1,99);return[a+' '+MI+' '+b+' = ?',a-b];});
+const q3=(r)=>[ri(r,1,9),ri(r,2,9),ri(r,2,9)];
+G('oo','oo1','× and ÷ come before + and −','Multiply or divide first, then add or take away: 3 + 4 × 5 → 3 + 20 = 23.',7000,'n-order-ops',10,r=>{const t=ri(r,0,3);
+  if(t===0){const[a,b,c]=q3(r);return[a+' + '+b+' × '+c+' = ?',a+b*c];}
+  if(t===1){const[a,b,c]=q3(r);return[a+' × '+b+' + '+c+' = ?',a*b+c];}
+  if(t===2){const b=ri(r,2,5),c=ri(r,2,5),a=ri(r,b*c+1,b*c+15);return[a+' '+MI+' '+b+' × '+c+' = ?',a-b*c];}
+  const c=ri(r,2,9),q=ri(r,2,9),a=ri(r,1,9);return[a+' + '+c*q+' ÷ '+c+' = ?',a+q];});
+G('oo','oo2','Same level: left to right','+ and − (or × and ÷) are done left to right: 10 − 4 + 2 → 6 + 2 = 8, and 24 ÷ 4 × 2 → 6 × 2 = 12.',7000,'n-order-ops',10,r=>{const t=ri(r,0,3);
+  if(t===0){const b=ri(r,2,9),a=ri(r,b+1,20),c=ri(r,2,9);return[a+' '+MI+' '+b+' + '+c+' = ?',a-b+c];}
+  if(t===1){const b=ri(r,2,9),q=ri(r,2,9),c=ri(r,2,9);return[b*q+' ÷ '+b+' × '+c+' = ?',q*c];}
+  if(t===2){const a=ri(r,5,20),b=ri(r,2,9),c=ri(r,1,a+b-1);return[a+' + '+b+' '+MI+' '+c+' = ?',a+b-c];}
+  const b=ri(r,2,6),c=ri(r,2,6),a=ri(r,b+c+1,30);return[a+' '+MI+' '+b+' '+MI+' '+c+' = ?',a-b-c];});
+G('oo','oo3','Mixed: three operations','Do × and ÷ first, then work left to right: 20 − 12 ÷ 4 + 1 → 20 − 3 + 1 = 18.',9000,'n-order-ops',10,r=>{const t=ri(r,0,3);
+  if(t===0){const a=ri(r,1,9),b=ri(r,2,9),c=ri(r,2,9),d=ri(r,1,a+b*c);return[a+' + '+b+' × '+c+' '+MI+' '+d+' = ?',a+b*c-d];}
+  if(t===1){const c=ri(r,2,6),q=ri(r,2,6),a=ri(r,q+1,30),d=ri(r,1,9);return[a+' '+MI+' '+c*q+' ÷ '+c+' + '+d+' = ?',a-q+d];}
+  if(t===2){const a=ri(r,2,9),b=ri(r,2,9),c=ri(r,2,9),d=ri(r,2,9);return[a+' × '+b+' + '+c+' × '+d+' = ?',a*b+c*d];}
+  const b=ri(r,2,6),q=ri(r,2,9),c=ri(r,2,9),d=ri(r,2,9);return[b*q+' ÷ '+b+' + '+c+' × '+d+' = ?',q+c*d];});
+G('br','br1','Brackets first','Work out the bracket first: (2 + 3) × 4 → 5 × 4 = 20.',7000,'n-brackets',10,r=>{const a=ri(r,1,9),b=ri(r,1,9),c=ri(r,2,9);return r()<.6?['('+a+' + '+b+') × '+c+' = ?',(a+b)*c]:(a>b?['('+a+' '+MI+' '+b+') × '+c+' = ?',(a-b)*c]:null);});
+G('br','br2','Brackets in other places','Still the bracket first: 2 × (3 + 4) = 2 × 7 = 14. (10 − 4) ÷ 2 = 6 ÷ 2 = 3.',8000,'n-brackets',10,r=>{const t=ri(r,0,2);
+  if(t===0){const a=ri(r,2,9),b=ri(r,1,9),c=ri(r,1,9);return[a+' × ('+b+' + '+c+') = ?',a*(b+c)];}
+  if(t===1){const b=ri(r,1,6),c=ri(r,1,6),q=ri(r,2,9);return[(b+c)*q+' ÷ ('+b+' + '+c+') = ?',q];}
+  const c=ri(r,2,9),q=ri(r,1,9),b=ri(r,1,9);return['('+(c*q+b)+' '+MI+' '+b+') ÷ '+c+' = ?',q];});
+G('br','br3','Brackets and the order of operations','Bracket first, then × ÷, then + −: 3 + (8 − 2) × 2 → 3 + 6 × 2 = 15.',10000,'n-brackets',10,r=>{const t=ri(r,0,2);
+  if(t===0){const a=ri(r,1,9),b=ri(r,3,12),c=ri(r,1,b-1),d=ri(r,2,6);return[a+' + ('+b+' '+MI+' '+c+') × '+d+' = ?',a+(b-c)*d];}
+  if(t===1){const a=ri(r,1,9),b=ri(r,1,9),c=ri(r,2,6),d=ri(r,1,(a+b)*c);return['('+a+' + '+b+') × '+c+' '+MI+' '+d+' = ?',(a+b)*c-d];}
+  const a=ri(r,2,6),b=ri(r,1,9),c=ri(r,1,9),d=ri(r,1,9);return[a+' × ('+b+' + '+c+') + '+d+' = ?',a*(b+c)+d];});
+G('br','br4','Brackets inside brackets','Start with the inside bracket: 2 × (3 + (4 − 1)) → 2 × (3 + 3) = 12.',12000,'n-brackets',10,r=>{const a=ri(r,2,5),b=ri(r,1,9),d=ri(r,1,6),c=ri(r,d+1,d+9);return r()<.6?[a+' × ('+b+' + ('+c+' '+MI+' '+d+')) = ?',a*(b+c-d)]:['('+b+' + '+a+') × ('+c+' '+MI+' '+d+') = ?',(b+a)*(c-d)];});
+/* ----- more decimals and fractions ----- */
+G('ten','de7','Decimal ÷ whole number','Divide the digits and keep the point in place: 0.6 ÷ 2 → 6 ÷ 2 = 3 → 0.3.',6500,'n-dec-muldiv',10,r=>{const d=ri(r,2,9),q=ri(r,1,9);return[dec(d*q,1)+' ÷ '+d+' = ?',dec(q,1)];});
+G('ten','de8','Decimal × decimal','Ignore the points: 0.2 × 0.3 → 2 × 3 = 6. Two decimal places in all, so 0.06.',8000,'n-dec-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9);return[dec(a,1)+' × '+dec(b,1)+' = ?',dec(a*b,2)];});
+const gcd=(a,b)=>b?gcd(b,a%b):a,lcm=(a,b)=>a/gcd(a,b)*b;
+G('fra','fc1','Common denominator','Find a number both bottoms go into: 4 and 6 → 12 (4, 8, 12 … and 6, 12 …).',8000,'n-frac-common',10,r=>{const d1=ri(r,2,9),d2=ri(r,2,9),a=ri(r,1,d1-1),c=ri(r,1,d2-1);return d1!==d2?['Common denominator of '+a+'/'+d1+' and '+c+'/'+d2+' = ?',lcm(d1,d2)]:null;});
+G('fra','fc2','Add and subtract · different bottoms (unlike)','Change both to the common bottom: 1/2 + 1/3 → 3/6 + 2/6 = 5/6.',11000,'n-frac-addsub',10,r=>{const d1=ri(r,2,6),d2=ri(r,2,6);if(d1===d2||d2%d1===0||d1%d2===0)return null;const L=lcm(d1,d2),a=ri(r,1,d1-1),c=ri(r,1,d2-1),x=a*L/d1,y=c*L/d2;return r()<.6?[a+'/'+d1+' + '+c+'/'+d2+' = ?/'+L,x+y]:(x>y?[a+'/'+d1+' '+MI+' '+c+'/'+d2+' = ?/'+L,x-y]:null);});
+G('fra','fm1','Improper fraction to mixed number','How many whole ones? 7/2 = 3 whole (6/2) and 1/2 left → 3 1/2.',8000,'n-frac-mixed',10,r=>{const b=ri(r,2,6),a=ri(r,1,b-1),w=ri(r,1,5);return[(w*b+a)+'/'+b+' = ? '+a+'/'+b,w];});
+G('fra','fm2','Add mixed numbers · same bottom','Add the wholes, then add the fractions: 1 1/4 + 2 2/4 → 3 and 3/4.',9000,'n-frac-mixed',10,r=>{const b=ri(r,3,8),a=ri(r,1,b-2),c=ri(r,1,b-1-a),w1=ri(r,1,4),w2=ri(r,1,4);return[w1+' '+a+'/'+b+' + '+w2+' '+c+'/'+b+' = '+(w1+w2)+' ?/'+b,a+c];});
+G('fra','fm3','Add mixed numbers · the fraction makes a whole','If the fractions make more than 1 whole, carry it: 1 3/4 + 2 3/4 → 3 and 6/4 = 4 and 2/4.',10000,'n-frac-mixed',10,r=>{const b=ri(r,3,8),a=ri(r,2,b-1),c=ri(r,b-a+1,b-1),w1=ri(r,1,4),w2=ri(r,1,4);return a+c>b?[w1+' '+a+'/'+b+' + '+w2+' '+c+'/'+b+' = '+(w1+w2+1)+' ?/'+b,a+c-b]:null;});
+G('fra','fm4','Subtract mixed numbers · borrow a whole','Borrow 1 whole = b/b: 3 1/4 − 1 3/4 → 2 5/4 − 1 3/4 = 1 2/4.',11000,'n-frac-mixed',10,r=>{const b=ri(r,3,8),a=ri(r,1,b-2),c=ri(r,a+1,b-1),w2=ri(r,1,3),w1=ri(r,w2+2,w2+4);return[w1+' '+a+'/'+b+' '+MI+' '+w2+' '+c+'/'+b+' = '+(w1-w2-1)+' ?/'+b,a+b-c];});
+/* ----- the curriculum: one ladder. Existing steps keep their index (saved progress); only their strand and order change. ----- */
+{const TB=[2,10,5,3,4,9,6,8,7],tt=(c)=>TB.flatMap(k=>c.split('').map(x=>'t'+k+x));
+ const LIST={
+  ad:[...Array.from({length:9},(_,i)=>'ad'+(i+1)),'a2','a3','a5','a6','a7'],
+  sb:[...Array.from({length:9},(_,i)=>'sb'+(i+1)),'s2','s3','s4','s5','s6','n2','sn2','n1','n3','n4'],
+  mu:[...tt('abc'),'mm2','mm1','mm3','mm4','mm6'],
+  dv:[...tt('de'),...tt('m'),'md1','md2','md3','n5','n6'],
+  oo:['oo1','oo2','oo3'],br:['br1','br2','br3','br4'],
+  ten:['pv1','x10a','x10b','d10a','d100a','x10d','x100d','d10d','d100d','de1','de2','de3','de4','de5','de6','de7','de8'],
+  fra:['f1','f2','f3','f4','f5','f6','fo1','fo2','fo3','fc1','fo4','fo5','fc2','fo6','fm1','fm2','fm3','fm4','fo7','fo8'],
   pow:['pw1','sq1','sq2','pw2','pw3','pw4','pw5','rt1','rt2','rt3','cu','cr'],
   pct:['pc1','pc2','p1','p2','p3','p4','p5','p6','pc3','pc4','pc5'],
-  frop:['fo1','fo2','fo3','fo4','fo5','fo6','fo7','fo8']};
- SO.forEach(k=>{BYS[k].length=0;});STEPS.forEach(st=>BYS[st.strand].push(st));
- for(const k in ORD){const m={};BYS[k].forEach(st=>m[st.id]=st);BYS[k].splice(0,BYS[k].length,...ORD[k].map(id=>m[id]));}}
-const STAGES=[{n:'Four operations',e:'➕',s:['bond','tab','add','mul','col']},{n:'Place value and decimals',e:'🔟',s:['ten']},{n:'Negative numbers',e:'🌡️',s:['neg']},{n:'Powers, indices and roots',e:'🔲',s:['pow']},{n:'Percentages and ratio',e:'％',s:['pct','rat']},{n:'Fractions',e:'🍕',s:['fra','frop']}];
+  rat:['ra1','ra2','ra3','ra4','ra5','ra6']};
+ const byId={};STEPS.forEach(st=>byId[st.id]=st);const used=new Set();
+ for(const k in LIST)LIST[k].forEach(id=>{if(!byId[id])throw new Error('unknown step '+id);if(used.has(id))throw new Error('step twice '+id);used.add(id);byId[id].strand=k;});
+ STEPS.forEach(st=>{if(!used.has(st.id))st.strand='ex';});   /* what is left (bonds, the 11 and 12 tables, column drills …) becomes extra practice at the end */
+ Object.keys(BYS).forEach(k=>delete BYS[k]);SO.forEach(k=>BYS[k]=[]);
+ for(const k in LIST)LIST[k].forEach(id=>BYS[k].push(byId[id]));STEPS.forEach(st=>{if(st.strand==='ex')BYS.ex.push(st);});}
+const STAGES=SO.map(k=>({n:STR[k].n,e:STR[k].e,s:[k]}));
 const stageOf={};STAGES.forEach((g,i)=>g.s.forEach(k=>stageOf[k]=i));
 const stageSteps=g=>STAGES[g].s.flatMap(k=>BYS[k]);
 /* ----- items and options ----- */
@@ -250,8 +301,8 @@ const box=(S,id)=>S.it[id]?S.it[id][0]:-1;
 function info(S,i){const st=STEPS[i];let seen=0,l2=0,l3=0;for(const it of st.items){const e=S.it[it.id];if(e){seen++;if(e[2]>0)l2++;if(e[0]>=3)l3++;}}return{n:st.items.length,seen,l2,l3};}   /* l2 = recalled on its own at least once (speed comes later, from review) */
 const advN=(S,k)=>BYS[k].filter(st=>spr(S,st.i).a).length;
 /* the column method is only many one-digit sums in a row: it opens once the one-digit facts it uses are passed */
-const colReady=(S,st)=>!st.col||(st.col==='+'?advN(S,'add')>=4&&advN(S,'bond')>=3:st.col==='−'?advN(S,'add')>=6&&advN(S,'bond')>=3:st.col==='×'?advN(S,'tab')>=8&&advN(S,'add')>=4:advN(S,'tab')>=12&&advN(S,'add')>=4);
-const stageDone=(S,g)=>{const L=stageSteps(g);return L.filter(st=>spr(S,st.i).a).length>=Math.ceil(.85*L.length);};   /* a stage is complete when 85% of its steps are passed */
+const colReady=(S,st)=>true||(st.col==='+'?advN(S,'add')>=4&&advN(S,'bond')>=3:st.col==='−'?advN(S,'add')>=6&&advN(S,'bond')>=3:st.col==='×'?advN(S,'tab')>=8&&advN(S,'add')>=4:advN(S,'tab')>=12&&advN(S,'add')>=4);
+const stageDone=(S,g)=>{const L=stageSteps(g);return L.every(st=>spr(S,st.i).a);};   /* a stage is complete when all its steps are passed */
 const curStage=S=>{let g=0;while(g<STAGES.length-1&&stageDone(S,g))g++;return g;};
 const frontier=(S,strand)=>{const st=BYS[strand].find(st=>!spr(S,st.i).a)||null;return st&&colReady(S,st)?st:null;};
 function chk(S,i,se){const f=info(S,i),p=spr(S,i);
@@ -277,7 +328,6 @@ function pickLearn(se,mode){
     return{item:pickLow(se,st.items),mode:'free',kind:'L'};}
   const cur=curStage(S),cs=SO.map(k=>({k,f:frontier(S,k)})).filter(c=>c.f&&stageOf[c.k]<=cur);if(!cs.length)return null;
   const P=progress(S);let tot=0;const adv=k=>advN(S,k),open={};SO.forEach(k=>{open[k]=1;});   /* later stages stay closed until the stage before is passed */
-  open.mul=adv('tab')>=10&&adv('add')>=3;open.col=adv('add')>=4&&adv('bond')>=3;
   const ws=cs.map(c=>{const w=(open[c.k]?1:0)*STR[c.k].w*(1.15-P.by[c.k].p)*(se.ls.slice(-2).includes(c.k)?.3:1);tot+=w;return w;});if(tot<=0){tot=0;cs.forEach((c,i)=>{ws[i]=STR[c.k].w;tot+=ws[i];});}let u=r()*tot,ci=0;while(ci<cs.length-1&&u>ws[ci]){u-=ws[ci];ci++;}se.ls.push(cs[ci].k);
   for(let g=0;g<8;g++){
     const f=frontier(S,cs[ci].k);if(!f)return null;const p=spr(S,f.i),inf=info(S,f.i);

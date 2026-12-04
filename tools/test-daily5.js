@@ -10,6 +10,9 @@ let fails=0;const F=m=>{fails++;console.log('FAIL',m);};
 /* ---------- 1. independent answer check ---------- */
 const SUPS='⁰¹²³⁴⁵⁶⁷⁸⁹',unsup=t=>+t.split('').map(c=>SUPS.indexOf(c)).join('');
 function ev2(q){let m;const Q=q.replace(/−/g,'-');
+  if((m=/^Common denominator of (\d+)\/(\d+) and (\d+)\/(\d+) = \?$/.exec(Q))){const g=(x,y)=>y?g(y,x%y):x;return m[2]*m[4]/g(+m[2],+m[4]);}
+  if((m=/^(\d+)\/(\d+) = \? (\d+)\/(\d+)$/.exec(Q))){if(m[2]!==m[4])throw new Error('bad mixed');return (m[1]-m[3])/m[2];}
+  if((m=/^(\d+) (\d+)\/(\d+) ([+-]) (\d+) (\d+)\/(\d+) = (\d+) \?\/(\d+)$/.exec(Q))){const v=(+m[1]+m[2]/m[3])+(m[4]==='+'?1:-1)*(+m[5]+m[6]/m[7]);return (v-m[8])*m[9];}
   if((m=/^(\d+) tenths = \?$/.exec(Q)))return m[1]/10;
   if((m=/^(\d+) hundredths = \?$/.exec(Q)))return m[1]/100;
   if((m=/^0\.(\d+) = \? tenths$/.exec(Q)))return +('0.'+m[1])*10;
@@ -82,13 +85,13 @@ console.log('checked',n,'facts in',D.STEPS.length,'steps;',nf,'question forms ('
   if(seen.size<25)poor++;});
   console.log('checked',ni,'fresh-number instances from',D.STEPS.filter(st=>st.g).length,'steps;',poor,'steps have fewer than 25 different questions');}
 /* ---------- 1b. a passed type that keeps going wrong is taken back, then built up again ---------- */
-{const S=D.fresh(),st=D.BYS.tab[0],se=D.sess(S,Date.UTC(2026,8,1),{seed:3});
+{const S=D.fresh(),st=D.BYS.mu[0],se=D.sess(S,Date.UTC(2026,8,1),{seed:3});
   st.items.forEach(it=>{S.it[it.id]=[3,D.dayOf(Date.UTC(2026,8,1)),it.tgt,0,-1];});
   S.sp[st.i]={a:1,s:5,p:null,pd:1,m:1};
   const qd=it=>({item:it,mode:'free',kind:'R',tgt:it.tgt,mult:1,txt:it.q,ans:it.a});
   [0,0,1,0].forEach((ok,k)=>D.answer(se,qd(st.items[k%st.items.length]),!!ok,2000));
   if(D.spr(S,st.i).a)F('a mastered type with 3 wrong in 4 was not taken back');
-  if(!D.frontier(S,'tab')||D.frontier(S,'tab').i!==st.i)F('the frontier did not return to the failed type');
+  if(!D.frontier(S,'mu')||D.frontier(S,'mu').i!==st.i)F('the frontier did not return to the failed type');
   if(!st.items.every(it=>S.it[it.id][0]<=1))F('facts of the failed type were not reset to box 1');
   if(!se.dm.includes(st.i))F('session did not record the step taken back');
   /* build it up again: recall each fact alone */
@@ -106,8 +109,8 @@ console.log('checked',n,'facts in',D.STEPS.length,'steps;',nf,'question forms ('
 /* ---------- 2. simulation ---------- */
 function mb(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 const PROFILES={
-  'weak (knows little, tables from scratch)':st=>st.strand==='bond'&&st.i<4?.5:st.id.startsWith('t2')||st.id.startsWith('t10')||st.id.startsWith('t5')?.35:.02,
-  'average (tables 2-5 shaky, rest new)':st=>st.strand==='bond'?.6:st.strand==='tab'&&/^t(2|10|5|3|4)/.test(st.id)?.6:st.strand==='add'&&st.i%16<6?.5:.12,
+  'weak (knows little, tables from scratch)':st=>/^ad[1-3]$/.test(st.id)?.5:/^t(2|10|5)[abc]$/.test(st.id)?.35:.02,
+  'average (adding fine, tables 2-5 shaky, rest new)':st=>st.strand==='ad'&&st.i<200?.6:/^sb[1-5]$/.test(st.id)?.5:/^t(2|10|5|3|4)[abcde]$/.test(st.id)?.6:.12,
   'strong (knows most of it)':st=>.92,
   'very weak (almost nothing, slow)':st=>.0
 };
