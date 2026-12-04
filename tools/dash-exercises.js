@@ -102,7 +102,7 @@ function exResults(app){const E=ST.ex,R=E.R;
   const done=new Set(at.map(a=>a.name.toLowerCase()));const miss=ST.players.filter(p=>!done.has(p.name.toLowerCase())).map(p=>p.name);
   if(miss.length)app.append(h('div',{class:'card'},h('h2',{},'Not finished yet ('+miss.length+')'),h('p',{class:'sub',style:'margin:0;overflow-wrap:anywhere'},miss.join(', '))));}
 function exAnsPage(app,ex){const E=ST.ex,c=E.cell,q=ex.qs[c.q],x=c.x;
-  const link='../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(x.typed&&!x.work?'&a='+encodeURIComponent(x.typed)+'&ok='+(x.ok?1:0)+(x.expect&&!x.ok?'&e='+encodeURIComponent(x.expect):''):'')+'&preview=all#'+(q.l||1);
+  const link='../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(x.typed?'&a='+encodeURIComponent(x.typed)+'&ok='+(x.ok?1:0)+(x.expect&&!x.ok?'&e='+encodeURIComponent(x.expect):''):'')+(x.work&&x.work.length?'&w='+x.work.map(encodeURIComponent).join('~'):'')+'&preview=all#'+(q.l||1);
   const norm=t=>String(t==null?'':t).trim().toLowerCase();
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>{E.cell=null;render();}},'← Back to results')));
   const card=h('div',{class:'card'},h('h2',{style:'margin:0'},c.name+' · Question '+(c.q+1)),
