@@ -251,3 +251,6 @@ The student page saves the attempt after each answered question (`pz_ex_progress
 
 ### One answer pattern
 Typed answers use the tap-to-answer calculator pad (`popup` + `calc` in `mountQuiz`; Angles has the same pad). Percent, Fraction and Indices were moved onto it; Fraction keeps the fraction pad (no calculator) so "simplest form" can still be tested. Balance Scale has a "type a move" pad (tap the scale or ⌨️): `−8`, `+2x`, `−3x/5`, `×3`, `÷2` do the same as dragging a tile or swinging the dial, and are recorded as steps.
+
+## ID audit
+`?bank=1&audit=1` makes each game report a fingerprint of every numbered question (text, options, answer, explanation, figure). `tools/audit-ids.py` runs all 35 games twice with different random state and `tools/audit-ids-compare.py` checks that one ID is always exactly one question. Last run: 16,641 questions, 0 violations. Run it after changing any generator.
