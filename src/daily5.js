@@ -12,7 +12,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
  art:'<div class="minibal sm">⏱️<br>5:00</div>',
  mount(root,lv,ctx){
   const G=stOf('daily5');if(!G){root.innerHTML='<p class="msg">Please sign in first.</p>';return;}
-  if(!G.m||!G.m.it)G.m=D.fresh();
+  if(!G.m||!G.m.it||G.m.lv!==D.LADDER){G.m=D.fresh();persist();}
   const S=G.m,pct=x=>Math.round(100*x);
   const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const mi=t=>String(t).replace(/-/g,'−');

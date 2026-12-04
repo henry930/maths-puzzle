@@ -294,7 +294,7 @@ function formsOf(it){
 }
 /* ----- player state ----- */
 const dayOf=ms=>{const d=new Date(ms);return Math.floor((ms-d.getTimezoneOffset()*60000)/864e5);};
-const fresh=()=>({it:{},sp:{},se:0,sk:0,ls:-99,t:0});
+const LADDER=2;const fresh=()=>({it:{},sp:{},se:0,sk:0,ls:-99,t:0,lv:LADDER});
 const Z={a:0,s:0,p:null,pd:0,m:0};
 const spr=(S,i)=>S.sp[i]||Z,spw=(S,i)=>S.sp[i]||(S.sp[i]={a:0,s:0,p:null,pd:0,m:0});
 const box=(S,id)=>S.it[id]?S.it[id][0]:-1;
@@ -426,6 +426,6 @@ function answer(se,qd,ok,ms){
 function finish(se){const S=se.S;S.se++;if(S.ls===se.cal-1)S.sk++;else if(S.ls!==se.cal)S.sk=1;S.ls=se.cal;S.t=Date.now();
   const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.cal,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
   return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],adv:[...new Set(se.adv||[])],gain:P.cf-se.fl0,P,sk:S.sk};}
-return{STAGES,curStage,stageDone,STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
+return{LADDER,STAGES,curStage,stageDone,STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;
