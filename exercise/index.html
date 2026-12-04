@@ -51,7 +51,7 @@ const fmt=s=>{s=Math.max(0,s);const m=Math.floor(s/60);return m+':'+String(s%60)
 function introView(r){
   const n=r.qs.length;
   show(h('div',{class:'card'},h('h1',{},r.title),
-    h('p',{class:'sub'},'Hi '+S.name+'. '+n+' question'+(n>1?'s':'')+'.'+(r.mins?' You have '+r.mins+' minute'+(r.mins>1?'s':'')+' in total.':'')),
+    h('p',{class:'sub'},'Hi '+S.name+'. '+n+' question'+(n>1?'s':'')+'.'+(r.mins?' ⏱ You have '+r.mins+' minute'+(r.mins>1?'s':'')+' in total.':' There is no time limit.')),
     h('ul',{style:'margin:0 0 12px;padding-left:20px;color:var(--ink2);font-size:14px'},h('li',{},'You can skip a question and come back to it.'),h('li',{},'You can change an answer until you press Submit.'),h('li',{},'You will not see the answers or marks. Your teacher will review your work.'),r.mins?h('li',{},'The timer starts when you press the button. When it reaches zero your work is submitted automatically.'):null),
     h('button',{onclick:begin},r.partial&&r.partial.answers&&r.partial.answers.length?'Continue':'Start')));
 }
