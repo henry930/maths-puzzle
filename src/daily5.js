@@ -16,7 +16,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   const S=G.m,pct=x=>Math.round(100*x);
   const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const mi=t=>String(t).replace(/-/g,'−');
-  let k0=0,se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
+  let col=null,k0=0,se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
   const log=[];                                                        /* answers of this session: for the summary */
 
   /* ---------------- start screen ---------------- */
@@ -52,11 +52,62 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     $('#d5pad').innerHTML='';$('#d5pad').appendChild(numpad(key,{compact:true,minus:need.includes('-'),dot:need.includes('.')}));
   }
   function qHtml(q,inner){return q.includes('?')?esc(q).replace('?',inner):esc(q)+' '+inner;}
+
+  /* ---------------- column method (直式): the sum is split into one-digit steps, one column at a time ---------------- */
+  const NM=['ones','tens','hundreds','thousands'];
+  function colPlan(txt,ans){
+    const m=/^(\d+) ([+−\-×÷]) (\d+) = \?$/.exec(txt);if(!m)return null;
+    const X=m[1],Y=m[3],op=m[2]==='-'?'−':m[2],y=+Y,st=[];let n=String(ans).length;
+    const dg=(S_,i)=>i<S_.length?+S_[S_.length-1-i]:0;
+    if(op==='÷'){let rem=0,go=false;for(let i=0;i<X.length;i++){const cur=rem*10+(+X[i]),q=Math.floor(cur/y);rem=cur%y;if(!go&&q===0)continue;go=true;
+        st.push({pos:i,d:q,h:cur+' ÷ '+y+' = '+q+(rem?' remainder '+rem:'')+(i<X.length-1?' — bring down the next digit':'')});}}
+    else{let c=0;const off=Math.max(X.length,Y.length,n)-n;for(let i=0;i<n;i++){const a=dg(X,i),b=dg(Y,i),pos=off+n-1-i,nmI=NM[i]||'next';let t,d,h;
+      if(op==='+'){if(i>=Math.max(X.length,Y.length)){d=c;h='the carry '+c+' comes down';c=0;}else{t=a+b+c;d=t%10;h=nmI+': '+a+' + '+b+(c?' + '+c:'')+' = '+t+(t>9?' → write '+d+', carry 1':'');c=t>9?1:0;}}
+      else if(op==='−'){t=a-c-b;let nb=0;if(t<0){t+=10;nb=1;}d=t;h=nmI+': '+(nb?a+(c?' (1 was borrowed)':'')+' is too small → borrow: '+(a+10-c)+' − '+b+' = '+d:(a-c)+' − '+b+' = '+d);c=nb;}
+      else{if(i>=X.length){d=c;h='the carry '+c+' comes down';c=0;}else{t=a*y+c;d=t%10;h=nmI+': '+a+' × '+y+(c?' + '+c:'')+' = '+t+(t>9?' → write '+d+', carry '+Math.floor(t/10):'');c=Math.floor(t/10);}}
+      st.push({pos,d,h,c:c&&(op!=='−'?c:0)?{at:pos-1,v:c}:null,b:op==='−'&&c?{at:pos-1}:null});}}
+    const got=op==='÷'?st.map(z=>z.d).join(''):st.slice().reverse().map(z=>z.d).join('');
+    if(got!==String(ans))return null;
+    return{op,X,Y,st,W:op==='÷'?X.length:Math.max(X.length,Y.length,n),ans:String(ans)};}
+  function colDraw(p){
+    const W=p.W,cells=(cls,f)=>Array.from({length:W},(_,i)=>`<span class="${cls}" id="${f}${i}">${f==='x'?'':''}</span>`).join('');
+    const num=(S_)=>Array.from({length:W},(_,i)=>{const j=i-(W-S_.length);return `<span class="cx">${j>=0?S_[j]:''}</span>`;}).join('');
+    let h;
+    if(p.op==='÷')h=`<div class="cg"><i></i>${Array.from({length:W},(_,i)=>`<span class="cq" id="q${i}"></span>`).join('')}</div><div class="cg cdv"><i>${esc(p.Y)}<u>)</u></i>${p.X.split('').map(c=>`<span class="cx">${c}</span>`).join('')}</div>`;
+    else h=`<div class="cg"><i></i>${Array.from({length:W},(_,i)=>`<span class="cr" id="r${i}"></span>`).join('')}</div><div class="cg"><i></i>${num(p.X)}</div><div class="cg"><i>${p.op}</i>${num(p.Y)}</div><div class="cg cln"><i></i>${Array.from({length:W},(_,i)=>`<span class="cq" id="q${i}"></span>`).join('')}</div>`;
+    return `<div class="d5-col" style="--w:${W}">${h}</div>`;}
+  function colAct(){const s=col.p.st[col.i];document.querySelectorAll('.d5-col .on').forEach(e=>e.classList.remove('on'));if(!s)return;const c=$('#q'+s.pos);if(c)c.classList.add('on');
+    $('#d5s').innerHTML=col.hint||col.err?'💡 '+esc(s.h):'Work one column at a time';}
+  function startCol(p){
+    col={p,i:0,err:0,hint:qd.mode==='show'||qd.kind==='L'||qd.kind==='E'};padNeed='';
+    $('#d5o').innerHTML='';setPad('');
+    $('#d5q').innerHTML=colDraw(p);colAct();}
+  function colKey(k){
+    if(locked||!col||!/^\d$/.test(k))return;const s=col.p.st[col.i];
+    if(k===String(s.d)){
+      const c=$('#q'+s.pos);c.textContent=k;c.classList.remove('on');c.classList.add('done');
+      if(s.c){const r=$('#r'+s.c.at);if(r)r.textContent=s.c.v;}if(s.b){const r=$('#r'+s.b.at);if(r)r.textContent='−1';}
+      col.i++;if(col.i>=col.p.st.length){colDone();return;}colAct();
+    }else{
+      if(!col.err){col.err=1;colMiss(k);}
+      shake($('#d5c'));colAct();$('#d5f').innerHTML='Not quite — look at this column';}
+  }
+  function colMiss(k){   /* the first wrong digit counts once as a miss; the player still finishes the sum */
+    const ms=Math.min(Date.now()-t0,20000),it=qd.item,d0=se.dm.length,a0=(se.adv||[]).length;
+    D.answer(se,qd,false,ms);dmToast(d0);advToast(a0);
+    logEvent('daily5',it.sid+1,'wrong',{q:qrec(),typed:k,expect:qd.ans,ms,mode:qd.mode,kind:qd.kind});
+    recWrong('daily5',it.sid+1,qrec(),{err:'wrong'});log.push({id:it.id,ok:0,ms});persist();}
+  function colDone(){
+    const bad=col.err;col=null;
+    if(!bad){right(Date.now()-t0);return;}
+    locked=true;$('#d5c').classList.add('good');$('#d5f').innerHTML='👍';ctx.timeout(ask,600);}
+  function advToast(a0){if((se.adv||[]).length>a0)toast('🚀 You are quick at this — moving on!');}
   function ask(){
     if(left<=0){finishNow();return;}
-    qd=D.next(se);buf='';locked=false;t0=Date.now();
+    qd=D.next(se);buf='';locked=false;t0=Date.now();col=null;
     const it=qd.item,tipOn=qd.kind==='L'||qd.mode==='show';
     $('#d5f').innerHTML='&nbsp;';$('#d5c').className='d5-card';
+    if(D.STEPS[it.sid].col){const p=colPlan(qd.txt,qd.ans);if(p){startCol(p);paint();return;}}
     const o=$('#d5o');o.innerHTML='';
     if(qd.mode==='choice'){
       $('#d5pad').innerHTML='';padNeed='';
@@ -72,6 +123,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   }
   function draw(){const e=$('#d5in');if(e)e.textContent=buf?mi(buf):'?';}
   function key(k){
+    if(col){colKey(k);return;}
     if(locked||!qd||qd.mode==='choice')return;const a=qd.ans;
     if(k==='del'){buf=buf.slice(0,-1);draw();return;}
     if(k==='ok'){if(buf)check();return;}
@@ -91,8 +143,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   function right(ms){
     if(qd.kind==='W'){locked=true;$('#d5c').classList.add('good');$('#d5f').innerHTML='👍';ctx.timeout(ask,350);return;}   /* copying the right answer after a miss is not scored */
     ms=Math.min(ms,20000);locked=true;
-    const m0=se.mast.length,d0=se.dm.length;
-    const r=D.answer(se,qd,true,ms);dmToast(d0);
+    const m0=se.mast.length,d0=se.dm.length,a0=(se.adv||[]).length;
+    const r=D.answer(se,qd,true,ms);dmToast(d0);advToast(a0);
     logEvent('daily5',qd.item.sid+1,'right',{q:qrec(),ms,mode:qd.mode,kind:qd.kind,fast:r.fast});
     if(qd.mode!=='show')log.push({id:qd.item.id,ok:1,ms});
     const c=$('#d5c');c.classList.add(r.fast?'zip':'good');
@@ -102,8 +154,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   }
   function wrong(typed,fromChoice){
     const ms=Math.min(Date.now()-t0,20000),it=qd.item;locked=true;
-    const d0=se.dm.length,ans=qd.ans,txt=qd.txt;
-    D.answer(se,qd,false,ms);dmToast(d0);
+    const d0=se.dm.length,a0=(se.adv||[]).length,ans=qd.ans,txt=qd.txt;
+    D.answer(se,qd,false,ms);dmToast(d0);advToast(a0);
     logEvent('daily5',it.sid+1,'wrong',{q:qrec(),typed:String(typed),expect:ans,ms,mode:qd.mode,kind:qd.kind});
     recWrong('daily5',it.sid+1,qrec(),{err:'wrong'});
     log.push({id:it.id,ok:0,ms});
@@ -133,6 +185,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
      <div class="d5-stats"><div><b>${r.cor}</b><small>correct</small></div><div><b>${pct(r.acc)}%</b><small>accuracy</small></div><div><b>🔥 ${r.sk}</b><small>day streak</small></div></div>
      <p class="d5-msg">${msg}</p>
      ${r.mast.length?`<p class="d5-msg">⭐ Mastered: ${r.mast.map(i=>esc(D.STEPS[i].name)).join(', ')}</p>`:''}
+     ${r.adv.length?`<p class="d5-msg">🚀 Moved on quickly: ${r.adv.map(i=>esc(D.STEPS[i].name)).join(', ')}</p>`:''}
      ${r.dm.length?`<p class="d5-msg">🔧 We will revisit: ${r.dm.map(i=>esc(D.STEPS[i].name)).join(', ')} — then move on again.</p>`:''}
      <p class="d5-msg">${R.e} <b>${R.n}</b> · ${pct(r.P.core)}% of the basics</p>
      ${hard.length?`<div class="d5-hard"><b>Keep an eye on:</b> ${hard.map(it=>`<span>${esc(it.q.replace('?',mi(it.a)))}</span>`).join('')}</div>`:''}

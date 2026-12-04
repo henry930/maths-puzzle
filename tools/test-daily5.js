@@ -12,6 +12,7 @@ function ev(q){
   let s=q.replace(/−/g,'-').replace(' = ?','').trim(),m;
   if((m=/^(\d+) \+ \? = (\d+)$/.exec(s)))return +m[2]-+m[1];
   if((m=/^\? \+ (\d+) = (\d+)$/.exec(s)))return +m[2]-+m[1];
+  if((m=/^Remainder when (\d+) is divided by (\d+)$/.exec(s)))return +m[1]%+m[2];
   if((m=/^double (\d+)$/.exec(s)))return 2*m[1];
   if((m=/^half of (\d+)$/.exec(s)))return m[1]/2;
   if((m=/^(\d+)² *$/.exec(s)))return m[1]*m[1];

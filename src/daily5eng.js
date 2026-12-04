@@ -14,8 +14,8 @@ const hs=s=>{let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=M
 const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
 const fmt=x=>String(parseFloat((+x).toFixed(6)));
 const sgn=n=>n<0?MI+(-n):String(n);
-const STR={bond:{n:'Number bonds',e:'🤝',w:1.3},tab:{n:'Times tables',e:'✖️',w:3.2},add:{n:'Mental add and subtract',e:'➕',w:2},ten:{n:'×10, ÷10 and decimals',e:'🔟',w:1},pow:{n:'Doubles, squares and roots',e:'🔲',w:1.2},neg:{n:'Negative numbers',e:'🌡️',w:1},fp:{n:'Fractions and percentages of amounts',e:'🍕',w:1}};
-const SO=['bond','tab','add','ten','pow','neg','fp'];
+const STR={bond:{n:'Number bonds',e:'🤝',w:1.3},tab:{n:'Times tables',e:'✖️',w:3.2},add:{n:'Mental add and subtract',e:'➕',w:2},ten:{n:'×10, ÷10 and decimals',e:'🔟',w:1},pow:{n:'Doubles, squares and roots',e:'🔲',w:1.2},neg:{n:'Negative numbers',e:'🌡️',w:1},fp:{n:'Fractions and percentages of amounts',e:'🍕',w:1},mul:{n:'Multiply and divide bigger numbers',e:'🧮',w:1.6},col:{n:'Column method (直式)',e:'📝',w:1.6}};
+const SO=['bond','tab','add','ten','mul','col','pow','neg','fp'];
 const STEPS=[],BYS={};SO.forEach(k=>BYS[k]=[]);
 function add(strand,id,name,tip,tgt,kp,qs,g){const i=STEPS.length,items=qs.map((q,j)=>({id:id+'.'+(j+1),sid:i,n:j+1,q:q[0],a:String(q[1]),tgt}));
   const st={i,id,strand,name,tip,tgt,kp,items,g:g||null};   /* g(r) = a generator of fresh numbers of the same type: [question, answer] or null */STEPS.push(st);BYS[strand].push(st);}
@@ -80,6 +80,46 @@ T('x10d','Decimals × 10','× 10 moves the digits left, so the point moves right
 T('x100d','Decimals × 100','× 100: move the digits two places left: 2.5 × 100 = 250.',4500,10,r=>{const x=ri(r,11,99)/10;const y=r()<.5?x/10:x;return[fmt(y)+' × 100 = ?',fmt(y*100)];});
 T('d10d','Whole numbers ÷ 10','÷ 10 moves the digits one place right: 45 ÷ 10 = 4.5.',4500,10,r=>{const x=ri(r,2,99);return[x+' ÷ 10 = ?',fmt(x/10)];},'n-dec-div');
 T('d100d','Whole numbers ÷ 100','÷ 100: two places right: 7 ÷ 100 = 0.07.',5000,10,r=>{const x=ri(r,2,99);return[x+' ÷ 100 = ?',fmt(x/100)];},'n-dec-div');
+/* ----- multiply and divide bigger numbers (mental) ----- */
+const MU=(id,name,tip,tgt,kp,n,f)=>add('mul',id,name,tip,tgt,kp,gen(id,n,f),f);
+const d1=r=>ri(r,2,9),dq=(r,lo,hi,d)=>ri(r,Math.max(lo,1),Math.min(hi,Math.floor(999/d)));
+const gMulT=r=>{const x=ri(r,2,9)*10,m=d1(r);return r()<.5?[x+' × '+m+' = ?',x*m]:[m+' × '+x+' = ?',x*m];};
+const gMulNC=r=>{const m=ri(r,2,4),u=ri(r,1,Math.floor(9/m)),t=ri(r,1,Math.floor(9/m));return[(t*10+u)+' × '+m+' = ?',(t*10+u)*m];};
+const gMulC=r=>{const m=ri(r,2,9),u=ri(r,2,9),t=ri(r,1,9);return u*m>=10&&(t*10+u)*m<1000?[(t*10+u)+' × '+m+' = ?',(t*10+u)*m]:null;};
+const gMul3=r=>{const a=ri(r,102,499),m=ri(r,2,9);return a%10&&[(a)+' × '+m+' = ?',a*m];};
+const gDiv2=r=>{const d=d1(r),q=ri(r,11,Math.floor(99/d)),D=d*q;return D>=20&&D<=99?[D+' ÷ '+d+' = ?',q]:null;};
+const gDiv3=r=>{const d=d1(r),q=ri(r,12,Math.floor(999/d)),D=d*q;return D>=100&&D<=999?[D+' ÷ '+d+' = ?',q]:null;};
+MU('mm2','Multiples of ten × 1-digit','Do the 1-digit sum, then put the 0 back: 40 × 6 → 4 × 6 = 24 → 240.',3500,'n-mul-div',8,gMulT);
+MU('mm1','2-digit × 1-digit · no carrying','Multiply the tens and the units separately: 32 × 3 → 30 × 3 = 90 and 2 × 3 = 6 → 96.',5000,'n-mul-div',8,gMulNC);
+MU('md1','2-digit ÷ 1-digit · exact','Use the times table: 84 ÷ 4 → 80 ÷ 4 = 20 and 4 ÷ 4 = 1 → 21.',6500,'n-mul-div',8,gDiv2);
+MU('mm3','2-digit × 1-digit · carrying','Split the tens and units: 47 × 6 → 40 × 6 = 240 and 7 × 6 = 42 → 282.',7500,'n-mul-div',10,gMulC);
+MU('md2','Remainders','How many whole fours fit? 47 ÷ 4 → 4 × 11 = 44, left over 3. The remainder is 3.',6000,'n-mul-div',8,r=>{const d=ri(r,3,9),a=ri(r,13,99);return a%d?['Remainder when '+a+' is divided by '+d+' = ?',a%d]:null;});
+MU('mm4','× 20, × 30 … ','Multiply by the tens digit, then put the 0 back: 12 × 30 → 12 × 3 = 36 → 360.',6000,'n-mul-div',8,r=>{const a=ri(r,3,25),t=ri(r,2,9)*10;return[a+' × '+t+' = ?',a*t];});
+MU('mm5','2-digit × 11','× 11 = × 10 + × 1: 23 × 11 → 230 + 23 = 253.',7000,'n-mul-div',8,r=>{const a=ri(r,12,99);return[a+' × 11 = ?',a*11];});
+MU('md3','3-digit ÷ 1-digit · exact','Go digit by digit: 372 ÷ 4 → 36 ÷ 4 = 9 … (or 400 ÷ 4 = 100, minus 28 ÷ 4 = 7 → 93).',9000,'n-mul-div',8,gDiv3);
+MU('mm6','3-digit × 1-digit','Split into hundreds, tens and units: 214 × 3 → 600 + 30 + 12 = 642.',9000,'n-mul-div',8,gMul3);
+MU('mm7','Teens × teens','13 × 12 → 13 × 10 = 130 and 13 × 2 = 26 → 156.',12000,'n-mul-div',8,r=>{const a=ri(r,11,19),b=ri(r,11,19);return[a+' × '+b+' = ?',a*b];});
+MU('md4','Divide tens and hundreds','Divide the digits, keep the zeros: 3600 ÷ 9 → 36 ÷ 9 = 4 → 400.',6000,'n-mul-div',8,r=>{const d=d1(r),q=ri(r,2,9),z=r()<.5?10:100;return[d*q*z+' ÷ '+d+' = ?',q*z];});
+/* ----- column method (直式): the screen shows the sum in columns and the player types the answer digit by digit ----- */
+const CO=(id,name,tip,tgt,kp,n,f,op)=>{add('col',id,name,tip,tgt,kp,gen(id,n,f),f);STEPS[STEPS.length-1].col=op;};
+const dgs=n=>String(n).split('').map(Number);
+const carries=(a,b)=>{const x=dgs(a).reverse(),y=dgs(b).reverse();let c=0,any=0;for(let i=0;i<Math.max(x.length,y.length);i++){const t=(x[i]||0)+(y[i]||0)+c;c=t>=10?1:0;if(c)any=1;}return any;};
+const borrows=(a,b)=>{const x=dgs(a).reverse(),y=dgs(b).reverse();let br=0,any=0;for(let i=0;i<x.length;i++){let t=x[i]-br-(y[i]||0);br=t<0?1:0;if(br)any=1;}return any;};
+const gCA=(lo,hi,want)=>r=>{const a=ri(r,lo,hi),b=ri(r,lo,hi);return a+b<(hi>99?1000:100)&&carries(a,b)===want?[a+' + '+b+' = ?',a+b]:null;};
+const gCS=(lo,hi,want)=>r=>{const a=ri(r,lo+10,hi),b=ri(r,lo,a-1);return borrows(a,b)===want&&b>=lo?[a+' '+MI+' '+b+' = ?',a-b]:null;};
+CO('ca1','Column add · 2-digit, no carrying','Start at the ones (right-hand side). Add each column: 34 + 25 → 4 + 5 = 9, 3 + 2 = 5 → 59.',9000,'n-add-sub',8,gCA(11,88,0),'+');
+CO('cs1','Column subtract · 2-digit, no borrowing','Start at the ones. Take each bottom digit from the top digit: 87 − 35 → 7 − 5 = 2, 8 − 3 = 5 → 52.',9000,'n-add-sub',8,gCS(11,99,0),'−');
+CO('ca2','Column add · carrying','If a column makes 10 or more, write the units and carry 1 to the next column: 47 + 38 → 7 + 8 = 15, write 5, carry 1.',11000,'n-add-sub',8,gCA(11,88,1),'+');
+CO('cs2','Column subtract · borrowing','If the top digit is too small, borrow 1 ten from the next column: 52 − 27 → 12 − 7 = 5, then 4 − 2 = 2.',11000,'n-add-sub',8,gCS(11,99,1),'−');
+CO('cm1','Column multiply · 2-digit × 1-digit','Multiply each digit by the number, starting at the units: 23 × 3 → 3 × 3 = 9, 2 × 3 = 6 → 69.',10000,'n-mul-div',8,gMulNC,'×');
+CO('ca3','Column add · 3-digit, no carrying','Same method, one more column: 214 + 325 → 4 + 5, 1 + 2, 2 + 3 → 539.',12000,'n-add-sub',8,gCA(101,899,0),'+');
+CO('cs3','Column subtract · 3-digit, no borrowing','Same method, one more column: 758 − 324 → 8 − 4, 5 − 2, 7 − 3 → 434.',12000,'n-add-sub',8,gCS(101,999,0),'−');
+CO('cm2','Column multiply · carrying','Write the units, carry the tens: 47 × 6 → 7 × 6 = 42, write 2 carry 4; 4 × 6 = 24 + 4 = 28 → 282.',13000,'n-mul-div',8,gMulC,'×');
+CO('cd1','Column divide · 2-digit ÷ 1-digit','Work from the left. How many times does the divisor go into the first digits? Write it, then bring down the next digit.',15000,'n-mul-div',8,gDiv2,'÷');
+CO('ca4','Column add · 3-digit, carrying','Carry whenever a column reaches 10: 478 + 256 → 8 + 6 = 14 (write 4, carry 1) …',14000,'n-add-sub',8,gCA(101,899,1),'+');
+CO('cs4','Column subtract · 3-digit, borrowing','Borrow from the next column when the top digit is smaller: 623 − 357 → 13 − 7 = 6 …',14000,'n-add-sub',8,gCS(101,999,1),'−');
+CO('cm3','Column multiply · 3-digit × 1-digit','Units first, carrying as you go: 214 × 3 → 4 × 3 = 12 (write 2, carry 1) …',15000,'n-mul-div',8,gMul3,'×');
+CO('cd2','Column divide · 3-digit ÷ 1-digit','Left to right: divide, write the digit, find the remainder, bring down the next digit.',18000,'n-mul-div',8,gDiv3,'÷');
 /* ----- doubles, squares, roots ----- */
 const W=(id,name,tip,tgt,kp,qs,g)=>add('pow',id,name,tip,tgt,kp,qs,g);
 W('dbl','Doubles up to 49','Split it: double 37 → double 30 = 60, double 7 = 14, 60 + 14 = 74.',3500,'n-mul-div',gen('dbl',10,r=>{const x=ri(r,6,49);return['double '+x+' = ?',2*x];}),r=>{const x=ri(r,6,99);return['double '+x+' = ?',2*x];});
@@ -155,12 +195,15 @@ const Z={a:0,s:0,p:null,pd:0,m:0};
 const spr=(S,i)=>S.sp[i]||Z,spw=(S,i)=>S.sp[i]||(S.sp[i]={a:0,s:0,p:null,pd:0,m:0});
 const box=(S,id)=>S.it[id]?S.it[id][0]:-1;
 function info(S,i){const st=STEPS[i];let seen=0,l2=0,l3=0;for(const it of st.items){const e=S.it[it.id];if(e){seen++;if(e[2]>0)l2++;if(e[0]>=3)l3++;}}return{n:st.items.length,seen,l2,l3};}   /* l2 = recalled on its own at least once (speed comes later, from review) */
-const frontier=(S,strand)=>BYS[strand].find(st=>!spr(S,st.i).a)||null;
+const advN=(S,k)=>BYS[k].filter(st=>spr(S,st.i).a).length;
+/* the column method is only many one-digit sums in a row: it opens once the one-digit facts it uses are passed */
+const colReady=(S,st)=>!st.col||(st.col==='+'?advN(S,'add')>=4&&advN(S,'bond')>=3:st.col==='−'?advN(S,'add')>=6&&advN(S,'bond')>=3:st.col==='×'?advN(S,'tab')>=8&&advN(S,'add')>=4:advN(S,'tab')>=12&&advN(S,'add')>=4);
+const frontier=(S,strand)=>{const st=BYS[strand].find(st=>!spr(S,st.i).a)||null;return st&&colReady(S,st)?st:null;};
 function chk(S,i,se){const f=info(S,i),p=spr(S,i);
   if(!p.sec&&STEPS[i].items.filter(x=>S.it[x.id]&&S.it[x.id][0]>=2).length>=Math.ceil(.6*STEPS[i].items.length))spw(S,i).sec=1;   /* the player really had this type (most facts at box 2+) */
   if(!p.a&&(f.l2>=Math.ceil(.8*f.n)||p.s>=4)){const q=spw(S,i);q.a=1;q.w=[];}
   if(!p.m&&f.l3>=f.n){const q=spw(S,i);q.m=1;q.a=1;q.dc=0;if(se)se.mast.push(i);}}
-const CORE=['bond','tab','add','ten'];      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
+const CORE=['bond','tab','add','ten','mul','col'];      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
 const fluent=(e,it)=>!!e&&e[0]>=2&&e[2]>0&&e[2]<=it.tgt*1.15;   /* right AND fast on the last try */
 const knownCount=S=>{let k=0;for(const id in S.it){const e=S.it[id];if(e&&e[2]>0)k++;}return k;};   /* facts recalled correctly on their own at least once: the number that always grows */
 function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{known:knownCount(S),by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
@@ -176,7 +219,7 @@ function pickLearn(se,mode){
     if(un.length&&(!ac.some(it=>box(S,it.id)<2)||ac.length<3))return{item:un[0],mode:'show',kind:'L'};
     return{item:pickLow(se,st.items),mode:'free',kind:'L'};}
   const cs=SO.map(k=>({k,f:frontier(S,k)})).filter(c=>c.f);if(!cs.length)return null;
-  const P=progress(S);let tot=0;const adv=k=>BYS[k].filter(st=>spr(S,st.i).a).length,open={bond:1,tab:1,add:1,ten:1,pow:adv('add')>=2,fp:adv('tab')>=3,neg:adv('add')>=6};
+  const P=progress(S);let tot=0;const adv=k=>BYS[k].filter(st=>spr(S,st.i).a).length,open={bond:1,tab:1,add:1,ten:1,pow:adv('add')>=2,fp:adv('tab')>=3,neg:adv('add')>=6,mul:adv('tab')>=10&&adv('add')>=3,col:adv('add')>=4&&adv('bond')>=3};
   const ws=cs.map(c=>{const w=(open[c.k]||P.core>=.5?1:0)*STR[c.k].w*(1.15-P.by[c.k].p)*(se.ls.slice(-2).includes(c.k)?.3:1);tot+=w;return w;});if(tot<=0){tot=0;cs.forEach((c,i)=>{ws[i]=STR[c.k].w;tot+=ws[i];});}let u=r()*tot,ci=0;while(ci<cs.length-1&&u>ws[ci]){u-=ws[ci];ci++;}se.ls.push(cs[ci].k);
   for(let g=0;g<8;g++){
     const f=frontier(S,cs[ci].k);if(!f)return null;const p=spr(S,f.i),inf=info(S,f.i);
@@ -199,7 +242,7 @@ function pickConf(se,mode){const S=se.S,lo=mode==='ease'?2:3,ids=[];for(const id
 function freshInst(S,st){const c=S.gc=S.gc||{},k=c[st.id]||0;c[st.id]=k+1;return instOf(st,11+(k%300));}
 function instOf(st,m){const r=mb(hs(st.id+'#'+m));for(let t=0;t<60;t++){const x=st.g(r);if(x)return{n:m,q:x[0],a:String(x[1])};}return{n:m,q:st.items[0].q,a:st.items[0].a};}
 function pickForm(se,it,mode,kind){
-  const F=formsOf(it);if(F.length<2||mode==='show'||kind==='P'||kind==='E'||kind==='E2')return F[0];
+  const F=formsOf(it);if(STEPS[it.sid].col||F.length<2||mode==='show'||kind==='P'||kind==='E'||kind==='E2')return F[0];
   const e=se.S.it[it.id];if(!e)return F[0];
   const maxT=e[0]>=3?2:(e[0]>=2&&e[2]>0)?1:0;                  /* harder forms only once the fact is known */
   const ok=F.filter(f=>f.t<=maxT),c=ok.filter(f=>f.k!==e[5]),L=c.length?c:ok,f=L[Math.floor(se.rng()*L.length)];
@@ -225,7 +268,7 @@ function next(se){
 /* A step the player had passed starts failing again: take it back (and, if that keeps happening, the step before it too).
    The facts go back to box 1 and must be recalled alone again; the strand's frontier returns here until they are secure. */
 function demote(S,i,se,cap,casc){
-  const q=spw(S,i);q.a=0;q.m=0;q.sec=0;q.w=[];q.s=0;q.pd=1;q.p=null;q.dc=(q.dc||0)+1;q.dd=se.day;
+  const q=spw(S,i);q.a=0;q.m=0;q.sec=0;q.w=[];q.s=0;q.pd=1;q.p=null;q.dc=(q.dc||0)+1;q.dd=se.day;q.fs=q.tm=q.na=q.nr=0;
   STEPS[i].items.forEach(x=>{const e=S.it[x.id];if(e&&e[0]>cap){e[0]=cap;e[2]=0;}});
   se.dm.push(i);
   if(casc&&q.dc>=2){const L=BYS[STEPS[i].strand],j=L.indexOf(STEPS[i]);if(j>0&&spr(S,L[j-1].i).a)demote(S,L[j-1].i,se,2,false);}
@@ -246,6 +289,10 @@ function answer(se,qd,ok,ms){
   if(qd.kind==='P'){const p=spr(S,it.sid).p;if(p){p.n++;if(ok)p.ok++;if(fast)p.fast++;
     if(p.n>=3){const q=spw(S,it.sid);q.pd=1;q.p=null;if(p.ok===3&&p.fast>=2){q.a=1;q.m=1;se.mast.push(it.sid);STEPS[it.sid].items.forEach(x=>{const y=S.it[x.id]||(S.it[x.id]=[0,se.day,0,0,-1]);if(y[0]<3){y[0]=3;y[1]=se.day;y[4]=se.day;}if(!y[2])y[2]=Math.round(x.tgt*.8);});}}}}
   chk(S,it.sid,se);
+  {const sp=spr(S,it.sid);   /* quick and right again and again, or plenty of time spent doing well: move on, no need to finish the list */
+   if(!sp.a&&qd.kind!=='P'&&qd.kind!=='W'&&mode!=='show'&&se.mode!=='ease'){const q=spw(S,it.sid);
+    q.fs=ok&&fast?(q.fs||0)+1:ok?q.fs||0:0;q.na=(q.na||0)+1;q.nr=(q.nr||0)+(ok?1:0);q.tm=(q.tm||0)+Math.min(ms,20000)/1000;
+    if(q.fs>=6||(q.tm>=150&&q.na>=14&&q.nr/q.na>=.86)){q.a=1;q.w=[];q.fs=q.tm=q.na=q.nr=0;STEPS[it.sid].items.forEach(x=>{if(!S.it[x.id])S.it[x.id]=[1,se.day,0,0,-1];});(se.adv=se.adv||[]).push(it.sid);}}}
   {const sp0=spr(S,it.sid),sec=!!sp0.sec;   /* only a type the player really had can be taken back */
    if(sp0.a&&sec&&qd.kind!=='P'&&mode!=='show'){const q=spw(S,it.sid);q.w=q.w||[];q.w.push(ok?1:0);if(q.w.length>6)q.w.shift();
     if(q.w.length>=4&&q.w.filter(v=>!v).length>=3&&q.dd!==se.day)demote(S,it.sid,se,1,true);}}
@@ -258,7 +305,7 @@ function answer(se,qd,ok,ms){
 }
 function finish(se){const S=se.S;S.se++;if(S.ls===se.day-1)S.sk++;else if(S.ls!==se.day)S.sk=1;S.ls=se.day;S.t=Date.now();
   const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.day,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
-  return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
+  return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],adv:[...new Set(se.adv||[])],gain:P.cf-se.fl0,P,sk:S.sk};}
 return{STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;
