@@ -2557,6 +2557,10 @@ function exLink(app,code){const url=exUrl(code);let img=null;try{const q=qrcode(
 /* ---------- builder ---------- */
 function exBuild(app){const B=ST.ex.B;
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>{ST.ex.view='list';render();}},'← Cancel')));
+  app.append(h('div',{class:'card'},h('h2',{},'Exercise settings'),
+    h('input',{placeholder:'Exercise title (e.g. Indices starter)',value:B.title,maxlength:'80',style:'width:100%;margin:0 0 10px',oninput:e=>{B.title=e.target.value;}}),
+    h('label',{style:'display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600'},'⏱ Time limit',h('input',{type:'number',inputmode:'numeric',min:'0',max:'600',placeholder:'none',value:B.mins,style:'width:80px;margin:0','aria-label':'Time limit in minutes',oninput:e=>{B.mins=e.target.value;}}),'minutes'),
+    h('p',{class:'sub',style:'margin:6px 0 0'},'Leave the time limit empty for no limit. When time runs out the students\' work is submitted automatically.')));
   const ids=Object.keys(GAMES).filter(id=>GLEV[id]).sort((a,b)=>gname(a).localeCompare(gname(b)));
   const gsel=h('select',{'aria-label':'Game',onchange:e=>{B.game=e.target.value;B.lv=1;B.items=null;B.err='';if(B.game)exLoadBank();else render();}},h('option',{value:''},'Choose a game…'),ids.map(id=>h('option',{value:id,selected:id===B.game},gname(id))));
   const lvs=B.game?GLEV[B.game]:[];
@@ -2588,10 +2592,7 @@ function exBuild(app){const B=ST.ex.B;
     h('button',{'aria-label':'Move up',disabled:i===0,onclick:()=>{[B.sel[i-1],B.sel[i]]=[B.sel[i],B.sel[i-1]];render();}},'↑'),
     h('button',{'aria-label':'Move down',disabled:i===B.sel.length-1,onclick:()=>{[B.sel[i+1],B.sel[i]]=[B.sel[i],B.sel[i+1]];render();}},'↓'),
     h('button',{'aria-label':'Remove',onclick:()=>{B.sel.splice(i,1);render();}},'✕'))));
-  const ti=h('input',{placeholder:'Exercise title (e.g. Indices starter)',value:B.title,maxlength:'80',style:'min-width:240px;flex:1',oninput:e=>{B.title=e.target.value;}});
   const msg=h('p',{class:'msg err',style:'margin:6px 0 0'});
-  const mi=h('input',{type:'number',inputmode:'numeric',min:'0',max:'600',placeholder:'No limit',value:B.mins,style:'width:90px;margin:0',oninput:e=>{B.mins=e.target.value;},'aria-label':'Time limit in minutes'});
-  sc.append(h('div',{class:'bar',style:'margin:12px 0 0;align-items:center'},ti,h('label',{class:'sub',style:'margin:0;display:flex;align-items:center;gap:6px'},'⏱ Time limit (minutes)',mi)));
   sc.append(h('div',{class:'bar',style:'margin:8px 0 0'},h('button',{class:'on',onclick:async ev=>{if(!B.sel.length){msg.textContent='Add at least one question.';return;}ev.target.disabled=true;msg.textContent='';
     const r=await rpc('pz_ex_save',{p_key:ST.key,p_title:B.title||'Exercise',p_qs:B.sel,p_mins:(+B.mins>0?Math.round(+B.mins):null)});if(r&&r.ok){ST.ex.code=r.code;ST.ex.list=null;ST.ex.view='link';await exLoadList();ST.ex.view='link';render();}else{ev.target.disabled=false;msg.textContent=r&&r.error==='bad_key'?'The teacher key was not accepted.':'Could not save. Try again.';}}},'Create Exercise, link and QR code')),msg);
   app.append(sc);}
@@ -2612,7 +2613,7 @@ function exResults(app){const E=ST.ex,R=E.R;
   app.append(h('div',{class:'card'},h('h2',{},ex.title),h('p',{class:'sub',style:'margin:0 0 8px'},n+' questions · '+(ex.mins?'⏱ '+ex.mins+' min · ':'no time limit · ')+'code '+ex.code+(ex.closed?' · closed':'')),
     h('div',{class:'tiles',style:'margin:0'},h('div',{class:'tile'},h('div',{class:'l'},'Finished'),h('div',{class:'v'},String(at.length))),h('div',{class:'tile'},h('div',{class:'l'},'Class average'),h('div',{class:'v'},at.length?Math.round(avg*100)+'%':'–')),
       h('div',{class:'tile'},h('div',{class:'l'},'Average time'),h('div',{class:'v'},at.length?fmtT(at.reduce((s,a)=>s+a.secs,0)/at.length/60):'–'))),
-    h('div',{class:'bar',style:'margin:10px 0 0'},h('button',{class:'on',onclick:()=>{E.view='link';render();}},'Link & QR code'),h('button',{onclick:()=>{E.R=null;exOpenRes(ex.code);}},'Refresh'),at.length?h('button',{onclick:()=>exCsv(R)},'Download CSV'):null)));
+    h('div',{class:'bar',style:'margin:10px 0 0'},h('button',{class:'on',onclick:()=>{E.view='link';render();}},'Link & QR code'),h('button',{onclick:()=>{E.R=null;exOpenRes(ex.code);}},'Refresh'),h('button',{onclick:async()=>{const v=prompt('Time limit in minutes (leave empty for no limit):',ex.mins||'');if(v===null)return;const m=parseInt(v,10);const r=await rpc('pz_ex_set_mins',{p_key:ST.key,p_code:ex.code,p_mins:m>0?m:null});if(r&&r.ok){E.R=null;exOpenRes(ex.code);}else alert('Could not change the time limit.');}},'⏱ '+(ex.mins?ex.mins+' min (change)':'Set time limit')),at.length?h('button',{onclick:()=>exCsv(R)},'Download CSV'):null)));
   if(!all.length){app.append(h('p',{class:'msg'},'No one has started yet.'));return;}
   /* student x question grid */
   const head=['Student','Score','Time'].concat(ex.qs.map((q,i)=>'Q'+(i+1)));
