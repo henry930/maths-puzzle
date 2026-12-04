@@ -162,7 +162,8 @@ function chk(S,i,se){const f=info(S,i),p=spr(S,i);
   if(!p.m&&f.l3>=f.n){const q=spw(S,i);q.m=1;q.a=1;q.dc=0;if(se)se.mast.push(i);}}
 const CORE=['bond','tab','add','ten'];      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
 const fluent=(e,it)=>!!e&&e[0]>=2&&e[2]>0&&e[2]<=it.tgt*1.15;   /* right AND fast on the last try */
-function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
+const knownCount=S=>{let k=0;for(const id in S.it){const e=S.it[id];if(e&&e[2]>0)k++;}return k;};   /* facts recalled correctly on their own at least once: the number that always grows */
+function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{known:knownCount(S),by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
 const RANKS=[[0,'🌱','Starter'],[.1,'🥉','Bronze'],[.3,'🥈','Silver'],[.5,'🥇','Gold'],[.75,'💎','Platinum'],[.97,'🏆','GCSE Ready']];
 const rank=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;const i=RANKS.indexOf(r),nx=RANKS[i+1];return{e:r[1],n:r[2],next:nx?nx[2]:null,need:nx?nx[0]:1};};
 /* ----- a session = one sitting of about five minutes ----- */
@@ -256,7 +257,8 @@ function answer(se,qd,ok,ms){
   return{fast,ok};
 }
 function finish(se){const S=se.S;S.se++;if(S.ls===se.day-1)S.sk++;else if(S.ls!==se.day)S.sk=1;S.ls=se.day;S.t=Date.now();
-  const P=progress(S);return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
+  const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.day,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
+  return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
 return{STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;

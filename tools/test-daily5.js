@@ -97,8 +97,8 @@ function run(name,prof,learn,seed,verbose,decay){decay=decay||.985;
     rows.push({d:d+1,q:se.n,acc,p:P.p,rk:rk.n,fr:D.STEPS.length,dist:txts.size/Math.max(1,se.n),strands:strs.size,dm:r.dm.length,hard:((kinds[1]||0)+(kinds[2]||0))/Math.max(1,se.n),fresh:instN/Math.max(1,se.n)});
     if(verbose&&(d<6||d%10===0))console.log('  day',String(d+1).padStart(3),'q',String(se.n).padStart(3),'acc',(acc*100).toFixed(0)+'%','fluent',(P.p*100).toFixed(0)+'%',rk.e+rk.n,'new steps mastered',r.mast.length);
   }
-  const last=rows[rows.length-1],accs=rows.map(r=>r.acc),avg=accs.reduce((a,b)=>a+b,0)/accs.length,qs=rows.reduce((a,r)=>a+r.q,0)/rows.length;
-  const mean=k=>rows.reduce((a,r)=>a+r[k],0)/rows.length;return{name,days:rows.length,avgQ:qs,avg,minAcc:Math.min(...accs),lowDays,worstRun,fin:last.p,reached,dist:mean('dist'),strands:mean('strands'),dm:rows.reduce((a,r)=>a+r.dm,0),hard:mean('hard'),fresh:mean('fresh'),d1:rows[0]};
+  const known=(d)=>{const x=[...S.hist].reverse().find(h=>h.d<=D.dayOf(t0)+d);return x?x.k:0;};const last=rows[rows.length-1],accs=rows.map(r=>r.acc),avg=accs.reduce((a,b)=>a+b,0)/accs.length,qs=rows.reduce((a,r)=>a+r.q,0)/rows.length;
+  const mean=k=>rows.reduce((a,r)=>a+r[k],0)/rows.length;return{k30:known(30),k90:known(89),name,days:rows.length,avgQ:qs,avg,minAcc:Math.min(...accs),lowDays,worstRun,fin:last.p,reached,dist:mean('dist'),strands:mean('strands'),dm:rows.reduce((a,r)=>a+r.dm,0),hard:mean('hard'),fresh:mean('fresh'),d1:rows[0]};
 }
 const show=process.argv.includes('--show');
 for(const [lab,learn] of [['assumed learning speed',1],['PESSIMISTIC (learning at half speed)',.5]]){
@@ -106,7 +106,7 @@ for(const [lab,learn] of [['assumed learning speed',1],['PESSIMISTIC (learning a
   const PL=Object.assign({},PROFILES,{'forgetful (average, forgets fast)':PROFILES['average (tables 2-5 shaky, rest new)']});
   for(const k in PL){const r=run(k,PL[k],learn,7,show,k.startsWith('forgetful')?.9:.985);
     const rk=Object.entries(r.reached).map(([n,d])=>n+' d'+d).join(', ');
-    console.log(k.padEnd(42),'q/day',r.avgQ.toFixed(0),'· accuracy avg',(r.avg*100).toFixed(0)+'% min',(r.minAcc*100).toFixed(0)+'%','· days <70%:',r.lowDays,'· worst run of wrong answers:',r.worstRun,'· fluent at end',(r.fin*100).toFixed(0)+'%\n    variety: '+(r.dist*100).toFixed(0)+'% of questions in a session are different · '+r.strands.toFixed(1)+' topics per session · day 1: '+(r.d1.dist*100).toFixed(0)+'% different, '+r.d1.strands+' topics · harder forms '+(r.hard*100).toFixed(0)+'% · new numbers '+(r.fresh*100).toFixed(0)+'% · steps taken back '+r.dm+'\n    ranks: '+rk);
+    console.log(k.padEnd(42),'q/day',r.avgQ.toFixed(0),'· accuracy avg',(r.avg*100).toFixed(0)+'% min',(r.minAcc*100).toFixed(0)+'%','· days <70%:',r.lowDays,'· worst run of wrong answers:',r.worstRun,'· fluent at end',(r.fin*100).toFixed(0)+'%\n    variety: '+(r.dist*100).toFixed(0)+'% of questions in a session are different · '+r.strands.toFixed(1)+' topics per session · day 1: '+(r.d1.dist*100).toFixed(0)+'% different, '+r.d1.strands+' topics · harder forms '+(r.hard*100).toFixed(0)+'% · new numbers '+(r.fresh*100).toFixed(0)+'% · facts learned: day 30 = '+r.k30+', day 90 = '+r.k90+' · steps taken back '+r.dm+'\n    ranks: '+rk);
     if(r.worstRun>5)F('stuck: '+k+' had '+r.worstRun+' wrong answers in a row');
     if(r.avg<.78&&learn===1)F('accuracy too low for '+k);}
 }

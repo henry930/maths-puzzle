@@ -16,7 +16,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   const S=G.m,pct=x=>Math.round(100*x);
   const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const mi=t=>String(t).replace(/-/g,'−');
-  let se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
+  let k0=0,se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
   const log=[];                                                        /* answers of this session: for the summary */
 
   /* ---------------- start screen ---------------- */
@@ -24,9 +24,10 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     const P=D.progress(S),R=D.rank(P.core),today=S.ls===D.dayOf(Date.now());
     const nx=R.next?`${pct(P.core)}% of the way · next: <b>${R.next}</b> at ${pct(R.need)}%`:'You did it!';
     const bars=D.SO.map(k=>{const b=P.by[k];return `<div class="d5-bar"><span>${KEY[k].e} ${KEY[k].n}</span><i><b style="width:${pct(b.p)}%"></b></i><em>${pct(b.p)}%</em></div>`;}).join('');
-    const st=D.STEPS[lv-1];
+    const st=D.STEPS[lv-1],learned=Math.max(S.kmax||0,P.known),H=S.hist||[],now=D.dayOf(Date.now()),old=[...H].reverse().find(x=>x.d<=now-7),wk=learned-(old?old.k:0),mon=H.filter(x=>x.d>now-30).length;
     root.innerHTML=`<div class="d5"><div class="d5-top"><div class="d5-rank">${R.e}<b>${R.n}</b></div><div class="d5-streak">🔥 ${S.sk||0} day${S.sk===1?'':'s'}</div></div>
      <div class="d5-prog"><i><b style="width:${Math.min(100,pct(P.core))}%"></b></i><small>${nx}</small></div>
+     <div class="d5-learned"><b>⭐ ${learned}</b> facts learned<small>${wk>0?`+${wk} in the last 7 days`:'Play today to add more!'} · ${mon} day${mon===1?'':'s'} played in the last 30</small></div>
      <div class="d5-bars">${bars}</div>
      <p class="d5-msg">${today?'✅ You have done your Daily Five today. Play more if you like!':'Five minutes is all it takes. Try to play every day.'}</p>
      <div class="toolrow"><button class="btn go" id="d5go">▶ Start Daily Five</button></div>
@@ -37,7 +38,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
 
   /* ---------------- a session ---------------- */
   function begin(focus){
-    se=D.sess(S,Date.now(),{focus});left=SEC;log.length=0;locked=false;
+    se=D.sess(S,Date.now(),{focus});k0=Math.max(S.kmax||0,D.progress(S).known);left=SEC;log.length=0;locked=false;
     root.innerHTML=`<div class="d5"><div class="d5-hud"><span id="d5t">5:00</span><i class="d5-tb"><b id="d5tb" style="width:100%"></b></i><span id="d5n">0</span></div>
      <div class="d5-card" id="d5c"><div class="d5-q" id="d5q"></div><div class="d5-sub" id="d5s">&nbsp;</div><div class="d5-opts" id="d5o"></div></div>
      <div class="d5-fb" id="d5f">&nbsp;</div><div id="d5pad"></div></div>`;
@@ -126,7 +127,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     logEvent('daily5',0,'session',{n:r.n,cor:r.cor,acc:Math.round(100*r.acc),gain:r.gain,mast:r.mast.length,sk:r.sk});
     const R=D.rank(r.P.core),bad={};log.filter(x=>!x.ok).forEach(x=>{bad[x.id]=(bad[x.id]||0)+1;});
     const hard=Object.keys(bad).sort((a,b)=>bad[b]-bad[a]).slice(0,3).map(id=>D.ITEM[id]);
-    const msg=r.gain>0?`⚡ ${r.gain} more fact${r.gain===1?'':'s'} you can now do quickly`:'🔁 Practice makes it stick — come back tomorrow';
+    const kn=Math.max(S.kmax||0,r.P.known),newK=kn-k0;
+    const msg=newK>0?`⭐ ${newK} new fact${newK===1?'':'s'} learned today — ${kn} in total`:(r.gain>0?`⚡ ${r.gain} more fact${r.gain===1?'':'s'} you can now do quickly`:`🔁 You know ${kn} facts. Practice makes them stick — come back tomorrow`);
     root.innerHTML=`<div class="d5"><div class="d5-sum"><h2>⏱️ Time's up!</h2>
      <div class="d5-stats"><div><b>${r.cor}</b><small>correct</small></div><div><b>${pct(r.acc)}%</b><small>accuracy</small></div><div><b>🔥 ${r.sk}</b><small>day streak</small></div></div>
      <p class="d5-msg">${msg}</p>

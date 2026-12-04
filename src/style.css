@@ -691,3 +691,4 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .d5-stats{display:flex;justify-content:space-around;margin:14px 0}.d5-stats b{display:block;font-size:30px;color:#e8590c}.d5-stats small{color:#6b6790}
 .d5-hard{margin:10px 0;font-size:14px}.d5-hard span{display:inline-block;background:#fff3bf;border-radius:10px;padding:4px 9px;margin:3px}
 .d5 .npad.cp{grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:14px auto 4px}.d5 .npad.cp .key{font-size:24px;padding:13px 0;border-radius:12px;color:#2b2160;touch-action:manipulation}.d5 .npad.cp .key.del{color:#c92a2a}.d5 .npad.cp .key.ok{color:#2b8a3e}
+.d5-learned{margin:10px 0;font-size:15px}.d5-learned b{font-size:26px;color:#e8590c}.d5-learned small{display:block;color:#6b6790;margin-top:2px}
