@@ -5654,7 +5654,8 @@ function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{l
 const RANKS=[[0,'🌱','Starter'],[.1,'🥉','Bronze'],[.3,'🥈','Silver'],[.5,'🥇','Gold'],[.75,'💎','Platinum'],[.97,'🏆','GCSE Ready']];
 const rank=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;const i=RANKS.indexOf(r),nx=RANKS[i+1];return{e:r[1],n:r[2],next:nx?nx[2]:null,need:nx?nx[0]:1};};
 /* ----- a session = one sitting of about five minutes ----- */
-function sess(S,now,o){o=o||{};const se={S,now,day:dayOf(now),q:0,win:[],rq:[],recent:[],tch:{},rng:mb(o.seed!=null?o.seed:hs(String(now))),cor:0,n:0,mast:[],dem:-99,focus:o.focus!=null?o.focus:null,wrong:{},fl0:progress(S).cf,mode:'norm',nd:0,ez:0,lastWrong:null,ls:[],cnt:{},dm:[]};return se;}
+function sess(S,now,o){o=o||{};const cal=dayOf(now),vd=Math.max((S.vd||0)+1,cal);S.vd=vd;   /* every new sitting counts as a new practice day for review timing, so several sittings in one calendar day keep moving (a daily player is unaffected) */
+  const se={S,now,day:vd,cal,q:0,win:[],rq:[],recent:[],tch:{},rng:mb(o.seed!=null?o.seed:hs(String(now))),cor:0,n:0,mast:[],dem:-99,focus:o.focus!=null?o.focus:null,wrong:{},fl0:progress(S).cf,mode:'norm',nd:0,ez:0,lastWrong:null,ls:[],cnt:{},dm:[]};return se;}
 function pickLow(se,items){const S=se.S,r=se.rng;const sc=it=>{const e=S.it[it.id];return(e?e[0]:-1)*10+(e?e[1]-se.day:0)*.01+r()*.5+(se.recent.includes(it.id)?50:0)+(se.cnt[it.id]||0)*2;};return items.slice().sort((a,b)=>sc(a)-sc(b))[0];}
 function probeNext(se,st,p){const it=ITEM[p.ids[p.n]];return{item:it,mode:'free',kind:'P'};}
 function pickLearn(se,mode){
@@ -5725,7 +5726,7 @@ function demote(S,i,se,cap,casc){
 }
 function answer(se,qd,ok,ms){
   const S=se.S,it=qd.item,mode=qd.mode,e=S.it[it.id]||(S.it[it.id]=[0,se.day,0,0,-1]),tgt=qd.tgt||it.tgt,fast=ok&&ms<=tgt,msn=ms/(qd.mult||1);
-  se.cnt[it.id]=(se.cnt[it.id]||0)+1;if(mode!=='show')(se.fw=se.fw||[]).push(fast?1:0);
+  S.t=Date.now();se.cnt[it.id]=(se.cnt[it.id]||0)+1;if(mode!=='show')(se.fw=se.fw||[]).push(fast?1:0);
   se.n++;if(ok)se.cor++;
   if(!se.tch[it.sid]){se.tch[it.sid]=1;if(!spr(S,it.sid).a)spw(S,it.sid).s++;}
   if(mode==='show'){if(e[0]<1)e[0]=1;}   /* a fact just shown comes back through the normal learning path, not as an extra re-ask */
@@ -5753,8 +5754,8 @@ function answer(se,qd,ok,ms){
   se.q++;
   return{fast,ok};
 }
-function finish(se){const S=se.S;S.se++;if(S.ls===se.day-1)S.sk++;else if(S.ls!==se.day)S.sk=1;S.ls=se.day;S.t=Date.now();
-  const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.day,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
+function finish(se){const S=se.S;S.se++;if(S.ls===se.cal-1)S.sk++;else if(S.ls!==se.cal)S.sk=1;S.ls=se.cal;S.t=Date.now();
+  const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.cal,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
   return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],adv:[...new Set(se.adv||[])],gain:P.cf-se.fl0,P,sk:S.sk};}
 return{STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
