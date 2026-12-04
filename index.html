@@ -1689,7 +1689,7 @@ function showProfile(gid){
   const lvBlock=`<h3 class="pgt">🎚 My level</h3><div class="seg" id="plv">${['Auto','Easy','Medium','Hard'].map((t,i)=>`<button data-b="${i-1}">${t}</button>`).join('')}</div><p class="small" id="plvn"></p>`;
   const o=ov(`<h2>👤 ${esc(DB.cur)}</h2><p class="pbig">⭐ <b>${ptsOf(u)}</b> points · <b>${lvOf(u)}</b> questions cleared</p><p class="small" id="psync">${syncLabel()}</p>${lvBlock}<div class="plist">${rows}</div>
    <p class="small">Points: first clear of a question = 50 + 10 × question number (up to question 20). Replaying a question gives +5.</p>
-   <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
+   <div class="row"><button class="btn" id="psw">Log out</button><button class="btn alt" id="prp">📨 Progress report</button><button class="btn alt" id="pcl">🏫 Teacher board</button>${CLOUD?'':'<button class="btn alt" id="psh">📤 Share my progress</button>'}<button class="btn alt" id="prs">Reset my progress</button><button class="btn alt" id="pcx">Close</button></div>`,'big');
   {const mb=$('#pmode',o);if(mb){const paint=()=>{mb.textContent=intenseOn()?'🔥 Intensive training: ON':'🎯 Normal training (tap for intensive)';};paint();
     mb.onclick=()=>{const S=stOf(G.id);if(!S)return;if(S.mode==='intense')delete S.mode;else S.mode='intense';persist();paint();};}}
   {const paint=()=>{const b=u.pl&&u.pl.b!=null?u.pl.b:-1;
@@ -1703,10 +1703,48 @@ function showProfile(gid){
   $('#pcx',o).onclick=()=>o.remove();
   $('#psw',o).onclick=()=>{o.remove();logout();};
   const sh=$('#psh',o);if(sh)sh.onclick=()=>copyText(progressCode(),'Progress code copied — send it to your teacher');
+  $('#prp',o).onclick=()=>{o.remove();showReport();};
   $('#pcl',o).onclick=()=>{o.remove();showClass();};
   let armed=false;$('#prs',o).onclick=function(){if(!armed){armed=true;this.textContent='Tap again to erase';return;}
     logEvent('account',0,'reset',{points:ptsOf(u),levels:lvOf(u)});
     u.done={};u.rv={};u.st={};done=u.done;persist();o.remove();renderMenu();toast('Progress reset');};
+}
+
+
+/* ---------- progress report: a plain-text summary a parent can receive (share sheet, e-mail or copy) ---------- */
+function reportText(u){
+  const nm=DB.cur||'Player',now=Date.now(),fmt=t=>new Date(t).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'});
+  const L=[`Progress report for ${nm}`,`${fmt(now-29*864e5)} – ${fmt(now)} (last 30 days)`,''];
+  const G=typeof stOf==='function'?stOf('daily5'):null,S=G&&G.m&&G.m.it?G.m:null;
+  if(S&&typeof D5!=='undefined'&&(S.se||0)>0){
+    const P=D5.progress(S),today=D5.dayOf(now),H=(S.hist||[]).filter(x=>x.d>today-30),days=new Set(H.map(x=>x.d)).size;
+    const before=[...(S.hist||[])].reverse().find(x=>x.d<=today-30),total=Math.max(S.kmax||0,P.known),gain=Math.max(0,total-(before?before.k:0));
+    const n=H.reduce((a,x)=>a+(x.n||0),0),r=H.reduce((a,x)=>a+(x.r||0),0),mast=H.reduce((a,x)=>a+(x.m||0),0);
+    const st=D5.STAGES[P.cur],fr=D5.frontier(S,st.s[0]),R=D5.rank(P.core);
+    L.push('DAILY FIVE (5-minute daily maths practice)',
+      `• Practised on ${days} day${days===1?'':'s'} (${H.length} sitting${H.length===1?'':'s'}, about ${H.length*5} minutes)`,
+      `• Current streak: ${S.sk||0} day${(S.sk||0)===1?'':'s'}`,
+      `• New facts learned this month: ${gain} (${total} in total)`,
+      `• Questions answered: ${n}${n?`, ${Math.round(100*r/n)}% correct`:''}`,
+      mast?`• Steps mastered: ${mast}`:'• Steps mastered: working towards the next one',
+      `• Now working on: stage ${P.cur+1} of ${D5.STAGES.length}, ${st.n}${fr?' – '+fr.name:''}`,
+      `• Level: ${R.n} (${Math.round(100*P.core)}% of the basics fluent)`,'');
+    L.push(days>=12?`${nm} has practised regularly and is moving steadily through the steps.`:days>=1?`${nm} is building the habit. A few minutes on most days works better than a long session once in a while.`:`No practice this month yet. Five minutes a day is all it takes to get going again.`,'');
+  }else L.push('DAILY FIVE: not started yet.','');
+  L.push('ALL GAMES SO FAR',`• ${ptsOf(u)} points, ${lvOf(u)} questions cleared`,'','Sent from Maths Puzzle Arcade');
+  return L.join('\n');
+}
+function showReport(){
+  const u=me();if(!u)return;const txt=reportText(u),to=LS.get('pz-reportTo','');
+  const o=ov(`<h2>📨 Progress report</h2><p class="small">Check it, then send it to a parent or anyone you like.</p>
+   <textarea id="rtx" class="tin" rows="13" readonly style="width:100%;font:13px/1.4 system-ui;white-space:pre-wrap">${esc(txt)}</textarea>
+   <input id="rto" class="tin" type="email" inputmode="email" placeholder="E-mail address (optional)" value="${esc(to)}">
+   <div class="row">${navigator.share?'<button class="btn" id="rsh">📤 Share…</button>':''}<button class="btn${navigator.share?' alt':''}" id="rml">✉️ E-mail</button><button class="btn alt" id="rcp">Copy text</button><button class="btn alt" id="rcl">Close</button></div>`,'big');
+  $('#rcl',o).onclick=()=>o.remove();
+  $('#rcp',o).onclick=()=>copyText(txt,'Report copied');
+  const sh=$('#rsh',o);if(sh)sh.onclick=()=>{navigator.share({title:'Progress report for '+(DB.cur||'Player'),text:txt}).catch(()=>{});};
+  $('#rml',o).onclick=()=>{const a=$('#rto',o).value.trim();if(a)LS.set('pz-reportTo',a);
+    location.href='mailto:'+encodeURIComponent(a).replace('%40','@')+'?subject='+encodeURIComponent('Progress report for '+(DB.cur||'Player'))+'&body='+encodeURIComponent(txt);};
 }
 
 /* ---------- teacher board ---------- */
