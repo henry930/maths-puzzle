@@ -5,7 +5,7 @@
 const D=D5,SEC=300,IDLE=20000;
 const KEY=D.STR;
 REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arithmetic',unit:'Step',
- desc:'Five minutes a day, one stage at a time: the four operations (to 2-digit, with the column method), place value and decimals, negative numbers, powers and roots, percentages and ratio, then fractions. The game picks every question for you and never leaves you stuck.',
+ desc:'Five minutes a day, one step at a time: 1+1 up to 9+9, then carrying, subtraction (with negatives), times tables, division, order of operations, brackets, decimals, fractions, powers, percentages and ratio. The game picks every question for you and never leaves you stuck.',
  skills:['number bonds','times tables','mental arithmetic','speed and accuracy'],
  levels:D.STEPS.map(s=>s.name),
  how:'Press Start. Answer as fast as you can — the answer appears by itself when it is right. New facts are shown to you first, then you type them. Wrong answers are never a problem: you copy the right one and the game gives you an easy win next.',

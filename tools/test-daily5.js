@@ -143,7 +143,7 @@ function run(name,prof,learn,seed,verbose,decay){decay=decay||.985;
 const show=process.argv.includes('--show');
 for(const [lab,learn] of [['assumed learning speed',1],['PESSIMISTIC (learning at half speed)',.5]]){
   console.log('\n=== '+lab+' · '+DAYS+' calendar days, 5 minutes on ~88% of days ===');
-  const PL=Object.assign({},PROFILES,{'forgetful (average, forgets fast)':PROFILES['average (tables 2-5 shaky, rest new)']});
+  const PL=Object.assign({},PROFILES,{'forgetful (average, forgets fast)':PROFILES['average (adding fine, tables 2-5 shaky, rest new)']});
   for(const k in PL){const r=run(k,PL[k],learn,7,show,k.startsWith('forgetful')?.9:.985);
     const rk=Object.entries(r.reached).map(([n,d])=>n+' d'+d).join(', ');
     console.log(k.padEnd(42),'q/day',r.avgQ.toFixed(0),'· accuracy avg',(r.avg*100).toFixed(0)+'% min',(r.minAcc*100).toFixed(0)+'%','· days <70%:',r.lowDays,'· worst run of wrong answers:',r.worstRun,'· fluent at end',(r.fin*100).toFixed(0)+'%\n    variety: '+(r.dist*100).toFixed(0)+'% of questions in a session are different · '+r.strands.toFixed(1)+' topics per session · day 1: '+(r.d1.dist*100).toFixed(0)+'% different, '+r.d1.strands+' topics · harder forms '+(r.hard*100).toFixed(0)+'% · new numbers '+(r.fresh*100).toFixed(0)+'% · facts learned: day 30 = '+r.k30+', day 90 = '+r.k90+' · steps taken back '+r.dm+'\n    ranks: '+rk);
