@@ -143,7 +143,7 @@ const twoP=(a,b,c,d,la,lb)=>{const p=plane({x0:Math.min(0,a,c)-1,x1:Math.max(a,c
 function protractor(thetas,lab){const f=free(300,170),c=[150,24],R=125;
  f.raw(`<path d="M${c[0]-R} ${170-c[1]}A${R} ${R} 0 0 1 ${c[0]+R} ${170-c[1]}Z" fill="#e7f5ff" stroke="#1971c2" stroke-width="2"/>`);
  for(let a=0;a<=180;a+=10){const q1=pol(c[0],c[1],R,a),q2=pol(c[0],c[1],R-(a%30?7:12),a);f.seg(q1[0],q1[1],q2[0],q2[1],'#495057',false,1.5);
-  if(a%30===0){const o1=pol(c[0],c[1],R-22,a),i1=pol(c[0],c[1],R-40,a);f.text(o1[0],o1[1],a,'#1971c2','middle',10);f.text(i1[0],i1[1],180-a,'#e8590c','middle',10);}}
+  if(a%30===0){const o1=pol(c[0],c[1],R-22,a),i1=pol(c[0],c[1],R-40,a),up=a%180?0:9;f.text(o1[0],o1[1]+up,a,'#1971c2','middle',10);f.text(i1[0],i1[1]+up,180-a,'#e8590c','middle',10);}}
  f.seg(c[0]-R-8,c[1],c[0]+R+8,c[1],'#343a40').pt(c[0],c[1],'',C.k);
  thetas.forEach((t,i)=>{const q=pol(c[0],c[1],R+10,t);f.seg(c[0],c[1],q[0],q[1],i?C.g:C.r,false,2.5);});
  return f.svg();}
