@@ -270,12 +270,12 @@ function renderMenu(){
     else c.innerHTML=`<div class="art">${G.art}${often.includes(G.id)?'<span class="tag">⭐ Often played</span>':''}</div><h3>${G.name}</h3>`;
     c.onclick=()=>openGame(G.id,startLv(G));return c;};
   if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}
-  const BATCH=6;let shown=0;const sent=el('div','sentinel');g.appendChild(sent);
+  const BATCH=12;let shown=0;const sent=el('div','sentinel');g.appendChild(sent);
   const more=()=>{list.slice(shown,shown+BATCH).forEach(G=>g.insertBefore(mkCard(G),sent));shown=Math.min(list.length,shown+BATCH);
     if(shown>=list.length){sent.remove();if(window.__menuIO){window.__menuIO.disconnect();window.__menuIO=null;}}};
   more();
   if(shown<list.length){
-    if('IntersectionObserver' in window){window.__menuIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))more();},{rootMargin:'300px'});window.__menuIO.observe(sent);}
+    if('IntersectionObserver' in window){window.__menuIO=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){more();const io=window.__menuIO;if(io&&sent.isConnected){io.unobserve(sent);io.observe(sent);}}},{rootMargin:'300px'});window.__menuIO.observe(sent);}   /* re-observe after each batch: IO only fires on a visibility change, so on wide screens (sentinel still inside the margin) loading would stall at the first batch */
     else while(shown<list.length)more();
   }
 }
