@@ -51,7 +51,7 @@ try:
     tdst=os.path.join(wt,'tools');os.makedirs(tdst,exist_ok=True);shutil.copy('tools/preview.py',tdst)
     sh('git','add','-A',cwd=wt)
     if sh('git','status','--short',cwd=wt):
-        sh('git','-c','user.name=Claude','-c','user.email=noreply@anthropic.com','commit','-q','-m',msg+'\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_013KFb7BNhVc44owM4ukBeoz',cwd=wt)
+        sh('git','-c','user.name=Claude','-c','user.email=noreply@anthropic.com','commit','-q','-m',msg+'\n\nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\nClaude-Session: https://claude.ai/code/session_013KFb7BLBSa3x2wDdA6qEj5',cwd=wt)
         for i in range(3):
             r=subprocess.run(['git','push','-q','origin','HEAD:main'],cwd=wt,capture_output=True,text=True)
             if r.returncode==0:break

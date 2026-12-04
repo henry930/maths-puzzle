@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#6741d9">
+<title>Exercise · Maths Puzzle Arcade</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1b1f2a;--ink2:#5a6275;--line:#e3e6ee;--pri:#6741d9;--ok:#1a9a52;--bad:#d6393a}
+@media (prefers-color-scheme:dark){:root{--bg:#12141b;--card:#1b1e28;--ink:#eef0f6;--ink2:#a2a9bb;--line:#2b3040;--pri:#9b7bff;--ok:#43c47a;--bad:#f06a6b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:0 0 12px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:18px;margin:0 0 6px}.sub{color:var(--ink2);font-size:14px;margin:0 0 10px}
+button,.btn{font:inherit;font-weight:600;background:var(--pri);color:#fff;border:0;border-radius:10px;padding:11px 18px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:transparent;color:var(--pri);border:1px solid var(--pri)}
+input{font:inherit;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:100%;margin:0 0 8px}
+.bar{height:8px;background:var(--line);border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar>i{display:block;height:100%;background:var(--pri)}
+iframe{width:100%;height:calc(100vh - 150px);min-height:420px;border:0;border-radius:12px;background:#fff}
+.row{padding:10px 0;border-top:1px solid var(--line);overflow-wrap:anywhere}.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.big{font-size:40px;font-weight:800}.err{color:var(--bad);margin:6px 0}
+</style></head><body><div class="wrap" id="app"></div>
+<script>try{var k='pv-session-2026-12-04-precision-graphics-';if(!localStorage.getItem(k+'sess')){var d=JSON.parse(localStorage.getItem(k+'v3')||'null')||{users:{},cur:null};if(!d.users['henry930'])d.users['henry930']={created:Date.now(),done:{},rv:{},ev:[]};d.cur='henry930';localStorage.setItem(k+'v3',JSON.stringify(d));localStorage.setItem(k+'sess',JSON.stringify({name:'henry930',h:''}));}}catch(e){}</script><script>
+const CFG={"url": "https://usyrhqpymveqgvjrmfbv.supabase.co", "key": "sb_publishable_aW4QYAtcc982G9FPdVlj8g_X52CbKbe"};
+const $app=document.getElementById('app');
+const h=(t,a,...k)=>{const e=document.createElement(t);for(const x in (a||{})){if(x==='onclick')e.onclick=a[x];else if(x==='class')e.className=a[x];else e.setAttribute(x,a[x]);}k.flat().forEach(c=>{if(c==null)return;e.append(c.nodeType?c:document.createTextNode(String(c)));});return e;};
+const code=(new URLSearchParams(location.search).get('c')||'').trim().toLowerCase();
+async function rpc(fn,args){try{const r=await fetch(CFG.url.replace(/\/$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:Object.assign({'Content-Type':'application/json',apikey:CFG.key},CFG.key.startsWith('sb_')?{}:{Authorization:'Bearer '+CFG.key}),body:JSON.stringify(args)});if(!r.ok)return{ok:false,error:'server'};return await r.json();}catch(e){return{ok:false,error:'network'};}}
+const sha=async s=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('');};
+const getSess=()=>{try{return JSON.parse(localStorage.getItem('pv-session-2026-12-04-precision-graphics-sess')||'null');}catch(e){return null;}};
+const show=(...k)=>{$app.replaceChildren(...k);window.scrollTo(0,0);};
+const msgOf={login:'Please log in again.',not_found:'This Exercise link is not right. Check the code.',network:'Cannot reach the internet. Try again.',server:'Something went wrong. Try again.',already:'You have already finished this Exercise.',closed:'This Exercise is closed.'};
+
+function loginView(note){
+  const nm=h('input',{placeholder:'Your player name',autocomplete:'username',autocapitalize:'off'});
+  const pin=h('input',{placeholder:'4-digit PIN',inputmode:'numeric',maxlength:'4',type:'password',autocomplete:'current-password'});
+  const er=h('div',{class:'err'});
+  const go=async()=>{er.textContent='';const n=nm.value.trim(),p=pin.value.trim();if(!n||!/^\d{4}$/.test(p)){er.textContent='Type your name and your 4-digit PIN.';return;}
+    const hh=await sha('pz1:'+n.toLowerCase()+':'+p);const r=await rpc('pz_login',{p_name:n,p_hash:hh});
+    if(!r||!r.ok){er.textContent=r&&r.error==='bad_pin'?'Wrong PIN.':r&&r.error==='no_user'?'No player with that name. Register in the arcade first.':r&&r.error==='locked'?'Too many wrong tries. Wait 5 minutes.':'Could not log in.';return;}
+    try{localStorage.setItem('pv-session-2026-12-04-precision-graphics-sess',JSON.stringify({name:r.name||n,h:hh}));}catch(e){}
+    start();};
+  pin.onkeydown=e=>{if(e.key==='Enter')go();};
+  show(h('div',{class:'card'},h('h1',{},'Exercise'),h('p',{class:'sub'},note||'Log in with your arcade player name to start.'),nm,pin,er,h('button',{onclick:go},'Log in'),' ',h('a',{class:'btn alt',href:'../'},'Open the arcade')));
+}
+
+let EX=null,S=null,ans=[],qi=0,t0=0,qt0=0,frame=null;
+async function start(){
+  if(!code){show(h('div',{class:'card'},h('h1',{},'Exercise'),h('p',{class:'sub'},'Open the link or scan the QR code your teacher gave you.')));return;}
+  const s=getSess();if(!s||!s.name||!s.h){loginView();return;}
+  S=s;show(h('div',{class:'card'},'Loading…'));
+  const r=await rpc('pz_ex_get',{p_name:s.name,p_hash:s.h,p_code:code});
+  if(!r||!r.ok){if(r&&r.error==='login'){try{localStorage.removeItem('pv-session-2026-12-04-precision-graphics-sess');}catch(e){}loginView('Please log in again.');return;}show(h('div',{class:'card'},h('h1',{},'Exercise'),h('p',{class:'err'},msgOf[r&&r.error]||'Could not open this Exercise.'),h('button',{onclick:start},'Try again')));return;}
+  EX=r;
+  if(r.attempt){resultView(r.attempt.answers,r.attempt.score,r.attempt.total,true);return;}
+  if(r.closed){show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'err'},msgOf.closed)));return;}
+  show(h('div',{class:'card'},h('h1',{},r.title),h('p',{class:'sub'},'Hi '+s.name+'. '+r.qs.length+' question'+(r.qs.length>1?'s':'')+'. You get one go at each. You will see how you did at the end, not after each answer.'),h('button',{onclick:begin},'Start')));
+}
+function begin(){ans=[];qi=0;t0=Date.now();ask();}
+function ask(){
+  if(qi>=EX.qs.length){finish();return;}
+  const q=EX.qs[qi];qt0=Date.now();
+  frame=h('iframe',{src:'../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+'&ex=1&preview=all#'+(q.l||1),title:'Question '+(qi+1)});
+  show(h('div',{class:'card',style:'padding:10px 14px'},h('b',{},'Question '+(qi+1)+' of '+EX.qs.length),h('div',{class:'bar'},h('i',{style:'width:'+Math.round(qi/EX.qs.length*100)+'%'}))),frame,
+    h('div',{style:'margin-top:8px'},h('button',{class:'alt',onclick:()=>record(false,'(skipped)','')},'Skip this question')));
+}
+let locked=false;
+function record(ok,typed,expect){if(locked)return;locked=true;const q=EX.qs[qi];
+  ans.push({i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),secs:Math.round((Date.now()-qt0)/1000)});
+  if(frame)frame.style.visibility='hidden';
+  show(h('div',{class:'card'},h('h2',{},'Answer saved ✓'),h('p',{class:'sub'},'Next question…')));
+  setTimeout(()=>{qi++;locked=false;ask();},650);}
+addEventListener('message',e=>{
+  if(!frame||e.source!==frame.contentWindow)return;const d=e.data;if(!d||d.pz!=='ex')return;
+  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect);}
+});
+async function finish(){
+  const secs=Math.round((Date.now()-t0)/1000);
+  const go=async()=>{show(h('div',{class:'card'},'Saving your answers…'));const r=await rpc('pz_ex_submit',{p_name:S.name,p_hash:S.h,p_code:code,p_answers:ans,p_secs:secs});
+    if(r&&r.ok){resultView(ans,r.score,r.total,false);}
+    else if(r&&r.error==='already'){start();}
+    else show(h('div',{class:'card'},h('h2',{},'Your answers are not saved yet'),h('p',{class:'err'},msgOf[r&&r.error]||'Could not save.'),h('button',{onclick:go},'Try saving again')));};
+  go();
+}
+function resultView(a,score,total,again){
+  const rows=(a||[]).map((x,i)=>h('div',{class:'row'},h('b',{},(i+1)+'. '),h('span',{class:x.ok?'ok':'bad'},x.ok?'Correct':'Not correct'),h('div',{},x.eq||''),
+    h('div',{class:'sub',style:'margin:2px 0 0'},'Your answer: ',h('b',{},x.typed||'(none)'),x.ok?'':[' · Correct answer: ',h('b',{},x.expect||'?')])));
+  show(h('div',{class:'card'},h('h1',{},EX.title),h('div',{class:'big'},score+' / '+total),h('p',{class:'sub'},again?'You have already done this Exercise. Here is how you did.':'Well done! Your teacher can see your answers.')),
+    h('div',{class:'card'},h('h2',{},'Your answers'),rows),h('a',{class:'btn alt',href:'../'},'Back to the arcade'));
+}
+start();
+</script><div style="position:fixed;left:6px;bottom:6px;z-index:9999;background:#e8590c;color:#fff;font:700 11px sans-serif;padding:3px 8px;border-radius:10px;opacity:.9;pointer-events:none">PREVIEW · session-2026-12-04-precision-graphics · test mode</div></body></html>
