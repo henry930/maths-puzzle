@@ -24,3 +24,5 @@ for i in ids:
 open('404.html','w').write(html.replace('<script>','<script>window.__GAME_PAGE=1;',1))
 print(ids)
 print(len(html))
+import subprocess,sys
+subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'tools','build-pack.py')],check=True)   # phone-app download list
