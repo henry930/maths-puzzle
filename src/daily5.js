@@ -57,34 +57,45 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   /* ---------------- column method (直式): the sum is split into one-digit steps, one column at a time ---------------- */
   const NM=['ones','tens','hundreds','thousands'];
   function colPlan(txt,ans){
-    const m=/^(\d+) ([+−\-×÷]) (\d+) = \?$/.exec(txt);if(!m)return null;
+    let m=/^(\d+) ([+−\-×÷]) (\d+) = \?$/.exec(txt),rq=false;
+    if(!m){const r=/^Remainder when (\d+) is divided by (\d+) = \?$/.exec(txt);if(!r)return null;m=[0,r[1],'÷',r[2]];rq=true;}
     let X=m[1],Y=m[3];const op=m[2]==='-'?'−':m[2];
     if(op==='×'&&Y.length>1&&X.length===1){const t=X;X=Y;Y=t;}                 /* 6 × 47 is worked as 47 × 6 */
-    if((op==='×'||op==='÷')&&Y.length>1)return null;                           /* only a one-digit multiplier or divisor */
+    if(op==='×'&&Y.length>1)return null;                                       /* × needs a one-digit multiplier */
     if(op==='−'&&+X<+Y)return null;
-    if(/^10+$/.test(Y)||/^10+$/.test(X))return null;                           /* × 10 and × 100 are place value, not column work */
-    if(String(ans).length<2||Math.max(X.length,Y.length)<2)return null;       /* one-digit facts stay quick typed answers */
+    if(+Y===0)return null;
+    if(op!=='÷'&&(/^10+$/.test(Y)||/^10+$/.test(X)))return null;               /* × 10 and × 100 are place value, not column work */
+    if(op==='÷'&&/^10+$/.test(Y))return null;                                  /* ÷ 10 and ÷ 100 are place value too */
+    if(op==='÷'?X.length<2:(String(ans).length<2||Math.max(X.length,Y.length)<2))return null;   /* one-digit facts stay quick typed answers */
     const y=+Y,st=[];let n=String(ans).length;
     const dg=(S_,i)=>i<S_.length?+S_[S_.length-1-i]:0;
-    if(op==='÷'){let rem=0,go=false;for(let i=0;i<X.length;i++){const cur=rem*10+(+X[i]),q=Math.floor(cur/y);rem=cur%y;if(!go&&q===0)continue;go=true;
-        st.push({pos:i,d:q,h:cur+' ÷ '+y+' = '+q+(rem?' remainder '+rem:'')+(i<X.length-1?' — bring down the next digit':'')});}}
-    else{let c=0;const off=Math.max(X.length,Y.length,n)-n;for(let i=0;i<n;i++){const a=dg(X,i),b=dg(Y,i),pos=off+n-1-i,nmI=NM[i]||'next';let t,d,h;
+    let pre=[],p0=0;
+    if(op==='÷'){let rem=0,go=false;for(let i=0;i<X.length;i++){const pr=rem,cur=rem*10+(+X[i]),q=Math.floor(cur/y);rem=cur%y;
+        if(!go&&q===0){if(i<X.length-1&&rem)pre.push({at:i+1,v:rem});continue;}
+        go=true;
+        st.push({pos:i,d:q,cin:pr?{k:'÷',v:pr,t:cur}:0,rm:i<X.length-1&&rem?{at:i+1,v:rem}:null,
+          h:(pr?pr+' carried + '+X[i]+' → '+cur+'. ':'')+cur+' ÷ '+y+' = '+q+(rem?' remainder '+rem+(i<X.length-1?' — carry '+rem+' to the next digit':''):'')});}
+      if(rq)String(rem).split('').forEach((ch,j)=>st.push({pos:'r'+j,d:+ch,h:'What is left over at the end is the remainder'}));
+      p0=rem;}
+    else{let c=0;const off=Math.max(X.length,Y.length,n)-n;for(let i=0;i<n;i++){const a=dg(X,i),b=dg(Y,i),pos=off+n-1-i,nmI=NM[i]||'next',cp=c;let t,d,h;
       if(op==='+'){if(i>=Math.max(X.length,Y.length)){d=c;h='the carry '+c+' comes down';c=0;}else{t=a+b+c;d=t%10;h=nmI+': '+a+' + '+b+(c?' + '+c:'')+' = '+t+(t>9?' → write '+d+', carry 1':'');c=t>9?1:0;}}
       else if(op==='−'){t=a-c-b;let nb=0;if(t<0){t+=10;nb=1;}d=t;h=nmI+': '+(nb?a+(c?' (1 was borrowed)':'')+' is too small → borrow: '+(a+10-c)+' − '+b+' = '+d:(a-c)+' − '+b+' = '+d);c=nb;}
       else{if(i>=X.length){d=c;h='the carry '+c+' comes down';c=0;}else{t=a*y+c;d=t%10;h=nmI+': '+a+' × '+y+(c?' + '+c:'')+' = '+t+(t>9?' → write '+d+', carry '+Math.floor(t/10):'');c=Math.floor(t/10);}}
-      st.push({pos,d,h,c:c&&(op!=='−'?c:0)?{at:pos-1,v:c}:null,b:op==='−'&&c?{at:pos-1}:null});}}
-    const got=op==='÷'?st.map(z=>z.d).join(''):st.slice().reverse().map(z=>z.d).join('');
+      st.push({pos,d,h,cin:cp?{k:op,v:cp}:0,c:c&&(op!=='−'?c:0)?{at:pos-1,v:c}:null,b:op==='−'&&c?{at:pos-1}:null});}}
+    const got=op==='÷'?(rq?String(p0):st.map(z=>z.d).join('')):st.slice().reverse().map(z=>z.d).join('');
     if(got!==String(ans))return null;
-    return{op,X,Y,st,W:op==='÷'?X.length:Math.max(X.length,Y.length,n),ans:String(ans)};}
+    return{op,X,Y,st,pre,rq:rq?String(p0).length:0,W:op==='÷'?X.length:Math.max(X.length,Y.length,n),ans:String(ans)};}
   function colDraw(p){
     const W=p.W,cells=(cls,f)=>Array.from({length:W},(_,i)=>`<span class="${cls}" id="${f}${i}">${f==='x'?'':''}</span>`).join('');
     const num=(S_)=>Array.from({length:W},(_,i)=>{const j=i-(W-S_.length);return `<span class="cx">${j>=0?S_[j]:''}</span>`;}).join('');
     let h;
-    if(p.op==='÷')h=`<div class="cg"><i></i>${Array.from({length:W},(_,i)=>`<span class="cq" id="q${i}"></span>`).join('')}</div><div class="cg cdv"><i>${esc(p.Y)}<u>)</u></i>${p.X.split('').map(c=>`<span class="cx">${c}</span>`).join('')}</div>`;
+    if(p.op==='÷')h=`<div class="cg"><i></i>${Array.from({length:W},(_,i)=>`<span class="cq" id="q${i}"></span>`).join('')}</div><div class="cg cdv"><i>${esc(p.Y)}<u>)</u></i>${p.X.split('').map((c,i)=>{const pc=p.pre.find(z=>z.at===i);return `<span class="cx" id="dx${i}">${pc?`<sup class="cc">${pc.v}</sup>`:''}${c}</span>`;}).join('')}</div>${p.rq?`<div class="crm">remainder ${Array.from({length:p.rq},(_,i)=>`<span class="cq" id="qr${i}"></span>`).join('')}</div>`:''}`;
     else h=`<div class="cg"><i></i>${Array.from({length:W},(_,i)=>`<span class="cr" id="r${i}"></span>`).join('')}</div><div class="cg"><i></i>${num(p.X)}</div><div class="cg"><i>${p.op}</i>${num(p.Y)}</div><div class="cg cln"><i></i>${Array.from({length:W},(_,i)=>`<span class="cq" id="q${i}"></span>`).join('')}</div>`;
     return `<div class="d5-col" style="--w:${W}">${h}</div>`;}
   function colAct(){const s=col.p.st[col.i];document.querySelectorAll('.d5-col .on').forEach(e=>e.classList.remove('on'));if(!s)return;const c=$('#q'+s.pos);if(c)c.classList.add('on');
-    $('#d5s').innerHTML=col.hint||col.err?'💡 '+esc(s.h):'Work one column at a time';}
+    const r=$('#r'+s.pos);if(r&&r.textContent)r.classList.add('on');
+    const ci=s.cin,cm=!ci?'Work one column at a time':ci.k==='−'?'↪ 1 was borrowed from this column — take it off first':ci.k==='÷'?'↪ Carry '+ci.v+' + next digit '+(ci.t-ci.v*10)+' → '+ci.t+' to divide':'➕ Add the carry: '+ci.v;
+    $('#d5s').innerHTML=col.hint||col.err?'💡 '+esc(s.h):cm;}
   function startCol(p){
     col={p,i:0,err:0,hint:qd.mode==='show'||qd.kind==='L'||qd.kind==='E'};padNeed='';
     $('#d5o').innerHTML='';setPad('');
@@ -93,7 +104,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     if(locked||!col||!/^\d$/.test(k))return;const s=col.p.st[col.i];
     if(k===String(s.d)){
       const c=$('#q'+s.pos);c.textContent=k;c.classList.remove('on');c.classList.add('done');
-      if(s.c){const r=$('#r'+s.c.at);if(r)r.textContent=s.c.v;}if(s.b){const r=$('#r'+s.b.at);if(r)r.textContent='−1';}
+      if(s.rm){const e=$('#dx'+s.rm.at);if(e)e.innerHTML='<sup class="cc">'+s.rm.v+'</sup>'+col.p.X[s.rm.at];}if(s.c){const r=$('#r'+s.c.at);if(r)r.textContent=s.c.v;}if(s.b){const r=$('#r'+s.b.at);if(r)r.textContent='−1';}
       col.i++;if(col.i>=col.p.st.length){colDone();return;}colAct();
     }else{
       if(!col.err){col.err=1;colMiss(k);}
@@ -111,6 +122,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     if(hasNeg&&/ \+ \(?−\d/.test(t))return `<p><b>Plus a negative = minus.</b></p><p>5 + (${M}3) = 5 − 3 = 2</p>`;
     if(hasNeg)return `<p><b>Negative numbers:</b></p><p>Start on a number line. Adding moves right, subtracting moves left.</p><p>If you cross zero, count the steps you have left on the other side.</p>`;
     if((m=t.match(/^(\d+) − (\d+) = \?$/))&&+m[2]>+m[1])return `<p><b>${m[2]} is bigger than ${m[1]}</b>, so the answer is below zero.</p><p>Work out ${m[2]} − ${m[1]} = ${+m[2]-+m[1]}, then put a minus sign in front: <b>${M}${+m[2]-+m[1]}</b>.</p>`;
+    if(/^Remainder when/.test(t))return `<p><b>Short division, digit by digit:</b></p><p>Divide the first digit. If it does not fit, carry it to the next digit.<br>Write each answer digit on top, carry what is left over to the next digit.</p><p>What is left over at the very end is the <b>remainder</b>.</p>`;
+    if((m=t.match(/^(\d{2,}) ÷ (\d+) = \?$/))&&!/^10+$/.test(m[2])){const n=+m[2];return `<p><b>Short division:</b> divide one digit at a time, left to right.</p><p>The leftover is carried to the next digit (small number in front).</p>${n>=2&&n<=12?`<p><b>The ${n} times table:</b></p>${tableHtml(n)}`:''}`;}
     if(/× (10|100)\b|÷ (10|100)\b/.test(t))return `<p><b>× 10 / × 100:</b> each digit moves 1 / 2 places to the left.<br><b>÷ 10 / ÷ 100:</b> each digit moves 1 / 2 places to the right.</p><p>Fill the empty places with 0.</p>`;
     if(m=t.match(/^(\d+) × (\d+) = \?$/)){const n=Math.min(+m[1],+m[2]);if(n<=12)return `<p><b>The ${n} times table:</b></p>${tableHtml(n)}`;}
     if(m=t.match(/^(\d+) ÷ (\d+) = \?$/)){const n=+m[2];if(n>=2&&n<=12)return `<p><b>Use the ${n} times table</b> (÷ is × backwards):</p>${tableHtml(n)}`;}
