@@ -6012,8 +6012,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
       if(a<10&&b<10&&a+b>10)return `<p><b>Make 10 first.</b></p><p>${a} + ${b}: ${a} + ${10-a} = 10, then add the other ${b-(10-a)} → <b>${a+b}</b></p>`;
       if(a>=10||b>=10){const u=a%10+b%10;if(u>=10)return `<p><b>Carry!</b></p><p>Units: ${a%10} + ${b%10} = ${u} → write ${u%10}, carry 1 ten.</p><p>Then add the tens, plus the 1 you carried.</p>`;}}
     if(m=t.match(/^(\d+) − (\d+) = \?$/)){const a=+m[1],b=+m[2];
-      if(a>10&&a<=20&&b<10)return `<p><b>Go back to 10 first.</b></p><p>${a} − ${b}: ${a} − ${a-10} = 10, then take away ${b-(a-10)} more → <b>${a-b}</b></p>`;}
-      if(a>=10&&a%10<b%10)return `<p><b>Borrow!</b></p><p>The units: ${a%10} is smaller than ${b%10}, so borrow 1 ten → ${a%10+10} − ${b%10} = ${a%10+10-b%10}.</p><p>Then take 1 away from the tens.</p>`;
+      if(a>10&&a<=20&&b<10)return `<p><b>Go back to 10 first.</b></p><p>${a} − ${b}: ${a} − ${a-10} = 10, then take away ${b-(a-10)} more → <b>${a-b}</b></p>`;
+      if(a>=10&&a%10<b%10)return `<p><b>Borrow!</b></p><p>The units: ${a%10} is smaller than ${b%10}, so borrow 1 ten → ${a%10+10} − ${b%10} = ${a%10+10-b%10}.</p><p>Then take 1 away from the tens.</p>`;}
     return st&&st.tip?`<p>${esc(st.tip)}</p>`:'';
   }
   function popup(txt,ans,st,after){
