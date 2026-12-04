@@ -219,3 +219,6 @@ The student page saves the attempt after each answered question (`pz_ex_progress
 ### Exercise timer, skipping and changing answers
 - The teacher can set a time limit (minutes) when creating an Exercise (`pz_exercises.mins`). The timer is kept on the server (`pz_ex_start` sets `started_at`), so reloading does not reset it. At zero the student's work is submitted automatically; the server accepts a late submit only as the last saved progress.
 - Students can skip questions, go back, and change an answer until they press Submit. After submitting they see only what they answered ("Completed" for puzzles): no marks, no correct answers. The student API strips `ok`, `expect`, steps and events from what it returns.
+
+### One answer pattern
+Typed answers use the tap-to-answer calculator pad (`popup` + `calc` in `mountQuiz`; Angles has the same pad). Percent, Fraction and Indices were moved onto it; Fraction keeps the fraction pad (no calculator) so "simplest form" can still be tested. Balance Scale has a "type a move" pad (tap the scale or ⌨️): `−8`, `+2x`, `−3x/5`, `×3`, `÷2` do the same as dragging a tile or swinging the dial, and are recorded as steps.

@@ -129,7 +129,7 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     <div class="sc-pan" data-p="L"><div class="sc-tiles"></div><div class="sc-dish"></div></div><div class="sc-pan" data-p="Rr"><div class="sc-tiles"></div><div class="sc-dish"></div></div>
     <div class="sc-post"></div><div class="sc-base"><svg class="sc-gauge" id="gauge" viewBox="0 0 170 94"></svg><div class="sc-ctl"><div class="sgn" id="sgn"><i id="sthumb"></i><span data-s="1" class="on">+</span><span data-s="-1">−</span></div><button class="lv go" id="bgo">Apply ×1</button></div></div></div>
    <div class="msg" id="msg">&nbsp;</div><div class="bs-log" id="log"></div>
-   <div class="toolrow"><button class="btn alt" id="un">↶ Undo</button><button class="btn alt" id="rs">⟲ Restart</button><button class="btn alt" id="hn">💡 Hint</button><button class="btn" id="nw">New equation ⏭</button></div></div>`;
+   <div class="toolrow"><button class="btn alt" id="un">↶ Undo</button><button class="btn alt" id="rs">⟲ Restart</button><button class="btn alt" id="hn">💡 Hint</button><button class="btn alt" id="ty" aria-label="Type a move">⌨️ Type a move</button><button class="btn" id="nw">New equation ⏭</button></div></div>`;
   const scene=$('#scene'),svg=$('#svg'),beam=$('#beam'),pans={L:$('.sc-pan[data-p=L]',root),Rr:$('.sc-pan[data-p=Rr]',root)};
   const clone=o=>({L:{x:o.L.x,n:o.L.n},Rr:{x:o.Rr.x,n:o.Rr.n},sol:o.sol});
   function geom(){const w=scene.clientWidth||W(),pw=Math.round(w*.44),h=(w-pw)/2,cx=w/2,fy=58;return{w,pw,h,cx,fy};}
@@ -242,6 +242,42 @@ REG.push({id:'balance',qmeta:lv=>levelFromSamples(()=>analyse(genL(lv))),qtest:{
     busy=true;root.querySelectorAll('.t').forEach(t=>t.classList.add('squash'));
     setTimeout(()=>{busy=false;commit(()=>{E=nE;},'pop',null,info);},380);
   }
+  /* ---------- type a move: tap the scale (or the ⌨️ button) and type + − × ÷ ---------- */
+  function parseMove(t){
+    t=String(t||'').replace(/\s+/g,'').replace(/[*]/g,'×').replace(/-/g,'−');
+    let m=t.match(/^([+−])(\d+)?(x)?(?:\/(\d+))?$/);
+    if(m){const a=m[2]!=null?+m[2]:(m[3]?1:null);if(a==null||a===0)return{err:'Type how much to add or take away, e.g. −8 or +2x'};const b=m[4]!=null?+m[4]:1;if(b===0)return{err:'You cannot divide by 0'};
+      const kind=m[3]?'x':'n',v=F(m[1]==='−'?-a:a,b);return{type:'w',kind,v};}
+    m=t.match(/^([×÷])(−?)(\d+)$/);
+    if(m){const k=+m[3];if(k===0)return{err:'You cannot '+(m[1]==='×'?'multiply':'divide')+' by 0'};
+      const f=m[1]==='×'?F(m[2]?-k:k):F(m[2]?-1:1,k);return{type:'d',f,mult:m[1]==='×'};}
+    return{err:'Start with + − × or ÷, then a number. Examples: −8   +2x   ×3   ÷2'};
+  }
+  function doMove(txt){
+    const r=parseMove(txt);if(r.err)return r.err;
+    if(over)return 'This equation is already solved.';
+    if(r.type==='w'){kick=r.v[0]<0?-3:3;const ok=commit(()=>addBoth(r.kind,r.v),null,null,{t:'w',kind:r.kind,amt:r.v});return ok===false?'That move did not work.':'';}
+    scale(r.mult,r.f);return '';
+  }
+  let mvSheet=null;
+  function closeMove(){if(mvSheet){mvSheet.remove();mvSheet=null;}}
+  function openMove(){
+    if(over||busy||mvSheet)return;let buf='';
+    const sh=document.createElement('div');sh.className='padsheet mvpad';mvSheet=sh;
+    const draw=(msg)=>{
+      sh.innerHTML='<div class="padbar"><span>⚖️ Type your move: do the same to both pans</span><button class="padx" id="mvx">✕ Close</button></div>'+
+      '<div class="ch-in" style="margin:4px 0;min-height:46px;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:800">'+(buf?buf.replace(/-/g,'−'):'<span style="opacity:.45;font-size:18px;font-weight:600">e.g. −8   +2x   ×3   ÷2</span>')+'</div>'+
+      '<div class="msg" style="min-height:20px;text-align:center;font-size:14px">'+(msg||'&nbsp;')+'</div><div class="npad cp" id="mvk"></div>';
+      const keys=['7','8','9','+','−','×','÷','4','5','6','x','/','del','ok','1','2','3','0'];
+      const k=sh.querySelector('#mvk');
+      keys.forEach(c=>{const b=document.createElement('button');b.className='key'+(c==='del'?' del':c==='ok'?' ok':'');b.textContent=c==='del'?'⌫':c==='ok'?'✓':c;
+        b.onclick=()=>{if(c==='del')buf=buf.slice(0,-1);else if(c==='ok'){const e=doMove(buf);if(e){draw('⚠️ '+e);return;}closeMove();return;}else buf+=c;draw('');};k.appendChild(b);});
+      sh.querySelector('#mvx').onclick=closeMove;};
+    draw('');root.appendChild(sh);
+  }
+  ctx.cleanups.push(closeMove);
+  $('#ty').onclick=openMove;
+  $('#scene').addEventListener('click',ev=>{if(ev.target.closest&&ev.target.closest('.t.chip, .wt'))return;openMove();});
   /* ---------- buttons ---------- */
   function build(){return seedBlock(ctx,'',build_,30);}function build_(){E=genL(lv);E0=clone(E);ctx.q=analyse(E0);ctx.perf=null;nUndo=nHint=nRestart=0;snap=[];steps=[];solvedTxt=null;{const nb=$('#nw');if(nb){nb.textContent='New equation ⏭';nb.onclick=build;}}over=false;busy=false;ang=0;vel=0;setP(0);setSg(1);update();}
   $('#un').onclick=()=>{if(busy||over||!snap.length)return;nUndo++;over=false;const sn=snap.pop();E=sn.E;steps=JSON.parse(sn.st);update();};
