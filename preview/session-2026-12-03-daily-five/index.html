@@ -693,6 +693,7 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .d5-stats{display:flex;justify-content:space-around;margin:14px 0}.d5-stats b{display:block;font-size:30px;color:#e8590c}.d5-stats small{color:#6b6790}
 .d5-hard{margin:10px 0;font-size:14px}.d5-hard span{display:inline-block;background:#fff3bf;border-radius:10px;padding:4px 9px;margin:3px}
 .d5 .npad.cp{grid-template-columns:repeat(5,1fr);gap:7px;max-width:340px;margin:14px auto 4px}.d5 .npad.cp .key{font-size:24px;padding:13px 0;border-radius:12px;color:#2b2160;touch-action:manipulation}.d5 .npad.cp .key.del{color:#c92a2a}.d5 .npad.cp .key.ok{color:#2b8a3e}
+.d5-learned{margin:10px 0;font-size:15px}.d5-learned b{font-size:26px;color:#e8590c}.d5-learned small{display:block;color:#6b6790;margin-top:2px}
 </style></head><body><div class="wrap">
 <section id="menu"><div class="hero"><h1>🧠 Maths Puzzle Arcade</h1><p>Real puzzles that secretly train your maths. Pick a game!</p></div><div class="overall" id="overall"></div><div class="cats" id="cats"></div><div class="tagbar" id="tagbar"></div><div class="grid" id="cards"></div></section>
 <section id="game" hidden><div class="gbar" id="gbar"><button class="back" id="back">← Menu</button><button class="back" id="hbtn" hidden>▶ How to play</button><h2 id="gtitle"></h2><button class="back" id="lvbtn">Questions ▾</button><button class="back" id="pbtn">👤</button><div class="pills" id="glevels"></div></div>
@@ -5593,7 +5594,8 @@ function chk(S,i,se){const f=info(S,i),p=spr(S,i);
   if(!p.m&&f.l3>=f.n){const q=spw(S,i);q.m=1;q.a=1;q.dc=0;if(se)se.mast.push(i);}}
 const CORE=['bond','tab','add','ten'];      /* the "normal level": the basics every GCSE student needs at speed. pow / neg / fp are the extra strands */
 const fluent=(e,it)=>!!e&&e[0]>=2&&e[2]>0&&e[2]<=it.tgt*1.15;   /* right AND fast on the last try */
-function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
+const knownCount=S=>{let k=0;for(const id in S.it){const e=S.it[id];if(e&&e[2]>0)k++;}return k;};   /* facts recalled correctly on their own at least once: the number that always grows */
+function progress(S){const by={};let fl=0,tot=0,cf=0,cn=0,sec=0;SO.forEach(k=>{let f=0,n=0;BYS[k].forEach(st=>st.items.forEach(it=>{n++;const e=S.it[it.id];if(fluent(e,it))f++;if(e&&e[0]>=3)sec++;}));by[k]={fl:f,n,p:f/n};fl+=f;tot+=n;if(CORE.includes(k)){cf+=f;cn+=n;}});return{known:knownCount(S),by,fl,n:tot,p:cf/cn,core:cf/cn,cf,cn,all:fl/tot,sec};}
 const RANKS=[[0,'🌱','Starter'],[.1,'🥉','Bronze'],[.3,'🥈','Silver'],[.5,'🥇','Gold'],[.75,'💎','Platinum'],[.97,'🏆','GCSE Ready']];
 const rank=p=>{let r=RANKS[0];for(const x of RANKS)if(p>=x[0])r=x;const i=RANKS.indexOf(r),nx=RANKS[i+1];return{e:r[1],n:r[2],next:nx?nx[2]:null,need:nx?nx[0]:1};};
 /* ----- a session = one sitting of about five minutes ----- */
@@ -5687,7 +5689,8 @@ function answer(se,qd,ok,ms){
   return{fast,ok};
 }
 function finish(se){const S=se.S;S.se++;if(S.ls===se.day-1)S.sk++;else if(S.ls!==se.day)S.sk=1;S.ls=se.day;S.t=Date.now();
-  const P=progress(S);return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
+  const P=progress(S);S.kmax=Math.max(S.kmax||0,P.known);(S.hist=S.hist||[]).push({d:se.day,k:S.kmax,f:P.fl,c:P.cf,n:se.n,r:se.cor,m:se.mast.length});if(S.hist.length>800)S.hist.splice(0,S.hist.length-800);
+  return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
 return{STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;
@@ -5710,7 +5713,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   const S=G.m,pct=x=>Math.round(100*x);
   const mm=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
   const mi=t=>String(t).replace(/-/g,'−');
-  let se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
+  let k0=0,se=null,qd=null,buf='',t0=0,left=SEC,locked=false,sel=null,padNeed='';
   const log=[];                                                        /* answers of this session: for the summary */
 
   /* ---------------- start screen ---------------- */
@@ -5718,9 +5721,10 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     const P=D.progress(S),R=D.rank(P.core),today=S.ls===D.dayOf(Date.now());
     const nx=R.next?`${pct(P.core)}% of the way · next: <b>${R.next}</b> at ${pct(R.need)}%`:'You did it!';
     const bars=D.SO.map(k=>{const b=P.by[k];return `<div class="d5-bar"><span>${KEY[k].e} ${KEY[k].n}</span><i><b style="width:${pct(b.p)}%"></b></i><em>${pct(b.p)}%</em></div>`;}).join('');
-    const st=D.STEPS[lv-1];
+    const st=D.STEPS[lv-1],learned=Math.max(S.kmax||0,P.known),H=S.hist||[],now=D.dayOf(Date.now()),old=[...H].reverse().find(x=>x.d<=now-7),wk=learned-(old?old.k:0),mon=H.filter(x=>x.d>now-30).length;
     root.innerHTML=`<div class="d5"><div class="d5-top"><div class="d5-rank">${R.e}<b>${R.n}</b></div><div class="d5-streak">🔥 ${S.sk||0} day${S.sk===1?'':'s'}</div></div>
      <div class="d5-prog"><i><b style="width:${Math.min(100,pct(P.core))}%"></b></i><small>${nx}</small></div>
+     <div class="d5-learned"><b>⭐ ${learned}</b> facts learned<small>${wk>0?`+${wk} in the last 7 days`:'Play today to add more!'} · ${mon} day${mon===1?'':'s'} played in the last 30</small></div>
      <div class="d5-bars">${bars}</div>
      <p class="d5-msg">${today?'✅ You have done your Daily Five today. Play more if you like!':'Five minutes is all it takes. Try to play every day.'}</p>
      <div class="toolrow"><button class="btn go" id="d5go">▶ Start Daily Five</button></div>
@@ -5731,7 +5735,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
 
   /* ---------------- a session ---------------- */
   function begin(focus){
-    se=D.sess(S,Date.now(),{focus});left=SEC;log.length=0;locked=false;
+    se=D.sess(S,Date.now(),{focus});k0=Math.max(S.kmax||0,D.progress(S).known);left=SEC;log.length=0;locked=false;
     root.innerHTML=`<div class="d5"><div class="d5-hud"><span id="d5t">5:00</span><i class="d5-tb"><b id="d5tb" style="width:100%"></b></i><span id="d5n">0</span></div>
      <div class="d5-card" id="d5c"><div class="d5-q" id="d5q"></div><div class="d5-sub" id="d5s">&nbsp;</div><div class="d5-opts" id="d5o"></div></div>
      <div class="d5-fb" id="d5f">&nbsp;</div><div id="d5pad"></div></div>`;
@@ -5820,7 +5824,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     logEvent('daily5',0,'session',{n:r.n,cor:r.cor,acc:Math.round(100*r.acc),gain:r.gain,mast:r.mast.length,sk:r.sk});
     const R=D.rank(r.P.core),bad={};log.filter(x=>!x.ok).forEach(x=>{bad[x.id]=(bad[x.id]||0)+1;});
     const hard=Object.keys(bad).sort((a,b)=>bad[b]-bad[a]).slice(0,3).map(id=>D.ITEM[id]);
-    const msg=r.gain>0?`⚡ ${r.gain} more fact${r.gain===1?'':'s'} you can now do quickly`:'🔁 Practice makes it stick — come back tomorrow';
+    const kn=Math.max(S.kmax||0,r.P.known),newK=kn-k0;
+    const msg=newK>0?`⭐ ${newK} new fact${newK===1?'':'s'} learned today — ${kn} in total`:(r.gain>0?`⚡ ${r.gain} more fact${r.gain===1?'':'s'} you can now do quickly`:`🔁 You know ${kn} facts. Practice makes them stick — come back tomorrow`);
     root.innerHTML=`<div class="d5"><div class="d5-sum"><h2>⏱️ Time's up!</h2>
      <div class="d5-stats"><div><b>${r.cor}</b><small>correct</small></div><div><b>${pct(r.acc)}%</b><small>accuracy</small></div><div><b>🔥 ${r.sk}</b><small>day streak</small></div></div>
      <p class="d5-msg">${msg}</p>
