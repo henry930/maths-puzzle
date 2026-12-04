@@ -215,3 +215,7 @@ Every question has one unique ID per game, `<game>-<number>` (for example `indic
 
 ### Exercise progress is saved after every question
 The student page saves the attempt after each answered question (`pz_ex_progress`, unfinished) and finalises it at the end (`pz_ex_submit`). Leaving halfway keeps what was done and offers "Continue" next time; the teacher sees the student as "in progress".
+
+### Exercise timer, skipping and changing answers
+- The teacher can set a time limit (minutes) when creating an Exercise (`pz_exercises.mins`). The timer is kept on the server (`pz_ex_start` sets `started_at`), so reloading does not reset it. At zero the student's work is submitted automatically; the server accepts a late submit only as the last saved progress.
+- Students can skip questions, go back, and change an answer until they press Submit. After submitting they see only what they answered ("Completed" for puzzles): no marks, no correct answers. The student API strips `ok`, `expect`, steps and events from what it returns.
