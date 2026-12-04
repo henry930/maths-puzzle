@@ -366,7 +366,7 @@ a.card.news{text-decoration:none;color:inherit}
 .card.game{aspect-ratio:1;padding:0;gap:0;border-radius:20px}
 .card.game .art{flex:1;min-height:0;height:auto;overflow:hidden;font-size:38px}
 .card.game h3{margin:0;padding:8px 10px 10px;font-size:15px;line-height:1.2;text-align:center;min-height:2.6em;display:flex;align-items:center;justify-content:center;background:#fff}
-.sentinel{grid-column:1/-1;height:1px}
+.sentinel{grid-column:1/-1;min-height:44px;border:0;background:transparent;color:#6741d9;font:800 15px inherit;font-family:inherit;cursor:pointer;opacity:.75}
 .card.game .art>*{max-width:100%}
 .card.game .art .minigrid{transform:scale(.7)}
 .card.game .art .miniriver{font-size:34px;letter-spacing:0;white-space:nowrap}
