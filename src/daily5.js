@@ -43,8 +43,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     root.innerHTML=`<div class="d5"><div class="d5-hud"><span id="d5t">5:00</span><i class="d5-tb"><b id="d5tb" style="width:100%"></b></i><span id="d5n">0</span></div>
      <div class="d5-card" id="d5c"><div class="d5-q" id="d5q"></div><div class="d5-sub" id="d5s">&nbsp;</div><div class="d5-opts" id="d5o"></div></div>
      <div class="d5-fb" id="d5f">&nbsp;</div><div id="d5pad"></div></div>`;
-    clearInterval(tick);tick=ctx.interval(()=>{if(!se||document.hidden)return;if(qd&&Date.now()-t0>IDLE)return;left--;paint();if(left<=0&&!locked)finishNow();},1000);
-    ctx.keys=e=>{if(!qd||qd.mode==='choice')return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-')key('-');else if(e.key==='.')key('.');else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok');};
+    clearInterval(tick);tick=ctx.interval(()=>{if(!se||document.hidden||pop)return;if(qd&&Date.now()-t0>IDLE)return;left--;paint();if(left<=0&&!locked)finishNow();},1000);
+    ctx.keys=e=>{if(pop){if(e.key==='Enter'||e.key===' ')$('#d5pop')&&$('#d5pop')._go();return;}if(!qd||qd.mode==='choice')return;if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-')key('-');else if(e.key==='.')key('.');else if(e.key==='Backspace')key('del');else if(e.key==='Enter')key('ok');};
     ask();
   }
   function paint(){const a=$('#d5t');if(!a)return;a.textContent=mm(Math.max(0,left));$('#d5tb').style.width=Math.max(0,100*left/SEC)+'%';$('#d5n').textContent=se.cor+' ✓';}
@@ -97,7 +97,45 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
       col.i++;if(col.i>=col.p.st.length){colDone();return;}colAct();
     }else{
       if(!col.err){col.err=1;colMiss(k);}
-      shake($('#d5c'));colAct();$('#d5f').innerHTML='Not quite — look at this column';}
+      shake($('#d5c'));colAct();$('#d5f').innerHTML='Not quite — look at this column';if(col.err===1){col.err=2;const q=qd;popup(q.txt,q.ans,D.STEPS[q.item.sid]);}}
+  }
+
+  /* ---------------- wrong-answer pop-up: a short English hint that fits the question ---------------- */
+  let pop=0;
+  function tableHtml(n){let r='';for(let i=1;i<=12;i++)r+=`<span>${n} × ${i} = <b>${n*i}</b></span>`;return `<div class="d5-tab">${r}</div>`;}
+  function hintFor(txt,ans,st){
+    const t=txt.replace(/\s+/g,' ').trim(),M='−',neg=new RegExp('(^|[ (])'+M+'\\d'),hasNeg=neg.test(t);
+    let m;
+    if(hasNeg&&/[×÷]/.test(t))return `<p><b>Negative × or ÷:</b></p><p>same signs → <b>positive</b><br>different signs → <b>negative</b></p><p>e.g. ${M}3 × ${M}4 = 12 &nbsp; ${M}3 × 4 = ${M}12</p>`;
+    if(hasNeg&&/ − \(?/.test(t)&&new RegExp(' − \\(?'+M+'\\d').test(t))return `<p><b>Minus a negative = plus.</b></p><p>5 − (${M}3) = 5 + 3 = 8</p><p>Two minus signs next to each other turn into a plus.</p>`;
+    if(hasNeg&&/ \+ \(?−\d/.test(t))return `<p><b>Plus a negative = minus.</b></p><p>5 + (${M}3) = 5 − 3 = 2</p>`;
+    if(hasNeg)return `<p><b>Negative numbers:</b></p><p>Start on a number line. Adding moves right, subtracting moves left.</p><p>If you cross zero, count the steps you have left on the other side.</p>`;
+    if((m=t.match(/^(\d+) − (\d+) = \?$/))&&+m[2]>+m[1])return `<p><b>${m[2]} is bigger than ${m[1]}</b>, so the answer is below zero.</p><p>Work out ${m[2]} − ${m[1]} = ${+m[2]-+m[1]}, then put a minus sign in front: <b>${M}${+m[2]-+m[1]}</b>.</p>`;
+    if(/× (10|100)\b|÷ (10|100)\b/.test(t))return `<p><b>× 10 / × 100:</b> each digit moves 1 / 2 places to the left.<br><b>÷ 10 / ÷ 100:</b> each digit moves 1 / 2 places to the right.</p><p>Fill the empty places with 0.</p>`;
+    if(m=t.match(/^(\d+) × (\d+) = \?$/)){const n=Math.min(+m[1],+m[2]);if(n<=12)return `<p><b>The ${n} times table:</b></p>${tableHtml(n)}`;}
+    if(m=t.match(/^(\d+) ÷ (\d+) = \?$/)){const n=+m[2];if(n>=2&&n<=12)return `<p><b>Use the ${n} times table</b> (÷ is × backwards):</p>${tableHtml(n)}`;}
+    if(m=t.match(/^\? × (\d+) = \d+$/)||t.match(/^(\d+) × \? = \d+$/)){const n=+m[1];if(n>=2&&n<=12)return `<p><b>Look for the answer in the ${n} times table:</b></p>${tableHtml(n)}`;}
+    if(m=t.match(/^(\d+)² = \?$/)||t.match(/^(\d+) squared/))return `<p><b>${m[1]}² means ${m[1]} × ${m[1]}.</b></p><p>Squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144</p>`;
+    if(/^√/.test(t))return `<p><b>√ asks: which number times itself gives this?</b></p><p>Squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121, 144</p>`;
+    if(/%/.test(t))return `<p><b>Percent tricks:</b></p><p>50% = half &nbsp; 25% = a quarter<br>10% = ÷ 10 &nbsp; 1% = ÷ 100<br>20% = 10% × 2 &nbsp; 5% = half of 10%</p>`;
+    if(/[½¼¾⅓⅔⅕]|\d+\/\d+ of/.test(t))return `<p><b>Fraction of an amount:</b></p><p>÷ the bottom number, then × the top number.</p><p>e.g. 3/4 of 20 → 20 ÷ 4 = 5, then 5 × 3 = 15</p>`;
+    if(/\(/.test(t))return `<p><b>Brackets first!</b></p><p>Work out the inside of the brackets, then × ÷, then + −. Go left to right.</p>`;
+    if(/[+−×÷].*[+−×÷]/.test(t)&&!/[a-z]/i.test(t)&&!/^\?/.test(t)&&!/\? [+−×÷] /.test(t)&&/=/.test(t))return `<p><b>Order of operations:</b></p><p>1. Brackets<br>2. × and ÷ (left to right)<br>3. + and − (left to right)</p>`;
+    if(m=t.match(/^(\d+) \+ (\d+) = \?$/)){const a=+m[1],b=+m[2];
+      if(a<10&&b<10&&a+b>10)return `<p><b>Make 10 first.</b></p><p>${a} + ${b}: ${a} + ${10-a} = 10, then add the other ${b-(10-a)} → <b>${a+b}</b></p>`;
+      if(a>=10||b>=10){const u=a%10+b%10;if(u>=10)return `<p><b>Carry!</b></p><p>Units: ${a%10} + ${b%10} = ${u} → write ${u%10}, carry 1 ten.</p><p>Then add the tens, plus the 1 you carried.</p>`;}}
+    if(m=t.match(/^(\d+) − (\d+) = \?$/)){const a=+m[1],b=+m[2];
+      if(a>10&&a<=20&&b<10)return `<p><b>Go back to 10 first.</b></p><p>${a} − ${b}: ${a} − ${a-10} = 10, then take away ${b-(a-10)} more → <b>${a-b}</b></p>`;}
+      if(a>=10&&a%10<b%10)return `<p><b>Borrow!</b></p><p>The units: ${a%10} is smaller than ${b%10}, so borrow 1 ten → ${a%10+10} − ${b%10} = ${a%10+10-b%10}.</p><p>Then take 1 away from the tens.</p>`;
+    return st&&st.tip?`<p>${esc(st.tip)}</p>`:'';
+  }
+  function popup(txt,ans,st,after){
+    const old=$('#d5pop');if(old)old.remove();
+    const b=hintFor(txt,ans,st),box=el('div','d5-pop');box.id='d5pop';
+    box.innerHTML=`<div class="d5-popc"><h3>Wrong answer</h3><p class="d5-popa">${esc(txt.replace('?',mi(ans)))}</p><div class="d5-poph">${b}</div><button class="d5-popb">Got it</button></div>`;
+    const root0=$('.d5');(root0||root).appendChild(box);pop=1;
+    const go=()=>{if(!pop)return;pop=0;box.remove();if(after)after();};
+    box.querySelector('button').onclick=go;box._go=go;
   }
   function colMiss(k){   /* the first wrong digit counts once as a miss; the player still finishes the sum */
     const ms=Math.min(Date.now()-t0,20000),it=qd.item,d0=se.dm.length,a0=(se.adv||[]).length;
@@ -167,12 +205,13 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     recWrong('daily5',it.sid+1,qrec(),{err:'wrong'});
     log.push({id:it.id,ok:0,ms});
     shake($('#d5c'));
-    $('#d5f').innerHTML=`No problem — it is <b>${esc(mi(ans))}</b>.${qd.tip?' 💡 '+esc(qd.tip):''}`;
+    $('#d5f').innerHTML=`No problem — it is <b>${esc(mi(ans))}</b>.`;
     persist();
-    /* the player copies the right answer, so it sticks; then an easy question follows (the engine arranges that) */
-    ctx.timeout(()=>{qd={item:it,mode:'show',kind:'W',tip:qd.tip,txt,ans};buf='';locked=false;t0=Date.now();
+    /* pop-up with a hint; then the player copies the right answer, so it sticks; then an easy question follows (the engine arranges that) */
+    const st=D.STEPS[it.sid],tp=qd.tip;
+    ctx.timeout(()=>popup(txt,ans,st,()=>{qd={item:it,mode:'show',kind:'W',tip:tp,txt,ans};buf='';locked=false;t0=Date.now();
       $('#d5o').innerHTML='';setPad((ans.includes('-')||/[−]/.test(txt)?'-':'')+(ans.includes('.')?'.':''));
-      $('#d5q').innerHTML=qHtml(txt,'<span class="d5-in" id="d5in">?</span>');$('#d5s').innerHTML=`✍️ Type <b>${esc(mi(ans))}</b> to carry on`;},fromChoice?500:700);
+      $('#d5q').innerHTML=qHtml(txt,'<span class="d5-in" id="d5in">?</span>');$('#d5s').innerHTML=`✍️ Type <b>${esc(mi(ans))}</b> to carry on`;}),fromChoice?300:400);
   }
   function dmToast(d0){if(se.dm.length>d0){const i=se.dm[se.dm.length-1];toast('🔧 Let us go back a little: '+D.STEPS[i].name);}}
   function afterAnswer(m0){

@@ -706,3 +706,12 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .d5-col .cq.done{border-bottom-color:transparent}
 
 .d5-bar.lock{opacity:.45}.d5-bar.cur span{font-weight:700}.d5-stage{margin:.4rem 0;font-size:.95rem;color:#555;text-align:center}
+
+.d5{position:relative}
+.d5-pop{position:fixed;inset:0;z-index:50;background:rgba(30,20,60,.55);display:flex;align-items:center;justify-content:center;padding:14px}
+.d5-popc{background:#fff;border-radius:16px;max-width:360px;width:100%;max-height:88vh;overflow:auto;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);text-align:left}
+.d5-popc h3{margin:0 0 6px;color:#c92a2a;font-size:18px}
+.d5-popa{font-size:20px;font-weight:700;margin:4px 0 8px}
+.d5-poph{font-size:15px;line-height:1.45;color:#333}.d5-poph p{margin:6px 0}
+.d5-tab{display:grid;grid-template-columns:1fr 1fr;gap:2px 12px;font-size:14px;background:#f3f0ff;border-radius:10px;padding:8px 10px}
+.d5-popb{margin-top:10px;width:100%;padding:11px;border:0;border-radius:12px;background:#5f3dc4;color:#fff;font-size:16px;font-weight:700}
