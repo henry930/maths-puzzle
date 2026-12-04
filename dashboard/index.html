@@ -2543,7 +2543,17 @@ function exRender(app){const E=ST.ex;app.append(tabsBar());
   E.list.forEach(x=>app.append(h('div',{class:'card'},h('h2',{},x.title+(x.closed?' (closed)':'')),
     h('p',{class:'sub',style:'margin:0 0 8px'},x.n+' question'+(x.n>1?'s':'')+(x.mins?' · ⏱ '+x.mins+' min':' · no time limit')+' · '+x.done+' submitted'+(x.going?' · '+x.going+' working':'')+' · '+fmtDT(new Date(x.created_at).getTime())+' · code '+x.code),
     h('div',{class:'bar',style:'margin:0'},h('button',{class:'on',onclick:()=>{E.code=x.code;E.view='link';render();}},'Link & QR code'),h('button',{onclick:()=>exOpenRes(x.code)},'Results'),
-      h('button',{onclick:async()=>{await rpc('pz_ex_close',{p_key:ST.key,p_code:x.code,p_closed:!x.closed});exLoadList();}},x.closed?'Reopen':'Close')))));}
+      h('button',{onclick:async()=>{await rpc('pz_ex_close',{p_key:ST.key,p_code:x.code,p_closed:!x.closed});exLoadList();}},x.closed?'Reopen':'Close'),
+      h('button',{style:'color:#dc3c3d;border-color:#dc3c3d',onclick:async()=>{if(!confirm('Delete "'+x.title+'"?\n\nThis also deletes all '+(x.done+x.going)+' student result'+((x.done+x.going)===1?'':'s')+' for it. This cannot be undone.'))return;const r=await rpc('pz_ex_delete',{p_key:ST.key,p_code:x.code});if(!(r&&r.ok)){E.msg='Could not delete it.';}exLoadList();}},'Delete')))));
+  exTeachers(app);}
+/* ---------- teacher keys (master key only) ---------- */
+async function exTeachLoad(){const r=await rpc('pz_tk_list',{p_key:ST.key});ST.ex.T=r&&r.ok?r.teachers:false;if(ST.tab==='ex')render();}
+function exTeachers(app){const E=ST.ex;if(E.T===undefined){E.T=null;exTeachLoad();}if(!E.T&&E.T!==null)return;if(E.T===null)return;
+  const c=h('div',{class:'card'},h('h2',{},'Other teachers'),h('p',{class:'sub'},'Each teacher has their own key. Each teacher only sees, changes and deletes the Exercises they created. Give a teacher their key privately; only the main key can add teachers.'));
+  (E.T||[]).forEach(t=>c.append(h('p',{style:'margin:4px 0'},'👤 '+t.label+' · '+t.exercises+' Exercise'+(t.exercises===1?'':'s'))));
+  const nm=h('input',{placeholder:'Teacher name',style:'margin:4px 6px 4px 0'}),ky=h('input',{placeholder:'New key (6+ characters)',style:'margin:4px 6px 4px 0'}),ms=h('p',{class:'msg'});
+  c.append(nm,ky,h('button',{class:'on',onclick:async()=>{const r=await rpc('pz_tk_add',{p_key:ST.key,p_label:nm.value,p_newkey:ky.value});if(r&&r.ok){E.T=undefined;render();}else ms.textContent=r&&r.error==='key_taken'?'That key is already used.':r&&r.error==='too_short'?'Give a name and a key of 6+ characters.':'Could not add the teacher.';}},'Add teacher'),ms);
+  app.append(c);}
 /* ---------- link + QR ---------- */
 function exLink(app,code){const url=exUrl(code);let img=null;try{const q=qrcode(0,'M');q.addData(url);q.make();img=q.createDataURL(8,3);}catch(e){}
   const ex=(ST.ex.list||[]).find(x=>x.code===code);

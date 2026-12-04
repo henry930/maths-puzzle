@@ -254,3 +254,6 @@ Typed answers use the tap-to-answer calculator pad (`popup` + `calc` in `mountQu
 
 ## ID audit
 `?bank=1&audit=1` makes each game report a fingerprint of every numbered question (text, options, answer, explanation, figure). `tools/audit-ids.py` runs all 35 games twice with different random state and `tools/audit-ids-compare.py` checks that one ID is always exactly one question. Last run: 16,641 questions, 0 violations. Run it after changing any generator.
+
+## Exercise owners and Delete
+Each Exercise belongs to the teacher key that created it (`pz_exercises.owner`; existing ones belong to the main key). Other teachers' keys cannot list, open, close, re-time or delete it. The main key adds teachers in Dashboard → Exercises → *Other teachers* (`pz_teachers`, `pz_tk_add`, `pz_tk_list`; keys are stored hashed, `pz_tk_id` finds who a key belongs to). The **Delete** button (confirm first) removes the Exercise and all its student results (`pz_ex_delete`). Players and the rest of the class data are still shared by all teacher keys.
