@@ -57,7 +57,13 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
   const NM=['ones','tens','hundreds','thousands'];
   function colPlan(txt,ans){
     const m=/^(\d+) ([+−\-×÷]) (\d+) = \?$/.exec(txt);if(!m)return null;
-    const X=m[1],Y=m[3],op=m[2]==='-'?'−':m[2],y=+Y,st=[];let n=String(ans).length;
+    let X=m[1],Y=m[3];const op=m[2]==='-'?'−':m[2];
+    if(op==='×'&&Y.length>1&&X.length===1){const t=X;X=Y;Y=t;}                 /* 6 × 47 is worked as 47 × 6 */
+    if((op==='×'||op==='÷')&&Y.length>1)return null;                           /* only a one-digit multiplier or divisor */
+    if(op==='−'&&+X<+Y)return null;
+    if(/^10+$/.test(Y)||/^10+$/.test(X))return null;                           /* × 10 and × 100 are place value, not column work */
+    if(String(ans).length<2||Math.max(X.length,Y.length)<2)return null;       /* one-digit facts stay quick typed answers */
+    const y=+Y,st=[];let n=String(ans).length;
     const dg=(S_,i)=>i<S_.length?+S_[S_.length-1-i]:0;
     if(op==='÷'){let rem=0,go=false;for(let i=0;i<X.length;i++){const cur=rem*10+(+X[i]),q=Math.floor(cur/y);rem=cur%y;if(!go&&q===0)continue;go=true;
         st.push({pos:i,d:q,h:cur+' ÷ '+y+' = '+q+(rem?' remainder '+rem:'')+(i<X.length-1?' — bring down the next digit':'')});}}
@@ -98,8 +104,8 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     logEvent('daily5',it.sid+1,'wrong',{q:qrec(),typed:k,expect:qd.ans,ms,mode:qd.mode,kind:qd.kind});
     recWrong('daily5',it.sid+1,qrec(),{err:'wrong'});log.push({id:it.id,ok:0,ms});persist();}
   function colDone(){
-    const bad=col.err;col=null;
-    if(!bad){right(Date.now()-t0);return;}
+    const bad=col.err;const col0=col;col=null;
+    if(!bad){const ms=Date.now()-t0,cells=col0.p.st.length;right(D.STEPS[qd.item.sid].col?ms:ms/(.5+.75*cells));return;}
     locked=true;$('#d5c').classList.add('good');$('#d5f').innerHTML='👍';ctx.timeout(ask,600);}
   function advToast(a0){if((se.adv||[]).length>a0)toast('🚀 You are quick at this — moving on!');}
   function ask(){
@@ -107,7 +113,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     qd=D.next(se);buf='';locked=false;t0=Date.now();col=null;
     const it=qd.item,tipOn=qd.kind==='L'||qd.mode==='show';
     $('#d5f').innerHTML='&nbsp;';$('#d5c').className='d5-card';
-    if(D.STEPS[it.sid].col){const p=colPlan(qd.txt,qd.ans);if(p){startCol(p);paint();return;}}
+    if(qd.mode!=='choice'||D.STEPS[it.sid].col||true){const p=colPlan(qd.txt,qd.ans);if(p){startCol(p);paint();return;}}
     const o=$('#d5o');o.innerHTML='';
     if(qd.mode==='choice'){
       $('#d5pad').innerHTML='';padNeed='';

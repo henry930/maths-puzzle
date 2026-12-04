@@ -259,7 +259,9 @@ function next(se){
   se.tx=se.tx||{};let qd;
   const rw=se.win.slice(-8),ra=rw.length>=4?rw.reduce((a,b)=>a+b,0)/rw.length:1,fw=(se.fw||[]).slice(-8),fr=fw.length>=4?fw.reduce((a,b)=>a+b,0)/fw.length:0;
   se.rep=ra<.75?3:(ra>=.9&&fr>=.6)?1:2;   /* how often one question may come back in a sitting: more when the player is making mistakes, once at most when answers are quick and right */
-  for(let t=0;t<7;t++){qd=nextRaw(se);if((se.tx[qd.txt]||0)<se.rep||['Q','W','E','E2'].includes(qd.kind))break;}   /* the same question twice in one sitting only as a re-ask after a miss */
+  se.sn=se.sn||{};const cap=ra<.82?9:(ra>=.9&&fr>=.6)?4:6;   /* one type may fill only so much of a sitting; the rest goes to other types */
+  for(let t=0;t<9;t++){qd=nextRaw(se);if(['Q','W','E','E2'].includes(qd.kind)||((se.tx[qd.txt]||0)<se.rep&&(se.sn[qd.item.sid]||0)<cap))break;}
+  se.sn[qd.item.sid]=(se.sn[qd.item.sid]||0)+1;   /* the same question twice in one sitting only as a re-ask after a miss */
   se.tx[qd.txt]=(se.tx[qd.txt]||0)+1;return qd;}
 function nextRaw(se){
   const S=se.S,rec=se.win.slice(-8),acc=rec.length>=4?rec.reduce((a,b)=>a+b,0)/rec.length:1;
