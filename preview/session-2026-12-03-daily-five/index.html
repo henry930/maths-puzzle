@@ -5524,6 +5524,38 @@ T('x10d','Decimals × 10','× 10 moves the digits left, so the point moves right
 T('x100d','Decimals × 100','× 100: move the digits two places left: 2.5 × 100 = 250.',4500,10,r=>{const x=ri(r,11,99)/10;const y=r()<.5?x/10:x;return[fmt(y)+' × 100 = ?',fmt(y*100)];});
 T('d10d','Whole numbers ÷ 10','÷ 10 moves the digits one place right: 45 ÷ 10 = 4.5.',4500,10,r=>{const x=ri(r,2,99);return[x+' ÷ 10 = ?',fmt(x/10)];},'n-dec-div');
 T('d100d','Whole numbers ÷ 100','÷ 100: two places right: 7 ÷ 100 = 0.07.',5000,10,r=>{const x=ri(r,2,99);return[x+' ÷ 100 = ?',fmt(x/100)];},'n-dec-div');
+/* ----- doubles, squares, roots ----- */
+const W=(id,name,tip,tgt,kp,qs,g)=>add('pow',id,name,tip,tgt,kp,qs,g);
+W('dbl','Doubles up to 49','Split it: double 37 → double 30 = 60, double 7 = 14, 60 + 14 = 74.',3500,'n-mul-div',gen('dbl',10,r=>{const x=ri(r,6,49);return['double '+x+' = ?',2*x];}),r=>{const x=ri(r,6,99);return['double '+x+' = ?',2*x];});
+W('half','Halves of even numbers','Halve the tens, then the units: half of 86 → 40 + 3 = 43.',3500,'n-mul-div',gen('half',10,r=>{const x=ri(r,3,50)*2;return['half of '+x+' = ?',x/2];}),r=>{const x=ri(r,3,99)*2;return['half of '+x+' = ?',x/2];});
+W('sq1','Squares · 1 to 6','A square is n × n: 6² = 6 × 6 = 36.',3000,'n-squares',rng2(1,6).map(n=>[n+'² = ?',n*n]));
+W('sq2','Squares · 7 to 12','7² = 49, 8² = 64, 9² = 81, 10² = 100, 11² = 121, 12² = 144.',3500,'n-squares',rng2(7,12).map(n=>[n+'² = ?',n*n]));
+W('rt1','Square roots · 1 to 6','Which number times itself? √36 = 6 because 6 × 6 = 36.',3500,'n-squares',rng2(1,6).map(n=>['√'+n*n+' = ?',n]));
+W('rt2','Square roots · 7 to 12','√81 = 9 because 9 × 9 = 81.',4000,'n-squares',rng2(7,12).map(n=>['√'+n*n+' = ?',n]));
+W('cu','Cubes · 1 to 5 and 10','n³ = n × n × n: 3³ = 3 × 3 × 3 = 27.',4000,'n-cubes',[1,2,3,4,5,10].map(n=>[n+'³ = ?',n*n*n]));
+W('cr','Cube roots','∛64 = 4 because 4 × 4 × 4 = 64.',4500,'n-cubes',[1,2,3,4,5,10].map(n=>['∛'+n*n*n+' = ?',n]));
+/* ----- negative numbers ----- */
+const N=(id,name,tip,tgt,kp,n,f)=>add('neg',id,name,tip,tgt,kp,gen(id,n,f),f);
+N('n1','Negative + positive','Start at the negative number on a number line and move right: '+MI+'3 + 5 = 2.',4000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,12);return[MI+a+' + '+b+' = ?',b-a];});
+N('n2','Take away to below zero','Count back past zero: 3 − 7 = '+MI+'4 (3 steps to zero, 4 more).',4000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,a+1,15);return[a+' '+MI+' '+b+' = ?',a-b];});
+N('n3','Negative − positive','Go further left: '+MI+'3 − 5 = '+MI+'8.',4500,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,9);return[MI+a+' '+MI+' '+b+' = ?',-a-b];});
+N('n4','Take away a negative','Minus a negative is a plus: 4 − (' +MI+ '3) = 4 + 3 = 7.',5000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,9);return[a+' '+MI+' ('+MI+b+') = ?',a+b];});
+N('n5','Multiply with negatives','Same signs → positive, different signs → negative.',4500,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+a+' × '+b+' = ?',-a*b]:t===1?[a+' × '+MI+b+' = ?',-a*b]:[MI+a+' × '+MI+b+' = ?',a*b];});
+N('n6','Divide with negatives','Same rule as multiplying: '+MI+'24 ÷ 4 = '+MI+'6, '+MI+'24 ÷ '+MI+'4 = 6.',5000,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+(a*b)+' ÷ '+b+' = ?',-a]:t===1?[(a*b)+' ÷ '+MI+b+' = ?',-a]:[MI+(a*b)+' ÷ '+MI+b+' = ?',a];});
+/* ----- fractions and percentages of an amount ----- */
+const F=(id,name,tip,tgt,kp,n,f)=>add('fp',id,name,tip,tgt,kp,gen(id,n,f),f);
+F('f1','Half of an amount','Halve it: half of 36 = 18.',3500,'n-frac-of',10,r=>{const x=ri(r,3,40)*2;return['½ of '+x+' = ?',x/2];});
+F('f2','A quarter of an amount','Halve twice: ¼ of 48 → 24 → 12.',4000,'n-frac-of',10,r=>{const x=ri(r,2,25)*4;return['¼ of '+x+' = ?',x/4];});
+F('f3','A third of an amount','Split into 3 equal parts: ⅓ of 27 = 9.',4500,'n-frac-of',10,r=>{const x=ri(r,2,20)*3;return['⅓ of '+x+' = ?',x/3];});
+F('f4','A fifth and a tenth of an amount','÷ 5 is the same as double, then ÷ 10: ⅕ of 35 → 70 ÷ 10 = 7.',4500,'n-frac-of',10,r=>{const k=r()<.5?5:10,x=ri(r,2,15)*k;return['1/'+k+' of '+x+' = ?',x/k];});
+F('p1','50% of an amount','50% is a half: 50% of 64 = 32.',3500,'n-pct-easy',10,r=>{const x=ri(r,3,50)*2;return['50% of '+x+' = ?',x/2];});
+F('p2','10% of an amount','÷ 10: 10% of 350 = 35.',3500,'n-pct-easy',10,r=>{const x=ri(r,2,90)*10;return['10% of '+x+' = ?',x/10];});
+F('p3','25% of an amount','25% is a quarter: halve twice. 25% of 80 → 40 → 20.',4500,'n-pct-easy',10,r=>{const x=ri(r,2,25)*4;return['25% of '+x+' = ?',x/4];});
+F('p4','20% of an amount','20% is 10% × 2: 20% of 45 → 4.5 × 2 = 9. Or ÷ 5.',5000,'n-pct-easy',10,r=>{const x=ri(r,2,30)*5;return['20% of '+x+' = ?',x/5];});
+F('p5','1% and 5% of an amount','1% is ÷ 100. 5% is half of 10%: 5% of 80 → 8 → 4.',5500,'n-pct-easy',10,r=>{const t=r()<.5;const x=t?ri(r,2,30)*100:ri(r,2,20)*20;return t?['1% of '+x+' = ?',x/100]:['5% of '+x+' = ?',x/20];});
+F('f5','Three quarters of an amount','Find ¼, then × 3: ¾ of 24 → 6 × 3 = 18.',5500,'n-frac-of',10,r=>{const x=ri(r,2,20)*4;return['¾ of '+x+' = ?',x/4*3];});
+F('f6','Two thirds of an amount','Find ⅓, then × 2: ⅔ of 18 → 6 × 2 = 12.',5500,'n-frac-of',10,r=>{const x=ri(r,2,20)*3;return['⅔ of '+x+' = ?',x/3*2];});
+F('p6','75% of an amount','75% = 50% + 25%, or ¾: 75% of 40 → 20 + 10 = 30.',6000,'n-pct-easy',10,r=>{const x=ri(r,2,25)*4;return['75% of '+x+' = ?',x/4*3];});
 /* ----- multiply and divide bigger numbers (mental) ----- */
 const MU=(id,name,tip,tgt,kp,n,f)=>add('mul',id,name,tip,tgt,kp,gen(id,n,f),f);
 const d1=r=>ri(r,2,9),dq=(r,lo,hi,d)=>ri(r,Math.max(lo,1),Math.min(hi,Math.floor(999/d)));
@@ -5564,38 +5596,6 @@ CO('ca4','Column add · 3-digit, carrying','Carry whenever a column reaches 10: 
 CO('cs4','Column subtract · 3-digit, borrowing','Borrow from the next column when the top digit is smaller: 623 − 357 → 13 − 7 = 6 …',14000,'n-add-sub',8,gCS(101,999,1),'−');
 CO('cm3','Column multiply · 3-digit × 1-digit','Units first, carrying as you go: 214 × 3 → 4 × 3 = 12 (write 2, carry 1) …',15000,'n-mul-div',8,gMul3,'×');
 CO('cd2','Column divide · 3-digit ÷ 1-digit','Left to right: divide, write the digit, find the remainder, bring down the next digit.',18000,'n-mul-div',8,gDiv3,'÷');
-/* ----- doubles, squares, roots ----- */
-const W=(id,name,tip,tgt,kp,qs,g)=>add('pow',id,name,tip,tgt,kp,qs,g);
-W('dbl','Doubles up to 49','Split it: double 37 → double 30 = 60, double 7 = 14, 60 + 14 = 74.',3500,'n-mul-div',gen('dbl',10,r=>{const x=ri(r,6,49);return['double '+x+' = ?',2*x];}),r=>{const x=ri(r,6,99);return['double '+x+' = ?',2*x];});
-W('half','Halves of even numbers','Halve the tens, then the units: half of 86 → 40 + 3 = 43.',3500,'n-mul-div',gen('half',10,r=>{const x=ri(r,3,50)*2;return['half of '+x+' = ?',x/2];}),r=>{const x=ri(r,3,99)*2;return['half of '+x+' = ?',x/2];});
-W('sq1','Squares · 1 to 6','A square is n × n: 6² = 6 × 6 = 36.',3000,'n-squares',rng2(1,6).map(n=>[n+'² = ?',n*n]));
-W('sq2','Squares · 7 to 12','7² = 49, 8² = 64, 9² = 81, 10² = 100, 11² = 121, 12² = 144.',3500,'n-squares',rng2(7,12).map(n=>[n+'² = ?',n*n]));
-W('rt1','Square roots · 1 to 6','Which number times itself? √36 = 6 because 6 × 6 = 36.',3500,'n-squares',rng2(1,6).map(n=>['√'+n*n+' = ?',n]));
-W('rt2','Square roots · 7 to 12','√81 = 9 because 9 × 9 = 81.',4000,'n-squares',rng2(7,12).map(n=>['√'+n*n+' = ?',n]));
-W('cu','Cubes · 1 to 5 and 10','n³ = n × n × n: 3³ = 3 × 3 × 3 = 27.',4000,'n-cubes',[1,2,3,4,5,10].map(n=>[n+'³ = ?',n*n*n]));
-W('cr','Cube roots','∛64 = 4 because 4 × 4 × 4 = 64.',4500,'n-cubes',[1,2,3,4,5,10].map(n=>['∛'+n*n*n+' = ?',n]));
-/* ----- negative numbers ----- */
-const N=(id,name,tip,tgt,kp,n,f)=>add('neg',id,name,tip,tgt,kp,gen(id,n,f),f);
-N('n1','Negative + positive','Start at the negative number on a number line and move right: '+MI+'3 + 5 = 2.',4000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,12);return[MI+a+' + '+b+' = ?',b-a];});
-N('n2','Take away to below zero','Count back past zero: 3 − 7 = '+MI+'4 (3 steps to zero, 4 more).',4000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,a+1,15);return[a+' '+MI+' '+b+' = ?',a-b];});
-N('n3','Negative − positive','Go further left: '+MI+'3 − 5 = '+MI+'8.',4500,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,9);return[MI+a+' '+MI+' '+b+' = ?',-a-b];});
-N('n4','Take away a negative','Minus a negative is a plus: 4 − (' +MI+ '3) = 4 + 3 = 7.',5000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,9);return[a+' '+MI+' ('+MI+b+') = ?',a+b];});
-N('n5','Multiply with negatives','Same signs → positive, different signs → negative.',4500,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+a+' × '+b+' = ?',-a*b]:t===1?[a+' × '+MI+b+' = ?',-a*b]:[MI+a+' × '+MI+b+' = ?',a*b];});
-N('n6','Divide with negatives','Same rule as multiplying: '+MI+'24 ÷ 4 = '+MI+'6, '+MI+'24 ÷ '+MI+'4 = 6.',5000,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+(a*b)+' ÷ '+b+' = ?',-a]:t===1?[(a*b)+' ÷ '+MI+b+' = ?',-a]:[MI+(a*b)+' ÷ '+MI+b+' = ?',a];});
-/* ----- fractions and percentages of an amount ----- */
-const F=(id,name,tip,tgt,kp,n,f)=>add('fp',id,name,tip,tgt,kp,gen(id,n,f),f);
-F('f1','Half of an amount','Halve it: half of 36 = 18.',3500,'n-frac-of',10,r=>{const x=ri(r,3,40)*2;return['½ of '+x+' = ?',x/2];});
-F('f2','A quarter of an amount','Halve twice: ¼ of 48 → 24 → 12.',4000,'n-frac-of',10,r=>{const x=ri(r,2,25)*4;return['¼ of '+x+' = ?',x/4];});
-F('f3','A third of an amount','Split into 3 equal parts: ⅓ of 27 = 9.',4500,'n-frac-of',10,r=>{const x=ri(r,2,20)*3;return['⅓ of '+x+' = ?',x/3];});
-F('f4','A fifth and a tenth of an amount','÷ 5 is the same as double, then ÷ 10: ⅕ of 35 → 70 ÷ 10 = 7.',4500,'n-frac-of',10,r=>{const k=r()<.5?5:10,x=ri(r,2,15)*k;return['1/'+k+' of '+x+' = ?',x/k];});
-F('p1','50% of an amount','50% is a half: 50% of 64 = 32.',3500,'n-pct-easy',10,r=>{const x=ri(r,3,50)*2;return['50% of '+x+' = ?',x/2];});
-F('p2','10% of an amount','÷ 10: 10% of 350 = 35.',3500,'n-pct-easy',10,r=>{const x=ri(r,2,90)*10;return['10% of '+x+' = ?',x/10];});
-F('p3','25% of an amount','25% is a quarter: halve twice. 25% of 80 → 40 → 20.',4500,'n-pct-easy',10,r=>{const x=ri(r,2,25)*4;return['25% of '+x+' = ?',x/4];});
-F('p4','20% of an amount','20% is 10% × 2: 20% of 45 → 4.5 × 2 = 9. Or ÷ 5.',5000,'n-pct-easy',10,r=>{const x=ri(r,2,30)*5;return['20% of '+x+' = ?',x/5];});
-F('p5','1% and 5% of an amount','1% is ÷ 100. 5% is half of 10%: 5% of 80 → 8 → 4.',5500,'n-pct-easy',10,r=>{const t=r()<.5;const x=t?ri(r,2,30)*100:ri(r,2,20)*20;return t?['1% of '+x+' = ?',x/100]:['5% of '+x+' = ?',x/20];});
-F('f5','Three quarters of an amount','Find ¼, then × 3: ¾ of 24 → 6 × 3 = 18.',5500,'n-frac-of',10,r=>{const x=ri(r,2,20)*4;return['¾ of '+x+' = ?',x/4*3];});
-F('f6','Two thirds of an amount','Find ⅓, then × 2: ⅔ of 18 → 6 × 2 = 12.',5500,'n-frac-of',10,r=>{const x=ri(r,2,20)*3;return['⅔ of '+x+' = ?',x/3*2];});
-F('p6','75% of an amount','75% = 50% + 25%, or ¾: 75% of 40 → 20 + 10 = 30.',6000,'n-pct-easy',10,r=>{const x=ri(r,2,25)*4;return['75% of '+x+' = ?',x/4*3];});
 /* ----- items and options ----- */
 const ITEM={};STEPS.forEach(s=>s.items.forEach(it=>ITEM[it.id]=it));
 const INT=[0,1,2,4,8,16];
