@@ -102,7 +102,7 @@ function exResults(app){const E=ST.ex,R=E.R;
   const done=new Set(at.map(a=>a.name.toLowerCase()));const miss=ST.players.filter(p=>!done.has(p.name.toLowerCase())).map(p=>p.name);
   if(miss.length)app.append(h('div',{class:'card'},h('h2',{},'Not finished yet ('+miss.length+')'),h('p',{class:'sub',style:'margin:0;overflow-wrap:anywhere'},miss.join(', '))));}
 function exAnsPage(app,ex){const E=ST.ex,c=E.cell,q=ex.qs[c.q],x=c.x;
-  const link='../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(x.typed?'&a='+encodeURIComponent(x.typed):'')+'&preview=all#'+(q.l||1);
+  const link='../'+q.g+'/?r='+encodeURIComponent(q.qk||'')+'.'+q.no+(x.typed&&!x.work?'&a='+encodeURIComponent(x.typed)+'&ok='+(x.ok?1:0)+(x.expect&&!x.ok?'&e='+encodeURIComponent(x.expect):''):'')+'&preview=all#'+(q.l||1);
   const norm=t=>String(t==null?'':t).trim().toLowerCase();
   app.append(h('div',{class:'bar',style:'margin:0 0 8px'},h('button',{class:'link',onclick:()=>{E.cell=null;render();}},'← Back to results')));
   const card=h('div',{class:'card'},h('h2',{style:'margin:0'},c.name+' · Question '+(c.q+1)),
@@ -112,7 +112,8 @@ function exAnsPage(app,ex){const E=ST.ex,c=E.cell,q=ex.qs[c.q],x=c.x;
     o.append(h('div',{style:'padding:8px 10px;margin:4px 0;border-radius:10px;overflow-wrap:anywhere;border:2px solid '+(chosen?(x.ok?'#1a9a52':'#dc3c3d'):right?'#1a9a52':'var(--grid)')+';background:'+(chosen?(x.ok?'#e6f6ec':'#fdeaea'):right?'#e6f6ec':'transparent')},String(t),chosen?h('b',{},'  ← '+c.name+' chose this'+(x.ok?' ✓':' ✗')):(right?h('b',{},'  ← correct answer'):null)));});card.append(o);}
   card.append(h('div',{style:'margin:10px 0;padding:10px 12px;border-radius:10px;overflow-wrap:anywhere;background:'+(x.ok?'#e6f6ec':'#fdeaea')},
     h('div',{class:'sub',style:'margin:0'},x.ok?'Correct':'Wrong'),h('div',{style:'font-size:18px'},(q.g==='balance'?'Result: ':'Answered: '),h('b',{},x.typed||'(nothing)')),
-    x.ok||!x.expect?null:h('div',{style:'margin-top:4px'},'Correct answer: ',h('b',{},x.expect)),h('div',{class:'sub',style:'margin:4px 0 0'},'Time: '+x.secs+' s')));
+    x.ok||!x.expect?null:h('div',{style:'margin-top:4px'},'Correct answer: ',h('b',{},x.expect)),
+    x.work&&x.work.length?h('div',{style:'margin-top:8px'},h('div',{class:'sub',style:'margin:0 0 4px'},'The student\'s steps, in order:'),x.work.map((w,k)=>h('div',{style:'padding:4px 0;border-top:1px solid var(--grid)'},(k+1)+'. '+w))):null,h('div',{class:'sub',style:'margin:4px 0 0'},'Time: '+x.secs+' s')));
   card.append(h('a',{class:'btn',href:link,target:'_blank',rel:'noopener',style:'text-decoration:none;display:inline-block'},'Open this exact question in the game ▶'));
   app.append(card);}
 function exCsv(R){const cc=v=>'"'+String(v==null?'':v).replace(/"/g,'""')+'"';const ex=R.exercise;

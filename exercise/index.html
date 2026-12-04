@@ -63,14 +63,14 @@ function ask(){
     h('div',{style:'margin-top:8px'},h('button',{class:'alt',onclick:()=>record(false,'(skipped)','')},'Skip this question')));
 }
 let locked=false;
-function record(ok,typed,expect){if(locked)return;locked=true;const q=EX.qs[qi];
-  ans.push({i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),secs:Math.round((Date.now()-qt0)/1000)});
+function record(ok,typed,expect,work){if(locked)return;locked=true;const q=EX.qs[qi];
+  ans.push({i:qi,g:q.g,l:q.l||1,qk:q.qk||'',no:q.no,eq:q.eq||'',ok:!!ok,typed:typed==null?'':String(typed),expect:expect==null?'':String(expect),work:work||null,secs:Math.round((Date.now()-qt0)/1000)});
   if(frame)frame.style.visibility='hidden';
   show(h('div',{class:'card'},h('h2',{},'Answer saved ✓'),h('p',{class:'sub'},'Next question…')));
   setTimeout(()=>{qi++;locked=false;ask();},650);}
 addEventListener('message',e=>{
   if(!frame||e.source!==frame.contentWindow)return;const d=e.data;if(!d||d.pz!=='ex')return;
-  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect);}
+  if(d.kind==='right'||d.kind==='wrong'||d.kind==='fail'||d.kind==='complete'){const x=d.detail||{};record(d.kind==='right'||d.kind==='complete',x.typed,x.expect,x.work);}
 });
 async function finish(){
   const secs=Math.round((Date.now()-t0)/1000);
