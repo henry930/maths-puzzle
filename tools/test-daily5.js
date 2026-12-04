@@ -44,6 +44,13 @@ D.STEPS.forEach(st=>st.items.forEach(it=>{const F=D.formsOf(it);if(F.length>1)mu
     const o=D.options({id:it.id,fk:f.k,a:f.a});if(new Set(o).size!==3||!o.includes(f.a))F('bad form options '+it.id+' '+f.q);
     if(f.t>0&&f.k===0)F('base form must be t0');});}));
 console.log('checked',n,'facts in',D.STEPS.length,'steps;',nf,'question forms (',multi,'facts have more than one way to be asked )');
+/* fresh-number instances: every generated question must also be right */
+{let ni=0,poor=0;D.STEPS.filter(st=>st.g).forEach(st=>{const seen=new Set();for(let m=11;m<=310;m++){const x=D.instOf(st,m);ni++;seen.add(x.q);
+  try{const v=ev(x.q);if(Math.abs(v-+x.a)>1e-9)F('instance '+st.id+'.'+m+' '+x.q+' says '+x.a+' but is '+v);}catch(e){F('instance unparsable '+x.q);}
+  if(JSON.stringify(D.instOf(st,m))!==JSON.stringify(x))F('instance not fixed');
+  const o=D.options({id:st.id+'.'+m,fk:0,a:x.a});if(new Set(o).size!==3||!o.includes(x.a))F('bad instance options '+x.q);}
+  if(seen.size<25)poor++;});
+  console.log('checked',ni,'fresh-number instances from',D.STEPS.filter(st=>st.g).length,'steps;',poor,'steps have fewer than 25 different questions');}
 /* ---------- 1b. a passed type that keeps going wrong is taken back, then built up again ---------- */
 {const S=D.fresh(),st=D.BYS.tab[0],se=D.sess(S,Date.UTC(2026,8,1),{seed:3});
   st.items.forEach(it=>{S.it[it.id]=[3,D.dayOf(Date.UTC(2026,8,1)),it.tgt,0,-1];});
@@ -72,11 +79,11 @@ function run(name,prof,learn,seed,verbose,decay){decay=decay||.985;
   const t0=Date.UTC(2026,8,1,16);const rows=[];let reached={},worstRun=0,lowDays=0;
   for(let d=0;d<DAYS;d++){
     const missed=R()<.12&&d>0;if(missed)continue;                       /* misses 1 day in 8 */
-    const now=t0+d*864e5,se=D.sess(S,now,{seed:seed*1000+d});let t=0,runW=0,wrongs=0,free=0,freeOk=0;const txts=new Set(),strs=new Set(),kinds={};
+    const now=t0+d*864e5,se=D.sess(S,now,{seed:seed*1000+d});let t=0,runW=0,wrongs=0,free=0,freeOk=0;const txts=new Set(),strs=new Set(),kinds={};let instN=0;
     for(const id in str){}                                              /* forgetting since the last day */
     if(d>0)for(const id in str){const e=S.it[id];if(e)str[id]*=Math.pow(decay,Math.min(7,1)*(e[0]>=3?.4:1));}
     while(t<300000){
-      const qd=D.next(se),it=qd.item,s=Math.min(1,str[it.id])*(1-.1*qd.ft);txts.add(qd.txt);strs.add(D.STEPS[it.sid].strand);kinds[qd.ft]=(kinds[qd.ft]||0)+1;
+      const qd=D.next(se),it=qd.item,s=Math.min(1,str[it.id])*(1-.1*qd.ft);txts.add(qd.txt);if(qd.inst)instN++;strs.add(D.STEPS[it.sid].strand);kinds[qd.ft]=(kinds[qd.ft]||0)+1;
       const pc=qd.mode==='show'?1:qd.mode==='choice'?.62+.38*s:Math.min(.99,.2+.8*s);
       const ok=R()<pc,ms=Math.round(qd.tgt*(2.4-1.9*s)*(.8+R()*.4));
       D.answer(se,qd,ok,ms);
@@ -87,11 +94,11 @@ function run(name,prof,learn,seed,verbose,decay){decay=decay||.985;
     const r=D.finish(se),P=D.progress(S),rk=D.rank(P.p);
     if(!reached[rk.n])reached[rk.n]=d+1;
     const acc=free?freeOk/free:1;if(acc<.7)lowDays++;
-    rows.push({d:d+1,q:se.n,acc,p:P.p,rk:rk.n,fr:D.STEPS.length,dist:txts.size/Math.max(1,se.n),strands:strs.size,dm:r.dm.length,hard:((kinds[1]||0)+(kinds[2]||0))/Math.max(1,se.n)});
+    rows.push({d:d+1,q:se.n,acc,p:P.p,rk:rk.n,fr:D.STEPS.length,dist:txts.size/Math.max(1,se.n),strands:strs.size,dm:r.dm.length,hard:((kinds[1]||0)+(kinds[2]||0))/Math.max(1,se.n),fresh:instN/Math.max(1,se.n)});
     if(verbose&&(d<6||d%10===0))console.log('  day',String(d+1).padStart(3),'q',String(se.n).padStart(3),'acc',(acc*100).toFixed(0)+'%','fluent',(P.p*100).toFixed(0)+'%',rk.e+rk.n,'new steps mastered',r.mast.length);
   }
   const last=rows[rows.length-1],accs=rows.map(r=>r.acc),avg=accs.reduce((a,b)=>a+b,0)/accs.length,qs=rows.reduce((a,r)=>a+r.q,0)/rows.length;
-  const mean=k=>rows.reduce((a,r)=>a+r[k],0)/rows.length;return{name,days:rows.length,avgQ:qs,avg,minAcc:Math.min(...accs),lowDays,worstRun,fin:last.p,reached,dist:mean('dist'),strands:mean('strands'),dm:rows.reduce((a,r)=>a+r.dm,0),hard:mean('hard'),d1:rows[0]};
+  const mean=k=>rows.reduce((a,r)=>a+r[k],0)/rows.length;return{name,days:rows.length,avgQ:qs,avg,minAcc:Math.min(...accs),lowDays,worstRun,fin:last.p,reached,dist:mean('dist'),strands:mean('strands'),dm:rows.reduce((a,r)=>a+r.dm,0),hard:mean('hard'),fresh:mean('fresh'),d1:rows[0]};
 }
 const show=process.argv.includes('--show');
 for(const [lab,learn] of [['assumed learning speed',1],['PESSIMISTIC (learning at half speed)',.5]]){
@@ -99,7 +106,7 @@ for(const [lab,learn] of [['assumed learning speed',1],['PESSIMISTIC (learning a
   const PL=Object.assign({},PROFILES,{'forgetful (average, forgets fast)':PROFILES['average (tables 2-5 shaky, rest new)']});
   for(const k in PL){const r=run(k,PL[k],learn,7,show,k.startsWith('forgetful')?.9:.985);
     const rk=Object.entries(r.reached).map(([n,d])=>n+' d'+d).join(', ');
-    console.log(k.padEnd(42),'q/day',r.avgQ.toFixed(0),'· accuracy avg',(r.avg*100).toFixed(0)+'% min',(r.minAcc*100).toFixed(0)+'%','· days <70%:',r.lowDays,'· worst run of wrong answers:',r.worstRun,'· fluent at end',(r.fin*100).toFixed(0)+'%\n    variety: '+(r.dist*100).toFixed(0)+'% of questions in a session are different · '+r.strands.toFixed(1)+' topics per session · day 1: '+(r.d1.dist*100).toFixed(0)+'% different, '+r.d1.strands+' topics · harder forms '+(r.hard*100).toFixed(0)+'% · steps taken back '+r.dm+'\n    ranks: '+rk);
+    console.log(k.padEnd(42),'q/day',r.avgQ.toFixed(0),'· accuracy avg',(r.avg*100).toFixed(0)+'% min',(r.minAcc*100).toFixed(0)+'%','· days <70%:',r.lowDays,'· worst run of wrong answers:',r.worstRun,'· fluent at end',(r.fin*100).toFixed(0)+'%\n    variety: '+(r.dist*100).toFixed(0)+'% of questions in a session are different · '+r.strands.toFixed(1)+' topics per session · day 1: '+(r.d1.dist*100).toFixed(0)+'% different, '+r.d1.strands+' topics · harder forms '+(r.hard*100).toFixed(0)+'% · new numbers '+(r.fresh*100).toFixed(0)+'% · steps taken back '+r.dm+'\n    ranks: '+rk);
     if(r.worstRun>5)F('stuck: '+k+' had '+r.worstRun+' wrong answers in a row');
     if(r.avg<.78&&learn===1)F('accuracy too low for '+k);}
 }

@@ -17,8 +17,8 @@ const sgn=n=>n<0?MI+(-n):String(n);
 const STR={bond:{n:'Number bonds',e:'🤝',w:1.3},tab:{n:'Times tables',e:'✖️',w:3.2},add:{n:'Mental add and subtract',e:'➕',w:2},ten:{n:'×10, ÷10 and decimals',e:'🔟',w:1},pow:{n:'Doubles, squares and roots',e:'🔲',w:1.2},neg:{n:'Negative numbers',e:'🌡️',w:1},fp:{n:'Fractions and percentages of amounts',e:'🍕',w:1}};
 const SO=['bond','tab','add','ten','pow','neg','fp'];
 const STEPS=[],BYS={};SO.forEach(k=>BYS[k]=[]);
-function add(strand,id,name,tip,tgt,kp,qs){const i=STEPS.length,items=qs.map((q,j)=>({id:id+'.'+(j+1),sid:i,n:j+1,q:q[0],a:String(q[1]),tgt}));
-  const st={i,id,strand,name,tip,tgt,kp,items};STEPS.push(st);BYS[strand].push(st);}
+function add(strand,id,name,tip,tgt,kp,qs,g){const i=STEPS.length,items=qs.map((q,j)=>({id:id+'.'+(j+1),sid:i,n:j+1,q:q[0],a:String(q[1]),tgt}));
+  const st={i,id,strand,name,tip,tgt,kp,items,g:g||null};   /* g(r) = a generator of fresh numbers of the same type: [question, answer] or null */STEPS.push(st);BYS[strand].push(st);}
 function gen(seed,n,f){const r=mb(hs(seed)),out=[],seen=new Set();for(let t=0;t<600&&out.length<n;t++){const x=f(r);if(x&&!seen.has(x[0])){seen.add(x[0]);out.push(x);}}return out;}
 /* ----- number bonds ----- */
 const bd=(T,xs,both)=>xs.flatMap(x=>both?[[x+' + ? = '+T,T-x],['? + '+x+' = '+T,T-x]]:[[x+' + ? = '+T,T-x]]);
@@ -30,14 +30,14 @@ add('bond','b20b','Pairs to 20 · 16 to 19','Look at the units: 17 + 3 = 20 beca
 add('bond','b20c','Take away from 20','20 − 6: the units need to make 10 with 6, so the answer ends in 4: 14.',4000,'n-bonds',[1,2,3,4,5,6,7,8,9].map(x=>['20 '+MI+' '+x+' = ?',20-x]));
 add('bond','b100a','Pairs to 100 · tens','Think tens: 30 + 70 = 100 because 3 + 7 = 10.',3500,'n-bonds',bd(100,[10,20,30,40,50,60,70,80,90]));
 add('bond','b100b','Pairs to 100 · ending in 5','Ending in 5: the other number also ends in 5. 35 + 65 = 100 (30 + 60 = 90, then 5 + 5 = 10).',4500,'n-bonds',bd(100,[5,15,25,35,45,55,65,75,85,95]));
-add('bond','b100c','Pairs to 100 · any number','Make the units 10, then the tens 90: 37 + 63 → 7 + 3 = 10, 30 + 60 = 90.',5500,'n-bonds',bd(100,[37,64,48,81,19,52,73,26,91,44]));
+add('bond','b100c','Pairs to 100 · any number','Make the units 10, then the tens 90: 37 + 63 → 7 + 3 = 10, 30 + 60 = 90.',5500,'n-bonds',bd(100,[37,64,48,81,19,52,73,26,91,44]),r=>{const x=ri(r,11,89);return x%10&&x%5?(r()<.5?[x+' + ? = 100',100-x]:['? + '+x+' = 100',100-x]):null;});
 add('bond','b1000','Pairs to 1000 · hundreds','Same as to 10: 300 + 700 = 1000 because 3 + 7 = 10.',4000,'n-bonds',bd(1000,[100,200,300,400,500,600,700,800,900]));
 /* ----- times tables ----- */
 const TT={2:'Doubles! The units go 2, 4, 6, 8, 0.',10:'Just put a 0 on the end: 10 × 7 = 70.',5:'Half of ×10: 5 × 8 = half of 80 = 40. The units are 5 or 0.',3:'Double it, then add one more: 3 × 7 = 14 + 7 = 21.',4:'Double, then double again: 4 × 7 → 14 → 28.',9:'10 × n minus n: 9 × 7 = 70 − 7 = 63. The digits add up to 9.',6:'5 × n plus n: 6 × 7 = 35 + 7 = 42. Or 3 × n, then double.',8:'Double three times: 8 × 7 → 14 → 28 → 56.',7:'Use what you know: 5, 6, 7, 8 → 56 = 7 × 8. Flip it: 7 × 4 = 4 × 7 = 28.',11:'Up to 9 × 11, say the digit twice: 11 × 4 = 44. Then 110, 121, 132.',12:'10 × n plus 2 × n: 12 × 7 = 70 + 14 = 84.'};
 const TORD=[2,10,5,3,4,9,6,8,7,11,12];
 const rng2=(a,b)=>Array.from({length:b-a+1},(_,i)=>a+i);
-const rv=(id,name,ks,n,div)=>add('tab',id,name,'Think of the table you know and flip it: 7 × 8 = 8 × 7. Division is the same fact backwards.',3500,div?'n-mul-div':'n-tables',
-  gen(id,n,r=>{const k=ks[ri(r,0,ks.length-1)],m=ri(r,2,12),f=r()<.5;return div?[(k*m)+' ÷ '+(f?k:m)+' = ?',f?m:k]:[(f?k+' × '+m:m+' × '+k)+' = ?',k*m];}));
+const rv=(id,name,ks,n,div)=>{const g=r=>{const k=ks[ri(r,0,ks.length-1)],m=ri(r,2,12),f=r()<.5;return div?[(k*m)+' ÷ '+(f?k:m)+' = ?',f?m:k]:[(f?k+' × '+m:m+' × '+k)+' = ?',k*m];};
+  add('tab',id,name,'Think of the table you know and flip it: 7 × 8 = 8 × 7. Division is the same fact backwards.',3500,div?'n-mul-div':'n-tables',gen(id,n,g),g);};
 TORD.forEach((k,idx)=>{
   const P='t'+k;
   add('tab',P+'a',k+'× table · 1 to 4',TT[k],3000,'n-tables',rng2(1,4).map(m=>[k+' × '+m+' = ?',k*m]));
@@ -46,14 +46,14 @@ TORD.forEach((k,idx)=>{
   add('tab',P+'d',k+'× table · divide, first half',TT[k]+' Division is the same fact backwards.',3500,'n-mul-div',rng2(1,6).map(m=>[(k*m)+' ÷ '+k+' = ?',m]));
   add('tab',P+'e',k+'× table · divide, second half',TT[k]+' Division is the same fact backwards.',3500,'n-mul-div',rng2(7,12).map(m=>[(k*m)+' ÷ '+k+' = ?',m]));
   add('tab',P+'m',k+'× table · flipped and mixed','Flip it: '+k+' × 7 = 7 × '+k+'. Division: think "what times '+k+'?"',3500,'n-tables',
-    gen(P+'m',10,r=>{const m=ri(r,2,12),t=ri(r,0,2);return t===0?[m+' × '+k+' = ?',k*m]:t===1?[(k*m)+' ÷ '+m+' = ?',k]:[(k*m)+' ÷ '+k+' = ?',m];}));
+    gen(P+'m',10,r=>{const m=ri(r,2,12),t=ri(r,0,2);return t===0?[m+' × '+k+' = ?',k*m]:t===1?[(k*m)+' ÷ '+m+' = ?',k]:[(k*m)+' ÷ '+k+' = ?',m];}),r=>{const m=ri(r,2,12),t=ri(r,0,2);return t===0?[m+' × '+k+' = ?',k*m]:t===1?[(k*m)+' ÷ '+m+' = ?',k]:[(k*m)+' ÷ '+k+' = ?',m];});
   if(idx===4)rv('trv1','Review · tables 2, 10, 5, 3, 4',TORD.slice(0,5),12);
   if(idx===8)rv('trv2','Review · tables 2 to 9',TORD.slice(0,8),14);
 });
 rv('trv3','Review · all tables up to 12 × 12',TORD,16);
 rv('trv4','Review · all divisions up to 144 ÷ 12',TORD,16,1);
 /* ----- mental add and subtract ----- */
-const A=(id,name,tip,tgt,n,f)=>add('add',id,name,tip,tgt,'n-add-sub',gen(id,n,f));
+const A=(id,name,tip,tgt,n,f)=>add('add',id,name,tip,tgt,'n-add-sub',gen(id,n,f),f);
 A('a1','Add single digits · past 10','Make 10 first: 8 + 5 → 8 + 2 = 10, then 3 more = 13.',2500,10,r=>{const x=ri(r,2,9),y=ri(r,2,9);return x+y>10?[x+' + '+y+' = ?',x+y]:null;});
 A('s1','Take away · back past 10','Go back to 10 first: 14 − 6 → 14 − 4 = 10, then 2 more = 8.',3000,10,r=>{const x=ri(r,11,18),y=ri(r,2,9);return x-y<10?[x+' '+MI+' '+y+' = ?',x-y]:null;});
 A('a4','Add tens','Just add the tens digits: 60 + 70 → 6 + 7 = 13 tens = 130.',3000,10,r=>{const x=ri(r,1,9)*10,y=ri(r,1,9)*10;return[x+' + '+y+' = ?',x+y];});
@@ -71,7 +71,7 @@ A('a8','Add 9, 11, 19 and 21','Round and adjust: 47 + 9 → 47 + 10 − 1 = 56. 
 A('s7','Take away from 100','Pairs to 100: 100 − 37 → the pair of 37 is 63.',5000,10,r=>{const x=ri(r,11,89);return[100+' '+MI+' '+x+' = ?',100-x];});
 A('a9','Three-digit + tens and hundreds','Only one digit changes: 356 + 200 = 556. 356 + 40 = 396.',5000,10,r=>{const x=ri(r,101,799),y=r()<.5?ri(r,1,5)*100:ri(r,1,5)*10;return[x+' + '+y+' = ?',x+y];});
 /* ----- ×10, ÷10 and decimals ----- */
-const T=(id,name,tip,tgt,n,f,kp)=>add('ten',id,name,tip,tgt,kp||'n-dec-mul',gen(id,n,f));
+const T=(id,name,tip,tgt,n,f,kp)=>add('ten',id,name,tip,tgt,kp||'n-dec-mul',gen(id,n,f),f);
 T('x10a','× 10 · small whole numbers','× 10 moves every digit one place left: 7 × 10 = 70.',3000,8,r=>{const x=ri(r,2,19);return[x+' × 10 = ?',x*10];});
 T('x10b','× 10 and × 100 · whole numbers','× 100 moves two places left: 36 × 100 = 3600.',3500,10,r=>{const x=ri(r,12,99),h=r()<.5;return[x+' × '+(h?100:10)+' = ?',x*(h?100:10)];});
 T('d10a','÷ 10 · whole numbers','÷ 10 takes a 0 off: 360 ÷ 10 = 36.',3500,8,r=>{const x=ri(r,2,99)*10;return[x+' ÷ 10 = ?',x/10];},'n-dec-div');
@@ -81,9 +81,9 @@ T('x100d','Decimals × 100','× 100: move the digits two places left: 2.5 × 100
 T('d10d','Whole numbers ÷ 10','÷ 10 moves the digits one place right: 45 ÷ 10 = 4.5.',4500,10,r=>{const x=ri(r,2,99);return[x+' ÷ 10 = ?',fmt(x/10)];},'n-dec-div');
 T('d100d','Whole numbers ÷ 100','÷ 100: two places right: 7 ÷ 100 = 0.07.',5000,10,r=>{const x=ri(r,2,99);return[x+' ÷ 100 = ?',fmt(x/100)];},'n-dec-div');
 /* ----- doubles, squares, roots ----- */
-const W=(id,name,tip,tgt,kp,qs)=>add('pow',id,name,tip,tgt,kp,qs);
-W('dbl','Doubles up to 49','Split it: double 37 → double 30 = 60, double 7 = 14, 60 + 14 = 74.',3500,'n-mul-div',gen('dbl',10,r=>{const x=ri(r,6,49);return['double '+x+' = ?',2*x];}));
-W('half','Halves of even numbers','Halve the tens, then the units: half of 86 → 40 + 3 = 43.',3500,'n-mul-div',gen('half',10,r=>{const x=ri(r,3,50)*2;return['half of '+x+' = ?',x/2];}));
+const W=(id,name,tip,tgt,kp,qs,g)=>add('pow',id,name,tip,tgt,kp,qs,g);
+W('dbl','Doubles up to 49','Split it: double 37 → double 30 = 60, double 7 = 14, 60 + 14 = 74.',3500,'n-mul-div',gen('dbl',10,r=>{const x=ri(r,6,49);return['double '+x+' = ?',2*x];}),r=>{const x=ri(r,6,99);return['double '+x+' = ?',2*x];});
+W('half','Halves of even numbers','Halve the tens, then the units: half of 86 → 40 + 3 = 43.',3500,'n-mul-div',gen('half',10,r=>{const x=ri(r,3,50)*2;return['half of '+x+' = ?',x/2];}),r=>{const x=ri(r,3,99)*2;return['half of '+x+' = ?',x/2];});
 W('sq1','Squares · 1 to 6','A square is n × n: 6² = 6 × 6 = 36.',3000,'n-squares',rng2(1,6).map(n=>[n+'² = ?',n*n]));
 W('sq2','Squares · 7 to 12','7² = 49, 8² = 64, 9² = 81, 10² = 100, 11² = 121, 12² = 144.',3500,'n-squares',rng2(7,12).map(n=>[n+'² = ?',n*n]));
 W('rt1','Square roots · 1 to 6','Which number times itself? √36 = 6 because 6 × 6 = 36.',3500,'n-squares',rng2(1,6).map(n=>['√'+n*n+' = ?',n]));
@@ -91,7 +91,7 @@ W('rt2','Square roots · 7 to 12','√81 = 9 because 9 × 9 = 81.',4000,'n-squar
 W('cu','Cubes · 1 to 5 and 10','n³ = n × n × n: 3³ = 3 × 3 × 3 = 27.',4000,'n-cubes',[1,2,3,4,5,10].map(n=>[n+'³ = ?',n*n*n]));
 W('cr','Cube roots','∛64 = 4 because 4 × 4 × 4 = 64.',4500,'n-cubes',[1,2,3,4,5,10].map(n=>['∛'+n*n*n+' = ?',n]));
 /* ----- negative numbers ----- */
-const N=(id,name,tip,tgt,kp,n,f)=>add('neg',id,name,tip,tgt,kp,gen(id,n,f));
+const N=(id,name,tip,tgt,kp,n,f)=>add('neg',id,name,tip,tgt,kp,gen(id,n,f),f);
 N('n1','Negative + positive','Start at the negative number on a number line and move right: '+MI+'3 + 5 = 2.',4000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,12);return[MI+a+' + '+b+' = ?',b-a];});
 N('n2','Take away to below zero','Count back past zero: 3 − 7 = '+MI+'4 (3 steps to zero, 4 more).',4000,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,a+1,15);return[a+' '+MI+' '+b+' = ?',a-b];});
 N('n3','Negative − positive','Go further left: '+MI+'3 − 5 = '+MI+'8.',4500,'n-neg-addsub',10,r=>{const a=ri(r,1,9),b=ri(r,1,9);return[MI+a+' '+MI+' '+b+' = ?',-a-b];});
@@ -99,7 +99,7 @@ N('n4','Take away a negative','Minus a negative is a plus: 4 − (' +MI+ '3) = 4
 N('n5','Multiply with negatives','Same signs → positive, different signs → negative.',4500,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+a+' × '+b+' = ?',-a*b]:t===1?[a+' × '+MI+b+' = ?',-a*b]:[MI+a+' × '+MI+b+' = ?',a*b];});
 N('n6','Divide with negatives','Same rule as multiplying: '+MI+'24 ÷ 4 = '+MI+'6, '+MI+'24 ÷ '+MI+'4 = 6.',5000,'n-neg-muldiv',10,r=>{const a=ri(r,2,9),b=ri(r,2,9),t=ri(r,0,2);return t===0?[MI+(a*b)+' ÷ '+b+' = ?',-a]:t===1?[(a*b)+' ÷ '+MI+b+' = ?',-a]:[MI+(a*b)+' ÷ '+MI+b+' = ?',a];});
 /* ----- fractions and percentages of an amount ----- */
-const F=(id,name,tip,tgt,kp,n,f)=>add('fp',id,name,tip,tgt,kp,gen(id,n,f));
+const F=(id,name,tip,tgt,kp,n,f)=>add('fp',id,name,tip,tgt,kp,gen(id,n,f),f);
 F('f1','Half of an amount','Halve it: half of 36 = 18.',3500,'n-frac-of',10,r=>{const x=ri(r,3,40)*2;return['½ of '+x+' = ?',x/2];});
 F('f2','A quarter of an amount','Halve twice: ¼ of 48 → 24 → 12.',4000,'n-frac-of',10,r=>{const x=ri(r,2,25)*4;return['¼ of '+x+' = ?',x/4];});
 F('f3','A third of an amount','Split into 3 equal parts: ⅓ of 27 = 9.',4500,'n-frac-of',10,r=>{const x=ri(r,2,20)*3;return['⅓ of '+x+' = ?',x/3];});
@@ -194,21 +194,28 @@ function pickReview(se){const S=se.S;let best=null,bs=-1e9;for(const id in S.it)
 function pickConf(se,mode){const S=se.S,lo=mode==='ease'?2:3,ids=[];for(const id in S.it)if(S.it[id][0]>=lo&&!se.recent.includes(id))ids.push(id);if(!ids.length)return null;
   if(mode==='ease'){const f=SO.map(k=>frontier(S,k)).filter(Boolean).map(s=>s.i);const near=ids.filter(id=>f.some(i=>Math.abs(ITEM[id].sid-i)<=6));if(near.length)return{item:ITEM[near[Math.floor(se.rng()*near.length)]],mode:'free',kind:'C'};}
   return{item:ITEM[ids[Math.floor(se.rng()*ids.length)]],mode:'free',kind:'C'};}
+/* fresh numbers of the same type: instance m (11..310) of a step is always the same question (fixed id stepId.m); the player's counter moves on */
+function freshInst(S,st){const c=S.gc=S.gc||{},k=c[st.id]||0;c[st.id]=k+1;return instOf(st,11+(k%300));}
+function instOf(st,m){const r=mb(hs(st.id+'#'+m));for(let t=0;t<60;t++){const x=st.g(r);if(x)return{n:m,q:x[0],a:String(x[1])};}return{n:m,q:st.items[0].q,a:st.items[0].a};}
 function pickForm(se,it,mode,kind){
-  const F=formsOf(it);if(F.length<2||mode==='show'||kind==='P'||kind==='E')return F[0];
+  const F=formsOf(it);if(F.length<2||mode==='show'||kind==='P'||kind==='E'||kind==='E2')return F[0];
   const e=se.S.it[it.id];if(!e)return F[0];
   const maxT=e[0]>=3?2:(e[0]>=2&&e[2]>0)?1:0;                  /* harder forms only once the fact is known */
   const ok=F.filter(f=>f.t<=maxT),c=ok.filter(f=>f.k!==e[5]),L=c.length?c:ok,f=L[Math.floor(se.rng()*L.length)];
   e[5]=f.k;return f;}
-function out(se,item,mode,kind){const e=se.S.it[item.id];if(e&&mode==='free'&&kind!=='P'&&e[0]<2&&(!e[2]||e[3]>=3))mode='choice';   /* (see below for easy wins) */   /* not yet recalled fast on its own: three choices first, so a new fact is never a guess */se.recent.push(item.id);if(se.recent.length>6)se.recent.shift();const st=STEPS[item.sid];
+function out(se,item,mode,kind,keep){const e=se.S.it[item.id];if(e&&mode==='free'&&kind!=='P'&&kind!=='E2'&&e[0]<2&&(!e[2]||e[3]>=3))mode='choice';   /* not yet recalled fast on its own: three choices first, so a new fact is never a guess */se.recent.push(item.id);if(se.recent.length>6)se.recent.shift();const st=STEPS[item.sid];
   if(kind==='E'&&mode==='free')mode='choice';                      /* a certain win: the plain question with three choices */
-  const f=pickForm(se,item,mode,kind);
-  return{item,mode,kind:kind||'',step:st,tip:st.tip,txt:f.q,ans:f.a,fk:f.k,ft:f.t,mult:FMULT[f.t],tgt:Math.round(item.tgt*FMULT[f.t]),opts:mode==='choice'?options({id:item.id,fk:f.k,a:f.a}):null,q:se.q};}
+  let f,inst=null;
+  if(keep){f={q:keep.q,a:keep.a,k:0,t:0};inst=keep;}              /* asked again after a miss: the very same question */
+  else if(st.g&&mode!=='show'&&!['P','E','E2','Q'].includes(kind)&&e&&e[0]>=1&&se.rng()<(e[0]>=2?.85:.6)){inst=freshInst(se.S,st);f={q:inst.q,a:inst.a,k:0,t:0};}   /* same type, new numbers */
+  else f=pickForm(se,item,mode,kind);
+  return{item,mode,kind:kind||'',step:st,tip:st.tip,txt:f.q,ans:f.a,fk:f.k,ft:f.t,inst,mult:FMULT[f.t],tgt:Math.round(item.tgt*FMULT[f.t]),opts:mode==='choice'?options(inst?{id:st.id+'.'+inst.n,fk:0,a:f.a}:{id:item.id,fk:f.k,a:f.a}):null,q:se.q};}
 function next(se){
   const S=se.S,rec=se.win.slice(-8),acc=rec.length>=4?rec.reduce((a,b)=>a+b,0)/rec.length:1;
   const mode=acc<.7?'ease':(se.win.length>=8&&acc>=.95?'stretch':'norm');se.mode=mode;
   if(se.ez>0){se.ez--;const c=pickConf(se,'ease')||(se.lastWrong?{item:se.lastWrong,mode:'show'}:null);if(c)return out(se,c.item,c.mode,'E');}
-  const rq=se.rq.find(x=>x.at<=se.q);if(rq){se.rq.splice(se.rq.indexOf(rq),1);return out(se,rq.item,rq.mode,'Q');}
+  if(se.q<3&&se.focus==null){const c=pickConf(se,'norm');if(c)return out(se,c.item,'free','E2');}   /* warm-up: start with questions the player knows */
+  const rq=se.rq.find(x=>x.at<=se.q);if(rq){se.rq.splice(se.rq.indexOf(rq),1);return out(se,rq.item,rq.mode,'Q',rq.keep);}
   const u=se.rng(),w=mode==='ease'?[.25,.15]:mode==='stretch'?[.7,.2]:[.55,.28];
   const order=u<w[0]?['L','R','C']:u<w[0]+w[1]?['R','L','C']:['C','L','R'];
   for(const k of order){const c=k==='L'?pickLearn(se,mode):k==='R'?pickReview(se):pickConf(se,mode);if(c)return out(se,c.item,c.mode,c.kind);}
@@ -228,7 +235,7 @@ function answer(se,qd,ok,ms){
   se.n++;if(ok)se.cor++;
   if(!se.tch[it.sid]){se.tch[it.sid]=1;if(!spr(S,it.sid).a)spw(S,it.sid).s++;}
   if(mode==='show'){if(e[0]<1)e[0]=1;if(!se.rq.some(x=>x.item===it))se.rq.push({item:it,at:se.q+3,mode:'free'});}
-  else if(!ok){e[0]=1;e[3]++;se.wrong[it.id]=(se.wrong[it.id]||0)+1;se.rq.push({item:it,at:se.q+3,mode:'choice'},{item:it,at:se.q+9,mode:'free'});}
+  else if(!ok){e[0]=1;e[3]++;se.wrong[it.id]=(se.wrong[it.id]||0)+1;se.rq.push({item:it,at:se.q+3,mode:'choice',keep:qd.inst||null},{item:it,at:se.q+9,mode:'free',keep:qd.inst||null});}
   else if(mode==='choice'){if(e[0]<1)e[0]=1;}
   else if(fast){if(e[0]<2)e[0]=2;else if(e[4]!==se.day){e[0]=Math.min(5,e[0]+1);e[4]=se.day;}}
   else if(e[0]<1)e[0]=1;
@@ -250,6 +257,6 @@ function answer(se,qd,ok,ms){
 }
 function finish(se){const S=se.S;S.se++;if(S.ls===se.day-1)S.sk++;else if(S.ls!==se.day)S.sk=1;S.ls=se.day;S.t=Date.now();
   const P=progress(S);return{n:se.n,cor:se.cor,acc:se.n?se.cor/se.n:1,mast:[...new Set(se.mast)],dm:[...new Set(se.dm)],gain:P.cf-se.fl0,P,sk:S.sk};}
-return{STEPS,STR,SO,BYS,ITEM,formsOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
+return{STEPS,STR,SO,BYS,ITEM,formsOf,instOf,fresh,sess,next,answer,finish,progress,rank,info,frontier,dayOf,options,spr,fmt,MI,RANKS};
 })();
 if(typeof module!=='undefined')module.exports=D5;

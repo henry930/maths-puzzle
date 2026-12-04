@@ -86,7 +86,7 @@ REG.push({id:'daily5',name:'Daily Five',emoji:'⏱️',color:'#f08c00',cat:'Arit
     if(locked)return;if(v===qd.ans){b.classList.add('ok');right(Date.now()-t0);}
     else{b.classList.add('bad');b.disabled=true;wrong(v,true);}
   }
-  function qrec(){const it=qd.item;return{eq:qd.txt,qk:it.id+(qd.fk?'#'+qd.fk:''),no:it.n,qid:(it.sid+1)*1000+(qd.fk||0)*100+it.n,tags:[D.STEPS[it.sid].kp],diff:qd.ft?1+qd.ft:1};}
+  function qrec(){const it=qd.item;return{eq:qd.txt,qk:qd.inst?D.STEPS[it.sid].id+'.'+qd.inst.n:it.id+(qd.fk?'#'+qd.fk:''),no:qd.inst?qd.inst.n:it.n,qid:(it.sid+1)*100000+(qd.fk||0)*1000+(qd.inst?qd.inst.n:it.n),tags:[D.STEPS[it.sid].kp],diff:qd.ft?1+qd.ft:1};}
   function right(ms){
     if(qd.kind==='W'){locked=true;$('#d5c').classList.add('good');$('#d5f').innerHTML='👍';ctx.timeout(ask,350);return;}   /* copying the right answer after a miss is not scored */
     ms=Math.min(ms,20000);locked=true;
