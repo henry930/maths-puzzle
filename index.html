@@ -1007,13 +1007,15 @@ function hash32(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(
 function qSeed(game,key,j){return hash32(game+'|'+key+'|'+j);}
 function withSeed(seed,fn){const old=Math.random;Math.random=mkRand(seed);try{return fn();}finally{Math.random=old;}}
 /* Fixed question bank: question (game, key, j) is always the same question and answer for every player. Which j a player gets next favours the ones they have seen least. */
-function pickJ(game,key,M){let S;try{S=JSON.parse(localStorage.getItem('pz-seen')||'{}');}catch(e){S={};}
+/* fixedN given = the link-opened question: use variant (fixedN mod M)+1 (always the same), still counted as seen. Otherwise favour the least-seen variant. */
+function pickJ(game,key,M,fixedN){let S;try{S=JSON.parse(localStorage.getItem('pz-seen')||'{}');}catch(e){S={};}
+  if(fixedN!=null){const j=(fixedN%M)+1,k=game+'|'+key+'|'+j;S[k]=(S[k]||0)+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
   let best=[],min=1e9;for(let j=1;j<=M;j++){const n=S[game+'|'+key+'|'+j]||0;if(n<min){min=n;best=[j];}else if(n===min)best.push(j);}
   const j=best[Math.floor(Math.random()*best.length)];S[game+'|'+key+'|'+j]=min+1;try{localStorage.setItem('pz-seen',JSON.stringify(S));}catch(e){}return j;}
 function replayParam(){try{const p=new URLSearchParams(location.search);const r=p.get('r');if(!r)return null;const i=r.lastIndexOf('.');return{qt:r.slice(0,i),j:+r.slice(i+1),typed:(p.get('a')||'').split('|').filter(x=>x!==''),ok:p.get('ok')==='1'?1:p.get('ok')==='0'?0:null,exp:p.get('e')||'',work:(p.get('w')||'').split('~').filter(x=>x!=='')};}catch(e){return null;}}
 /* run fn with the fixed question (game,key,j) chosen for this player (or the one in the review link) */
 function qidOf(kidx,lv,j){return kidx>=0?(kidx+1)*100+j:lv*1000+j;}
-function seedBlock(ctx,key,fn,M,QT){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const j=rp?rp.j:pickJ(ctx.id,kk,M||100);ctx.qk=k;ctx.no=j;ctx.qid=qidOf(QT&&k?Object.keys(QT).indexOf(k):-1,ctx.lv,j);ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
+function seedBlock(ctx,key,fn,M,QT){const rp=replayParam();const k=rp?rp.qt:(key||'');const kk=k||('L'+ctx.lv);const fx=!rp&&ctx.linkFixed&&ctx.fx;const j=rp?rp.j:fx?pickJ(ctx.id,kk,M||100,fx[kk]||0):pickJ(ctx.id,kk,M||100);if(fx)fx[kk]=(fx[kk]||0)+1;ctx.qk=k;ctx.no=j;ctx.qid=qidOf(QT&&k?Object.keys(QT).indexOf(k):-1,ctx.lv,j);ctx.sd=qSeed(ctx.id,kk,j);return withSeed(ctx.sd,fn);}
 function qBank(o){return Math.max(3,Math.ceil(100/Math.max(1,Object.keys(o.QT).length)));}
 const EXM=/[?&]ex=1\b/.test(location.search);
 if(EXM){document.addEventListener('DOMContentLoaded',()=>document.body.classList.add('exm'));const st=document.createElement('style');st.textContent='body.exm .overlay,body.exm #gbar,body.exm #glvname,body.exm #howto,body.exm .hero,body.exm #rpnote,body.exm #nw{display:none!important}body.exm{background:#fff}';document.head.appendChild(st);}
@@ -1075,8 +1077,8 @@ function openGame(id,lv,fromRoute){
   if(N>24){const cur=pills.children[lv-1];if(cur)setTimeout(()=>{try{pills.scrollLeft=cur.offsetLeft-pills.clientWidth/2+cur.offsetWidth/2}catch(e){}},0);}
   {const lm=levelMeta(g,lv);$('#glvname').innerHTML=`<b>${unitOf(g)} ${lv}/${N}</b> · ${g.levels[lv-1]}`+(lm?`<div class="qts">${diffBar(lm.diff)}${tagChips(lm.tags)}${lm.tags.length?'':tagChipsSome(lm.sometimes)}</div>`:'')+(typeof kpBtn!=='undefined'?`<div>${kpBtn(g,lv)}</div>`:'');}
   const root=$('#groot');root.innerHTML='';
-  ctx={id,lv,N,t0:Date.now(),cleanups:[],keys:null,q:null,perf:null,
-    log(kind,detail){if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no,qid:this.qid}):this.q},detail):detail);},
+  ctx={id,lv,N,t0:Date.now(),linkFixed:true,fx:{},cleanups:[],keys:null,q:null,perf:null,
+    log(kind,detail){if(kind==='fail')this.linkFixed=false;if(kind==='wrong'){recWrong(id,lv,this.q,detail);persist();}else if(kind==='fail'){recTry(id,lv,false,this.q,detail,2);persist();}logEvent(id,lv,kind,this.q?Object.assign({q:(this.sd!=null&&typeof this.q==='object')?Object.assign({},this.q,{sd:this.sd,qk:this.qk||'',no:this.no,qid:this.qid}):this.q},detail):detail);},
     interval(fn,ms){const h=setInterval(fn,ms);this.cleanups.push(()=>clearInterval(h));return h},
     timeout(fn,ms){const h=setTimeout(fn,ms);this.cleanups.push(()=>clearTimeout(h));return h},
     win(title,text,again,againLabel,opt){const gain=markDone(id,lv),first=gain===lvPts(lv);const chip=pills.children[lv-1];if(chip)chip.classList.add('dn');const nx=pickNext(id,lv,again,first);if(opt&&opt.stay){const nb=$('#nw');if(nb&&!nx.none){nb.textContent=nx.label;nb.onclick=()=>goNext(id,nx,again);}}showWin(title,text+(gain?` <b class="gain">+${gain} pts ⭐</b>`:''),again,nx,opt&&opt.stay);}};
@@ -1084,8 +1086,10 @@ function openGame(id,lv,fromRoute){
   window.scrollTo(0,0);
   try{const base=ROOT+id+'/',hs='#'+lv;if(location.pathname!==base||location.hash!==hs){const u=base+location.search.replace(/[?&]l=\d+/,'')+hs;history[fromRoute?'replaceState':'pushState'](null,'',u);}}catch(e){}
   document.title=g.name+' · '+unitOf(g)+' '+lv+' · Maths Puzzle Arcade';
-  g.mount(root,lv,ctx);
+  /* A question link always opens the same question: random choices made while the question is set up come from a seed of (game, number), and the first variants served are fixed (see seedBlock). "New equation" / a failed try end this and give fresh variants. */
+  {const r0=Math.random;Math.random=mkRand(hash32('open|'+id+'|'+lv));try{g.mount(root,lv,ctx);}finally{Math.random=r0;}}
 }
+document.addEventListener('click',e=>{if(ctx&&e.target.closest&&e.target.closest('#nw'))ctx.linkFixed=false;},true);   /* pressing "New …" asks for another question: stop serving the fixed one */
 function showWin(title,text,again,nx,stay){
   confetti();const id=ctx.id;
   if(nx.suggest){                                                              /* stuck on one skill and level for a long time: offer a break (set by nqPick) */
