@@ -728,3 +728,6 @@ var{font-style:italic}.rd{white-space:nowrap}.rdb{border-top:2px solid currentCo
 .bf .t.chip.big{font-size:24px;min-width:70px}.bfpad .key.var{background:#fff4e6;color:#d9480f;box-shadow:0 2px 0 #ffd8a8}
 .px.bf .t.chip>span.fr{display:inline-flex}.px.bf .t .fr{font-size:.9em}.px.bf .t .fr i{padding:0 4px}
 .px.bf .sc-tiles{min-height:92px;align-items:flex-end}
+
+/* inside an Exercise the frame is taller than the screen, so a bottom-fixed keypad hides its ✓ key: let it flow under the buttons instead */
+body.exm .padsheet.bfpad{position:static;box-shadow:none;border:2px solid #d8d3f5;border-radius:14px;margin:10px 0 24px;animation:none}
