@@ -260,7 +260,7 @@ function mount(root,lv,ctx,NUMQ){
   root.__E=()=>E;root.__bal=()=>true;root.__steps=()=>steps.map(t=>t.lab);
   root.__test={move:(k,txt)=>{const r=(k==='sq'||k==='rt')?commit({k}):tryMove(k,txt);return r;}};
   function restore(rv){E0={L:rv.E0.L,R:rv.E0.R};E=clone(E0);steps=rv.steps;solved=rv.solved;snap=[];over=true;ctx.q=analyse(qi);update();$('#msg',root).innerHTML='📖 Your solution — tap <b>Start again</b> to play it again';}
-  {const u=me(),rv=u&&u.rv&&u.rv['balance_'+lv];if(rv&&rv.F){try{restore(rv);}catch(e){build();}}else build();}
+  {const u=me(),rv=!replayParam()&&u&&u.rv&&u.rv['balance_'+lv];if(rv&&rv.F){try{restore(rv);}catch(e){build();}}else build();}
 }
 return{QS,NQ,names,meta,analyse,mount,parse,html,text,applyMove,solvedBy,planOf,nextMove,evalE,lettersOf,hasV,eAdd,eSub,eMul,eDiv,canonE};
 })();
