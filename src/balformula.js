@@ -234,7 +234,7 @@ function mount(root,lv,ctx,NUMQ){
           else buf+=c==='²'?'^2':c;
           draw('');};kk.appendChild(b);});
       sh.querySelector('#mvx').onclick=closePad;};
-    draw('');root.appendChild(sh);
+    draw('');root.appendChild(sh);if(EXM)setTimeout(()=>{try{sh.scrollIntoView({block:'end'});}catch(e){}},30);
   }
   function tryMove(k,txt){
     let X;try{X=parse(txt);}catch(e){return e.message;}
