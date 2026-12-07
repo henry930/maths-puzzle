@@ -144,8 +144,8 @@ a-fractions-muldiv ~ Multiply and divide algebraic fractions ~ H ~ gaps:^Algebra
 # A-formula ~ Formulae, changing the subject, identities and proof
 a-formula-subst ~ Substitute into formulae ~ F ~ algebra:^Using formulae;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
 a-formula-derive ~ Write a formula from a situation ~ F ~ algebra:^Writing formulae;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
-a-subject-simple ~ Rearrange a formula (subject appears once) ~ F ~ algebra:^Rearranging formulae: simple;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
-a-subject-hard ~ Rearrange a formula (subject appears twice or in a power) ~ H ~ algebra:^Rearranging formulae: harder;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-subject-simple ~ Rearrange a formula (subject appears once) ~ F ~ algebra:^Rearranging formulae: simple;balance:^Formula:;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
+a-subject-hard ~ Rearrange a formula (subject appears twice or in a power) ~ H ~ algebra:^Rearranging formulae: harder;balance:^Formula\ with\ powers;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
 a-identity ~ Show two expressions are identical ~ H ~ algebra:^Identities;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
 a-proof ~ Algebraic proof (odd, even, consecutive numbers) ~ H ~ algebra:^Algebraic proof;glossary:^Formulae,\ changing\ the\ subject,\ identities\ and\ proof words
 # A-eq-lin ~ Solving linear equations

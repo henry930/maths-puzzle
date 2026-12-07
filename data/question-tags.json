@@ -120,6 +120,51 @@
    "en": "bigger numbers",
    "zh": "數字較大"
   },
+  "op-sq": {
+   "g": "op",
+   "en": "² square both sides",
+   "zh": "兩邊平方"
+  },
+  "op-rt": {
+   "g": "op",
+   "en": "√ square root both sides",
+   "zh": "兩邊開平方"
+  },
+  "only-sq": {
+   "g": "op",
+   "en": "only ²",
+   "zh": "只用平方"
+  },
+  "only-rt": {
+   "g": "op",
+   "en": "only √",
+   "zh": "只用開平方"
+  },
+  "formula": {
+   "g": "shape",
+   "en": "formula: change the subject",
+   "zh": "公式換主項"
+  },
+  "power": {
+   "g": "shape",
+   "en": "squares and roots",
+   "zh": "有平方／開方"
+  },
+  "pi": {
+   "g": "num",
+   "en": "π",
+   "zh": "有 π"
+  },
+  "neg-subject": {
+   "g": "num",
+   "en": "letter has a minus sign",
+   "zh": "未知字母前面有負號"
+  },
+  "three-letters": {
+   "g": "num",
+   "en": "3+ letters",
+   "zh": "三個或以上字母"
+  },
   "ix-repeat": {
    "g": "num",
    "en": "repeated multiplication",
@@ -5408,6 +5453,327 @@
      "steps": 2,
      "diff": 5,
      "score": 5.2
+    },
+    {
+     "question": 161,
+     "name": "Formula: g = 5f, find f",
+     "v": 1,
+     "eq": "g = 5f",
+     "tags": [
+      "formula",
+      "only-div",
+      "op-div",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "div"
+     ],
+     "steps": 1,
+     "diff": 2,
+     "score": 1.8
+    },
+    {
+     "question": 162,
+     "name": "Formula: m = p + 4, find p",
+     "v": 1,
+     "eq": "m = p + 4",
+     "tags": [
+      "formula",
+      "only-sub",
+      "op-sub",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "sub"
+     ],
+     "steps": 1,
+     "diff": 2,
+     "score": 1.8
+    },
+    {
+     "question": 163,
+     "name": "Formula: y = x − 8, find x",
+     "v": 1,
+     "eq": "y = x − 8",
+     "tags": [
+      "formula",
+      "neg-const",
+      "only-add",
+      "op-add",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "add"
+     ],
+     "steps": 1,
+     "diff": 3,
+     "score": 2.5
+    },
+    {
+     "question": 164,
+     "name": "Formula: T = Q/3, find Q",
+     "v": 1,
+     "eq": "T = Q/3",
+     "tags": [
+      "formula",
+      "fractions",
+      "only-mul",
+      "op-mul",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "mul"
+     ],
+     "steps": 1,
+     "diff": 3,
+     "score": 3.1
+    },
+    {
+     "question": 165,
+     "name": "Formula: F = ½B, find B",
+     "v": 1,
+     "eq": "F = ½B",
+     "tags": [
+      "formula",
+      "fractions",
+      "only-mul",
+      "op-mul",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "mul"
+     ],
+     "steps": 1,
+     "diff": 3,
+     "score": 3.1
+    },
+    {
+     "question": 166,
+     "name": "Formula: y = 3x − 7, find x",
+     "v": 1,
+     "eq": "y = 3x − 7",
+     "tags": [
+      "formula",
+      "neg-const",
+      "op-add",
+      "op-div",
+      "steps-2",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "add",
+      "div"
+     ],
+     "steps": 2,
+     "diff": 4,
+     "score": 3.8
+    },
+    {
+     "question": 167,
+     "name": "Formula: 5p + q = 9, find p",
+     "v": 1,
+     "eq": "5p + q = 9",
+     "tags": [
+      "formula",
+      "op-div",
+      "op-sub",
+      "steps-2"
+     ],
+     "sometimes": [],
+     "ops": [
+      "sub",
+      "div"
+     ],
+     "steps": 2,
+     "diff": 3,
+     "score": 3.1
+    },
+    {
+     "question": 168,
+     "name": "Formula: y = mx + c, find x",
+     "v": 1,
+     "eq": "y = mx + c",
+     "tags": [
+      "formula",
+      "op-div",
+      "op-sub",
+      "steps-2",
+      "three-letters",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "sub",
+      "div"
+     ],
+     "steps": 2,
+     "diff": 4,
+     "score": 3.8
+    },
+    {
+     "question": 169,
+     "name": "Formula: H = x/7 − 4, find x",
+     "v": 1,
+     "eq": "H = x/7 − 4",
+     "tags": [
+      "formula",
+      "fractions",
+      "neg-const",
+      "op-add",
+      "op-mul",
+      "steps-2",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "add",
+      "mul"
+     ],
+     "steps": 2,
+     "diff": 5,
+     "score": 5.1
+    },
+    {
+     "question": 170,
+     "name": "Formula: C = 2πr, find r",
+     "v": 1,
+     "eq": "C = 2πr",
+     "tags": [
+      "formula",
+      "only-div",
+      "op-div",
+      "pi",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "div"
+     ],
+     "steps": 1,
+     "diff": 3,
+     "score": 2.5
+    },
+    {
+     "question": 171,
+     "name": "Formula: g = (h + 11)/4, find h",
+     "v": 1,
+     "eq": "g = (h + 11)/4",
+     "tags": [
+      "formula",
+      "fractions",
+      "op-mul",
+      "op-sub",
+      "steps-2",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "mul",
+      "sub"
+     ],
+     "steps": 2,
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 172,
+     "name": "Formula with powers: y = x², find x",
+     "v": 1,
+     "eq": "y = x²",
+     "tags": [
+      "formula",
+      "only-rt",
+      "op-rt",
+      "power",
+      "steps-1",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "rt"
+     ],
+     "steps": 1,
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 173,
+     "name": "Formula: W = 28 − V, find V",
+     "v": 1,
+     "eq": "W = 28 − V",
+     "tags": [
+      "formula",
+      "neg-subject",
+      "op-mul",
+      "op-sub",
+      "steps-2",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "sub",
+      "mul"
+     ],
+     "steps": 2,
+     "diff": 4,
+     "score": 4.4
+    },
+    {
+     "question": 174,
+     "name": "Formula with powers: A = πr², find r",
+     "v": 1,
+     "eq": "A = πr²",
+     "tags": [
+      "formula",
+      "op-div",
+      "op-rt",
+      "pi",
+      "power",
+      "steps-2",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "div",
+      "rt"
+     ],
+     "steps": 2,
+     "diff": 6,
+     "score": 6.4
+    },
+    {
+     "question": 175,
+     "name": "Formula with powers: x² − h² = y², find y",
+     "v": 1,
+     "eq": "x² − h² = y²",
+     "tags": [
+      "formula",
+      "only-rt",
+      "op-rt",
+      "power",
+      "steps-1",
+      "three-letters",
+      "x-on-right"
+     ],
+     "sometimes": [],
+     "ops": [
+      "rt"
+     ],
+     "steps": 1,
+     "diff": 6,
+     "score": 6.4
     }
    ]
   },
