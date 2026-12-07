@@ -3,7 +3,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const root=path.join(__dirname,'..');
 const games=['balance','indices','expand','factorise','quad','lines','factors','fraction','percent','chance','angles','transform','quicksums','trig'];   // add a game id here once it has qmeta()
-const src=['tags.js','quiz.js','tutor.js',...games.flatMap(g=>g==='trig'?['trigdata.js','trig.js']:[g+'.js']),'qtags.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
+const src=['tags.js','quiz.js','tutor.js',...games.flatMap(g=>g==='trig'?['trigdata.js','trig.js']:g==='balance'?['balformula.js','balance.js']:[g+'.js']),'qtags.js'].map(f=>fs.readFileSync(path.join(root,'src',f),'utf8')).join('\n');
 const pre=`const window={};const REG=[];const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));const pick=a=>a[R(0,a.length-1)];const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);const esc=String;`;
 const out=vm.runInNewContext(pre+src+';({REG,TAXO,TAXO_GROUPS})',{Math,String,Array,Object,Set});
 const {REG,TAXO}=out;
@@ -12,7 +12,7 @@ const {REG,TAXO}=out;
 let bad=0,checked=0;
 for(const G of REG.filter(g=>g.qtest)){
   const {genL,plan,analyse,F,add,sub,mul,dv}=G.qtest;
-  for(let lv=1;lv<=G.levels.length;lv++)for(let i=0;i<150;i++){
+  for(let lv=1;lv<=(G.qtest.N||G.levels.length);lv++)for(let i=0;i<150;i++){
     const E=genL(lv),P=plan(E),m=analyse(E);
     let S={L:{x:E.L.x,n:E.L.n},Rr:{x:E.Rr.x,n:E.Rr.n}};
     for(const mv of P.moves){
@@ -28,6 +28,7 @@ for(const G of REG.filter(g=>g.qtest)){
     if(!ok||m.steps!==P.moves.length||m.tags.some(t=>!TAXO[t])){bad++;if(bad<6)console.log('BAD',G.id,lv,m.eq,JSON.stringify(P.moves),JSON.stringify(m));}
   }
 }
+for(const G of REG.filter(g=>g.qtest&&g.qtest.N)){for(let lv=G.qtest.N+1;lv<=G.levels.length;lv++){const m=G.qmeta(lv);checked++;if(m.tags.some(t=>!TAXO[t])||!m.steps){bad++;console.log('BAD formula question',G.id,lv,JSON.stringify(m));}}}
 console.log(`self-check: ${checked} questions, ${bad} problems`);
 if(bad)process.exit(1);
 

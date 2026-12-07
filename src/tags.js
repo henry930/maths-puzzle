@@ -35,7 +35,17 @@ const TAXO={
  'frac-nonunit':{g:'num',en:'fraction (p/q)x',zh:'分數 (p/q)x（分子唔係 1）',hide:1},
  'frac-const':{g:'num',en:'fraction constant',zh:'常數項係分數',hide:1},
  'frac-both':{g:'num',en:'fractions on both sides',zh:'兩邊都有分數',hide:1},
- 'big-numbers':{g:'num',en:'bigger numbers',zh:'數字較大'}
+ 'big-numbers':{g:'num',en:'bigger numbers',zh:'數字較大'},
+ /* formulae: change the subject (Balance Scale questions 161+) */
+ 'op-sq':{g:'op',en:'² square both sides',zh:'兩邊平方'},
+ 'op-rt':{g:'op',en:'√ square root both sides',zh:'兩邊開平方'},
+ 'only-sq':{g:'op',en:'only ²',zh:'只用平方'},
+ 'only-rt':{g:'op',en:'only √',zh:'只用開平方'},
+ 'formula':{g:'shape',en:'formula: change the subject',zh:'公式換主項'},
+ 'power':{g:'shape',en:'squares and roots',zh:'有平方／開方'},
+ 'pi':{g:'num',en:'π',zh:'有 π'},
+ 'neg-subject':{g:'num',en:'letter has a minus sign',zh:'未知字母前面有負號'},
+ 'three-letters':{g:'num',en:'3+ letters',zh:'三個或以上字母'}
 };
 const TAXO_GROUPS={op:'Operation',steps:'Length',shape:'Shape',num:'Numbers'};
 const tagLabel=t=>(TAXO[t]||{en:t}).en;

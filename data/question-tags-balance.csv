@@ -159,3 +159,18 @@ question,name,difficulty,score,steps,ops,tags,sometimes
 158,"Boss 2: all equation types · medium",5,4.7,2,,,big-numbers frac-unit fractions neg-const op-add op-div op-mul op-sub steps-1 steps-2 steps-3 x-both-sides x-on-right x-one-side
 159,"Boss 2: all equation types · hard",5,4.7,2,,,big-numbers neg-const op-add op-div op-sub steps-1 steps-2 steps-3 x-both-sides x-on-right x-one-side
 160,"Boss 2: all equation types · tough",5,5.2,2,,,big-numbers fractions neg-const op-add op-div op-mul op-sub steps-2 steps-3 x-both-sides x-on-right x-one-side
+161,"Formula: g = 5f, find f",2,1.8,1,div,formula only-div op-div steps-1 x-on-right,
+162,"Formula: m = p + 4, find p",2,1.8,1,sub,formula only-sub op-sub steps-1 x-on-right,
+163,"Formula: y = x − 8, find x",3,2.5,1,add,formula neg-const only-add op-add steps-1 x-on-right,
+164,"Formula: T = Q/3, find Q",3,3.1,1,mul,formula fractions only-mul op-mul steps-1 x-on-right,
+165,"Formula: F = ½B, find B",3,3.1,1,mul,formula fractions only-mul op-mul steps-1 x-on-right,
+166,"Formula: y = 3x − 7, find x",4,3.8,2,add+div,formula neg-const op-add op-div steps-2 x-on-right,
+167,"Formula: 5p + q = 9, find p",3,3.1,2,sub+div,formula op-div op-sub steps-2,
+168,"Formula: y = mx + c, find x",4,3.8,2,sub+div,formula op-div op-sub steps-2 three-letters x-on-right,
+169,"Formula: H = x/7 − 4, find x",5,5.1,2,add+mul,formula fractions neg-const op-add op-mul steps-2 x-on-right,
+170,"Formula: C = 2πr, find r",3,2.5,1,div,formula only-div op-div pi steps-1 x-on-right,
+171,"Formula: g = (h + 11)/4, find h",4,4.4,2,mul+sub,formula fractions op-mul op-sub steps-2 x-on-right,
+172,"Formula with powers: y = x², find x",4,4.4,1,rt,formula only-rt op-rt power steps-1 x-on-right,
+173,"Formula: W = 28 − V, find V",4,4.4,2,sub+mul,formula neg-subject op-mul op-sub steps-2 x-on-right,
+174,"Formula with powers: A = πr², find r",6,6.4,2,div+rt,formula op-div op-rt pi power steps-2 x-on-right,
+175,"Formula with powers: x² − h² = y², find y",6,6.4,1,rt,formula only-rt op-rt power steps-1 three-letters x-on-right,

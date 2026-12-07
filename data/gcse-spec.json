@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated": "2026-12-03",
+ "generated": "2026-12-07",
  "note": "Teaching-level knowledge points grouped under the six content areas of the DfE national GCSE Maths content. Tier: F = Foundation and Higher, H = Higher only, X = extension beyond GCSE (approximate). Point ids are permanent.",
  "areas": [
   {
@@ -2861,6 +2861,23 @@
          ]
         },
         {
+         "game": "balance",
+         "skills": [
+          "Formula: g = 5f, find f",
+          "Formula: m = p + 4, find p",
+          "Formula: y = x − 8, find x",
+          "Formula: T = Q/3, find Q",
+          "Formula: F = ½B, find B",
+          "Formula: y = 3x − 7, find x",
+          "Formula: 5p + q = 9, find p",
+          "Formula: y = mx + c, find x",
+          "Formula: H = x/7 − 4, find x",
+          "Formula: C = 2πr, find r",
+          "Formula: g = (h + 11)/4, find h",
+          "Formula: W = 28 − V, find V"
+         ]
+        },
+        {
          "game": "glossary",
          "skills": [
           "Formulae, changing the subject, identities and proof words"
@@ -2877,6 +2894,14 @@
          "game": "algebra",
          "skills": [
           "Rearranging formulae: harder"
+         ]
+        },
+        {
+         "game": "balance",
+         "skills": [
+          "Formula with powers: y = x², find x",
+          "Formula with powers: A = πr², find r",
+          "Formula with powers: x² − h² = y², find y"
          ]
         },
         {
@@ -2930,7 +2955,8 @@
      "total": 6,
      "games": [
       "algebra",
-      "glossary"
+      "glossary",
+      "balance"
      ],
      "status": "full"
     },

@@ -47,7 +47,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 | ✅ | Factorising: common factors | 2/2 | Factorise It! |
 | ✅ | Factorising quadratics | 3/3 | Quadratic Factoriser, Quadratic Quest, Maths Word Bank |
 | ✅ | Algebraic fractions | 3/3 | Gap Closer, Fraction Fusion |
-| ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena, Maths Word Bank |
+| ✅ | Formulae, changing the subject, identities and proof | 6/6 | Algebra Arena, Maths Word Bank, Balance Scale |
 | ✅ | Solving linear equations | 8/8 | Balance Scale, Maths Word Bank, Algebra Arena, Equation Engine, Fraction Fusion |
 | ✅ | Forming equations, trial and improvement, iteration | 3/3 | Algebra Arena, Gap Closer, Iteration Station |
 | ✅ | Simultaneous equations | 3/3 | Gap Closer, Simultaneous Showdown, Maths Word Bank, Equation Engine |
@@ -127,7 +127,7 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 ## Games
 
-- Balance Scale: 30/32 skills mapped to a knowledge point
+- Balance Scale: 45/47 skills mapped to a knowledge point
 - Break Bracket: 106/106 skills mapped to a knowledge point
 - Factorise It!: 37/37 skills mapped to a knowledge point
 - Quadratic Factoriser: 26/53 skills mapped to a knowledge point
@@ -355,8 +355,8 @@ Each topic is a block one game could cover. Status: ✅ fully covered · 🟡 pa
 
 - ✅ Substitute into formulae — Algebra Arena, Maths Word Bank
 - ✅ Write a formula from a situation — Algebra Arena, Maths Word Bank
-- ✅ Rearrange a formula (subject appears once) — Algebra Arena, Maths Word Bank
-- ✅ Rearrange a formula (subject appears twice or in a power) (H) — Algebra Arena, Maths Word Bank
+- ✅ Rearrange a formula (subject appears once) — Algebra Arena, Balance Scale, Maths Word Bank
+- ✅ Rearrange a formula (subject appears twice or in a power) (H) — Algebra Arena, Balance Scale, Maths Word Bank
 - ✅ Show two expressions are identical (H) — Algebra Arena, Maths Word Bank
 - ✅ Algebraic proof (odd, even, consecutive numbers) (H) — Algebra Arena, Maths Word Bank
 

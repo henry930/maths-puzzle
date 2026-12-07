@@ -719,3 +719,12 @@ details.pg>summary{list-style:none;cursor:pointer}details.pg>summary::-webkit-de
 .d5-col .cr{font-size:.6em;font-weight:900;min-width:1.2em;border-radius:6px}.d5-col .cr.on{background:#fff4e0;outline:2px solid #f08c00}
 .d5-col .cc{font-size:.5em;color:#d9480f;font-weight:900;vertical-align:top;margin-right:1px}
 .d5-col .crm{font-size:.6em;color:#555;margin-top:6px;display:flex;gap:6px;align-items:center;justify-content:center}.d5-col .crm .cq{display:inline-block;width:1.1em}
+
+/* Balance Scale · formulae (src/balformula.js) */
+var{font-style:italic}.rd{white-space:nowrap}.rdb{border-top:2px solid currentColor;padding:0 2px;margin-left:1px}
+.bf-ops{display:flex;gap:8px;justify-content:center;margin:8px 0 4px}.bf-ops button,.bf-opsel button{flex:1;max-width:70px;border:0;border-radius:12px;padding:10px 0;font-size:22px;font-weight:900;color:#fff;box-shadow:0 3px 0 #0003;cursor:pointer;touch-action:manipulation}
+.o-pl{background:#2f9e44}.o-mi{background:#e03131}.o-ml{background:#f76707}.o-dv{background:#1098ad}
+.bf-opsel{display:flex;gap:8px;justify-content:center;margin:2px 0 4px}.bf-opsel button{opacity:.45}.bf-opsel button.on{opacity:1;transform:translateY(-2px)}
+.bf .t.chip.big{font-size:24px;min-width:70px}.bfpad .key.var{background:#fff4e6;color:#d9480f;box-shadow:0 2px 0 #ffd8a8}
+.px.bf .t.chip>span.fr{display:inline-flex}.px.bf .t .fr{font-size:.9em}.px.bf .t .fr i{padding:0 4px}
+.px.bf .sc-tiles{min-height:92px;align-items:flex-end}
